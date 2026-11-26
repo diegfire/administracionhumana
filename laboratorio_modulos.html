@@ -948,11 +948,37 @@
             backdrop-filter: blur(15px);
             z-index: 999999;
             display: none;
+            flex-direction: column;
             align-items: center; justify-content: center;
-            padding: 2rem; cursor: zoom-out;
+            gap: 14px;
+            padding: 1.25rem; cursor: zoom-out;
         }
         #lightbox-modal.active { display: flex; }
-        #lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: 12px; border: 1px solid #333; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+        #lightbox-close {
+            position: fixed; top: 16px; right: 16px;
+            width: 44px; height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff; font-size: 1.5rem; line-height: 1;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 1000000;
+        }
+        #lightbox-img {
+            max-width: 94vw; max-height: 82vh;
+            object-fit: contain;
+            border-radius: 12px; border: 1px solid #333;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            cursor: default;
+        }
+        #lightbox-open-full {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 999px;
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #e0f2fe; text-decoration: none;
+            font-size: 0.85rem; font-weight: 600;
+        }
         /* =========================================================================
            BARRA GLOBAL DEL ECOSISTEMA (INTERCONEXIÓN UNIVERSAL)
            ========================================================================= */
@@ -4200,8 +4226,11 @@ Responde con tono claro, directo, sin relleno corporativo ni motivación vacía.
 
     <!-- LIGHTBOX MODAL PARA INFOGRAFÍAS Y DIAGRAMAS -->
     <div id="lightbox-modal" onclick="closeLightbox()">
-        <button id="lightbox-close" onclick="closeLightbox()">&times;</button>
-        <img id="lightbox-img" src="" alt="Infografía Didáctica">
+        <button id="lightbox-close" type="button" aria-label="Cerrar lámina" onclick="closeLightbox()">&times;</button>
+        <img id="lightbox-img" src="" alt="Infografía Didáctica" onclick="event.stopPropagation()">
+        <a id="lightbox-open-full" href="#" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+            <i class="fa-solid fa-up-right-from-square"></i> Abrir imagen en pantalla completa (Zoom HD)
+        </a>
     </div>
 
     <!-- MOTORES JAVASCRIPT MODULARES -->
@@ -4214,6 +4243,27 @@ Responde con tono claro, directo, sin relleno corporativo ni motivación vacía.
     <script>
         // BASE DE DATOS DE LOS 60 MÓDULOS DEL SISTEMA (COMPENDIO FULL + CLÍNICOS)
         const MODULES_REGISTRY = window.MODULES_REGISTRY_60 || [];
+
+        const DIDACTICA_WEB_ASSET_MAP = {
+            'la rueda de la vida': 'La Rueda de la vida.webp',
+            'modelo adkar': 'Modelo Adkar.webp',
+            'roles de belbin': 'ROLES DE BELBIN.webp',
+            'las 5 fuerzas de porter': 'Las 5 fuerzas de Porter.webp',
+            'foda': 'Analisis FODA.webp',
+            'modelo de tuckman': 'Modelo Tuckman.webp',
+            'dnc': 'Diagnostico de Necesidades de Capacitacion (DNC).webp',
+            'pestel': 'Analisis PESTEL.webp'
+        };
+
+        function resolveDidacticaWebUrl(relUrl) {
+            if (!relUrl) return '#';
+            const decoded = decodeURI(String(relUrl));
+            const fileName = decoded.split('/').pop() || '';
+            const baseName = fileName.replace(/\.(png|jpe?g|webp)$/i, '').trim();
+            if (!baseName) return '#';
+            const mapped = DIDACTICA_WEB_ASSET_MAP[baseName.toLowerCase()] || (baseName + '.webp');
+            return encodeURI('assets/img/herramientas/' + mapped);
+        }
 
         function resolvePilaresUrl(relUrl) {
             if (!relUrl) return "#";
@@ -4232,7 +4282,7 @@ Responde con tono claro, directo, sin relleno corporativo ni motivación vacía.
             if ((low.includes('circulo dorado') || low.includes('círculo dorado')) && low.endsWith('app.html')) return 'apps/circulo_dorado/index.html';
             if (low.endsWith('imprimible.html')) return 'planes/demo/04_Imprimibles_Fisicos/Hub_Imprimibles_Demo.html';
             if (low.endsWith('guia_humana.md')) return 'planes-demo.html#tab-herramientas';
-            if (low.endsWith('.png')) return encodeURI('../../02_METODOLOGIA_Y_HERRAMIENTAS/' + clean);
+            if (/\.(png|jpe?g|webp)$/i.test(low)) return resolveDidacticaWebUrl(clean);
             return 'planes-demo.html';
         }
 
@@ -4945,22 +4995,31 @@ Responde con calidez, tranquilidad y enfoque restaurativo.`
         }
 
         function openLightbox(src) {
-            const resolved = String(src).includes('PILARES/') && !String(src).startsWith('../../')
-                ? resolvePilaresUrl(src)
-                : src;
             const isLocalWs = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.pathname.includes('00_Sondeo_Maestro');
-            if (!isLocalWs && String(resolved).includes('02_METODOLOGIA_Y_HERRAMIENTAS')) {
-                showLabToast('🖼️ Lámina HD disponible en entorno local; puedes usar la MicroApp e Imprimible Carta.');
-                return;
+            let resolved = String(src || '');
+            if (resolved.includes('PILARES/') && !resolved.startsWith('../../')) {
+                resolved = resolvePilaresUrl(resolved);
+            } else if (!isLocalWs && resolved.includes('02_METODOLOGIA_Y_HERRAMIENTAS')) {
+                resolved = resolveDidacticaWebUrl(resolved);
             }
+            const fallbackWebUrl = resolveDidacticaWebUrl(src);
             const modal = document.getElementById('lightbox-modal');
             const img = document.getElementById('lightbox-img');
+            const fullLink = document.getElementById('lightbox-open-full');
             if (modal && img) {
+                let triedFallback = false;
                 img.onerror = function() {
+                    if (!triedFallback && fallbackWebUrl && fallbackWebUrl !== '#' && img.getAttribute('src') !== fallbackWebUrl) {
+                        triedFallback = true;
+                        img.src = fallbackWebUrl;
+                        if (fullLink) fullLink.href = fallbackWebUrl;
+                        return;
+                    }
                     closeLightbox();
-                    showLabToast('🖼️ Lámina no disponible en modo estático.');
+                    showLabToast('🖼️ No se pudo cargar la lámina didáctica.');
                 };
                 img.src = resolved;
+                if (fullLink) fullLink.href = resolved;
                 modal.style.display = 'flex';
             }
         }
@@ -4968,6 +5027,9 @@ Responde con calidez, tranquilidad y enfoque restaurativo.`
             const modal = document.getElementById('lightbox-modal');
             if (modal) modal.style.display = 'none';
         }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
 
         function testPin() {
             const pin = document.getElementById('sim-pin').value;
