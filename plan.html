@@ -760,6 +760,288 @@
             margin: 0;
         }
 
+        /* ── EXPLORADOR DE CARRERAS & MALLAS PAES (MATÍAS) ── */
+        .carreras-hero-box {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(10, 10, 15, 0.96) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .carreras-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .carreras-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        @media (max-width: 768px) {
+            .carreras-guide-grid { grid-template-columns: 1fr; }
+        }
+        .carreras-guide-pill {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+        .carreras-guide-pill strong { color: #fff; font-size: 0.84rem; }
+        .malla-career-tabs {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .btn-malla-tab {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-malla-tab:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #fff;
+        }
+        .btn-malla-tab.active {
+            background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+        }
+        .malla-tab-badge {
+            font-size: 0.68rem;
+            padding: 2px 7px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+            font-weight: 800;
+        }
+        .carreras-header-panel {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.2rem;
+        }
+        .carreras-pill-green {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            color: #6ee7b7;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 20px;
+        }
+        .paes-weights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin: 0.6rem 0;
+        }
+        .paes-box {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .paes-box-val {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 800;
+            padding: 0.42rem 0.3rem;
+        }
+        .paes-box-lbl {
+            padding: 0.45rem 0.3rem;
+            font-size: 0.66rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+        .carreras-filters-wrap {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+        .year-filter-bar, .area-filter-bar {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .btn-year-filter, .btn-area-filter {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 0.42rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-year-filter:hover, .btn-area-filter:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .btn-year-filter.active {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+            font-weight: 800;
+        }
+        .btn-area-filter.active {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: var(--area-color, #38bdf8);
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .semesters-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+        }
+        @media (max-width: 900px) {
+            .semesters-grid { grid-template-columns: 1fr; }
+        }
+        .semester-card {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .semester-header {
+            background: rgba(2, 132, 199, 0.16);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .semester-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .semester-badge {
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .ramo-list {
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            flex: 1;
+        }
+        .ramo-item {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 3px solid #38bdf8;
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+        }
+        .ramo-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .ramo-area-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ramo-detail {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.48;
+            margin-bottom: 0.35rem;
+        }
+        .ramo-utility {
+            font-size: 0.77rem;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.08);
+            padding: 0.38rem 0.6rem;
+            border-radius: 6px;
+            line-height: 1.4;
+        }
+        .hito-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(56, 189, 248, 0.14) 100%);
+            border-top: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #a7f3d0;
+            line-height: 1.45;
+        }
+        .hito-banner i { color: #34d399; margin-top: 2px; }
+        .btn-interest {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-interest.active.high { background: rgba(239, 68, 68, 0.2); border-color: #f87171; color: #fecaca; }
+        .btn-interest.active.mid { background: rgba(245, 158, 11, 0.2); border-color: #fbbf24; color: #fde68a; }
+        .btn-interest.active.low { background: rgba(148, 163, 184, 0.2); border-color: #94a3b8; color: #f1f5f9; }
+
     </style>
 </head>
 <body>
@@ -899,6 +1181,9 @@
             </button>
                         <button class="tab-btn" onclick="switchDynamicTab('tab-voley')" id="tab-btn-voley" style="display:none; border: 1px solid rgba(234, 88, 12, 0.45); background: rgba(234, 88, 12, 0.1);">
                 <i class="fa-solid fa-volleyball" style="color: #ea580c;"></i> 🏐 Volei
+            </button>
+            <button class="tab-btn" onclick="switchDynamicTab('tab-carreras')" id="tab-btn-carreras" style="display:none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1);">
+                <i class="fa-solid fa-graduation-cap" style="color: #38bdf8;"></i> 🧭 Carreras & Mallas (PAES)
             </button>
 <button class="tab-btn" onclick="switchDynamicTab('tab-acuerdos')" id="tab-btn-acuerdos">
                 <i class="fa-solid fa-handshake" style="color: #f59e0b;"></i> Acuerdos de Sesión
@@ -2115,6 +2400,10 @@
             </div>
         </div>
 
+        <div id="tab-carreras" class="tab-content">
+            <div id="matias-carreras-root"></div>
+        </div>
+
 <div id="tab-acuerdos" class="tab-content">
             <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
                 <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin:0 0 0.4rem 0;">
@@ -2443,13 +2732,19 @@
                 if (btnCartaEspacio) btnCartaEspacio.style.display = "none";
             }
 
-            // Renderizar pestaña Volei para Matías
+            // Renderizar pestaña Volei y Carreras & Mallas (PAES) para Matías
             const btnVoley = document.getElementById("tab-btn-voley");
+            const btnCarreras = document.getElementById("tab-btn-carreras");
             if (c.id === "matias") {
                 if (btnVoley) btnVoley.style.display = "flex";
+                if (btnCarreras) btnCarreras.style.display = "flex";
                 if (typeof updateToolProgress === 'function') updateToolProgress('voley');
+                if (window.MatiasCarrerasHub && typeof window.MatiasCarrerasHub.init === 'function') {
+                    window.MatiasCarrerasHub.init();
+                }
             } else {
                 if (btnVoley) btnVoley.style.display = "none";
+                if (btnCarreras) btnCarreras.style.display = "none";
             }
         }
 
@@ -3747,14 +4042,18 @@
             }
         }
     </script>
+    <!-- Explorador de Carreras & Mallas PAES (Matías) -->
+    <script src="js/matias-carreras-engine.js?v=1.0"></script>
     <!-- Widget Universal de Voz & Soporte WhatsApp v4.0 -->
     <script src="js/whatsapp-widget.js?v=4.0"></script>
     <script>
-        // Auto-switch to voley tab if hash or query is set
+        // Auto-switch to voley or carreras tab if hash or query is set
         window.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash.replace('#', '');
+            const hash = window.location.hash.replace('#', '').toLowerCase();
             if (hash === 'voley' || hash === 'tab-voley') {
                 setTimeout(() => switchDynamicTab('tab-voley'), 300);
+            } else if (hash === 'carreras' || hash === 'tab-carreras' || hash === 'vocacional' || hash === 'mallas') {
+                setTimeout(() => switchDynamicTab('tab-carreras'), 300);
             }
         });
     </script>

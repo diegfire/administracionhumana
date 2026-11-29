@@ -1857,17 +1857,20 @@
 
                 <!-- SELECTOR DE CARRERAS EN LA BIBLIOTECA DE MALLAS -->
                 <div class="malla-career-tabs" id="malla-career-tabs">
-                    <button type="button" class="btn-malla-tab active" onclick="selectMallaCareer('kine_udec')" id="tab-malla-kine_udec">
-                        <i class="fa-solid fa-user-doctor"></i> 1. Kinesiología — UdeC (Malla Oficial Completa)
+                    <button type="button" class="btn-malla-tab active" onclick="selectMallaCareer('kine_uss')" id="tab-malla-kine_uss">
+                        <i class="fa-solid fa-heart-pulse"></i> 1. Kinesiología — USS (Nueva Malla • 51 Ramos)
+                    </button>
+                    <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('kine_udec')" id="tab-malla-kine_udec">
+                        <i class="fa-solid fa-user-doctor"></i> 2. Kinesiología — UdeC (Malla Oficial Completa)
                     </button>
                     <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('animacion_duoc')" id="tab-malla-animacion_duoc">
-                        <i class="fa-solid fa-palette"></i> 2. Animación Digital — Duoc UC Concepción
+                        <i class="fa-solid fa-palette"></i> 3. Animación Digital — Duoc UC Concepción
                     </button>
                     <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('informatica_udec')" id="tab-malla-informatica_udec">
-                        <i class="fa-solid fa-laptop-code"></i> 3. Ing. Civil Informática — UdeC / UBB
+                        <i class="fa-solid fa-laptop-code"></i> 4. Ing. Civil Informática — UdeC / UBB
                     </button>
                     <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('arquitectura_ubb')" id="tab-malla-arquitectura_ubb">
-                        <i class="fa-solid fa-compass-drafting"></i> 4. Arquitectura — UBB / UdeC
+                        <i class="fa-solid fa-compass-drafting"></i> 5. Arquitectura — UBB / UdeC
                     </button>
                 </div>
 
@@ -3817,10 +3820,162 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
         // EXPLORADOR INTERACTIVO DE MALLAS CURRICULARES (CONCEPCIÓN)
         // Incluye KINESIOLOGÍA UdeC (10 Semestres Oficiales Completos + Imagen)
         // =========================================================================
-        let currentMallaKey = 'kine_udec';
+        let currentMallaKey = 'kine_uss';
         let currentMallaYear = 'all';
 
         const MALLAS_DB = {
+            kine_uss: {
+                id: "kine_uss",
+                titulo: "Kinesiología — Universidad San Sebastián (USS)",
+                subtitulo: "Facultad de Ciencias de la Salud • Sede Concepción • 5 Años (10 Semestres) • 51 Ramos + 2 Hitos Evaluativos",
+                grado: "Licenciado(a) en Kinesiología (Sem 08) / Título: Kinesiólogo(a) (Sem 10)",
+                imagenOficial: "assets/img/herramientas/Malla_Kinesiologia_USS.jpg",
+                resumenCarrera: "La Kinesiología en la USS te forma en 3 ciclos: primero entiendes el cuerpo sano y el movimiento (Sem 01–04); luego aprendes a evaluar y rehabilitar pacientes neurológicos, musculoesqueléticos, respiratorios y deportistas (Sem 05–08); y en 5° año realizas 4 Prácticas Profesionales reales en hospitales, centros deportivos y atención primaria.",
+                ponderaciones: [
+                    { label: "NEM (Notas)", val: "15%", active: true },
+                    { label: "RANKING", val: "20%", active: true },
+                    { label: "COMP. LECTORA", val: "35%", active: true },
+                    { label: "MATEMÁTICAS 1", val: "20%", active: true },
+                    { label: "HISTORIA O CIENCIAS", val: "10%", active: true },
+                    { label: "MATEMÁTICAS 2", val: "—", active: false }
+                ],
+                semestres: [
+                    {
+                        num: "SEM 01",
+                        anio: 1,
+                        titulo: "Semestre 01 (1° Año • Ciclo Inicial o Básico)",
+                        meta: "Construir los cimientos del cuerpo humano a nivel celular y anatómico mientras conoces la profesión desde el día uno.",
+                        ramos: [
+                            { nombre: "Morfología Básica", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Cómo está armado el cuerpo humano por fuera y por dentro: tejidos, huesos, articulaciones y sistemas.", sirve: "Es el mapa base del cuerpo; sin saber dónde está cada estructura no puedes evaluar una lesión." },
+                            { nombre: "Biología Celular", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Cómo funcionan las células (neuronas, fibras musculares, reparación), cómo obtienen energía y se comunican.", sirve: "Para entender qué ocurre a nivel microscópico cuando un músculo crece, se fatiga o cicatriza." },
+                            { nombre: "Matemática Básica", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Álgebra, funciones, proporciones, porcentajes y lectura de gráficos aplicados a salud.", sirve: "Te da soltura para calcular dosis de ejercicio, ángulos articulares y tablas clínicas." },
+                            { nombre: "Fundamentos del Movimiento Humano", area: "Formación Profesional", color: "#a855f7", ensena: "Primer acercamiento a cómo el ser humano se mueve, mantiene el equilibrio, camina, salta y coordina su cuerpo.", sirve: "Empiezas a mirar movimientos cotidianos y deportivos con ojo técnico desde el primer semestre." },
+                            { nombre: "Orientación a la Kinesiología", area: "Formación Profesional", color: "#a855f7", ensena: "Qué hace un kinesiólogo en el mundo real: deporte, hospitales, neurorehabilitación, traumatología y comunidad.", sirve: "Te conecta con tu futura profesión desde el inicio para confirmar tu vocación." },
+                            { nombre: "Antropología", area: "Formación e Identidad", color: "#14b8a6", ensena: "Reflexión sobre el ser humano como persona integral (cuerpo, mente, historia y cultura).", sirve: "Te entrena para mirar al paciente como persona completa y no solo como 'una rodilla rota'." }
+                        ]
+                    },
+                    {
+                        num: "SEM 02",
+                        anio: 1,
+                        titulo: "Semestre 02 (1° Año • Ciclo Inicial o Básico)",
+                        meta: "Conectar la anatomía con las leyes físicas del movimiento, el metabolismo energético y la mente del paciente.",
+                        ramos: [
+                            { nombre: "Morfología Aplicada al Movimiento Humano", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Anatomía funcional detallada de músculos, tendones, ligamentos y articulaciones en acción.", sirve: "Aprendes qué músculo exacto tira de qué hueso cuando alguien remata en vóley o corre." },
+                            { nombre: "Integrado Fisiología - Fisiopatología I", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Cómo funcionan los sistemas del cuerpo sano y qué cambia cuando aparece una enfermedad o lesión.", sirve: "Une 'lo normal' con 'lo alterado' al tiro, conectando directo con la práctica clínica." },
+                            { nombre: "Física Kinesiológica", area: "Formación Profesional", color: "#a855f7", ensena: "Palancas, fuerzas, vectores, gravedad, electricidad y ondas aplicados al cuerpo humano.", sirve: "Explica por qué una mala técnica carga la rodilla y cómo funcionan equipos terapéuticos." },
+                            { nombre: "Psicología Aplicada a la Salud", area: "Formación Profesional", color: "#a855f7", ensena: "Cómo reacciona una persona frente al dolor, una lesión larga y el miedo a volver a competir.", sirve: "Te da herramientas para motivar a un paciente frustrado a no abandonar su recuperación." },
+                            { nombre: "Bioenergética y Metabolismo", area: "Formación Profesional", color: "#a855f7", ensena: "De dónde saca combustible el cuerpo (ATP-PC, glucólisis, aeróbico) en esfuerzos cortos y largos.", sirve: "Entiendes por qué te cansas distinto en un pique explosivo que en un partido largo de 5 sets." }
+                        ]
+                    },
+                    {
+                        num: "SEM 03",
+                        anio: 2,
+                        titulo: "Semestre 03 (2° Año • Ciclo Inicial o Básico)",
+                        meta: "Analizar gestos motores con precisión técnica e incorporar tecnología moderna en salud.",
+                        ramos: [
+                            { nombre: "Salud Digital", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Fichas clínicas electrónicas, tele-rehabilitación, apps de seguimiento y sensores médicos.", sirve: "Te prepara para la medicina actual con software clínico y seguimiento a distancia." },
+                            { nombre: "Integrado Fisiología - Fisiopatología II", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Segunda parte de funcionamiento normal y patológico (cardiovascular, respiratorio, nervioso y endocrino).", sirve: "Completa tu base médica para entender asma, hipertensión o lesiones neurológicas." },
+                            { nombre: "Análisis del Movimiento Humano I", area: "Formación Profesional", color: "#a855f7", ensena: "Biomecánica práctica: observar y medir postura, marcha y equilibrio.", sirve: "Entrenas el ojo clínico para detectar asimetrías que causan dolor." },
+                            { nombre: "Innovación y Tecnología en Salud", area: "Formación Profesional", color: "#a855f7", ensena: "Cómo diseñar soluciones creativas y usar nuevas tecnologías (sensores, 3D, órtesis) para pacientes.", sirve: "Conecta creatividad visual y tecnológica con rehabilitación práctica." },
+                            { nombre: "Motricidad Humana", area: "Formación Profesional", color: "#a855f7", ensena: "Cómo aprende, coordina y perfecciona movimientos el ser humano a lo largo de la vida.", sirve: "Para enseñar o reeducar gestos motores desde niños hasta adultos." },
+                            { nombre: "Ética", area: "Formación e Identidad", color: "#14b8a6", ensena: "Criterios éticos, responsabilidad, honestidad y toma de decisiones correctas.", sirve: "Forma tu criterio como profesional confiable que no promete milagros." }
+                        ]
+                    },
+                    {
+                        num: "SEM 04",
+                        anio: 2,
+                        titulo: "Semestre 04 (2° Año • Cierre Ciclo Inicial)",
+                        meta: "Aplicar el movimiento al rendimiento físico, dominar primeros auxilios y aprobar el primer Hito Integrativo.",
+                        ramos: [
+                            { nombre: "Salud Poblacional", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Distribución de enfermedades y lesiones en Chile y prevención comunitaria.", sirve: "Entiendes qué necesita la población completa y cómo prevenir lesiones masivas." },
+                            { nombre: "Análisis del Movimiento Humano II", area: "Formación Profesional", color: "#a855f7", ensena: "Biomecánica avanzada de gestos complejos: correr, saltar, lanzar y cargas en columna.", sirve: "Analizas la mecánica de un salto de remate o caída para prevenir lesiones de rodilla o tobillo." },
+                            { nombre: "Primeros Auxilios y Atención Prehospitalaria", area: "Formación Profesional", color: "#a855f7", ensena: "RCP, desfibrilador, manejo de fracturas, esguinces agudos y emergencias en terreno.", sirve: "Sabrás actuar con calma si alguien se lesiona grave en una cancha o en la calle." },
+                            { nombre: "Fisiología del Ejercicio Aplicada al Rendimiento Humano", area: "Formación Profesional", color: "#a855f7", ensena: "Adaptación del cuerpo al entrenamiento de fuerza, potencia, velocidad y resistencia (VO2 máx).", sirve: "Ciencia real para entrenar más inteligente y mejorar salto y rendimiento." },
+                            { nombre: "Persona y Sociedad", area: "Formación e Identidad", color: "#14b8a6", ensena: "Diálogo de tu profesión con las necesidades sociales, inclusión y servicio.", sirve: "Amplía tu mirada sobre el impacto social de devolver movilidad e independencia." }
+                        ],
+                        hito_post: "HITO EVALUATIVO INTEGRATIVO — Cierre del Ciclo Inicial o Básico: evaluación integradora que comprueba que dominas las ciencias básicas y el análisis del movimiento antes de pasar a la etapa clínica."
+                    },
+                    {
+                        num: "SEM 05",
+                        anio: 3,
+                        titulo: "Semestre 05 (3° Año • Ciclo Intermedio o Licenciatura)",
+                        meta: "Pasar del cuerpo sano a evaluar disfunciones kinésicas, prescribir ejercicio y trabajar en equipos de alto desempeño.",
+                        ramos: [
+                            { nombre: "Epidemiología", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Medición de enfermedades y lesiones en grupos, factores de riesgo y estadística médica.", sirve: "Para leer estudios reales y saber qué lesiones son más probables por deporte o edad." },
+                            { nombre: "Deficiencias y Disfunciones Kinesiológicas", area: "Formación Profesional", color: "#a855f7", ensena: "Cómo detectar qué falla en el movimiento (debilidad, rigidez, dolor o inestabilidad).", sirve: "Aprendes a encontrar la causa real del problema y no solo tapar el síntoma." },
+                            { nombre: "Recursos Clínicos para la Kinesiología", area: "Formación Profesional", color: "#a855f7", ensena: "Caja de herramientas prácticas: evaluación física, terapia manual inicial, vendajes y agentes físicos.", sirve: "Empiezas a usar tus manos y equipos de rehabilitación con seguridad." },
+                            { nombre: "Fisiología Clínica y Prescripción del Ejercicio", area: "Formación Profesional", color: "#a855f7", ensena: "Recetar ejercicio dosificado como tratamiento médico en personas con enfermedades o lesiones.", sirve: "Conviertes el ejercicio en medicina de precisión." },
+                            { nombre: "Gerontología", area: "Formación Profesional", color: "#a855f7", ensena: "Envejecimiento saludable, prevención de caídas y mantención de fuerza en adultos mayores.", sirve: "Área de alta demanda: ayudas a personas mayores a seguir independientes." },
+                            { nombre: "Gestión en Equipos para el Alto Desempeño", area: "Gestión y Empleabilidad", color: "#f59e0b", ensena: "Liderazgo, comunicación clara y coordinación con médicos, entrenadores y otros profesionales.", sirve: "Aprendes a trabajar con seguridad dentro de un equipo multidisciplinario." }
+                        ]
+                    },
+                    {
+                        num: "SEM 06",
+                        anio: 3,
+                        titulo: "Semestre 06 (3° Año • Ciclo Intermedio o Licenciatura)",
+                        meta: "Iniciar intervención clínica en Neurología, Musculoesquelético y Cardiorrespiratorio + emprendimiento.",
+                        ramos: [
+                            { nombre: "Metodología de la Investigación", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Buscar papers científicos confiables, diseñar estudios y separar ciencia real de mitos.", sirve: "Criterio propio para aplicar terapias respaldadas por evidencia." },
+                            { nombre: "Intervención Kinesiológica Neurológica I", area: "Formación Profesional", color: "#a855f7", ensena: "Rehabilitación en desafíos del sistema nervioso: control postural, equilibrio y marcha.", sirve: "Ayudas a que cerebro y nervios recreen conexiones para recuperar movimiento." },
+                            { nombre: "Intervención Kinesiológica Musculoesquelética I", area: "Formación Profesional", color: "#a855f7", ensena: "Evaluación y tratamiento de huesos, músculos, tendones y ligamentos.", sirve: "Es el corazón de la rehabilitación traumatológica cotidiana y deportiva." },
+                            { nombre: "Intervención Kinesiológica Cardiorrespiratoria I", area: "Formación Profesional", color: "#a855f7", ensena: "Evaluación pulmonar/cardíaca y técnicas respiratorias en niños y adultos.", sirve: "Mejoras respiración y tolerancia al esfuerzo en pacientes con asma o bronquitis." },
+                            { nombre: "Gestión en Salud, Emprendimiento e Innovación", area: "Formación Profesional", color: "#a855f7", ensena: "Armar proyectos de salud, administrar costos y crear una consulta o centro propio.", sirve: "Si algún día quieres abrir tu propia clínica o centro deportivo, aquí aprendes cómo." },
+                            { nombre: "Electivo I: Formación e Identidad", area: "Formación e Identidad", color: "#14b8a6", ensena: "Curso electivo de valores, cultura, liderazgo o desarrollo personal.", sirve: "Complementa tu formación técnica con habilidades humanas." }
+                        ]
+                    },
+                    {
+                        num: "SEM 07",
+                        anio: 4,
+                        titulo: "Semestre 07 (4° Año • Ciclo Intermedio o Licenciatura)",
+                        meta: "Dominar casos clínicos complejos en las 3 especialidades e iniciar tu investigación del movimiento.",
+                        ramos: [
+                            { nombre: "Bioética", area: "Formación Disciplinar", color: "#38bdf8", ensena: "Dilemas éticos reales en salud: consentimiento informado, privacidad y decisiones difíciles.", sirve: "Respaldo ético sólido para actuar en hospitales y clínicas." },
+                            { nombre: "Intervención Kinesiológica Neurológica II", area: "Formación Profesional", color: "#a855f7", ensena: "Rehabilitación neurológica avanzada en casos complejos (post-ACV, lesiones medulares, tecnología asistiva).", sirve: "Devolver independencia funcional en actividades diarias." },
+                            { nombre: "Intervención Kinesiológica Musculoesquelética II", area: "Formación Profesional", color: "#a855f7", ensena: "Columna, post-operatorios (ligamento cruzado, hombro) y dolor crónico.", sirve: "Dominas el proceso desde que sale de pabellón hasta volver al deporte." },
+                            { nombre: "Intervención Kinesiológica Cardiorrespiratoria II", area: "Formación Profesional", color: "#a855f7", ensena: "Pacientes hospitalizados, post-cirugías torácicas/cardíacas y UCI.", sirve: "Te prepara para equipos hospitalarios de alta complejidad." },
+                            { nombre: "Investigación en Ciencias del Movimiento", area: "Formación Profesional", color: "#a855f7", ensena: "Diseño y arranque de proyecto científico aplicado al movimiento humano.", sirve: "Mides resultados reales (fuerza, salto, recuperación) con rigor." },
+                            { nombre: "Electivo II: Formación e Identidad", area: "Formación e Identidad", color: "#14b8a6", ensena: "Segundo electivo de desarrollo humano y sello universitario.", sirve: "Fortalece habilidades blandas y mirada crítica." }
+                        ]
+                    },
+                    {
+                        num: "SEM 08",
+                        anio: 4,
+                        titulo: "Semestre 08 (4° Año • Kinesiología Deportiva y Licenciatura)",
+                        meta: "Integrar todo, cursar Kinesiología Deportiva y obtener el Grado de Licenciado/a en Kinesiología.",
+                        ramos: [
+                            { nombre: "Integrado de Kinesiología", area: "Formación Profesional", color: "#a855f7", ensena: "Resolución de casos clínicos complejos donde se mezclan múltiples sistemas.", sirve: "Entrenas el razonamiento clínico antes de las prácticas de 5° año." },
+                            { nombre: "Kinesiología Deportiva", area: "Formación Profesional", color: "#a855f7", ensena: "Prevención de lesiones, manejo en cancha, vendajes y retorno seguro al deporte.", sirve: "Ramo directo si te interesa trabajar con atletas o clubes de vóley." },
+                            { nombre: "Proyecto en Ciencias del Movimiento", area: "Formación Profesional", color: "#a855f7", ensena: "Ejecución, análisis y defensa de tu investigación científica de pregrado.", sirve: "Cierra tu Licenciatura demostrando capacidad de investigar." },
+                            { nombre: "Electivo III: Formación e Identidad", area: "Formación e Identidad", color: "#14b8a6", ensena: "Último electivo de formación integral y compromiso ciudadano.", sirve: "Completa créditos de formación personal para tu Licenciatura." },
+                            { nombre: "Gestión de Carrera y Desarrollo Profesional", area: "Gestión y Empleabilidad", color: "#f59e0b", ensena: "CV clínico, entrevistas, marca profesional y planificación laboral.", sirve: "Sales de la U sabiendo postular a clínicas o emprender sin improvisar." }
+                        ],
+                        hito_post: "HITO EVALUATIVO INTEGRATIVO INTERPROFESIONAL — Obtención del Grado Académico de Licenciado/a en Kinesiología: evaluación práctica junto a otras carreras de la salud antes de entrar a tus prácticas profesionales."
+                    },
+                    {
+                        num: "SEM 09",
+                        anio: 5,
+                        titulo: "Semestre 09 (5° Año • Ciclo Profesional)",
+                        meta: "Rotaciones supervisadas atendiendo pacientes reales en traumatología y cardiorrespiratorio.",
+                        ramos: [
+                            { nombre: "Práctica Profesional Musculoesquelética", area: "Formación Profesional", color: "#a855f7", ensena: "Atención real supervisada de pacientes traumatológicos y deportivos en clínicas o gimnasios.", sirve: "Aplicas evaluaciones, terapia manual y ejercicio con personas reales." },
+                            { nombre: "Práctica Profesional Cardiorrespiratoria", area: "Formación Profesional", color: "#a855f7", ensena: "Rotación en hospitales o clínicas atendiendo patologías respiratorias y cardiovasculares.", sirve: "Ganas seguridad hospitalaria trabajando en equipos médicos reales." },
+                            { nombre: "Electivo I", area: "Formación Profesional", color: "#a855f7", ensena: "Asignatura profesional electiva en el área clínica que más te interese.", sirve: "Perfilas tu currículum hacia tu especialidad favorita." }
+                        ]
+                    },
+                    {
+                        num: "SEM 10",
+                        anio: 5,
+                        titulo: "Semestre 10 (5° Año • Prácticas y Titulación)",
+                        meta: "Completar rotaciones en neurología y salud comunitaria/hospitalaria para titularte de Kinesiólogo/a.",
+                        ramos: [
+                            { nombre: "Práctica Profesional Neurológica", area: "Formación Profesional", color: "#a855f7", ensena: "Atención supervisada en centros de neurorehabilitación infantil o adulta.", sirve: "Consolidas tu manejo técnico y humano en procesos largos." },
+                            { nombre: "Práctica Profesional Atención Primaria u Hospitalaria", area: "Formación Profesional", color: "#a855f7", ensena: "Rotación en CESFAM, salas comunitarias o servicios hospitalarios.", sirve: "Versatilidad laboral total para el sistema público y privado." },
+                            { nombre: "Electivo II", area: "Formación Profesional", color: "#a855f7", ensena: "Segundo electivo profesional de profundización en el tramo final.", sirve: "Cierras tus 5 años listo para recibir el Título Profesional de Kinesiólogo/a." }
+                        ]
+                    }
+                ]
+            },
+
             kine_udec: {
                 id: "kine_udec",
                 titulo: "Kinesiología — Universidad de Concepción (UdeC)",
@@ -4634,7 +4789,7 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
                         <div style="margin-top: 1.2rem; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem;">
                             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 0.6rem;">
                                 <span style="font-size: 0.82rem; font-weight: 800; color: #fff;">
-                                    <i class="fa-solid fa-image" style="color: #38bdf8;"></i> Malla Curricular Oficial UdeC (Haz clic en la imagen para ampliarla a pantalla completa)
+                                    <i class="fa-solid fa-image" style="color: #38bdf8;"></i> Malla Curricular Oficial — ${data.titulo} (Haz clic en la imagen para ampliarla a pantalla completa)
                                 </span>
                                 <button type="button" onclick="openLightbox('${data.imagenOficial}')" style="background: #0284c7; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer;">
                                     <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar Malla Oficial
@@ -4744,6 +4899,11 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
                                 </div>
                             `).join('')}
                         </div>
+                        ${sem.hito_post ? `
+                            <div style="background: rgba(16, 185, 129, 0.14); border-top: 1px solid rgba(16, 185, 129, 0.4); padding: 0.85rem 1.1rem; font-size: 0.8rem; font-weight: 700; color: #a7f3d0; line-height: 1.45;">
+                                🏁 ${sem.hito_post}
+                            </div>
+                        ` : ''}
                     </div>
                 `;
             });
@@ -5008,7 +5168,7 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             initToolsChecklists();
             renderVocQuestions();
             checkSavedVocTest();
-            selectMallaCareer('kine_udec');
+            selectMallaCareer('kine_uss');
             updateOpportunitySimulator();
         });
 
