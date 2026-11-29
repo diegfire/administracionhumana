@@ -1042,6 +1042,149 @@
         .btn-interest.active.mid { background: rgba(245, 158, 11, 0.2); border-color: #fbbf24; color: #fde68a; }
         .btn-interest.active.low { background: rgba(148, 163, 184, 0.2); border-color: #94a3b8; color: #f1f5f9; }
 
+        /* ── NAVEGACIÓN MULTINIVEL POR PESTAÑAS (CERO SCROLL LARGO v2.0) ── */
+        .carreras-compact-bar {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(15, 23, 42, 0.92) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .btn-guide-toggle {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-guide-toggle.active, .btn-guide-toggle:hover {
+            background: rgba(56, 189, 248, 0.24);
+            color: #fff;
+        }
+        .carreras-active-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0.85rem 1rem;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            margin-bottom: 0.9rem;
+        }
+        .career-subtabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.4rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        @media (max-width: 720px) {
+            .career-subtabs { grid-template-columns: repeat(2, 1fr); }
+            #sgp-malla-career-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 6px;
+                -webkit-overflow-scrolling: touch;
+            }
+            #sgp-malla-career-tabs .btn-malla-tab { flex: 0 0 auto; }
+        }
+        .btn-career-subtab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #94a3b8;
+            padding: 0.6rem 0.75rem;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+        .btn-career-subtab:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+        .btn-career-subtab.active {
+            background: #ffffff;
+            color: #09090b;
+            font-weight: 800;
+            box-shadow: 0 2px 12px rgba(255, 255, 255, 0.22);
+        }
+        .semester-tabs-bar {
+            display: flex;
+            gap: 0.45rem;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 0.9rem;
+            -webkit-overflow-scrolling: touch;
+        }
+        .btn-sem-tab {
+            flex: 0 0 auto;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 0.48rem 0.8rem;
+            border-radius: 9px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-width: 72px;
+            transition: all 0.15s ease;
+        }
+        .btn-sem-tab span { font-size: 0.78rem; font-weight: 800; }
+        .btn-sem-tab small { font-size: 0.66rem; color: #94a3b8; }
+        .btn-sem-tab:hover { border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+        .btn-sem-tab.active {
+            background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+            border-color: #38bdf8;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+        .btn-sem-tab.active small { color: #e0f2fe; }
+        .carreras-single-sem-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .sem-pager-bar {
+            max-width: 860px;
+            margin: 0.9rem auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-sem-pager {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            padding: 0.55rem 1rem;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-sem-pager:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
     </style>
 </head>
 <body>
@@ -4043,7 +4186,7 @@
         }
     </script>
     <!-- Explorador de Carreras & Mallas PAES (Matías) -->
-    <script src="js/matias-carreras-engine.js?v=1.0"></script>
+    <script src="js/matias-carreras-engine.js?v=2.0"></script>
     <!-- Widget Universal de Voz & Soporte WhatsApp v4.0 -->
     <script src="js/whatsapp-widget.js?v=4.0"></script>
     <script>

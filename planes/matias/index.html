@@ -1235,6 +1235,171 @@
         .btn-interest.active.mid { background: rgba(245, 158, 11, 0.2); border-color: #fbbf24; color: #fde68a; }
         .btn-interest.active.low { background: rgba(148, 163, 184, 0.2); border-color: #94a3b8; color: #f1f5f9; }
 
+        /* ── NAVEGACIÓN MULTINIVEL POR PESTAÑAS (CERO SCROLL LARGO v2.0) ── */
+        .carreras-compact-bar {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(15, 23, 42, 0.92) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .btn-guide-toggle {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-guide-toggle.active, .btn-guide-toggle:hover {
+            background: rgba(56, 189, 248, 0.24);
+            color: #fff;
+        }
+        .carreras-active-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0.85rem 1rem;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            margin-bottom: 0.9rem;
+        }
+        .career-subtabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 0.4rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        @media (max-width: 720px) {
+            .career-subtabs { grid-template-columns: repeat(2, 1fr); }
+            #sgp-malla-career-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 6px;
+                -webkit-overflow-scrolling: touch;
+            }
+            #sgp-malla-career-tabs .btn-malla-tab { flex: 0 0 auto; }
+        }
+        .btn-career-subtab {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #94a3b8;
+            padding: 0.6rem 0.75rem;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+        }
+        .btn-career-subtab:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+        .btn-career-subtab.active {
+            background: #ffffff;
+            color: #09090b;
+            font-weight: 800;
+            box-shadow: 0 2px 12px rgba(255, 255, 255, 0.22);
+        }
+        .semester-tabs-bar {
+            display: flex;
+            gap: 0.45rem;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 0.9rem;
+            -webkit-overflow-scrolling: touch;
+        }
+        .btn-sem-tab {
+            flex: 0 0 auto;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 0.48rem 0.8rem;
+            border-radius: 9px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-width: 72px;
+            transition: all 0.15s ease;
+        }
+        .btn-sem-tab span { font-size: 0.78rem; font-weight: 800; }
+        .btn-sem-tab small { font-size: 0.66rem; color: #94a3b8; }
+        .btn-sem-tab:hover { border-color: rgba(56, 189, 248, 0.45); color: #fff; }
+        .btn-sem-tab.active {
+            background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+            border-color: #38bdf8;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
+        .btn-sem-tab.active small { color: #e0f2fe; }
+        .carreras-single-sem-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .sem-pager-bar {
+            max-width: 860px;
+            margin: 0.9rem auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-sem-pager {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            padding: 0.55rem 1rem;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-sem-pager:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .btn-back-tabs-float {
+            position: fixed;
+            bottom: 82px;
+            left: 16px;
+            z-index: 900;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+        @media (max-width: 768px) {
+            .btn-back-tabs-float.visible { display: inline-flex; }
+        }
+
     </style>
 </head>
 <body>
@@ -2020,44 +2185,23 @@
                 </div>
             </div>
 
-            <!-- SECCIÓN 3: EXPLORADOR INTERACTIVO DE MALLAS CURRICULARES RAMO POR RAMO -->
-            <div id="seccion-mallas-explorador" class="card" style="border-color: rgba(56, 189, 248, 0.4);">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 1rem;">
-                    <div>
+            <!-- SECCIÓN 3: ACCESO DIRECTO AL EXPLORADOR POR PESTAÑAS -->
+            <div id="seccion-mallas-explorador" class="card" style="border-color: rgba(56, 189, 248, 0.4); background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(15, 23, 42, 0.9) 100%);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div style="max-width: 620px;">
                         <span class="hero-tea-badge" style="background: rgba(2, 132, 199, 0.2); border-color: #38bdf8; color: #7dd3fc;">
-                            <i class="fa-solid fa-sitemap"></i> Biblioteca Interactiva de Mallas Curriculares • Concepción
+                            <i class="fa-solid fa-sitemap"></i> Explorador por Pestañas • Sin Scroll Largo
                         </span>
-                        <h3 style="font-family: var(--font-display); font-size: 1.55rem; color: #ffffff; margin: 0.3rem 0;">
-                            🗺️ Explorador de Carreras y Ramos Semestre a Semestre
+                        <h3 style="font-family: var(--font-display); font-size: 1.35rem; color: #ffffff; margin: 0.3rem 0;">
+                            🎓 Mallas Curriculares Explicadas Ramo por Ramo
                         </h3>
-                        <p style="font-size: 0.88rem; color: #94a3b8; margin: 0;">
-                            Investiga con criterio propio: selecciona una carrera para ver su malla curricular oficial, qué porcentaje pide de cada prueba PAES, <strong>qué se enseña en cada ramo y para qué te sirve en tu futuro profesional</strong>.
+                        <p style="font-size: 0.86rem; color: #cbd5e1; margin: 0;">
+                            Cada carrera posible tiene su propia sub-pestaña con sus semestres separados uno por uno, ponderaciones PAES, imagen oficial ampliable y tu bitácora personal.
                         </p>
                     </div>
-                </div>
-
-                <!-- SELECTOR DE CARRERAS EN LA BIBLIOTECA DE MALLAS -->
-                <div class="malla-career-tabs" id="malla-career-tabs">
-                    <button type="button" class="btn-malla-tab active" onclick="selectMallaCareer('kine_uss')" id="tab-malla-kine_uss">
-                        <i class="fa-solid fa-heart-pulse"></i> 1. Kinesiología — USS (Nueva Malla • 51 Ramos)
+                    <button type="button" onclick="switchTab('tab-carreras'); window.scrollTo({top:0, behavior:'smooth'});" style="background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); color: #fff; border: 1px solid #38bdf8; padding: 11px 18px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-graduation-cap"></i> Abrir Carreras & Mallas (PAES) <i class="fa-solid fa-arrow-right"></i>
                     </button>
-                    <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('kine_udec')" id="tab-malla-kine_udec">
-                        <i class="fa-solid fa-user-doctor"></i> 2. Kinesiología — UdeC (Malla Oficial Completa)
-                    </button>
-                    <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('animacion_duoc')" id="tab-malla-animacion_duoc">
-                        <i class="fa-solid fa-palette"></i> 3. Animación Digital — Duoc UC Concepción
-                    </button>
-                    <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('informatica_udec')" id="tab-malla-informatica_udec">
-                        <i class="fa-solid fa-laptop-code"></i> 4. Ing. Civil Informática — UdeC / UBB
-                    </button>
-                    <button type="button" class="btn-malla-tab" onclick="selectMallaCareer('arquitectura_ubb')" id="tab-malla-arquitectura_ubb">
-                        <i class="fa-solid fa-compass-drafting"></i> 5. Arquitectura — UBB / UdeC
-                    </button>
-                </div>
-
-                <!-- CONTENEDOR DINÁMICO DE LA MALLA SELECCIONADA -->
-                <div id="malla-viewer-content">
-                    <!-- Renderizado dinámico por JS (por defecto Kinesiología UdeC completa con los 10 semestres y su imagen oficial) -->
                 </div>
             </div>
         </div>
@@ -3524,7 +3668,7 @@
     <script src="js/schedule-engine.js?v=3.2"></script>
     <script src="js/kanban-engine.js?v=3.2"></script>
     <script src="js/whatsapp-widget.js?v=3.2"></script>
-    <script src="js/matias-carreras-engine.js?v=1.0"></script>
+    <script src="js/matias-carreras-engine.js?v=2.0"></script>
     
     <script>
         // =========================================================================
@@ -4903,12 +5047,18 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
         };
 
         function selectMallaCareer(careerKey) {
+            if (!document.getElementById('malla-viewer-content')) {
+                if (window.MatiasCarrerasHub && typeof window.MatiasCarrerasHub.selectCareer === 'function') {
+                    window.MatiasCarrerasHub.selectCareer(careerKey);
+                }
+                return;
+            }
             if (!MALLAS_DB[careerKey]) return;
             currentMallaKey = careerKey;
             currentMallaYear = 'all';
 
             // Actualizar botones activos de carrera
-            document.querySelectorAll('.btn-malla-tab').forEach(btn => {
+            document.querySelectorAll('#malla-career-tabs .btn-malla-tab').forEach(btn => {
                 btn.classList.remove('active');
             });
             const activeBtn = document.getElementById(`tab-malla-${careerKey}`);
@@ -5356,10 +5506,30 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             initToolsChecklists();
             renderVocQuestions();
             checkSavedVocTest();
-            selectMallaCareer('kine_uss');
             updateOpportunitySimulator();
             if (window.MatiasCarrerasHub && typeof window.MatiasCarrerasHub.init === 'function') {
                 window.MatiasCarrerasHub.init();
+            }
+
+            // En móvil, al tocar una pestaña del menú superior, ir directo al contenido activo
+            if (typeof window.switchTab === 'function') {
+                const origSwitchTab = window.switchTab;
+                window.switchTab = function (tabId) {
+                    origSwitchTab(tabId);
+                    if (window.innerWidth <= 768 && window.event && window.event.type === 'click') {
+                        const target = document.getElementById(tabId);
+                        if (target) {
+                            setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                        }
+                    }
+                };
+            }
+
+            const backTabsBtn = document.getElementById("btn-back-tabs-float");
+            if (backTabsBtn) {
+                window.addEventListener("scroll", () => {
+                    backTabsBtn.classList.toggle("visible", window.scrollY > 360);
+                }, { passive: true });
             }
         });
 
@@ -5378,5 +5548,8 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
         });
     
     </script>
+    <button type="button" id="btn-back-tabs-float" class="btn-back-tabs-float" onclick="document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth', block:'start'})">
+        <i class="fa-solid fa-arrow-up"></i> Pestañas
+    </button>
 </body>
 </html>
