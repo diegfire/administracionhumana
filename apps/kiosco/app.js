@@ -69,7 +69,8 @@
       fontScale: 'normal',
       theme: 'light',
       soundEnabled: true,
-      tutorialSeen: false
+      tutorialSeen: false,
+      chartTypes: {}
     },
     categories: [...DEFAULT_CATEGORIES],
     products: [],
@@ -87,6 +88,8 @@
     invSearch: '',
     invFilter: 'all',
     invViewMode: 'table',
+    invChartMode: 'category',
+    invChartCollapsed: false,
     expenseType: 'mercaderia',
     expenseMethod: 'efectivo',
     expensePeriod: 'today',
@@ -434,7 +437,10 @@
       fontScale: ['normal', 'large', 'xlarge'].includes(raw.settings?.fontScale) ? raw.settings.fontScale : 'normal',
       theme: raw.settings?.theme === 'dark' ? 'dark' : 'light',
       soundEnabled: raw.settings?.soundEnabled !== false,
-      tutorialSeen: Boolean(raw.settings?.tutorialSeen)
+      tutorialSeen: Boolean(raw.settings?.tutorialSeen),
+      chartTypes: raw.settings?.chartTypes && typeof raw.settings.chartTypes === 'object'
+        ? { ...raw.settings.chartTypes }
+        : {}
     };
     state.categories = Array.isArray(raw.categories) && raw.categories.length > 0
       ? raw.categories.map(String)
@@ -528,6 +534,314 @@
     if (ui.activeTab === 'productos') renderProductosView();
     if (ui.activeTab === 'gastos') renderGastosView();
     if (ui.activeTab === 'negocio') renderNegocioView();
+  }
+
+  /* ==================== MOTOR DE GRÁFICOS (CIRCULAR / BARRAS SVG) ==================== */
+
+  const CHART_COLORS = [
+    'var(--chart-1)',
+    'var(--chart-2)',
+    'var(--chart-3)',
+    'var(--chart-4)',
+    'var(--chart-5)',
+    'var(--chart-6)'
+  ];
+
+  function getChartType(chartId, defaultType = 'donut') {
+    const saved = state.settings.chartTypes && state.settings.chartTypes[chartId];
+    return saved === 'bar' || saved === 'donut' ? saved : defaultType;
+  }
+
+  function polarToCartesian(cx, cy, r, angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad)
+    };
+  }
+
+  function describeRingSlice(cx, cy, rOut, rIn, startAngle, endAngle) {
+    const oStart = polarToCartesian(cx, cy, rOut, startAngle);
+    const oEnd = polarToCartesian(cx, cy, rOut, endAngle);
+    const iEnd = polarToCartesian(cx, cy, rIn, endAngle);
+    const iStart = polarToCartesian(cx, cy, rIn, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+    return [
+      'M', oStart.x.toFixed(2), oStart.y.toFixed(2),
+      'A', rOut, rOut, 0, largeArc, 1, oEnd.x.toFixed(2), oEnd.y.toFixed(2),
+      'L', iEnd.x.toFixed(2), iEnd.y.toFixed(2),
+      'A', rIn, rIn, 0, largeArc, 0, iStart.x.toFixed(2), iStart.y.toFixed(2),
+      'Z'
+    ].join(' ');
+  }
+
+  function formatShortDateKey(dateKey) {
+    const parts = String(dateKey || '').split('-');
+    if (parts.length !== 3) return dateKey;
+    return `${parts[2]}/${parts[1]}`;
+  }
+
+  function renderChartWidget(container, config) {
+    if (!container) return;
+    const {
+      id,
+      title,
+      subtitle = '',
+      subtitleByType = null,
+      defaultType = 'donut',
+      items = [],
+      itemsByType = null,
+      formatValue = (v) => String(v),
+      totalLabel = 'Total',
+      emptyText = 'Sin datos para mostrar.',
+      subTabs = null,
+      activeSubTab = null,
+      onSubTabChange = null,
+      collapsible = false,
+      collapsed = false,
+      onToggleCollapse = null,
+      showPctInBar = true,
+      showZeroInBar = false
+    } = config;
+
+    const currentType = getChartType(id, defaultType);
+    const activeItemsRaw = itemsByType && itemsByType[currentType] ? itemsByType[currentType] : items;
+    const normalizedItems = activeItemsRaw.map((item, idx) => ({
+      label: String(item.label || ''),
+      value: Number(item.value) || 0,
+      color: item.color || CHART_COLORS[idx % CHART_COLORS.length]
+    }));
+
+    const activeSubtitle =
+      subtitleByType && subtitleByType[currentType] !== undefined ? subtitleByType[currentType] : subtitle;
+
+    const subTabsHtml =
+      Array.isArray(subTabs) && subTabs.length > 0
+        ? `<div class="chart-subtabs" role="tablist">${subTabs
+            .map(
+              (st) => `
+            <button type="button" class="pill-btn ${st.id === activeSubTab ? 'is-selected' : ''}" data-chart-subtab="${escapeHtml(st.id)}">
+              ${escapeHtml(st.label)}
+            </button>
+          `
+            )
+            .join('')}</div>`
+        : '';
+
+    const collapseBtnHtml = collapsible
+      ? `<button type="button" class="btn btn-secondary btn-sm" data-chart-collapse>${collapsed ? '👁️ Ver gráfico' : '🔼 Ocultar'}</button>`
+      : '';
+
+    const toggleHtml = !collapsed
+      ? `<div class="chart-type-toggle" role="group" aria-label="Elegir tipo de gráfico">
+          <button type="button" class="chart-toggle-btn ${currentType === 'donut' ? 'is-active' : ''}" data-chart-type="donut">🍩 Circular</button>
+          <button type="button" class="chart-toggle-btn ${currentType === 'bar' ? 'is-active' : ''}" data-chart-type="bar">📊 Barras</button>
+        </div>`
+      : '';
+
+    let bodyHtml = '';
+    if (!collapsed) {
+      if (currentType === 'donut') {
+        const positive = normalizedItems.filter((i) => i.value > 0);
+        const total = positive.reduce((a, i) => a + i.value, 0);
+
+        if (positive.length === 0 || total <= 0) {
+          bodyHtml = `<div class="chart-empty">${escapeHtml(emptyText)}</div>`;
+        } else {
+          let currentAngle = -90;
+          const slices = positive.map((item, idx) => {
+            const share = item.value / total;
+            const sweep = share * 360;
+            const startAngle = currentAngle;
+            const endAngle = currentAngle + sweep;
+            currentAngle = endAngle;
+            const pct = Math.round(share * 100);
+            return { ...item, idx, startAngle, endAngle, pct };
+          });
+
+          const svgShapes =
+            slices.length === 1 || slices.some((s) => s.endAngle - s.startAngle >= 359.95)
+              ? (() => {
+                  const fullSlice = slices.find((s) => s.value > 0) || slices[0];
+                  return `<circle class="chart-slice" cx="110" cy="110" r="76" fill="none" stroke="${fullSlice.color}" stroke-width="36" data-slice-idx="${fullSlice.idx}" tabindex="0" role="button" aria-label="${escapeHtml(fullSlice.label)}: ${escapeHtml(formatValue(fullSlice.value))} (100%)" />`;
+                })()
+              : slices
+                  .map(
+                    (s) => `
+                  <path
+                    class="chart-slice"
+                    d="${describeRingSlice(110, 110, 94, 58, s.startAngle, s.endAngle)}"
+                    fill="${s.color}"
+                    stroke="var(--bg-card)"
+                    stroke-width="2.5"
+                    data-slice-idx="${s.idx}"
+                    tabindex="0"
+                    role="button"
+                    aria-label="${escapeHtml(s.label)}: ${escapeHtml(formatValue(s.value))} (${s.pct}%)"
+                  ></path>
+                `
+                  )
+                  .join('');
+
+          const legendHtml = slices
+            .map(
+              (s) => `
+              <button type="button" class="chart-legend-item" data-legend-idx="${s.idx}">
+                <span class="chart-legend-left">
+                  <span class="chart-dot" style="background:${s.color};"></span>
+                  <span class="chart-legend-name">${escapeHtml(s.label)}</span>
+                </span>
+                <span class="chart-legend-val">${escapeHtml(formatValue(s.value))} (${s.pct}%)</span>
+              </button>
+            `
+            )
+            .join('');
+
+          bodyHtml = `
+            ${subTabsHtml}
+            <div class="chart-donut-layout">
+              <div class="chart-donut-wrap">
+                <svg class="chart-donut-svg" viewBox="0 0 220 220" role="img" aria-label="${escapeHtml(title)}">
+                  ${svgShapes}
+                </svg>
+                <div class="chart-donut-center">
+                  <span class="chart-center-label">${escapeHtml(totalLabel)}</span>
+                  <strong class="chart-center-value">${escapeHtml(formatValue(total))}</strong>
+                  <span class="chart-center-pct"></span>
+                </div>
+              </div>
+              <div class="chart-legend">${legendHtml}</div>
+            </div>
+          `;
+        }
+      } else {
+        const barItems = showZeroInBar ? normalizedItems : normalizedItems.filter((i) => i.value !== 0);
+        const hasAnyValue = barItems.some((i) => i.value !== 0);
+
+        if (barItems.length === 0 || !hasAnyValue) {
+          bodyHtml = `${subTabsHtml}<div class="chart-empty">${escapeHtml(emptyText)}</div>`;
+        } else {
+          const maxAbs = Math.max(...barItems.map((i) => Math.abs(i.value)), 1);
+          const posSum = barItems.filter((i) => i.value > 0).reduce((a, i) => a + i.value, 0);
+
+          const barsHtml = barItems
+            .map((item) => {
+              const widthPct = item.value === 0 ? 0 : Math.max(4, Math.round((Math.abs(item.value) / maxAbs) * 100));
+              const fillColor = item.value < 0 ? 'var(--danger)' : item.color;
+              const pctText =
+                showPctInBar && posSum > 0 && item.value > 0 ? ` (${Math.round((item.value / posSum) * 100)}%)` : '';
+              return `
+                <div class="chart-bar-row">
+                  <div class="chart-bar-head">
+                    <span class="chart-bar-name">${escapeHtml(item.label)}</span>
+                    <span class="chart-bar-val ${item.value < 0 ? 'text-danger' : ''}">${escapeHtml(formatValue(item.value))}${pctText}</span>
+                  </div>
+                  <div class="chart-bar-track" aria-hidden="true">
+                    <div class="chart-bar-fill" style="width:${widthPct}%; background:${fillColor};"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          bodyHtml = `${subTabsHtml}<div class="chart-bar-list">${barsHtml}</div>`;
+        }
+      }
+    }
+
+    container.innerHTML = `
+      <div class="chart-header">
+        <div class="chart-title-wrap">
+          <h3 class="chart-title">${escapeHtml(title)}</h3>
+          ${activeSubtitle && !collapsed ? `<p class="chart-subtitle">${escapeHtml(activeSubtitle)}</p>` : ''}
+        </div>
+        <div class="chart-header-actions">
+          ${toggleHtml}
+          ${collapseBtnHtml}
+        </div>
+      </div>
+      ${bodyHtml}
+    `;
+
+    // Conectar eventos del widget
+    container.querySelectorAll('[data-chart-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextType = btn.dataset.chartType;
+        if (nextType === currentType) return;
+        if (!state.settings.chartTypes || typeof state.settings.chartTypes !== 'object') {
+          state.settings.chartTypes = {};
+        }
+        state.settings.chartTypes[id] = nextType;
+        saveState();
+        renderChartWidget(container, config);
+      });
+    });
+
+    if (collapsible && typeof onToggleCollapse === 'function') {
+      const colBtn = container.querySelector('[data-chart-collapse]');
+      if (colBtn) {
+        colBtn.addEventListener('click', () => onToggleCollapse());
+      }
+    }
+
+    if (typeof onSubTabChange === 'function') {
+      container.querySelectorAll('[data-chart-subtab]').forEach((btn) => {
+        btn.addEventListener('click', () => onSubTabChange(btn.dataset.chartSubtab));
+      });
+    }
+
+    // Selección interactiva en gráfico circular
+    if (!collapsed && currentType === 'donut') {
+      const positive = normalizedItems.filter((i) => i.value > 0);
+      const total = positive.reduce((a, i) => a + i.value, 0);
+      if (positive.length > 0 && total > 0) {
+        let selectedIdx = null;
+        const centerLabelEl = container.querySelector('.chart-center-label');
+        const centerValueEl = container.querySelector('.chart-center-value');
+        const centerPctEl = container.querySelector('.chart-center-pct');
+        const sliceEls = container.querySelectorAll('[data-slice-idx]');
+        const legendEls = container.querySelectorAll('[data-legend-idx]');
+
+        function updateSelection(idx) {
+          selectedIdx = selectedIdx === idx ? null : idx;
+          sliceEls.forEach((el) => {
+            const sIdx = Number(el.dataset.sliceIdx);
+            el.classList.toggle('is-selected', selectedIdx === sIdx);
+            el.classList.toggle('is-dimmed', selectedIdx !== null && selectedIdx !== sIdx);
+          });
+          legendEls.forEach((el) => {
+            const lIdx = Number(el.dataset.legendIdx);
+            el.classList.toggle('is-selected', selectedIdx === lIdx);
+          });
+
+          if (selectedIdx === null) {
+            centerLabelEl.textContent = totalLabel;
+            centerValueEl.textContent = formatValue(total);
+            centerPctEl.textContent = '';
+          } else {
+            const item = positive[selectedIdx];
+            if (item) {
+              centerLabelEl.textContent = item.label;
+              centerValueEl.textContent = formatValue(item.value);
+              centerPctEl.textContent = `${Math.round((item.value / total) * 100)}%`;
+            }
+          }
+        }
+
+        sliceEls.forEach((el) => {
+          el.addEventListener('click', () => updateSelection(Number(el.dataset.sliceIdx)));
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              updateSelection(Number(el.dataset.sliceIdx));
+            }
+          });
+        });
+        legendEls.forEach((el) => {
+          el.addEventListener('click', () => updateSelection(Number(el.dataset.legendIdx)));
+        });
+      }
+    }
   }
 
   /* ==================== 1. PESTAÑA VENDER (POS) ==================== */
@@ -1071,7 +1385,82 @@
         <div class="kpi-value ${lowOrOut > 0 ? 'text-danger' : 'text-success'}">${lowOrOut}</div>
       </div>
     `;
+    renderInventoryChart();
     applyPreferences();
+  }
+
+  function renderInventoryChart() {
+    const container = document.getElementById('invChartCard');
+    if (!container) return;
+
+    const subTabs = [
+      { id: 'category', label: '💰 Plata por categoría' },
+      { id: 'stock', label: '📦 Estado del stock' }
+    ];
+
+    let items = [];
+    let formatValue = formatCLP;
+    let totalLabel = 'Total inventario';
+    let subtitle = 'Dónde tienes invertida la plata de tu bodega (al costo).';
+    let emptyText = 'Agrega productos con stock para ver el gráfico.';
+
+    if (ui.invChartMode === 'stock') {
+      const normalCount = state.products.filter((p) => p.stock > p.minStock).length;
+      const lowCount = state.products.filter((p) => p.stock > 0 && p.stock <= p.minStock).length;
+      const outCount = state.products.filter((p) => p.stock <= 0).length;
+
+      items = [
+        { label: 'Stock normal', value: normalCount, color: 'var(--chart-6)' },
+        { label: 'Quedan pocos', value: lowCount, color: 'var(--chart-3)' },
+        { label: 'Agotados (0)', value: outCount, color: 'var(--chart-5)' }
+      ];
+      formatValue = (v) => `${Math.round(v)} prod.`;
+      totalLabel = 'Productos';
+      subtitle = 'Cuántos productos están bien, por acabarse o agotados.';
+      emptyText = 'Aún no tienes productos registrados.';
+    } else {
+      const catMap = new Map();
+      for (const p of state.products) {
+        const val = Math.max(0, (Number(p.cost) || 0) * (Number(p.stock) || 0));
+        if (val <= 0) continue;
+        const cat = p.category || 'Varios';
+        catMap.set(cat, (catMap.get(cat) || 0) + val);
+      }
+      const sorted = Array.from(catMap.entries()).sort((a, b) => b[1] - a[1]);
+      const top = sorted.slice(0, 5);
+      const restSum = sorted.slice(5).reduce((a, [, val]) => a + val, 0);
+      items = top.map(([label, value], idx) => ({
+        label,
+        value,
+        color: CHART_COLORS[idx % CHART_COLORS.length]
+      }));
+      if (restSum > 0) {
+        items.push({ label: 'Otras', value: restSum, color: CHART_COLORS[5] });
+      }
+    }
+
+    renderChartWidget(container, {
+      id: `inv_${ui.invChartMode}`,
+      title: '📊 Radiografía de tus Productos',
+      subtitle,
+      defaultType: 'donut',
+      items,
+      formatValue,
+      totalLabel,
+      emptyText,
+      subTabs,
+      activeSubTab: ui.invChartMode,
+      onSubTabChange: (mode) => {
+        ui.invChartMode = mode;
+        renderInventoryChart();
+      },
+      collapsible: true,
+      collapsed: ui.invChartCollapsed,
+      onToggleCollapse: () => {
+        ui.invChartCollapsed = !ui.invChartCollapsed;
+        renderInventoryChart();
+      }
+    });
   }
 
   function renderProductosView() {
@@ -1377,6 +1766,8 @@
       <span>Salió del cajón (efectivo): <strong>${formatCLP(totalCash)}</strong></span>
     `;
 
+    renderExpensesChart(filtered);
+
     const typeLabels = {
       mercaderia: '📦 Proveedor / Mercadería',
       local: '💡 Cuentas del local',
@@ -1424,6 +1815,38 @@
     });
   }
 
+  function renderExpensesChart(filteredExpenses) {
+    const box = document.getElementById('expensesChartBox');
+    if (!box) return;
+
+    const sums = { mercaderia: 0, local: 0, retiro: 0, merma: 0 };
+    for (const e of filteredExpenses) {
+      if (Object.prototype.hasOwnProperty.call(sums, e.type)) {
+        sums[e.type] += e.amount;
+      } else {
+        sums.local += e.amount;
+      }
+    }
+
+    const items = [
+      { label: '📦 Mercadería / Proveedor', value: sums.mercaderia, color: 'var(--chart-2)' },
+      { label: '💡 Cuentas del local', value: sums.local, color: 'var(--chart-3)' },
+      { label: '🏠 Retiro para la casa', value: sums.retiro, color: 'var(--chart-4)' },
+      { label: '🗑️ Merma / Vencido', value: sums.merma, color: 'var(--chart-5)' }
+    ];
+
+    renderChartWidget(box, {
+      id: 'exp_types',
+      title: '📊 En qué salió la plata',
+      subtitle: 'Distribución de compras, cuentas y retiros del período.',
+      defaultType: 'donut',
+      items,
+      formatValue: formatCLP,
+      totalLabel: 'Total salidas',
+      emptyText: 'Aún no hay salidas anotadas en este período para graficar.'
+    });
+  }
+
   /* ==================== 4. PESTAÑA MI NEGOCIO ==================== */
 
   function computeMetricsForPeriod(period) {
@@ -1436,7 +1859,9 @@
     let totalCostOfGoods = 0;
 
     const productProfitMap = new Map();
+    const categorySalesMap = new Map();
     const soldProductIds = new Set();
+    const prodCategoryLookup = new Map(state.products.map((p) => [p.id, p.category || 'Varios']));
 
     for (const s of sales) {
       totalSales += s.total;
@@ -1451,6 +1876,9 @@
         prev.revenue += item.unitPrice * item.qty;
         prev.profit += (item.unitPrice - item.unitCost) * item.qty;
         productProfitMap.set(key, prev);
+
+        const catName = item.isQuickSale ? 'Venta rápida' : (prodCategoryLookup.get(item.productId) || 'Varios');
+        categorySalesMap.set(catName, (categorySalesMap.get(catName) || 0) + item.unitPrice * item.qty);
       }
     }
 
@@ -1489,6 +1917,7 @@
       operatingProfit,
       cashFlowNet,
       topProfitProducts,
+      categorySalesMap,
       soldProductIds
     };
   }
@@ -1563,8 +1992,110 @@
       </div>
     `;
 
+    renderNegocioCharts(m);
     renderDrawerCard();
     renderInsightsCards(m);
+  }
+
+  function renderNegocioCharts(m) {
+    // 1. Cómo te pagaron
+    renderChartWidget(document.getElementById('chartPaymentsCard'), {
+      id: 'neg_payments',
+      title: '💳 Cómo te pagaron',
+      subtitle: 'Reparto de lo vendido según medio de pago.',
+      defaultType: 'donut',
+      items: [
+        { label: '💵 Efectivo', value: m.byMethod.efectivo, color: 'var(--chart-1)' },
+        { label: '💳 Tarjeta', value: m.byMethod.tarjeta, color: 'var(--chart-2)' },
+        { label: '📱 Transferencia', value: m.byMethod.transferencia, color: 'var(--chart-3)' },
+        { label: '📒 Fiado', value: m.byMethod.fiado, color: 'var(--chart-4)' }
+      ],
+      formatValue: formatCLP,
+      totalLabel: 'Vendido',
+      emptyText: 'Aún no hay ventas en este período para graficar.'
+    });
+
+    // 2. Ventas por categoría
+    const sortedCats = Array.from(m.categorySalesMap.entries()).sort((a, b) => b[1] - a[1]);
+    const topCats = sortedCats.slice(0, 5);
+    const otherCatsSum = sortedCats.slice(5).reduce((a, [, v]) => a + v, 0);
+    const catItems = topCats.map(([label, value], idx) => ({
+      label,
+      value,
+      color: CHART_COLORS[idx % CHART_COLORS.length]
+    }));
+    if (otherCatsSum > 0) {
+      catItems.push({ label: 'Otras', value: otherCatsSum, color: CHART_COLORS[5] });
+    }
+
+    renderChartWidget(document.getElementById('chartCategoriesCard'), {
+      id: 'neg_categories',
+      title: '🏷️ Ventas por categoría',
+      subtitle: 'Qué secciones del kiosco generan más ventas ($).',
+      defaultType: 'bar',
+      items: catItems,
+      formatValue: formatCLP,
+      totalLabel: 'Total',
+      emptyText: 'Aún no hay ventas por categoría en este período.'
+    });
+
+    // 3. Resumen de plata (Barras comparativas vs Circular de reparto de venta)
+    const barFinancialItems = [
+      { label: 'Lo que vendiste', value: m.totalSales, color: 'var(--chart-2)' },
+      { label: 'Costo mercadería', value: m.totalCostOfGoods, color: 'var(--chart-3)' },
+      { label: 'Gastos y retiros', value: m.totalExpensesAll, color: 'var(--chart-5)' },
+      { label: 'Ganancia ventas', value: m.operatingProfit, color: m.operatingProfit < 0 ? 'var(--danger)' : 'var(--chart-6)' }
+    ];
+    const donutFinancialItems = [
+      { label: 'Costo mercadería', value: m.totalCostOfGoods, color: 'var(--chart-3)' },
+      { label: 'Gastos local / Merma', value: m.localExp + m.mermaExp, color: 'var(--chart-5)' },
+      { label: 'Ganancia positiva', value: Math.max(0, m.operatingProfit), color: 'var(--chart-6)' }
+    ];
+
+    renderChartWidget(document.getElementById('chartFinancialCard'), {
+      id: 'neg_financial',
+      title: '📈 Resumen de plata',
+      subtitleByType: {
+        bar: 'Comparación entre ventas, costos, gastos y ganancia.',
+        donut: 'Cómo se reparte lo que vendiste entre costo, gastos y ganancia.'
+      },
+      defaultType: 'bar',
+      itemsByType: {
+        bar: barFinancialItems,
+        donut: donutFinancialItems
+      },
+      formatValue: formatCLP,
+      totalLabel: 'Vendido',
+      emptyText: 'Registra ventas o gastos para ver el resumen gráfico.',
+      showPctInBar: false,
+      showZeroInBar: true
+    });
+
+    // 4. Ventas día por día
+    const dayMap = new Map();
+    for (const s of m.sales) {
+      dayMap.set(s.dateKey, (dayMap.get(s.dateKey) || 0) + s.total);
+    }
+    const dayItems = Array.from(dayMap.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .slice(-7)
+      .map(([dateKey, value], idx) => ({
+        label: formatShortDateKey(dateKey),
+        value,
+        color: CHART_COLORS[idx % CHART_COLORS.length]
+      }));
+
+    renderChartWidget(document.getElementById('chartDailyCard'), {
+      id: 'neg_daily',
+      title: '📅 Ventas día por día',
+      subtitle: 'Comparación de los últimos días con movimiento.',
+      defaultType: 'bar',
+      items: dayItems,
+      formatValue: formatCLP,
+      totalLabel: 'Período',
+      emptyText: 'Aún no hay días con ventas en este período.',
+      showPctInBar: false
+    });
   }
 
   function renderDrawerCard() {
@@ -1725,6 +2256,7 @@
     topCard.innerHTML = `
       <h2>🏆 Lo que más plata te deja</h2>
       <p class="helper-text">Productos que más ganancia total dejaron en el período.</p>
+      ${m.topProfitProducts.length > 0 ? '<div id="topProfitChartBox" class="embedded-chart-box"></div>' : ''}
       <div class="insight-list">
         ${
           m.topProfitProducts.length === 0
@@ -1742,6 +2274,21 @@
         }
       </div>
     `;
+    if (m.topProfitProducts.length > 0) {
+      renderChartWidget(document.getElementById('topProfitChartBox'), {
+        id: 'neg_top_profit',
+        title: 'Gráfico de ganancia por producto',
+        defaultType: 'bar',
+        items: m.topProfitProducts.map((item, idx) => ({
+          label: item.name,
+          value: item.profit,
+          color: CHART_COLORS[idx % CHART_COLORS.length]
+        })),
+        formatValue: formatCLP,
+        totalLabel: 'Top 5',
+        showPctInBar: true
+      });
+    }
 
     // 4. Ojo con el precio (margen < 20%)
     const lowMargin = state.products.filter((p) => calcMarginInfo(p.cost, p.price).pct < 20);
@@ -1815,6 +2362,7 @@
     document.getElementById('sellerBreakdownCard').innerHTML = `
       <h2>👥 Ventas por Persona / Turno</h2>
       <p class="helper-text">Cuánto vendió cada persona que atendió en el período.</p>
+      ${sellerRows.length > 0 ? '<div id="sellerChartBox" class="embedded-chart-box"></div>' : ''}
       <div class="insight-list">
         ${
           sellerRows.length === 0
@@ -1832,6 +2380,20 @@
         }
       </div>
     `;
+    if (sellerRows.length > 0) {
+      renderChartWidget(document.getElementById('sellerChartBox'), {
+        id: 'neg_sellers',
+        title: 'Gráfico por persona',
+        defaultType: 'donut',
+        items: sellerRows.map(([who, info], idx) => ({
+          label: who,
+          value: info.total,
+          color: CHART_COLORS[idx % CHART_COLORS.length]
+        })),
+        formatValue: formatCLP,
+        totalLabel: 'Vendido'
+      });
+    }
 
     // 7. Resumen día por día
     const dayMap = new Map();
