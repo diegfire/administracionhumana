@@ -1,0 +1,3139 @@
+/* ==========================================================================
+   KIOSCO FÁCIL • LÓGICA PRINCIPAL OFFLINE-FIRST (Vanilla JS)
+   Administración Humana
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const BASE_STORAGE_KEY = 'kiosco_facil_ah_v1';
+  const DEFAULT_OPENING_CASH = 20000;
+
+  const DEFAULT_KIOSK_CLIENTS = {
+    demo: {
+      id: 'demo',
+      storeName: 'Kiosco Fácil (Demo)',
+      sellers: ['Dueño', 'Esposa'],
+      requirePin: false,
+      pins: ['2026'],
+      seedFile: './data/seed_productos.json'
+    },
+    piloto: {
+      id: 'piloto',
+      storeName: 'Kiosco Piloto',
+      sellers: ['Dueño', 'Esposa'],
+      requirePin: true,
+      pins: ['2026', '1234'],
+      seedFile: './data/seed_productos.json'
+    }
+  };
+
+  let activeClient = { ...DEFAULT_KIOSK_CLIENTS.demo };
+  let activeStorageKey = BASE_STORAGE_KEY;
+  let activeAuthKey = 'kiosco_facil_auth_demo';
+
+  const DEFAULT_CATEGORIES = [
+    'Bebidas',
+    'Dulces y Snacks',
+    'Panadería',
+    'Cigarros',
+    'Abarrotes',
+    'Varios'
+  ];
+
+  const DEFAULT_SEED_PRODUCTS = [
+    { id: 'prod-beb-01', name: 'Bebida Cola 350 ml (Lata)', category: 'Bebidas', cost: 650, price: 1100, stock: 24, minStock: 8, favorite: true },
+    { id: 'prod-beb-02', name: 'Bebida Cola 1.5 L', category: 'Bebidas', cost: 1450, price: 2100, stock: 3, minStock: 6, favorite: true },
+    { id: 'prod-beb-03', name: 'Agua Mineral Sin Gas 500 ml', category: 'Bebidas', cost: 420, price: 900, stock: 18, minStock: 6, favorite: true },
+    { id: 'prod-beb-04', name: 'Jugo en Cajita 200 ml', category: 'Bebidas', cost: 320, price: 600, stock: 20, minStock: 6, favorite: false },
+    { id: 'prod-dul-01', name: 'Galletas Rellenas Chocolate', category: 'Dulces y Snacks', cost: 520, price: 900, stock: 2, minStock: 5, favorite: true },
+    { id: 'prod-dul-02', name: 'Papas Fritas Bolsa 130 g', category: 'Dulces y Snacks', cost: 1050, price: 1600, stock: 0, minStock: 5, favorite: false },
+    { id: 'prod-dul-03', name: 'Super 8 Clásico', category: 'Dulces y Snacks', cost: 260, price: 500, stock: 30, minStock: 10, favorite: true },
+    { id: 'prod-dul-04', name: 'Helado Paleta de Agua', category: 'Dulces y Snacks', cost: 350, price: 700, stock: 15, minStock: 6, favorite: false },
+    { id: 'prod-pan-01', name: 'Pan Hallulla (Unidad)', category: 'Panadería', cost: 160, price: 250, stock: 4, minStock: 10, favorite: true },
+    { id: 'prod-pan-02', name: 'Pan Marraqueta (Unidad)', category: 'Panadería', cost: 160, price: 250, stock: 14, minStock: 8, favorite: true },
+    { id: 'prod-pan-03', name: 'Queque Casero (Porción)', category: 'Panadería', cost: 550, price: 1000, stock: 8, minStock: 4, favorite: false },
+    { id: 'prod-cig-01', name: 'Cajetilla Cigarros 20 un.', category: 'Cigarros', cost: 4000, price: 4600, stock: 12, minStock: 5, favorite: true },
+    { id: 'prod-cig-02', name: 'Encendedor Clásico', category: 'Cigarros', cost: 300, price: 700, stock: 14, minStock: 4, favorite: false },
+    { id: 'prod-aba-01', name: 'Leche Entera 1 L', category: 'Abarrotes', cost: 1020, price: 1250, stock: 9, minStock: 4, favorite: false },
+    { id: 'prod-aba-02', name: 'Huevo Unidad (Gallina)', category: 'Abarrotes', cost: 180, price: 300, stock: 30, minStock: 12, favorite: false },
+    { id: 'prod-var-01', name: 'Pañuelos Desechables', category: 'Varios', cost: 220, price: 500, stock: 16, minStock: 5, favorite: false }
+  ];
+
+  // Estado persistente
+  let state = {
+    settings: {
+      storeName: 'Kiosco Fácil',
+      sellers: ['Dueño', 'Esposa'],
+      activeSellerIndex: 0,
+      fontScale: 'normal',
+      theme: 'light',
+      soundEnabled: true,
+      tutorialSeen: false
+    },
+    categories: [...DEFAULT_CATEGORIES],
+    products: [],
+    sales: [],
+    expenses: [],
+    openingCashByDate: {},
+    countedCashByDate: {}
+  };
+
+  // Estado temporal de sesión (no persistente)
+  const ui = {
+    activeTab: 'vender',
+    posSearch: '',
+    posCategory: 'all',
+    invSearch: '',
+    invFilter: 'all',
+    invViewMode: 'table',
+    expenseType: 'mercaderia',
+    expenseMethod: 'efectivo',
+    expensePeriod: 'today',
+    reportPeriod: 'today',
+    cart: [],
+    discountRaw: '',
+    showDiscount: false,
+    paymentMethod: 'efectivo',
+    cashReceivedRaw: '',
+    fiadoName: '',
+    tutorialStep: 0,
+    isProcessing: false
+  };
+
+  let audioCtx = null;
+
+  /* ==================== HELPERS PUROS ==================== */
+
+  function getLocalDateKey(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function getPeriodStartKey(period) {
+    const now = new Date();
+    if (period === 'today') return getLocalDateKey(now);
+    if (period === '7d') {
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+      return getLocalDateKey(start);
+    }
+    if (period === 'month') {
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+    }
+    return '1970-01-01';
+  }
+
+  function formatCLP(amount) {
+    const rounded = Math.round(Number(amount) || 0);
+    const sign = rounded < 0 ? '-' : '';
+    const absStr = Math.abs(rounded)
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return `${sign}$${absStr}`;
+  }
+
+  function parseCLP(value) {
+    if (typeof value === 'number') return Math.max(0, Math.round(value));
+    const digits = String(value || '').replace(/[^\d]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function generateId(prefix) {
+    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  }
+
+  function formatTime(timestamp) {
+    const d = new Date(timestamp);
+    return d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function formatHumanDate(date = new Date()) {
+    return date.toLocaleDateString('es-CL', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    });
+  }
+
+  function calcMarginInfo(cost, price) {
+    const c = Math.max(0, Math.round(cost || 0));
+    const p = Math.max(0, Math.round(price || 0));
+    const profit = p - c;
+    const pct = p > 0 ? Math.round((profit / p) * 100) : 0;
+    return { profit, pct };
+  }
+
+  function suggestPriceCLP(cost, markupPct) {
+    const c = Math.max(0, Math.round(cost || 0));
+    if (c <= 0) return 0;
+    return Math.ceil((c * (1 + markupPct / 100)) / 50) * 50;
+  }
+
+  function getSellerOptions() {
+    const s0 = (state.settings.sellers[0] || 'Dueño').trim() || 'Dueño';
+    const s1 = (state.settings.sellers[1] || 'Esposa').trim() || 'Esposa';
+    return [s0, s1, 'Ambos'];
+  }
+
+  function getActiveSellerName() {
+    const options = getSellerOptions();
+    const idx = state.settings.activeSellerIndex % options.length;
+    return options[idx] || options[0];
+  }
+
+  function getOpeningCashForDate(dateKey = getLocalDateKey()) {
+    if (Object.prototype.hasOwnProperty.call(state.openingCashByDate, dateKey)) {
+      return Number(state.openingCashByDate[dateKey]) || 0;
+    }
+    return DEFAULT_OPENING_CASH;
+  }
+
+  /* ==================== AUDIO SUAVE OPCIONAL ==================== */
+
+  function playBeep(type = 'ok') {
+    if (!state.settings.soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      const now = audioCtx.currentTime;
+
+      if (type === 'ok') {
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.08);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.23);
+      } else {
+        osc.frequency.setValueAtTime(340, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+    } catch (_) {
+      // Ignorar si el navegador restringe audio
+    }
+  }
+
+  /* ==================== TOASTS Y MODALES PROPIOS ==================== */
+
+  function showToast(message, variant = 'ok') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${variant === 'warning' ? 'is-warning' : variant === 'danger' ? 'is-danger' : ''}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 3400);
+  }
+
+  function openModal({ title, bodyHtml, footerHtml = '', onMount = null }) {
+    const overlay = document.getElementById('modalOverlay');
+    const titleEl = document.getElementById('modalTitle');
+    const bodyEl = document.getElementById('modalBody');
+    const footerEl = document.getElementById('modalFooter');
+
+    titleEl.textContent = title;
+    bodyEl.innerHTML = bodyHtml;
+    footerEl.innerHTML = footerHtml;
+    overlay.classList.remove('is-hidden');
+
+    if (typeof onMount === 'function') {
+      onMount({ overlay, bodyEl, footerEl });
+    }
+
+    const firstInput = bodyEl.querySelector('input, select, button');
+    if (firstInput) firstInput.focus();
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.add('is-hidden');
+  }
+
+  function openConfirmModal({ title, message, confirmText = 'Sí, confirmar', confirmClass = 'btn-danger', onConfirm }) {
+    openModal({
+      title,
+      bodyHtml: `<p style="margin:0; font-weight:600;">${escapeHtml(message)}</p>`,
+      footerHtml: `
+        <button type="button" id="modalCancelBtn" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="modalAcceptBtn" class="btn ${confirmClass}">${escapeHtml(confirmText)}</button>
+      `,
+      onMount: () => {
+        document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+        document.getElementById('modalAcceptBtn').addEventListener('click', () => {
+          closeModal();
+          onConfirm();
+        });
+      }
+    });
+  }
+
+  /* ==================== RESOLUCIÓN DE CLIENTE, ACCESO PIN Y PERSISTENCIA ==================== */
+
+  function sanitizeClientId(raw) {
+    const clean = String(raw || '')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9_-]/g, '');
+    return clean || 'demo';
+  }
+
+  async function resolveClientConfig() {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('cliente') || params.get('c') || params.get('kiosco') || 'demo';
+    const clientId = sanitizeClientId(requested);
+
+    let registry = { ...DEFAULT_KIOSK_CLIENTS };
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      try {
+        const resp = await fetch('./data/clientes_kiosco.json', { cache: 'no-store' });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && typeof json === 'object') {
+            registry = { ...registry, ...json };
+          }
+        }
+      } catch (_) {
+        // Usar respaldo embebido
+      }
+    }
+
+    if (registry[clientId]) {
+      activeClient = { ...registry[clientId], id: clientId };
+    } else {
+      const pretty = clientId.charAt(0).toUpperCase() + clientId.slice(1).replace(/[_-]/g, ' ');
+      activeClient = {
+        id: clientId,
+        storeName: `Kiosco ${pretty}`,
+        sellers: ['Dueño', 'Esposa'],
+        requirePin: false,
+        pins: ['2026'],
+        seedFile: './data/seed_productos.json'
+      };
+    }
+
+    activeStorageKey = clientId === 'demo' ? BASE_STORAGE_KEY : `kiosco_facil_ah_client_${clientId}`;
+    activeAuthKey = `kiosco_facil_auth_${clientId}`;
+
+    state.settings.storeName = activeClient.storeName || 'Kiosco Fácil';
+    if (Array.isArray(activeClient.sellers) && activeClient.sellers.length >= 2) {
+      state.settings.sellers = [String(activeClient.sellers[0]), String(activeClient.sellers[1])];
+    }
+  }
+
+  function isClientAuthorized() {
+    if (!activeClient.requirePin) return true;
+    return (
+      localStorage.getItem(activeAuthKey) === '1' ||
+      sessionStorage.getItem(activeAuthKey) === '1'
+    );
+  }
+
+  function showAuthGate() {
+    const gate = document.getElementById('authGate');
+    const shell = document.getElementById('appShell');
+    document.getElementById('authStoreName').textContent = state.settings.storeName || activeClient.storeName || 'Kiosco Fácil';
+    document.getElementById('authPinInput').value = '';
+    document.getElementById('authErrorMsg').classList.add('is-hidden');
+    gate.classList.remove('is-hidden');
+    shell.classList.add('is-hidden');
+    document.getElementById('authPinInput').focus();
+  }
+
+  function hideAuthGate() {
+    document.getElementById('authGate').classList.add('is-hidden');
+    document.getElementById('appShell').classList.remove('is-hidden');
+  }
+
+  function initAuthGate() {
+    const pinInput = document.getElementById('authPinInput');
+    const toggleBtn = document.getElementById('btnTogglePinVisible');
+    const authForm = document.getElementById('authForm');
+    const errBox = document.getElementById('authErrorMsg');
+
+    toggleBtn.addEventListener('click', () => {
+      const show = pinInput.type === 'password';
+      pinInput.type = show ? 'text' : 'password';
+      toggleBtn.textContent = show ? '🙈 Ocultar' : '👁️ Ver';
+      pinInput.focus();
+    });
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = pinInput.value.trim().toLowerCase();
+      const validPins = Array.isArray(activeClient.pins)
+        ? activeClient.pins.map((p) => String(p).trim().toLowerCase())
+        : ['2026'];
+
+      if (!entered || !validPins.includes(entered)) {
+        errBox.classList.remove('is-hidden');
+        playBeep('undo');
+        pinInput.focus();
+        pinInput.select();
+        return;
+      }
+
+      errBox.classList.add('is-hidden');
+      const remember = document.getElementById('authRememberChk').checked;
+      if (remember) {
+        localStorage.setItem(activeAuthKey, '1');
+      } else {
+        sessionStorage.setItem(activeAuthKey, '1');
+      }
+      playBeep('ok');
+      hideAuthGate();
+      renderActiveTab();
+    });
+
+    if (isClientAuthorized()) {
+      hideAuthGate();
+    } else {
+      showAuthGate();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(activeStorageKey, JSON.stringify(state));
+    } catch (err) {
+      showToast('No se pudo guardar en este navegador.', 'danger');
+    }
+  }
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') return false;
+    state.settings = {
+      storeName: raw.settings?.storeName || activeClient.storeName || 'Kiosco Fácil',
+      sellers: Array.isArray(raw.settings?.sellers) && raw.settings.sellers.length >= 2
+        ? [String(raw.settings.sellers[0]), String(raw.settings.sellers[1])]
+        : [...(activeClient.sellers || ['Dueño', 'Esposa'])],
+      activeSellerIndex: Number(raw.settings?.activeSellerIndex) || 0,
+      fontScale: ['normal', 'large', 'xlarge'].includes(raw.settings?.fontScale) ? raw.settings.fontScale : 'normal',
+      theme: raw.settings?.theme === 'dark' ? 'dark' : 'light',
+      soundEnabled: raw.settings?.soundEnabled !== false,
+      tutorialSeen: Boolean(raw.settings?.tutorialSeen)
+    };
+    state.categories = Array.isArray(raw.categories) && raw.categories.length > 0
+      ? raw.categories.map(String)
+      : [...DEFAULT_CATEGORIES];
+    state.products = Array.isArray(raw.products) ? raw.products : [];
+    state.sales = Array.isArray(raw.sales) ? raw.sales : [];
+    state.expenses = Array.isArray(raw.expenses) ? raw.expenses : [];
+    state.openingCashByDate = raw.openingCashByDate && typeof raw.openingCashByDate === 'object' ? raw.openingCashByDate : {};
+    state.countedCashByDate = raw.countedCashByDate && typeof raw.countedCashByDate === 'object' ? raw.countedCashByDate : {};
+    return true;
+  }
+
+  async function loadInitialData() {
+    const saved = localStorage.getItem(activeStorageKey);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (normalizeState(parsed)) return;
+      } catch (_) {
+        // Continuar a carga inicial si el JSON guardado estaba corrupto
+      }
+    }
+
+    let seed = DEFAULT_SEED_PRODUCTS;
+    const seedPath = activeClient.seedFile || './data/seed_productos.json';
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      try {
+        const resp = await fetch(seedPath, { cache: 'no-store' });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (Array.isArray(json) && json.length > 0) {
+            seed = json;
+          }
+        }
+      } catch (_) {
+        // Usar respaldo embebido
+      }
+    }
+
+    state.products = seed.map((p) => ({ ...p }));
+    saveState();
+  }
+
+  /* ==================== APLICAR PREFERENCIAS VISUALES ==================== */
+
+  function applyPreferences() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', state.settings.theme);
+    html.setAttribute('data-font-scale', state.settings.fontScale);
+
+    document.getElementById('headerStoreName').textContent = state.settings.storeName;
+    document.getElementById('headerDateLabel').textContent = formatHumanDate();
+    document.getElementById('activeSellerLabel').textContent = getActiveSellerName();
+
+    document.getElementById('btnToggleSound').textContent = state.settings.soundEnabled ? '🔊' : '🔇';
+    document.getElementById('btnToggleTheme').textContent = state.settings.theme === 'dark' ? '🌙' : '☀️';
+
+    const badge = document.getElementById('navAlertBadge');
+    const alertCount = state.products.filter((p) => p.stock <= p.minStock).length;
+    if (alertCount > 0) {
+      badge.textContent = String(alertCount);
+      badge.classList.remove('is-hidden');
+    } else {
+      badge.classList.add('is-hidden');
+    }
+
+    const banner = document.getElementById('welcomeBanner');
+    if (banner) {
+      banner.classList.toggle('is-hidden', Boolean(state.settings.tutorialSeen));
+    }
+  }
+
+  /* ==================== NAVEGACIÓN ==================== */
+
+  function switchTab(tabName) {
+    ui.activeTab = tabName;
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      const isActive = btn.dataset.tab === tabName;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+    });
+    document.querySelectorAll('.tab-view').forEach((sec) => {
+      sec.classList.toggle('is-active', sec.id === `tab-${tabName}`);
+    });
+    renderActiveTab();
+  }
+
+  function renderActiveTab() {
+    applyPreferences();
+    if (ui.activeTab === 'vender') renderVenderView();
+    if (ui.activeTab === 'productos') renderProductosView();
+    if (ui.activeTab === 'gastos') renderGastosView();
+    if (ui.activeTab === 'negocio') renderNegocioView();
+  }
+
+  /* ==================== 1. PESTAÑA VENDER (POS) ==================== */
+
+  function getCartTotals() {
+    let subtotal = 0;
+    let totalCost = 0;
+    let count = 0;
+    for (const item of ui.cart) {
+      subtotal += item.unitPrice * item.qty;
+      totalCost += item.unitCost * item.qty;
+      count += item.qty;
+    }
+    const discount = Math.min(subtotal, parseCLP(ui.discountRaw));
+    const total = Math.max(0, subtotal - discount);
+    return { subtotal, discount, total, totalCost, count };
+  }
+
+  function renderVenderView() {
+    const today = getLocalDateKey();
+    const openingCash = getOpeningCashForDate(today);
+    document.getElementById('openingCashDisplay').textContent = formatCLP(openingCash);
+
+    const todayActiveSales = state.sales.filter((s) => s.dateKey === today && !s.voided);
+    const todayTotal = todayActiveSales.reduce((acc, s) => acc + s.total, 0);
+    document.getElementById('todaySalesTotal').textContent = formatCLP(todayTotal);
+
+    const btnUndo = document.getElementById('btnUndoLastSale');
+    btnUndo.disabled = todayActiveSales.length === 0;
+
+    renderPosCategories();
+    renderPosGrid();
+    renderCartPanel();
+    renderTodaySalesList();
+  }
+
+  function renderPosCategories() {
+    const container = document.getElementById('posCategoryPills');
+    const pills = [
+      { id: 'all', label: 'Todos' },
+      { id: 'fav', label: '⭐ Más vendidos' },
+      ...state.categories.map((cat) => ({ id: cat, label: cat }))
+    ];
+    container.innerHTML = pills
+      .map(
+        (p) => `
+      <button type="button" class="pill-btn ${ui.posCategory === p.id ? 'is-selected' : ''}" data-pos-cat="${escapeHtml(p.id)}">
+        ${escapeHtml(p.label)}
+      </button>
+    `
+      )
+      .join('');
+
+    container.querySelectorAll('[data-pos-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.posCategory = btn.dataset.posCat;
+        renderPosCategories();
+        renderPosGrid();
+      });
+    });
+  }
+
+  function renderPosGrid() {
+    const grid = document.getElementById('posProductGrid');
+    const qRaw = ui.posSearch.trim();
+    const q = qRaw.toLowerCase();
+
+    const filtered = state.products.filter((p) => {
+      const codeMatch = p.code && String(p.code).toLowerCase().includes(q);
+      if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !codeMatch) {
+        return false;
+      }
+      if (ui.posCategory === 'fav') return Boolean(p.favorite);
+      if (ui.posCategory !== 'all') return p.category === ui.posCategory;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      const createLabel = qRaw
+        ? `＋ Crear "${escapeHtml(qRaw)}" y agregarlo a la venta`
+        : '＋ Agregar Producto Nuevo';
+      grid.innerHTML = `
+        <div class="card" style="grid-column: 1 / -1; text-align:center;">
+          <p style="margin:0 0 10px; font-weight:700;">No hay productos con esa búsqueda.</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:8px;">
+            <button type="button" id="btnCreateFromSearch" class="btn btn-primary">${createLabel}</button>
+          </div>
+          <p class="helper-text" style="margin:0;">O use <strong>⚡ Venta Rápida ($)</strong> para cobrar un monto libre.</p>
+        </div>
+      `;
+      document.getElementById('btnCreateFromSearch').addEventListener('click', () => {
+        openProductModal(null, { prefillName: qRaw, addToCartAfter: true });
+      });
+      return;
+    }
+
+    const cartQtyMap = new Map();
+    for (const item of ui.cart) {
+      if (item.productId) {
+        cartQtyMap.set(item.productId, (cartQtyMap.get(item.productId) || 0) + item.qty);
+      }
+    }
+
+    grid.innerHTML = filtered
+      .map((p) => {
+        const stockClass = p.stock <= 0 ? 'stock-out' : p.stock <= p.minStock ? 'stock-low' : 'stock-ok';
+        const stockLabel = p.stock <= 0 ? 'Agotado' : `Quedan ${p.stock}`;
+        const inCartQty = cartQtyMap.get(p.id) || 0;
+        const rightHint =
+          inCartQty > 0
+            ? `<span class="pos-in-cart-badge">✓ ${inCartQty} en bolsa</span>`
+            : `<span class="pos-row-hint">＋ Agregar</span>`;
+        return `
+        <button type="button" class="pos-card pos-list-item ${p.stock <= 0 ? 'is-out' : ''} ${inCartQty > 0 ? 'is-in-cart' : ''}" data-add-prod="${escapeHtml(p.id)}">
+          <div class="pos-row-main">
+            <span class="pos-row-name">${escapeHtml(p.name)}${p.favorite ? ' ⭐' : ''}</span>
+            <div class="pos-row-meta">
+              <span>${escapeHtml(p.category)}</span>
+              <span class="stock-badge ${stockClass}">${stockLabel}</span>
+            </div>
+          </div>
+          <div class="pos-row-right">
+            <span class="pos-row-price">${formatCLP(p.price)}</span>
+            ${rightHint}
+          </div>
+        </button>
+      `;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-add-prod]').forEach((card) => {
+      card.addEventListener('click', () => addProductToCart(card.dataset.addProd));
+    });
+  }
+
+  function addProductToCart(productId) {
+    const prod = state.products.find((p) => p.id === productId);
+    if (!prod) return;
+
+    const existing = ui.cart.find((item) => item.productId === prod.id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      ui.cart.push({
+        productId: prod.id,
+        name: prod.name,
+        qty: 1,
+        unitPrice: prod.price,
+        unitCost: prod.cost,
+        isQuickSale: false
+      });
+    }
+
+    if (prod.stock <= 0) {
+      showToast(`"${prod.name}" figura en 0 en bodega. Igual se agregó para no frenar la venta.`, 'warning');
+    }
+    playBeep('ok');
+    renderPosGrid();
+    renderCartPanel();
+  }
+
+  function addQuickSaleToCart(description, price, cost) {
+    ui.cart.push({
+      productId: null,
+      name: description || 'Venta rápida',
+      qty: 1,
+      unitPrice: price,
+      unitCost: cost,
+      isQuickSale: true
+    });
+    playBeep('ok');
+    renderCartPanel();
+  }
+
+  function updateCartItemQty(index, delta) {
+    const item = ui.cart[index];
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      ui.cart.splice(index, 1);
+    }
+    renderPosGrid();
+    renderCartPanel();
+  }
+
+  function openSetCartQtyModal(index) {
+    const item = ui.cart[index];
+    if (!item) return;
+    openModal({
+      title: `Cantidad: ${item.name}`,
+      bodyHtml: `
+        <div>
+          <label for="modalCartQtyIn" class="field-label">Escriba cuántas unidades lleva:</label>
+          <input type="text" id="modalCartQtyIn" class="input-lg input-money" inputmode="numeric" value="${item.qty}">
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="mSave" class="btn btn-primary">Aplicar cantidad</button>
+      `,
+      onMount: () => {
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => {
+          const val = parseCLP(document.getElementById('modalCartQtyIn').value);
+          if (val <= 0) {
+            ui.cart.splice(index, 1);
+          } else {
+            item.qty = val;
+          }
+          closeModal();
+          renderPosGrid();
+          renderCartPanel();
+        });
+      }
+    });
+  }
+
+  function renderCartPanel() {
+    const listEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const confirmBtn = document.getElementById('btnConfirmSale');
+    const mobileBar = document.getElementById('mobileCartBar');
+    const mobileCount = document.getElementById('mobileCartCount');
+    const mobileTotal = document.getElementById('mobileCartTotal');
+
+    const { subtotal, discount, total, count } = getCartTotals();
+    totalEl.textContent = formatCLP(total);
+
+    const subtotalLine = document.getElementById('cartSubtotalLine');
+    const discountRow = document.getElementById('discountRow');
+    discountRow.classList.toggle('is-hidden', !ui.showDiscount);
+    if (discount > 0) {
+      subtotalLine.textContent = `Subtotal ${formatCLP(subtotal)} − ${formatCLP(discount)}`;
+      subtotalLine.classList.remove('is-hidden');
+    } else {
+      subtotalLine.classList.add('is-hidden');
+    }
+
+    if (ui.cart.length === 0) {
+      listEl.innerHTML = `<div class="cart-empty">Toque cualquier producto para empezar la venta.</div>`;
+      confirmBtn.disabled = true;
+      mobileBar.classList.add('is-hidden');
+      document.getElementById('cartPanel').classList.remove('mobile-open');
+    } else {
+      listEl.innerHTML = ui.cart
+        .map(
+          (item, idx) => `
+        <div class="cart-item-row">
+          <div class="cart-item-head">
+            <span>${escapeHtml(item.name)}</span>
+            <strong>${formatCLP(item.unitPrice * item.qty)}</strong>
+          </div>
+          <div class="cart-item-controls">
+            <span style="font-size:0.82rem; color:var(--text-muted);">${formatCLP(item.unitPrice)} c/u</span>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" data-cart-minus="${idx}" aria-label="Restar uno">−</button>
+              <button type="button" class="qty-val-btn" data-cart-setqty="${idx}" title="Tocar para escribir cantidad">${item.qty}</button>
+              <button type="button" class="qty-btn" data-cart-plus="${idx}" aria-label="Sumar uno">＋</button>
+              <button type="button" class="btn btn-ghost-danger btn-sm" data-cart-del="${idx}" aria-label="Quitar producto">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `
+        )
+        .join('');
+
+      listEl.querySelectorAll('[data-cart-minus]').forEach((b) =>
+        b.addEventListener('click', () => updateCartItemQty(Number(b.dataset.cartMinus), -1))
+      );
+      listEl.querySelectorAll('[data-cart-setqty]').forEach((b) =>
+        b.addEventListener('click', () => openSetCartQtyModal(Number(b.dataset.cartSetqty)))
+      );
+      listEl.querySelectorAll('[data-cart-plus]').forEach((b) =>
+        b.addEventListener('click', () => updateCartItemQty(Number(b.dataset.cartPlus), 1))
+      );
+      listEl.querySelectorAll('[data-cart-del]').forEach((b) =>
+        b.addEventListener('click', () => {
+          ui.cart.splice(Number(b.dataset.cartDel), 1);
+          renderPosGrid();
+          renderCartPanel();
+        })
+      );
+
+      mobileBar.classList.remove('is-hidden');
+      mobileCount.textContent = `${count} ${count === 1 ? 'producto' : 'productos'}`;
+      mobileTotal.textContent = formatCLP(total);
+    }
+
+    // Medios de pago
+    document.querySelectorAll('.pay-btn').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.method === ui.paymentMethod);
+    });
+    document.getElementById('cashChangeBox').classList.toggle('is-hidden', ui.paymentMethod !== 'efectivo');
+    document.getElementById('fiadoBox').classList.toggle('is-hidden', ui.paymentMethod !== 'fiado');
+
+    // Cálculo de vuelto
+    let cashValid = true;
+    if (ui.paymentMethod === 'efectivo') {
+      const cashBanner = document.getElementById('cashChangeBanner');
+      const cashChangeVal = document.getElementById('cashChangeValue');
+      const received = parseCLP(ui.cashReceivedRaw);
+      if (!ui.cashReceivedRaw.trim() || total === 0) {
+        cashBanner.classList.remove('is-insufficient');
+        cashChangeVal.textContent = total > 0 ? `Exacto (${formatCLP(total)})` : '$0';
+      } else if (received < total) {
+        cashBanner.classList.add('is-insufficient');
+        cashChangeVal.textContent = `Falta ${formatCLP(total - received)}`;
+        cashValid = false;
+      } else {
+        cashBanner.classList.remove('is-insufficient');
+        cashChangeVal.textContent = formatCLP(received - total);
+      }
+    }
+
+    if (ui.paymentMethod === 'fiado') {
+      renderFiadoSuggestions();
+    }
+
+    const fiadoValid = ui.paymentMethod !== 'fiado' || ui.fiadoName.trim().length > 0;
+    confirmBtn.disabled = ui.cart.length === 0 || !cashValid || !fiadoValid;
+  }
+
+  function renderFiadoSuggestions() {
+    const container = document.getElementById('fiadoSuggestions');
+    const names = [...new Set(
+      state.sales
+        .filter((s) => s.paymentMethod === 'fiado' && s.customerName)
+        .map((s) => s.customerName.trim())
+    )].slice(0, 6);
+
+    if (names.length === 0) {
+      container.innerHTML = '';
+      return;
+    }
+
+    container.innerHTML = names
+      .map(
+        (name) =>
+          `<button type="button" class="fiado-chip-btn" data-fiado-suggest="${escapeHtml(name)}">${escapeHtml(name)}</button>`
+      )
+      .join('');
+
+    container.querySelectorAll('[data-fiado-suggest]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.fiadoName = btn.dataset.fiadoSuggest;
+        document.getElementById('fiadoNameInput').value = ui.fiadoName;
+        renderCartPanel();
+      });
+    });
+  }
+
+  function confirmSale() {
+    if (ui.isProcessing || ui.cart.length === 0) return;
+    ui.isProcessing = true;
+
+    try {
+      const { subtotal, discount, total, totalCost } = getCartTotals();
+      const today = getLocalDateKey();
+
+      let cashReceived = total;
+      let change = 0;
+      if (ui.paymentMethod === 'efectivo') {
+        const parsed = parseCLP(ui.cashReceivedRaw);
+        if (ui.cashReceivedRaw.trim()) {
+          if (parsed < total) {
+            showToast('El monto recibido es menor al total.', 'danger');
+            return;
+          }
+          cashReceived = parsed;
+          change = parsed - total;
+        }
+      }
+
+      const customerName = ui.paymentMethod === 'fiado' ? ui.fiadoName.trim() : '';
+      if (ui.paymentMethod === 'fiado' && !customerName) {
+        showToast('Escriba el nombre del vecino para anotar el fiado.', 'warning');
+        return;
+      }
+
+      const saleItems = ui.cart.map((item) => {
+        let stockDeducted = 0;
+        if (item.productId) {
+          const prod = state.products.find((p) => p.id === item.productId);
+          if (prod) {
+            stockDeducted = Math.min(prod.stock, item.qty);
+            prod.stock = Math.max(0, prod.stock - item.qty);
+          }
+        }
+        return {
+          productId: item.productId,
+          name: item.name,
+          qty: item.qty,
+          unitPrice: item.unitPrice,
+          unitCost: item.unitCost,
+          stockDeducted,
+          isQuickSale: Boolean(item.isQuickSale)
+        };
+      });
+
+      const sale = {
+        id: generateId('sale'),
+        dateKey: today,
+        timestamp: Date.now(),
+        seller: getActiveSellerName(),
+        items: saleItems,
+        subtotal,
+        discount,
+        total,
+        totalCost,
+        paymentMethod: ui.paymentMethod,
+        cashReceived: ui.paymentMethod === 'efectivo' ? cashReceived : total,
+        change: ui.paymentMethod === 'efectivo' ? change : 0,
+        customerName,
+        fiadoPaid: ui.paymentMethod !== 'fiado',
+        fiadoPaidDate: null,
+        fiadoPaidMethod: null,
+        voided: false
+      };
+
+      state.sales.unshift(sale);
+      saveState();
+
+      // Reiniciar carrito
+      ui.cart = [];
+      ui.discountRaw = '';
+      ui.showDiscount = false;
+      ui.cashReceivedRaw = '';
+      ui.fiadoName = '';
+      document.getElementById('cartDiscountInput').value = '';
+      document.getElementById('cashReceivedInput').value = '';
+      document.getElementById('fiadoNameInput').value = '';
+      document.getElementById('cartPanel').classList.remove('mobile-open');
+
+      playBeep('ok');
+      const msg =
+        sale.paymentMethod === 'efectivo' && sale.change > 0
+          ? `✅ Venta guardada (${formatCLP(sale.total)}). Vuelto: ${formatCLP(sale.change)}`
+          : `✅ Venta guardada por ${formatCLP(sale.total)}`;
+      showToast(msg);
+      renderActiveTab();
+    } finally {
+      ui.isProcessing = false;
+    }
+  }
+
+  function voidSaleById(saleId) {
+    if (ui.isProcessing) return;
+    const sale = state.sales.find((s) => s.id === saleId);
+    if (!sale || sale.voided) return;
+
+    openConfirmModal({
+      title: 'Anular venta',
+      message: `¿Seguro que desea anular esta venta de ${formatCLP(sale.total)}? Se devolverán los productos al inventario.`,
+      confirmText: 'Sí, anular y devolver stock',
+      confirmClass: 'btn-danger',
+      onConfirm: () => {
+        if (sale.voided) return;
+        sale.voided = true;
+        for (const item of sale.items) {
+          if (item.productId) {
+            const prod = state.products.find((p) => p.id === item.productId);
+            if (prod) {
+              const restoreQty = typeof item.stockDeducted === 'number' ? item.stockDeducted : item.qty;
+              prod.stock += restoreQty;
+            }
+          }
+        }
+        saveState();
+        playBeep('undo');
+        showToast('Venta anulada y stock devuelto al inventario.', 'warning');
+        renderActiveTab();
+      }
+    });
+  }
+
+  function renderTodaySalesList() {
+    const today = getLocalDateKey();
+    const todaySales = state.sales.filter((s) => s.dateKey === today);
+    const activeCount = todaySales.filter((s) => !s.voided).length;
+    document.getElementById('todaySalesCount').textContent = `${activeCount} ${activeCount === 1 ? 'venta' : 'ventas'}`;
+
+    const list = document.getElementById('todaySalesList');
+    if (todaySales.length === 0) {
+      list.innerHTML = `<p class="helper-text" style="margin:0;">Aún no registra ventas hoy.</p>`;
+      return;
+    }
+
+    const methodLabels = {
+      efectivo: '💵 Efectivo',
+      tarjeta: '💳 Tarjeta',
+      transferencia: '📱 Transferencia',
+      fiado: '📒 Fiado'
+    };
+
+    list.innerHTML = todaySales
+      .slice(0, 8)
+      .map((s) => {
+        const itemsText = s.items.map((i) => `${i.qty}x ${i.name}`).join(', ');
+        const extra = s.paymentMethod === 'fiado' && s.customerName ? ` • ${s.customerName}` : '';
+        return `
+        <div class="sale-row ${s.voided ? 'is-voided' : ''}">
+          <div class="sale-row-info">
+            <strong>${formatCLP(s.total)} — ${methodLabels[s.paymentMethod] || s.paymentMethod}${escapeHtml(extra)}</strong>
+            <span class="sale-row-meta">${formatTime(s.timestamp)} • ${escapeHtml(s.seller)} • ${escapeHtml(itemsText)}</span>
+          </div>
+          <div class="sale-row-actions">
+            ${
+              s.voided
+                ? '<span class="pill-muted">Anulada</span>'
+                : `<button type="button" class="btn btn-ghost-danger btn-sm" data-void-sale="${escapeHtml(s.id)}">Anular</button>`
+            }
+          </div>
+        </div>
+      `;
+      })
+      .join('');
+
+    list.querySelectorAll('[data-void-sale]').forEach((btn) => {
+      btn.addEventListener('click', () => voidSaleById(btn.dataset.voidSale));
+    });
+  }
+
+  /* ==================== 2. PESTAÑA PRODUCTOS ==================== */
+
+  function renderInvSummaryAndBadge() {
+    const totalCount = state.products.length;
+    const totalCostValue = state.products.reduce((acc, p) => acc + p.cost * p.stock, 0);
+    const lowOrOut = state.products.filter((p) => p.stock <= p.minStock).length;
+
+    document.getElementById('invSummary').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Productos registrados</div>
+        <div class="kpi-value">${totalCount}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Plata en mercadería (al costo)</div>
+        <div class="kpi-value">${formatCLP(totalCostValue)}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Para comprar pronto</div>
+        <div class="kpi-value ${lowOrOut > 0 ? 'text-danger' : 'text-success'}">${lowOrOut}</div>
+      </div>
+    `;
+    applyPreferences();
+  }
+
+  function renderProductosView() {
+    renderInvSummaryAndBadge();
+
+    const toggleBtn = document.getElementById('btnTogglePriceTable');
+    if (toggleBtn) {
+      toggleBtn.textContent = ui.invViewMode === 'table' ? '🃏 Ver en Tarjetas' : '💲 Ver Planilla Rápida';
+    }
+
+    document.querySelectorAll('[data-inv-filter]').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.invFilter === ui.invFilter);
+    });
+
+    const q = ui.invSearch.trim().toLowerCase();
+    const filtered = state.products.filter((p) => {
+      const codeMatch = p.code && String(p.code).toLowerCase().includes(q);
+      if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !codeMatch) return false;
+      if (ui.invFilter === 'low') return p.stock > 0 && p.stock <= p.minStock;
+      if (ui.invFilter === 'out') return p.stock <= 0;
+      if (ui.invFilter === 'lowmargin') return calcMarginInfo(p.cost, p.price).pct < 20;
+      return true;
+    });
+
+    const listEl = document.getElementById('invProductList');
+    if (ui.invViewMode === 'table') {
+      const catOptions = state.categories
+        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join('');
+
+      listEl.className = '';
+      listEl.innerHTML = `
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Me cuesta ($)</th>
+                <th>Precio venta ($)</th>
+                <th>Gano c/u</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="price-add-row">
+                <td class="cell-prod">
+                  <input type="text" id="quickRowName" class="price-inline-name" placeholder="Nombre del producto">
+                  <select id="quickRowCat" class="price-inline-select" aria-label="Categoría de nuevo producto">${catOptions}</select>
+                </td>
+                <td class="cell-cost" data-label="Costo ($)">
+                  <input type="text" id="quickRowCost" class="price-inline-input" inputmode="numeric" placeholder="0" aria-label="Costo nuevo producto">
+                </td>
+                <td class="cell-price" data-label="Venta ($)">
+                  <input type="text" id="quickRowPrice" class="price-inline-input is-price" inputmode="numeric" placeholder="0" aria-label="Precio venta nuevo producto">
+                </td>
+                <td id="quickRowProfit" class="cell-profit" data-label="Ganancia:" style="font-weight:800; line-height:1.2;">$0 (0%)</td>
+                <td class="cell-stock" data-label="Stock">
+                  <input type="text" id="quickRowStock" class="price-inline-input is-stock" inputmode="numeric" value="10" aria-label="Stock inicial">
+                </td>
+                <td class="cell-actions">
+                  <button type="button" id="btnQuickRowAdd" class="btn btn-primary btn-xs">＋ Agregar producto</button>
+                </td>
+              </tr>
+              ${
+                filtered.length === 0
+                  ? `<tr class="price-empty-row"><td colspan="6" style="text-align:center; padding:16px; color:var(--text-muted); font-weight:700;">No hay productos en este filtro. Puede agregar uno nuevo arriba.</td></tr>`
+                  : filtered
+                      .map((p) => {
+                        const { profit, pct } = calcMarginInfo(p.cost, p.price);
+                        const profitClass = profit <= 0 ? 'text-danger' : pct < 20 ? 'text-warning' : 'text-success';
+                        return `
+                          <tr>
+                            <td class="cell-prod">
+                              <strong>${escapeHtml(p.name)}</strong>
+                              <div class="sale-row-meta">${escapeHtml(p.category)}${p.code ? ` • Cód: ${escapeHtml(p.code)}` : ''}</div>
+                            </td>
+                            <td class="cell-cost" data-label="Costo ($)">
+                              <input type="text" class="price-inline-input" inputmode="numeric" value="${p.cost}" data-inline-field="cost" data-prod-id="${escapeHtml(p.id)}" aria-label="Costo de ${escapeHtml(p.name)}">
+                            </td>
+                            <td class="cell-price" data-label="Venta ($)">
+                              <input type="text" class="price-inline-input is-price" inputmode="numeric" value="${p.price}" data-inline-field="price" data-prod-id="${escapeHtml(p.id)}" aria-label="Precio de venta de ${escapeHtml(p.name)}">
+                            </td>
+                            <td data-row-profit="${escapeHtml(p.id)}" data-label="Ganancia:" class="cell-profit ${profitClass}" style="font-weight:800; line-height:1.2;">
+                              ${formatCLP(profit)} (${pct}%)
+                            </td>
+                            <td class="cell-stock" data-label="Stock">
+                              <input type="text" class="price-inline-input is-stock" inputmode="numeric" value="${p.stock}" data-inline-field="stock" data-prod-id="${escapeHtml(p.id)}" aria-label="Stock de ${escapeHtml(p.name)}">
+                            </td>
+                            <td class="cell-actions">
+                              <div class="table-actions-cell">
+                                <button type="button" class="btn btn-primary btn-xs" data-restock-prod="${escapeHtml(p.id)}" title="Sumar mercadería">＋ Stock</button>
+                                <button type="button" class="btn btn-secondary btn-xs" data-edit-prod="${escapeHtml(p.id)}" title="Editar detalles">✏️<span class="mobile-action-label"> Editar</span></button>
+                                <button type="button" class="btn btn-ghost-danger btn-xs" data-quick-del-prod="${escapeHtml(p.id)}" aria-label="Eliminar ${escapeHtml(p.name)}" title="Eliminar producto">🗑️<span class="mobile-action-label"> Borrar</span></button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')
+              }
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const qName = document.getElementById('quickRowName');
+      const qCat = document.getElementById('quickRowCat');
+      const qCost = document.getElementById('quickRowCost');
+      const qPrice = document.getElementById('quickRowPrice');
+      const qStock = document.getElementById('quickRowStock');
+      const qProfit = document.getElementById('quickRowProfit');
+
+      function updateQuickRowProfit() {
+        const c = parseCLP(qCost.value);
+        const p = parseCLP(qPrice.value);
+        if (p <= 0) {
+          qProfit.className = '';
+          qProfit.textContent = '$0 (0%)';
+          return;
+        }
+        const { profit, pct } = calcMarginInfo(c, p);
+        qProfit.className = profit <= 0 ? 'text-danger' : pct < 20 ? 'text-warning' : 'text-success';
+        qProfit.textContent = `${formatCLP(profit)} (${pct}%)`;
+      }
+
+      function addFromQuickRow() {
+        const name = qName.value.trim();
+        const cost = parseCLP(qCost.value);
+        const price = parseCLP(qPrice.value);
+        const stock = parseCLP(qStock.value);
+        if (!name) {
+          showToast('Escriba el nombre del producto nuevo.', 'warning');
+          qName.focus();
+          return;
+        }
+        if (price <= 0) {
+          showToast('Escriba el precio de venta mayor a $0.', 'warning');
+          qPrice.focus();
+          return;
+        }
+        state.products.unshift({
+          id: generateId('prod'),
+          name,
+          code: '',
+          category: qCat.value || state.categories[0] || 'Varios',
+          cost,
+          price,
+          stock,
+          minStock: 5,
+          favorite: false
+        });
+        saveState();
+        playBeep('ok');
+        showToast(`"${name}" agregado a la lista.`);
+        renderProductosView();
+        const nextFocus = document.getElementById('quickRowName');
+        if (nextFocus) nextFocus.focus();
+      }
+
+      qCost.addEventListener('input', updateQuickRowProfit);
+      qPrice.addEventListener('input', updateQuickRowProfit);
+      document.getElementById('btnQuickRowAdd').addEventListener('click', addFromQuickRow);
+      [qName, qCost, qPrice, qStock].forEach((el) => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addFromQuickRow();
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-inline-field]').forEach((input) => {
+        input.addEventListener('input', () => {
+          const prod = state.products.find((x) => x.id === input.dataset.prodId);
+          if (!prod) return;
+          const field = input.dataset.inlineField;
+          prod[field] = parseCLP(input.value);
+          saveState();
+
+          const { profit, pct } = calcMarginInfo(prod.cost, prod.price);
+          const profitCell = listEl.querySelector(`[data-row-profit="${CSS.escape(prod.id)}"]`);
+          if (profitCell) {
+            profitCell.className = profit <= 0 ? 'text-danger' : pct < 20 ? 'text-warning' : 'text-success';
+            profitCell.textContent = `${formatCLP(profit)} (${pct}%)`;
+          }
+          renderInvSummaryAndBadge();
+        });
+      });
+
+      listEl.querySelectorAll('[data-restock-prod]').forEach((b) =>
+        b.addEventListener('click', () => openRestockModal(b.dataset.restockProd))
+      );
+      listEl.querySelectorAll('[data-edit-prod]').forEach((b) =>
+        b.addEventListener('click', () => openProductModal(b.dataset.editProd))
+      );
+      listEl.querySelectorAll('[data-quick-del-prod]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const prod = state.products.find((x) => x.id === b.dataset.quickDelProd);
+          if (!prod) return;
+          openConfirmModal({
+            title: 'Eliminar producto',
+            message: `¿Seguro que desea eliminar "${prod.name}" de su lista de productos?`,
+            confirmText: 'Sí, eliminar',
+            confirmClass: 'btn-danger',
+            onConfirm: () => {
+              state.products = state.products.filter((x) => x.id !== prod.id);
+              saveState();
+              playBeep('undo');
+              showToast(`"${prod.name}" eliminado.`);
+              renderActiveTab();
+            }
+          });
+        })
+      );
+      return;
+    }
+
+    if (filtered.length === 0) {
+      listEl.className = 'inv-list';
+      listEl.innerHTML = `<div class="card"><p style="margin:0;">No hay productos en este filtro.</p></div>`;
+      return;
+    }
+
+    listEl.className = 'inv-list';
+
+    listEl.innerHTML = filtered
+      .map((p) => {
+        const { profit, pct } = calcMarginInfo(p.cost, p.price);
+        const stockClass = p.stock <= 0 ? 'stock-out' : p.stock <= p.minStock ? 'stock-low' : 'stock-ok';
+        const stockLabel = p.stock <= 0 ? 'Agotado (0)' : p.stock <= p.minStock ? `Quedan pocos (${p.stock})` : `Stock: ${p.stock}`;
+        const marginWarn = pct < 20 ? `<span class="stock-badge stock-low">⚠️ Margen ${pct}%</span>` : '';
+
+        return `
+        <article class="inv-card">
+          <div class="inv-card-header">
+            <div>
+              <h3 class="inv-card-title">${p.favorite ? '⭐ ' : ''}${escapeHtml(p.name)}</h3>
+              <span class="pos-card-cat">${escapeHtml(p.category)} • Mínimo: ${p.minStock}${p.code ? ` • Cód: ${escapeHtml(p.code)}` : ''}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              <span class="stock-badge ${stockClass}">${stockLabel}</span>
+              ${marginWarn}
+            </div>
+          </div>
+
+          <div class="inv-metrics">
+            <div class="inv-metric-item">
+              <span class="inv-metric-label">Me cuesta</span>
+              <span class="inv-metric-val">${formatCLP(p.cost)}</span>
+            </div>
+            <div class="inv-metric-item">
+              <span class="inv-metric-label">Lo vendo a</span>
+              <span class="inv-metric-val">${formatCLP(p.price)}</span>
+            </div>
+            <div class="inv-metric-item">
+              <span class="inv-metric-label">Gano por c/u</span>
+              <span class="inv-metric-val ${profit <= 0 ? 'text-danger' : 'text-success'}">${formatCLP(profit)} (${pct}%)</span>
+            </div>
+          </div>
+
+          <div class="inv-card-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-restock-prod="${escapeHtml(p.id)}">＋ Llegó mercadería</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-edit-prod="${escapeHtml(p.id)}">✏️ Editar</button>
+            <button type="button" class="btn btn-ghost-danger btn-sm" data-shrink-prod="${escapeHtml(p.id)}">🗑️ Merma / Borrar</button>
+          </div>
+        </article>
+      `;
+      })
+      .join('');
+
+    listEl.querySelectorAll('[data-restock-prod]').forEach((b) =>
+      b.addEventListener('click', () => openRestockModal(b.dataset.restockProd))
+    );
+    listEl.querySelectorAll('[data-edit-prod]').forEach((b) =>
+      b.addEventListener('click', () => openProductModal(b.dataset.editProd))
+    );
+    listEl.querySelectorAll('[data-shrink-prod]').forEach((b) =>
+      b.addEventListener('click', () => openShrinkOrDeleteModal(b.dataset.shrinkProd))
+    );
+  }
+
+  /* ==================== 3. PESTAÑA GASTOS ==================== */
+
+  function renderGastosView() {
+    document.querySelectorAll('.exp-type-btn').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.exptype === ui.expenseType);
+    });
+    document.querySelectorAll('.exp-method-btn').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.expmethod === ui.expenseMethod);
+    });
+    document.querySelectorAll('[data-exp-period]').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.expPeriod === ui.expensePeriod);
+    });
+
+    const startKey = getPeriodStartKey(ui.expensePeriod);
+    const filtered = state.expenses.filter((e) => e.dateKey >= startKey);
+    const totalAll = filtered.reduce((acc, e) => acc + e.amount, 0);
+    const totalCash = filtered.filter((e) => e.method === 'efectivo').reduce((acc, e) => acc + e.amount, 0);
+
+    document.getElementById('expensesSummaryBanner').innerHTML = `
+      <span>Total salidas: <strong>${formatCLP(totalAll)}</strong></span>
+      <span>Salió del cajón (efectivo): <strong>${formatCLP(totalCash)}</strong></span>
+    `;
+
+    const typeLabels = {
+      mercaderia: '📦 Proveedor / Mercadería',
+      local: '💡 Cuentas del local',
+      retiro: '🏠 Retiro para la casa',
+      merma: '🗑️ Merma / Vencido'
+    };
+
+    const listEl = document.getElementById('expensesList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<p class="helper-text" style="margin:0;">No hay salidas anotadas en este período.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered
+      .map(
+        (e) => `
+      <div class="expense-row">
+        <div>
+          <strong>${formatCLP(e.amount)} — ${typeLabels[e.type] || e.type}</strong>
+          <div class="sale-row-meta">
+            ${escapeHtml(e.description)} • ${e.method === 'efectivo' ? '💵 Efectivo cajón' : '💳 Banco/Transf.'} • ${e.dateKey} ${formatTime(e.timestamp)}
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost-danger btn-sm" data-del-exp="${escapeHtml(e.id)}">Eliminar</button>
+      </div>
+    `
+      )
+      .join('');
+
+    listEl.querySelectorAll('[data-del-exp]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expId = btn.dataset.delExp;
+        openConfirmModal({
+          title: 'Eliminar salida',
+          message: '¿Desea borrar este registro de gasto o retiro?',
+          confirmText: 'Sí, eliminar',
+          onConfirm: () => {
+            state.expenses = state.expenses.filter((x) => x.id !== expId);
+            saveState();
+            showToast('Registro eliminado.');
+            renderActiveTab();
+          }
+        });
+      });
+    });
+  }
+
+  /* ==================== 4. PESTAÑA MI NEGOCIO ==================== */
+
+  function computeMetricsForPeriod(period) {
+    const startKey = getPeriodStartKey(period);
+    const sales = state.sales.filter((s) => !s.voided && s.dateKey >= startKey);
+    const expenses = state.expenses.filter((e) => e.dateKey >= startKey);
+
+    const byMethod = { efectivo: 0, tarjeta: 0, transferencia: 0, fiado: 0 };
+    let totalSales = 0;
+    let totalCostOfGoods = 0;
+
+    const productProfitMap = new Map();
+    const soldProductIds = new Set();
+
+    for (const s of sales) {
+      totalSales += s.total;
+      totalCostOfGoods += s.totalCost;
+      byMethod[s.paymentMethod] = (byMethod[s.paymentMethod] || 0) + s.total;
+
+      for (const item of s.items) {
+        if (item.productId) soldProductIds.add(item.productId);
+        const key = item.productId || `quick:${item.name}`;
+        const prev = productProfitMap.get(key) || { name: item.name, qty: 0, revenue: 0, profit: 0 };
+        prev.qty += item.qty;
+        prev.revenue += item.unitPrice * item.qty;
+        prev.profit += (item.unitPrice - item.unitCost) * item.qty;
+        productProfitMap.set(key, prev);
+      }
+    }
+
+    const mercaderiaExp = expenses.filter((e) => e.type === 'mercaderia').reduce((a, e) => a + e.amount, 0);
+    const localExp = expenses.filter((e) => e.type === 'local').reduce((a, e) => a + e.amount, 0);
+    const retiroExp = expenses.filter((e) => e.type === 'retiro').reduce((a, e) => a + e.amount, 0);
+    const mermaExp = expenses.filter((e) => e.type === 'merma').reduce((a, e) => a + e.amount, 0);
+    const totalExpensesAll = mercaderiaExp + localExp + retiroExp + mermaExp;
+
+    // Fiados cobrados en este período
+    const fiadosCollectedPeriod = state.sales
+      .filter((s) => !s.voided && s.paymentMethod === 'fiado' && s.fiadoPaid && s.fiadoPaidDate >= startKey)
+      .reduce((a, s) => a + s.total, 0);
+
+    // Ganancia de tus ventas (sin doble descontar compras de mercadería)
+    const operatingProfit = totalSales - totalCostOfGoods - localExp - mermaExp;
+    // Plata que quedó en mano (flujo real de caja del período)
+    const cashFlowNet =
+      byMethod.efectivo + byMethod.tarjeta + byMethod.transferencia + fiadosCollectedPeriod - totalExpensesAll;
+
+    const topProfitProducts = Array.from(productProfitMap.values())
+      .sort((a, b) => b.profit - a.profit)
+      .slice(0, 5);
+
+    return {
+      sales,
+      expenses,
+      totalSales,
+      byMethod,
+      totalCostOfGoods,
+      mercaderiaExp,
+      localExp,
+      retiroExp,
+      mermaExp,
+      totalExpensesAll,
+      operatingProfit,
+      cashFlowNet,
+      topProfitProducts,
+      soldProductIds
+    };
+  }
+
+  function computeTodayDrawer() {
+    const today = getLocalDateKey();
+    const opening = getOpeningCashForDate(today);
+    const cashSales = state.sales
+      .filter((s) => !s.voided && s.dateKey === today && s.paymentMethod === 'efectivo')
+      .reduce((a, s) => a + s.total, 0);
+    const fiadosCash = state.sales
+      .filter(
+        (s) =>
+          !s.voided &&
+          s.paymentMethod === 'fiado' &&
+          s.fiadoPaid &&
+          s.fiadoPaidDate === today &&
+          s.fiadoPaidMethod === 'efectivo'
+      )
+      .reduce((a, s) => a + s.total, 0);
+    const cashOut = state.expenses
+      .filter((e) => e.dateKey === today && e.method === 'efectivo')
+      .reduce((a, e) => a + e.amount, 0);
+
+    const expected = opening + cashSales + fiadosCash - cashOut;
+    const counted = Object.prototype.hasOwnProperty.call(state.countedCashByDate, today)
+      ? state.countedCashByDate[today]
+      : null;
+
+    return { today, opening, cashSales, fiadosCash, cashOut, expected, counted };
+  }
+
+  function renderNegocioView() {
+    document.querySelectorAll('[data-report-period]').forEach((b) => {
+      b.classList.toggle('is-selected', b.dataset.reportPeriod === ui.reportPeriod);
+    });
+
+    const m = computeMetricsForPeriod(ui.reportPeriod);
+
+    document.getElementById('kpiGrid').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Lo que vendiste</div>
+        <div class="kpi-value">${formatCLP(m.totalSales)}</div>
+        <div class="kpi-sub">
+          💵 ${formatCLP(m.byMethod.efectivo)} • 💳 ${formatCLP(m.byMethod.tarjeta)}<br>
+          📱 ${formatCLP(m.byMethod.transferencia)} • 📒 Fiado ${formatCLP(m.byMethod.fiado)}
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Costo de lo vendido</div>
+        <div class="kpi-value">${formatCLP(m.totalCostOfGoods)}</div>
+        <div class="kpi-sub">Lo que te costó la mercadería que salió en esas ventas.</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Gastos, Retiros y Compras</div>
+        <div class="kpi-value">${formatCLP(m.totalExpensesAll)}</div>
+        <div class="kpi-sub">
+          📦 Mercadería: ${formatCLP(m.mercaderiaExp)} • 💡 Local: ${formatCLP(m.localExp)}<br>
+          🏠 Casa: ${formatCLP(m.retiroExp)} • 🗑️ Mermas: ${formatCLP(m.mermaExp)}
+        </div>
+      </div>
+
+      <div class="kpi-card is-highlight">
+        <div class="kpi-label">Ganancia de tus ventas</div>
+        <div class="kpi-value ${m.operatingProfit < 0 ? 'text-danger' : 'text-success'}">${formatCLP(m.operatingProfit)}</div>
+        <div class="kpi-sub">
+          Plata que quedó en mano (con compras y retiros): <strong>${formatCLP(m.cashFlowNet)}</strong>.<br>
+          <em>Comprar mercadería no es pérdida: queda en la estantería.</em>
+        </div>
+      </div>
+    `;
+
+    renderDrawerCard();
+    renderInsightsCards(m);
+  }
+
+  function renderDrawerCard() {
+    const d = computeTodayDrawer();
+    const countedVal = d.counted !== null && d.counted !== undefined ? String(d.counted) : '';
+    let verdictHtml = '<span class="pill-muted">Escriba cuánto contó para revisar</span>';
+
+    if (d.counted !== null && d.counted !== undefined && d.counted !== '') {
+      const diff = Number(d.counted) - d.expected;
+      if (diff === 0) {
+        verdictHtml = `<span class="drawer-verdict stock-ok">✅ Cajón cuadrado exacto</span>`;
+      } else if (diff > 0) {
+        verdictHtml = `<span class="drawer-verdict stock-low">➕ Sobran ${formatCLP(diff)} en el cajón</span>`;
+      } else {
+        verdictHtml = `<span class="drawer-verdict stock-out">⚠️ Faltan ${formatCLP(Math.abs(diff))} en el cajón</span>`;
+      }
+    }
+
+    document.getElementById('cashDrawerCard').innerHTML = `
+      <div class="card-header-row">
+        <h2>🧮 Cuadre de Caja de Hoy (Solo Efectivo)</h2>
+        <button type="button" id="btnEditOpeningFromDrawer" class="btn btn-secondary btn-sm">Cambiar sencillo inicial</button>
+      </div>
+      <div class="drawer-math-grid">
+        <div class="drawer-step">
+          <div class="kpi-label">Sencillo inicial</div>
+          <strong>${formatCLP(d.opening)}</strong>
+        </div>
+        <div class="drawer-step">
+          <div class="kpi-label">+ Ventas efectivo</div>
+          <strong>${formatCLP(d.cashSales)}</strong>
+        </div>
+        <div class="drawer-step">
+          <div class="kpi-label">+ Fiados cobrados efectivo</div>
+          <strong>${formatCLP(d.fiadosCash)}</strong>
+        </div>
+        <div class="drawer-step">
+          <div class="kpi-label">− Salidas efectivo</div>
+          <strong>${formatCLP(d.cashOut)}</strong>
+        </div>
+        <div class="drawer-step is-total">
+          <div class="kpi-label">= Esperado en cajón</div>
+          <strong style="font-size:1.25rem;">${formatCLP(d.expected)}</strong>
+        </div>
+      </div>
+      <div class="drawer-count-row">
+        <div class="drawer-count-field">
+          <label for="countedCashInput" class="field-label">¿Cuánto efectivo contaste en el cajón?</label>
+          <input type="text" id="countedCashInput" class="input-lg input-money" inputmode="numeric" value="${escapeHtml(countedVal)}" placeholder="Ej: ${d.expected}">
+        </div>
+        <div id="drawerVerdictBox">${verdictHtml}</div>
+      </div>
+    `;
+
+    document.getElementById('btnEditOpeningFromDrawer').addEventListener('click', openOpeningCashModal);
+    document.getElementById('countedCashInput').addEventListener('input', (e) => {
+      const raw = e.target.value.trim();
+      state.countedCashByDate[d.today] = raw ? parseCLP(raw) : null;
+      saveState();
+      const box = document.getElementById('drawerVerdictBox');
+      if (!raw) {
+        box.innerHTML = '<span class="pill-muted">Escriba cuánto contó para revisar</span>';
+      } else {
+        const diff = parseCLP(raw) - d.expected;
+        if (diff === 0) box.innerHTML = `<span class="drawer-verdict stock-ok">✅ Cajón cuadrado exacto</span>`;
+        else if (diff > 0) box.innerHTML = `<span class="drawer-verdict stock-low">➕ Sobran ${formatCLP(diff)} en el cajón</span>`;
+        else box.innerHTML = `<span class="drawer-verdict stock-out">⚠️ Faltan ${formatCLP(Math.abs(diff))} en el cajón</span>`;
+      }
+    });
+  }
+
+  function buildRestockItems() {
+    return state.products
+      .filter((p) => p.stock <= p.minStock)
+      .map((p) => {
+        const suggestedQty = Math.max(p.minStock * 2 - p.stock, p.minStock, 1);
+        return {
+          product: p,
+          suggestedQty,
+          estimatedCost: suggestedQty * p.cost
+        };
+      });
+  }
+
+  function renderInsightsCards(m) {
+    // 1. Lista de compras sugerida
+    const restock = buildRestockItems();
+    const totalRestockCost = restock.reduce((a, r) => a + r.estimatedCost, 0);
+    const restockCard = document.getElementById('restockListCard');
+    restockCard.innerHTML = `
+      <h2>🛒 Lista de Compras Sugerida</h2>
+      <p class="helper-text">Productos agotados o que quedan pocos. Costo estimado: <strong>${formatCLP(totalRestockCost)}</strong></p>
+      <div class="insight-list">
+        ${
+          restock.length === 0
+            ? '<p class="helper-text" style="margin:0;">✅ Todo el inventario está sobre el mínimo.</p>'
+            : restock
+                .map(
+                  (r) => `
+                <div class="insight-item">
+                  <span><strong>${escapeHtml(r.product.name)}</strong> (hay ${r.product.stock})</span>
+                  <span>Pedir ${r.suggestedQty} un. • ${formatCLP(r.estimatedCost)}</span>
+                </div>
+              `
+                )
+                .join('')
+        }
+      </div>
+      ${
+        restock.length > 0
+          ? `<div class="insight-actions">
+              <button type="button" id="btnCopyRestock" class="btn btn-secondary btn-sm">📋 Copiar lista</button>
+              <button type="button" id="btnWaRestock" class="btn btn-whatsapp btn-sm">📲 Enviar por WhatsApp</button>
+            </div>`
+          : ''
+      }
+    `;
+
+    if (restock.length > 0) {
+      document.getElementById('btnCopyRestock').addEventListener('click', () => copyText(buildRestockText(restock, totalRestockCost)));
+      document.getElementById('btnWaRestock').addEventListener('click', () => openWhatsappText(buildRestockText(restock, totalRestockCost)));
+    }
+
+    // 2. Fiados por cobrar
+    const pendingFiados = state.sales.filter((s) => !s.voided && s.paymentMethod === 'fiado' && !s.fiadoPaid);
+    const totalFiados = pendingFiados.reduce((a, s) => a + s.total, 0);
+    const fiadosCard = document.getElementById('fiadosCard');
+    fiadosCard.innerHTML = `
+      <h2>📒 Fiados por Cobrar</h2>
+      <p class="helper-text">Total pendiente por cobrar: <strong class="text-danger">${formatCLP(totalFiados)}</strong></p>
+      <div class="insight-list">
+        ${
+          pendingFiados.length === 0
+            ? '<p class="helper-text" style="margin:0;">✅ No hay fiados pendientes.</p>'
+            : pendingFiados
+                .map(
+                  (s) => `
+                <div class="insight-item">
+                  <div>
+                    <strong>${escapeHtml(s.customerName || 'Vecino')}</strong> — ${formatCLP(s.total)}
+                    <div class="sale-row-meta">${s.dateKey} • ${escapeHtml(s.items.map((i) => `${i.qty}x ${i.name}`).join(', '))}</div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm" data-pay-fiado="${escapeHtml(s.id)}">✅ Cobrar</button>
+                </div>
+              `
+                )
+                .join('')
+        }
+      </div>
+    `;
+
+    fiadosCard.querySelectorAll('[data-pay-fiado]').forEach((b) => {
+      b.addEventListener('click', () => openCollectFiadoModal(b.dataset.payFiado));
+    });
+
+    // 3. Top 5 ganancia
+    const topCard = document.getElementById('topProfitCard');
+    topCard.innerHTML = `
+      <h2>🏆 Lo que más plata te deja</h2>
+      <p class="helper-text">Productos que más ganancia total dejaron en el período.</p>
+      <div class="insight-list">
+        ${
+          m.topProfitProducts.length === 0
+            ? '<p class="helper-text" style="margin:0;">Aún no hay ventas en este período.</p>'
+            : m.topProfitProducts
+                .map(
+                  (item, idx) => `
+                <div class="insight-item">
+                  <span><strong>${idx + 1}. ${escapeHtml(item.name)}</strong> (${item.qty} un.)</span>
+                  <strong class="text-success">+${formatCLP(item.profit)}</strong>
+                </div>
+              `
+                )
+                .join('')
+        }
+      </div>
+    `;
+
+    // 4. Ojo con el precio (margen < 20%)
+    const lowMargin = state.products.filter((p) => calcMarginInfo(p.cost, p.price).pct < 20);
+    const lowMarginCard = document.getElementById('lowMarginCard');
+    lowMarginCard.innerHTML = `
+      <h2>⚠️ Ojo con el precio (Margen bajo)</h2>
+      <p class="helper-text">Productos que dejan menos del 20% de ganancia.</p>
+      <div class="insight-list">
+        ${
+          lowMargin.length === 0
+            ? '<p class="helper-text" style="margin:0;">✅ Todos tus productos dejan buen margen.</p>'
+            : lowMargin
+                .map((p) => {
+                  const { profit, pct } = calcMarginInfo(p.cost, p.price);
+                  return `
+                  <div class="insight-item">
+                    <div>
+                      <strong>${escapeHtml(p.name)}</strong>
+                      <div class="sale-row-meta">Cuesta ${formatCLP(p.cost)} • Vende ${formatCLP(p.price)} • Gana ${formatCLP(profit)} (${pct}%)</div>
+                    </div>
+                    <button type="button" class="btn btn-warning btn-sm" data-adjust-price="${escapeHtml(p.id)}">Ajustar precio</button>
+                  </div>
+                `;
+                })
+                .join('')
+        }
+      </div>
+    `;
+
+    lowMarginCard.querySelectorAll('[data-adjust-price]').forEach((b) => {
+      b.addEventListener('click', () => openProductModal(b.dataset.adjustPrice));
+    });
+
+    // 5. Plata dormida
+    const deadStock = state.products
+      .filter((p) => p.stock > 0 && !m.soldProductIds.has(p.id))
+      .sort((a, b) => b.stock * b.cost - a.stock * a.cost)
+      .slice(0, 6);
+    const deadCard = document.getElementById('deadStockCard');
+    deadCard.innerHTML = `
+      <h2>💤 Plata dormida (Sin ventas)</h2>
+      <p class="helper-text">Productos con stock que no se vendieron en este período.</p>
+      <div class="insight-list">
+        ${
+          deadStock.length === 0
+            ? '<p class="helper-text" style="margin:0;">✅ Todo tu stock tuvo movimiento.</p>'
+            : deadStock
+                .map(
+                  (p) => `
+                <div class="insight-item">
+                  <span><strong>${escapeHtml(p.name)}</strong> (${p.stock} un.)</span>
+                  <span>${formatCLP(p.stock * p.cost)} quietos</span>
+                </div>
+              `
+                )
+                .join('')
+        }
+      </div>
+    `;
+
+    // 6. Ventas por persona / turno
+    const sellerMap = new Map();
+    for (const s of m.sales) {
+      const who = s.seller || 'Dueño';
+      const prev = sellerMap.get(who) || { count: 0, total: 0 };
+      prev.count += 1;
+      prev.total += s.total;
+      sellerMap.set(who, prev);
+    }
+    const sellerRows = Array.from(sellerMap.entries()).sort((a, b) => b[1].total - a[1].total);
+    document.getElementById('sellerBreakdownCard').innerHTML = `
+      <h2>👥 Ventas por Persona / Turno</h2>
+      <p class="helper-text">Cuánto vendió cada persona que atendió en el período.</p>
+      <div class="insight-list">
+        ${
+          sellerRows.length === 0
+            ? '<p class="helper-text" style="margin:0;">Aún no hay ventas registradas.</p>'
+            : sellerRows
+                .map(
+                  ([who, info]) => `
+                <div class="insight-item">
+                  <span><strong>${escapeHtml(who)}</strong> (${info.count} ${info.count === 1 ? 'venta' : 'ventas'})</span>
+                  <strong>${formatCLP(info.total)}</strong>
+                </div>
+              `
+                )
+                .join('')
+        }
+      </div>
+    `;
+
+    // 7. Resumen día por día
+    const dayMap = new Map();
+    for (const s of m.sales) {
+      const prev = dayMap.get(s.dateKey) || { dateKey: s.dateKey, sales: 0, cost: 0, count: 0 };
+      prev.sales += s.total;
+      prev.cost += s.totalCost;
+      prev.count += 1;
+      dayMap.set(s.dateKey, prev);
+    }
+    const dayRows = Array.from(dayMap.values())
+      .sort((a, b) => b.dateKey.localeCompare(a.dateKey))
+      .slice(0, 14);
+    document.getElementById('dailyHistoryCard').innerHTML = `
+      <h2>📅 Resumen Día por Día</h2>
+      <p class="helper-text">Últimos días con ventas (ventas y ganancia bruta aproximada).</p>
+      <div class="insight-list">
+        ${
+          dayRows.length === 0
+            ? '<p class="helper-text" style="margin:0;">Aún no hay días registrados.</p>'
+            : dayRows
+                .map(
+                  (d) => `
+                <div class="insight-item">
+                  <span><strong>${escapeHtml(d.dateKey)}</strong> (${d.count} ${d.count === 1 ? 'venta' : 'ventas'})</span>
+                  <span>Vendido ${formatCLP(d.sales)} • <strong class="text-success">+${formatCLP(d.sales - d.cost)}</strong></span>
+                </div>
+              `
+                )
+                .join('')
+        }
+      </div>
+    `;
+  }
+
+  /* ==================== WHATSAPP Y RESPALDO ==================== */
+
+  function buildRestockText(restock, totalCost) {
+    const lines = [
+      `🛒 *Lista de Compras — ${state.settings.storeName}*`,
+      ...restock.map((r) => `• ${r.product.name}: pedir ${r.suggestedQty} un. (aprox ${formatCLP(r.estimatedCost)})`),
+      `*Total estimado:* ${formatCLP(totalCost)}`
+    ];
+    return lines.join('\n');
+  }
+
+  function buildTodayCloseText() {
+    const today = getLocalDateKey();
+    const m = computeMetricsForPeriod('today');
+    const d = computeTodayDrawer();
+    const lines = [
+      `🏪 *Cierre del Día — ${state.settings.storeName}*`,
+      `📅 Fecha: ${today}`,
+      `💰 Vendido hoy: ${formatCLP(m.totalSales)}`,
+      `  • Efectivo: ${formatCLP(m.byMethod.efectivo)}`,
+      `  • Tarjeta: ${formatCLP(m.byMethod.tarjeta)}`,
+      `  • Transferencia: ${formatCLP(m.byMethod.transferencia)}`,
+      `  • Fiado: ${formatCLP(m.byMethod.fiado)}`,
+      `📦 Costo de lo vendido: ${formatCLP(m.totalCostOfGoods)}`,
+      `🧾 Gastos/Retiros/Compras: ${formatCLP(m.totalExpensesAll)}`,
+      `✅ Ganancia de ventas: ${formatCLP(m.operatingProfit)}`,
+      `🧮 Efectivo esperado en cajón: ${formatCLP(d.expected)}`
+    ];
+    return lines.join('\n');
+  }
+
+  function openWhatsappText(text) {
+    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast('Lista copiada. Ya puede pegarla en WhatsApp.');
+        return;
+      }
+    } catch (_) {
+      // Fallback
+    }
+    openModal({
+      title: 'Copiar texto',
+      bodyHtml: `<textarea class="input-lg" rows="7" readonly>${escapeHtml(text)}</textarea>`,
+      footerHtml: `<button type="button" id="btnCloseCopy" class="btn btn-primary">Listo</button>`,
+      onMount: () => document.getElementById('btnCloseCopy').addEventListener('click', closeModal)
+    });
+  }
+
+  function exportBackup() {
+    const payload = JSON.stringify(state, null, 2);
+    const blob = new Blob([payload], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `respaldo-kiosco-${getLocalDateKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Copia de seguridad descargada.');
+  }
+
+  function restoreBackupFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (!parsed || !Array.isArray(parsed.products) || !Array.isArray(parsed.sales)) {
+          showToast('El archivo no es un respaldo válido de Kiosco Fácil.', 'danger');
+          return;
+        }
+        openConfirmModal({
+          title: 'Restaurar copia de seguridad',
+          message: `Se cargarán ${parsed.products.length} productos y ${parsed.sales.length} ventas. Esto reemplazará los datos actuales de este dispositivo.`,
+          confirmText: 'Sí, restaurar copia',
+          confirmClass: 'btn-primary',
+          onConfirm: () => {
+            normalizeState(parsed);
+            saveState();
+            ui.cart = [];
+            showToast('Copia restaurada con éxito.');
+            renderActiveTab();
+          }
+        });
+      } catch (_) {
+        showToast('No se pudo leer el archivo elegido.', 'danger');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==================== MODALES OPERATIVOS ==================== */
+
+  function openOpeningCashModal() {
+    const today = getLocalDateKey();
+    const current = getOpeningCashForDate(today);
+    openModal({
+      title: '💵 Sencillo inicial de hoy',
+      bodyHtml: `
+        <p class="helper-text" style="margin:0;">¿Con cuánta plata en efectivo partió el cajón esta mañana para dar vueltos?</p>
+        <div>
+          <label for="modalOpeningInput" class="field-label">Monto inicial ($)</label>
+          <input type="text" id="modalOpeningInput" class="input-lg input-money" inputmode="numeric" value="${current}">
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="mSave" class="btn btn-primary">Guardar sencillo</button>
+      `,
+      onMount: () => {
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => {
+          state.openingCashByDate[today] = parseCLP(document.getElementById('modalOpeningInput').value);
+          saveState();
+          closeModal();
+          showToast('Sencillo inicial actualizado.');
+          renderActiveTab();
+        });
+      }
+    });
+  }
+
+  function openQuickSaleModal() {
+    openModal({
+      title: '⚡ Venta Rápida ($)',
+      bodyHtml: `
+        <p class="helper-text" style="margin:0;">Para cobrar algo rápido que todavía no tiene anotado en su lista de productos.</p>
+        <div>
+          <label for="qsDesc" class="field-label">¿Qué vendió? (opcional)</label>
+          <input type="text" id="qsDesc" class="input-lg" placeholder="Ej: Bolsita de dulces, recarga, etc.">
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="qsPrice" class="field-label">Precio que cobra ($)</label>
+            <input type="text" id="qsPrice" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 1000">
+          </div>
+          <div>
+            <label for="qsCost" class="field-label">Costo aprox. ($ opcional)</label>
+            <input type="text" id="qsCost" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 650">
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="mSave" class="btn btn-primary">Agregar a la venta</button>
+      `,
+      onMount: () => {
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => {
+          const price = parseCLP(document.getElementById('qsPrice').value);
+          if (price <= 0) {
+            showToast('Escriba un precio mayor a $0.', 'warning');
+            return;
+          }
+          const desc = document.getElementById('qsDesc').value.trim() || 'Venta rápida';
+          const rawCost = document.getElementById('qsCost').value.trim();
+          const cost = rawCost ? parseCLP(rawCost) : Math.round(price * 0.65);
+          closeModal();
+          addQuickSaleToCart(desc, price, cost);
+        });
+      }
+    });
+  }
+
+  function openProductModal(productId = null, options = {}) {
+    const existing = productId ? state.products.find((p) => p.id === productId) : null;
+    const prefillName = existing ? existing.name : (options.prefillName || '');
+    const addToCartAfter = Boolean(options.addToCartAfter);
+    const catOptions = state.categories
+      .map(
+        (c) =>
+          `<option value="${escapeHtml(c)}" ${existing && existing.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`
+      )
+      .join('');
+
+    openModal({
+      title: existing ? '✏️ Editar Producto' : '＋ Agregar Producto Nuevo',
+      bodyHtml: `
+        <div>
+          <label for="mpName" class="field-label">Nombre del producto</label>
+          <input type="text" id="mpName" class="input-lg" value="${escapeHtml(prefillName)}" placeholder="Ej: Bebida Naranja 1.5 L">
+        </div>
+        <div class="price-highlight-section">
+          <p class="price-highlight-title">💰 Precios del Producto</p>
+          <div class="form-grid-2">
+            <div>
+              <label for="mpCost" class="field-label">Lo que me cuesta ($)</label>
+              <input type="text" id="mpCost" class="input-lg input-money" inputmode="numeric" value="${existing ? existing.cost : ''}" placeholder="Ej: 1200">
+            </div>
+            <div>
+              <label for="mpPrice" class="field-label">Precio de venta ($)</label>
+              <input type="text" id="mpPrice" class="input-lg input-money" inputmode="numeric" value="${existing ? existing.price : ''}" placeholder="Ej: 1800">
+            </div>
+          </div>
+          <div class="margin-preset-row">
+            <span class="margin-preset-label">Sugerir precio según costo:</span>
+            <button type="button" class="margin-preset-btn" data-mp-markup="30">+30%</button>
+            <button type="button" class="margin-preset-btn" data-mp-markup="40">+40%</button>
+            <button type="button" class="margin-preset-btn" data-mp-markup="50">+50%</button>
+          </div>
+          <div id="mpLiveProfit" class="live-profit-box">Escriba costo y precio de venta para ver su ganancia.</div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="mpCat" class="field-label">Categoría</label>
+            <select id="mpCat" class="input-lg">${catOptions}</select>
+          </div>
+          <div>
+            <label for="mpCode" class="field-label">Código (opcional)</label>
+            <input type="text" id="mpCode" class="input-lg" value="${escapeHtml(existing?.code || '')}" placeholder="Ej: 7801610">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="mpStock" class="field-label">Cantidad actual</label>
+            <input type="text" id="mpStock" class="input-lg" inputmode="numeric" value="${existing ? existing.stock : '10'}">
+          </div>
+          <div>
+            <label for="mpMin" class="field-label">Avisar si quedan menos de</label>
+            <input type="text" id="mpMin" class="input-lg" inputmode="numeric" value="${existing ? existing.minStock : '5'}">
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:10px; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="mpFav" style="width:24px; height:24px;" ${existing?.favorite ? 'checked' : ''}>
+          ⭐ Mostrar en "Más vendidos" para cobrar en 1 toque
+        </label>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        ${!existing && !addToCartAfter ? '<button type="button" id="mSaveAndNew" class="btn btn-accent">Guardar y agregar otro</button>' : ''}
+        <button type="button" id="mSave" class="btn btn-primary">${addToCartAfter ? 'Guardar y agregar a la venta' : 'Guardar producto'}</button>
+      `,
+      onMount: () => {
+        const nameIn = document.getElementById('mpName');
+        const codeIn = document.getElementById('mpCode');
+        const costIn = document.getElementById('mpCost');
+        const priceIn = document.getElementById('mpPrice');
+        const stockIn = document.getElementById('mpStock');
+        const minIn = document.getElementById('mpMin');
+        const favIn = document.getElementById('mpFav');
+        const profitBox = document.getElementById('mpLiveProfit');
+
+        function updateLiveProfit() {
+          const c = parseCLP(costIn.value);
+          const p = parseCLP(priceIn.value);
+          if (p <= 0) {
+            profitBox.className = 'live-profit-box';
+            profitBox.textContent = 'Escriba el precio de venta para calcular su ganancia.';
+            return;
+          }
+          const { profit, pct } = calcMarginInfo(c, p);
+          if (profit <= 0) {
+            profitBox.className = 'live-profit-box is-danger';
+            profitBox.textContent = `🚨 OJO: Con este precio PIERDE o sale empatado (${formatCLP(profit)} por unidad).`;
+          } else if (pct < 20) {
+            profitBox.className = 'live-profit-box is-warning';
+            profitBox.textContent = `⚠️ Margen bajo: por cada uno gana ${formatCLP(profit)} (${pct}%).`;
+          } else {
+            profitBox.className = 'live-profit-box';
+            profitBox.textContent = `✅ Por cada uno gana ${formatCLP(profit)} (${pct}% de ganancia).`;
+          }
+        }
+
+        function saveProductFromModal(closeAfter) {
+          const name = nameIn.value.trim();
+          const code = codeIn.value.trim();
+          const category = document.getElementById('mpCat').value;
+          const cost = parseCLP(costIn.value);
+          const price = parseCLP(priceIn.value);
+          const stock = parseCLP(stockIn.value);
+          const minStock = parseCLP(minIn.value);
+          const favorite = favIn.checked;
+
+          if (!name) {
+            showToast('Escriba el nombre del producto.', 'warning');
+            nameIn.focus();
+            return;
+          }
+          if (price <= 0) {
+            showToast('El precio de venta debe ser mayor a $0.', 'warning');
+            priceIn.focus();
+            return;
+          }
+
+          let savedProd = existing;
+          if (existing) {
+            existing.name = name;
+            existing.code = code;
+            existing.category = category;
+            existing.cost = cost;
+            existing.price = price;
+            existing.stock = stock;
+            existing.minStock = minStock;
+            existing.favorite = favorite;
+            showToast('Producto actualizado.');
+          } else {
+            savedProd = {
+              id: generateId('prod'),
+              name,
+              code,
+              category,
+              cost,
+              price,
+              stock,
+              minStock,
+              favorite
+            };
+            state.products.unshift(savedProd);
+            showToast(`"${name}" agregado al kiosco.`);
+          }
+
+          saveState();
+          playBeep('ok');
+
+          if (addToCartAfter && savedProd) {
+            addProductToCart(savedProd.id);
+          }
+
+          if (closeAfter) {
+            closeModal();
+            renderActiveTab();
+          } else {
+            nameIn.value = '';
+            codeIn.value = '';
+            costIn.value = '';
+            priceIn.value = '';
+            stockIn.value = '10';
+            minIn.value = '5';
+            favIn.checked = false;
+            updateLiveProfit();
+            renderActiveTab();
+            nameIn.focus();
+          }
+        }
+
+        costIn.addEventListener('input', updateLiveProfit);
+        priceIn.addEventListener('input', updateLiveProfit);
+        document.querySelectorAll('[data-mp-markup]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = parseCLP(costIn.value);
+            if (c <= 0) {
+              showToast('Escriba primero cuánto le cuesta el producto.', 'warning');
+              costIn.focus();
+              return;
+            }
+            priceIn.value = String(suggestPriceCLP(c, Number(btn.dataset.mpMarkup)));
+            updateLiveProfit();
+          });
+        });
+        updateLiveProfit();
+
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => saveProductFromModal(true));
+        const saveAndNewBtn = document.getElementById('mSaveAndNew');
+        if (saveAndNewBtn) {
+          saveAndNewBtn.addEventListener('click', () => saveProductFromModal(false));
+        }
+      }
+    });
+  }
+
+  function openRestockModal(productId) {
+    const prod = state.products.find((p) => p.id === productId);
+    if (!prod) return;
+
+    openModal({
+      title: `＋ Llegó mercadería: ${prod.name}`,
+      bodyHtml: `
+        <p class="helper-text" style="margin:0;">Stock actual: <strong>${prod.stock} unidades</strong></p>
+        <div>
+          <label for="mrQty" class="field-label">¿Cuántas unidades llegaron?</label>
+          <input type="text" id="mrQty" class="input-lg input-money" inputmode="numeric" value="12">
+        </div>
+        <div class="price-highlight-section">
+          <p class="price-highlight-title">💰 Actualizar Costo y Precio de Venta</p>
+          <div class="form-grid-2">
+            <div>
+              <label for="mrCost" class="field-label">Costo unitario actual ($)</label>
+              <input type="text" id="mrCost" class="input-lg input-money" inputmode="numeric" value="${prod.cost}">
+            </div>
+            <div>
+              <label for="mrPrice" class="field-label">Precio de venta ($)</label>
+              <input type="text" id="mrPrice" class="input-lg input-money" inputmode="numeric" value="${prod.price}">
+            </div>
+          </div>
+          <div class="margin-preset-row">
+            <span class="margin-preset-label">Sugerir precio según costo:</span>
+            <button type="button" class="margin-preset-btn" data-mr-markup="30">+30%</button>
+            <button type="button" class="margin-preset-btn" data-mr-markup="40">+40%</button>
+            <button type="button" class="margin-preset-btn" data-mr-markup="50">+50%</button>
+          </div>
+          <div id="mrMarginAlert" class="live-profit-box"></div>
+        </div>
+        <label style="display:flex; align-items:center; gap:10px; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="mrLogExp" style="width:24px; height:24px;" checked>
+          Anotar automáticamente el total pagado en GASTOS
+        </label>
+        <div id="mrPayBox">
+          <label for="mrPayMethod" class="field-label">¿Cómo pagó esta mercadería?</label>
+          <select id="mrPayMethod" class="input-lg">
+            <option value="efectivo">💵 Efectivo del cajón</option>
+            <option value="banco">💳 Tarjeta o Transferencia</option>
+          </select>
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="mSave" class="btn btn-primary">Sumar al inventario</button>
+      `,
+      onMount: () => {
+        const qtyIn = document.getElementById('mrQty');
+        const costIn = document.getElementById('mrCost');
+        const priceIn = document.getElementById('mrPrice');
+        const alertBox = document.getElementById('mrMarginAlert');
+        const logChk = document.getElementById('mrLogExp');
+        const payBox = document.getElementById('mrPayBox');
+
+        function updateRestockPreview() {
+          const qty = parseCLP(qtyIn.value);
+          const newCost = parseCLP(costIn.value);
+          const newPrice = parseCLP(priceIn.value);
+          const { profit, pct } = calcMarginInfo(newCost, newPrice);
+          const totalBuy = qty * newCost;
+          if (profit <= 0) {
+            alertBox.className = 'live-profit-box is-danger';
+            alertBox.textContent = `🚨 OJO: A ${formatCLP(newPrice)} pierde o sale empatado (${formatCLP(profit)} c/u). Total compra: ${formatCLP(totalBuy)}.`;
+          } else if (pct < 20) {
+            alertBox.className = 'live-profit-box is-warning';
+            alertBox.textContent = `⚠️ Ojo: margen bajo de ${pct}% (ganas ${formatCLP(profit)} c/u). Total compra: ${formatCLP(totalBuy)}.`;
+          } else {
+            alertBox.className = 'live-profit-box';
+            alertBox.textContent = `✅ Margen: ${pct}% (${formatCLP(profit)} c/u). Total compra: ${formatCLP(totalBuy)}.`;
+          }
+        }
+
+        document.querySelectorAll('[data-mr-markup]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = parseCLP(costIn.value);
+            if (c <= 0) return;
+            priceIn.value = String(suggestPriceCLP(c, Number(btn.dataset.mrMarkup)));
+            updateRestockPreview();
+          });
+        });
+
+        logChk.addEventListener('change', () => payBox.classList.toggle('is-hidden', !logChk.checked));
+        qtyIn.addEventListener('input', updateRestockPreview);
+        costIn.addEventListener('input', updateRestockPreview);
+        priceIn.addEventListener('input', updateRestockPreview);
+        updateRestockPreview();
+
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => {
+          const qty = parseCLP(qtyIn.value);
+          const newCost = parseCLP(costIn.value);
+          const newPrice = parseCLP(priceIn.value);
+          if (qty <= 0) {
+            showToast('Ingrese cuántas unidades llegaron.', 'warning');
+            return;
+          }
+          if (newPrice <= 0) {
+            showToast('El precio de venta debe ser mayor a $0.', 'warning');
+            priceIn.focus();
+            return;
+          }
+          prod.stock += qty;
+          prod.cost = newCost;
+          prod.price = newPrice;
+
+          if (logChk.checked && qty * newCost > 0) {
+            state.expenses.unshift({
+              id: generateId('exp'),
+              dateKey: getLocalDateKey(),
+              timestamp: Date.now(),
+              type: 'mercaderia',
+              amount: qty * newCost,
+              description: `Compra ${qty}x ${prod.name}`,
+              method: document.getElementById('mrPayMethod').value,
+              seller: getActiveSellerName()
+            });
+          }
+
+          saveState();
+          closeModal();
+          playBeep('ok');
+          showToast(`Se sumaron ${qty} unidades a ${prod.name}.`);
+          renderActiveTab();
+        });
+      }
+    });
+  }
+
+  function openShrinkOrDeleteModal(productId) {
+    const prod = state.products.find((p) => p.id === productId);
+    if (!prod) return;
+
+    openModal({
+      title: `🗑️ Merma o Borrar: ${prod.name}`,
+      bodyHtml: `
+        <p class="helper-text" style="margin:0;">Si se venció o rompió mercadería, anote la merma sin borrar el producto. O bórrelo del todo si ya no lo vende.</p>
+        <div class="card" style="background:var(--bg-subtle);">
+          <label for="msQty" class="field-label">Opción 1: Anotar unidades perdidas / vencidas (hay ${prod.stock})</label>
+          <input type="text" id="msQty" class="input-lg" inputmode="numeric" value="1">
+          <button type="button" id="btnApplyShrink" class="btn btn-warning" style="width:100%; margin-top:10px;">
+            🗑️ Descontar merma del stock
+          </button>
+        </div>
+        <button type="button" id="btnDeleteProdForever" class="btn btn-danger">
+          ❌ Eliminar producto del catálogo
+        </button>
+      `,
+      footerHtml: `<button type="button" id="mCancel" class="btn btn-secondary">Cerrar</button>`,
+      onMount: () => {
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('btnApplyShrink').addEventListener('click', () => {
+          const qty = parseCLP(document.getElementById('msQty').value);
+          if (qty <= 0) return;
+          const actual = Math.min(prod.stock, qty);
+          prod.stock = Math.max(0, prod.stock - qty);
+          if (actual * prod.cost > 0) {
+            state.expenses.unshift({
+              id: generateId('exp'),
+              dateKey: getLocalDateKey(),
+              timestamp: Date.now(),
+              type: 'merma',
+              amount: actual * prod.cost,
+              description: `Merma ${actual}x ${prod.name}`,
+              method: 'banco',
+              seller: getActiveSellerName()
+            });
+          }
+          saveState();
+          closeModal();
+          showToast(`Se descontó merma de ${prod.name}.`, 'warning');
+          renderActiveTab();
+        });
+        document.getElementById('btnDeleteProdForever').addEventListener('click', () => {
+          state.products = state.products.filter((p) => p.id !== prod.id);
+          saveState();
+          closeModal();
+          showToast('Producto eliminado del catálogo.');
+          renderActiveTab();
+        });
+      }
+    });
+  }
+
+  function openCategoriesModal() {
+    function renderCatList() {
+      const box = document.getElementById('catListContainer');
+      box.innerHTML = state.categories
+        .map(
+          (cat, idx) => `
+          <div class="insight-item">
+            <strong>${escapeHtml(cat)}</strong>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-rename-cat="${idx}">Renombrar</button>
+              <button type="button" class="btn btn-ghost-danger btn-sm" data-del-cat="${idx}" ${state.categories.length <= 1 ? 'disabled' : ''}>Borrar</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      box.querySelectorAll('[data-rename-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.renameCat);
+          const oldName = state.categories[idx];
+          openModal({
+            title: 'Renombrar categoría',
+            bodyHtml: `<input type="text" id="renameCatIn" class="input-lg" value="${escapeHtml(oldName)}">`,
+            footerHtml: `
+              <button type="button" id="mBack" class="btn btn-secondary">Volver</button>
+              <button type="button" id="mOk" class="btn btn-primary">Guardar</button>
+            `,
+            onMount: () => {
+              document.getElementById('mBack').addEventListener('click', openCategoriesModal);
+              document.getElementById('mOk').addEventListener('click', () => {
+                const next = document.getElementById('renameCatIn').value.trim();
+                if (!next) return;
+                state.categories[idx] = next;
+                state.products.forEach((p) => {
+                  if (p.category === oldName) p.category = next;
+                });
+                saveState();
+                openCategoriesModal();
+                renderActiveTab();
+              });
+            }
+          });
+        });
+      });
+
+      box.querySelectorAll('[data-del-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.delCat);
+          const removed = state.categories[idx];
+          if (state.categories.length <= 1) return;
+          state.categories.splice(idx, 1);
+          const fallback = state.categories[0];
+          state.products.forEach((p) => {
+            if (p.category === removed) p.category = fallback;
+          });
+          saveState();
+          renderCatList();
+          renderActiveTab();
+        });
+      });
+    }
+
+    openModal({
+      title: '🏷️ Categorías del Kiosco',
+      bodyHtml: `
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newCatInput" class="input-lg" placeholder="Nueva categoría (ej: Lácteos)">
+          <button type="button" id="btnAddNewCat" class="btn btn-primary">Agregar</button>
+        </div>
+        <div id="catListContainer" class="insight-list"></div>
+      `,
+      footerHtml: `<button type="button" id="mDone" class="btn btn-secondary">Cerrar</button>`,
+      onMount: () => {
+        renderCatList();
+        document.getElementById('mDone').addEventListener('click', closeModal);
+        document.getElementById('btnAddNewCat').addEventListener('click', () => {
+          const val = document.getElementById('newCatInput').value.trim();
+          if (!val) return;
+          if (!state.categories.includes(val)) {
+            state.categories.push(val);
+            saveState();
+            renderCatList();
+            renderActiveTab();
+          }
+          document.getElementById('newCatInput').value = '';
+        });
+      }
+    });
+  }
+
+  function openCollectFiadoModal(saleId) {
+    const sale = state.sales.find((s) => s.id === saleId);
+    if (!sale || sale.fiadoPaid) return;
+
+    openModal({
+      title: `✅ Cobrar Fiado de ${sale.customerName}`,
+      bodyHtml: `
+        <p style="margin:0; font-size:1.1rem; font-weight:700;">Monto pendiente: <strong class="text-primary">${formatCLP(sale.total)}</strong></p>
+        <div>
+          <label for="fiadoPayMethod" class="field-label">¿Cómo pagó hoy?</label>
+          <select id="fiadoPayMethod" class="input-lg">
+            <option value="efectivo">💵 Efectivo (entra al cajón de hoy)</option>
+            <option value="transferencia">📱 Transferencia</option>
+          </select>
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="mSave" class="btn btn-primary">Confirmar pago</button>
+      `,
+      onMount: () => {
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => {
+          sale.fiadoPaid = true;
+          sale.fiadoPaidDate = getLocalDateKey();
+          sale.fiadoPaidMethod = document.getElementById('fiadoPayMethod').value;
+          saveState();
+          closeModal();
+          playBeep('ok');
+          showToast(`Fiado de ${sale.customerName} marcado como pagado.`);
+          renderActiveTab();
+        });
+      }
+    });
+  }
+
+  function openSettingsModal() {
+    openModal({
+      title: '⚙️ Ajustes del Kiosco',
+      bodyHtml: `
+        <div class="settings-access-box">
+          <div>
+            <span class="field-label">Tamaño de letra</span>
+            <div class="settings-pill-group">
+              <button type="button" class="pill-btn ${state.settings.fontScale === 'normal' ? 'is-selected' : ''}" data-set-font="normal">Normal</button>
+              <button type="button" class="pill-btn ${state.settings.fontScale === 'large' ? 'is-selected' : ''}" data-set-font="large">Grande</button>
+              <button type="button" class="pill-btn ${state.settings.fontScale === 'xlarge' ? 'is-selected' : ''}" data-set-font="xlarge">Extra grande</button>
+            </div>
+          </div>
+          <div>
+            <span class="field-label">Sonido al cobrar</span>
+            <button type="button" id="btnSettingsSound" class="btn btn-secondary" style="width:100%;">
+              ${state.settings.soundEnabled ? '🔊 Sonido activado (tocar para silenciar)' : '🔇 Sonido silenciado (tocar para activar)'}
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="setStoreName" class="field-label">Nombre de su Kiosco</label>
+          <input type="text" id="setStoreName" class="input-lg" value="${escapeHtml(state.settings.storeName)}">
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label for="setSeller0" class="field-label">Persona 1 que atiende</label>
+            <input type="text" id="setSeller0" class="input-lg" value="${escapeHtml(state.settings.sellers[0])}">
+          </div>
+          <div>
+            <label for="setSeller1" class="field-label">Persona 2 que atiende</label>
+            <input type="text" id="setSeller1" class="input-lg" value="${escapeHtml(state.settings.sellers[1])}">
+          </div>
+        </div>
+        <hr style="border:none; border-top:2px solid var(--border); width:100%;">
+        <div class="settings-access-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">🔗 Acceso de este Kiosco</span>
+            <span class="pill-muted">Espacio: ${escapeHtml(activeClient.id)}</span>
+          </div>
+          <button type="button" id="btnCopyClientLink" class="btn btn-secondary">🔗 Copiar link para este kiosco</button>
+          ${
+            activeClient.requirePin
+              ? '<button type="button" id="btnLockSession" class="btn btn-warning">🔒 Cerrar sesión (pedir clave de nuevo)</button>'
+              : '<button type="button" id="btnOpenPilotDemo" class="btn btn-accent">🔐 Probar pantalla con clave (Piloto)</button>'
+          }
+        </div>
+        <hr style="border:none; border-top:2px solid var(--border); width:100%;">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="btnLoadSamples" class="btn btn-secondary">📦 Cargar productos de ejemplo</button>
+          <button type="button" id="btnResetClean" class="btn btn-ghost-danger">🧹 Empezar limpio (borrar todo y dejar en cero)</button>
+        </div>
+      `,
+      footerHtml: `
+        <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="mSave" class="btn btn-primary">Guardar cambios</button>
+      `,
+      onMount: () => {
+        document.querySelectorAll('[data-set-font]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.settings.fontScale = btn.dataset.setFont;
+            saveState();
+            applyPreferences();
+            document.querySelectorAll('[data-set-font]').forEach((b) =>
+              b.classList.toggle('is-selected', b.dataset.setFont === state.settings.fontScale)
+            );
+          });
+        });
+
+        const soundBtn = document.getElementById('btnSettingsSound');
+        soundBtn.addEventListener('click', () => {
+          state.settings.soundEnabled = !state.settings.soundEnabled;
+          saveState();
+          applyPreferences();
+          if (state.settings.soundEnabled) playBeep('ok');
+          soundBtn.textContent = state.settings.soundEnabled
+            ? '🔊 Sonido activado (tocar para silenciar)'
+            : '🔇 Sonido silenciado (tocar para activar)';
+        });
+
+        document.getElementById('mCancel').addEventListener('click', closeModal);
+        document.getElementById('mSave').addEventListener('click', () => {
+          state.settings.storeName = document.getElementById('setStoreName').value.trim() || 'Kiosco Fácil';
+          state.settings.sellers = [
+            document.getElementById('setSeller0').value.trim() || 'Dueño',
+            document.getElementById('setSeller1').value.trim() || 'Esposa'
+          ];
+          saveState();
+          closeModal();
+          showToast('Ajustes guardados.');
+          renderActiveTab();
+        });
+
+        document.getElementById('btnCopyClientLink').addEventListener('click', () => {
+          const url = new URL(window.location.href);
+          url.searchParams.set('cliente', activeClient.id);
+          copyText(url.toString());
+        });
+
+        const lockBtn = document.getElementById('btnLockSession');
+        if (lockBtn) {
+          lockBtn.addEventListener('click', () => {
+            localStorage.removeItem(activeAuthKey);
+            sessionStorage.removeItem(activeAuthKey);
+            closeModal();
+            showAuthGate();
+          });
+        }
+
+        const pilotBtn = document.getElementById('btnOpenPilotDemo');
+        if (pilotBtn) {
+          pilotBtn.addEventListener('click', () => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('cliente', 'piloto');
+            window.location.href = url.toString();
+          });
+        }
+
+        document.getElementById('btnLoadSamples').addEventListener('click', () => {
+          openConfirmModal({
+            title: 'Cargar ejemplos',
+            message: '¿Desea reemplazar la lista actual por los 16 productos de ejemplo para probar la aplicación?',
+            confirmText: 'Sí, cargar ejemplos',
+            confirmClass: 'btn-primary',
+            onConfirm: () => {
+              state.categories = [...DEFAULT_CATEGORIES];
+              state.products = DEFAULT_SEED_PRODUCTS.map((p) => ({ ...p }));
+              saveState();
+              showToast('Productos de ejemplo cargados.');
+              renderActiveTab();
+            }
+          });
+        });
+
+        document.getElementById('btnResetClean').addEventListener('click', () => {
+          openConfirmModal({
+            title: 'Empezar limpio desde cero',
+            message: 'Esto borrará los productos de ejemplo, ventas y gastos guardados para que empiece con su propio kiosco. ¿Continuar?',
+            confirmText: 'Sí, dejar en cero',
+            confirmClass: 'btn-danger',
+            onConfirm: () => {
+              state.products = [];
+              state.sales = [];
+              state.expenses = [];
+              state.openingCashByDate = {};
+              state.countedCashByDate = {};
+              ui.cart = [];
+              saveState();
+              showToast('Todo listo para empezar limpio con su kiosco.');
+              renderActiveTab();
+            }
+          });
+        });
+      }
+    });
+  }
+
+  /* ==================== IMPRESIÓN Y TUTORIAL INTERACTIVO ==================== */
+
+  function printPriceList() {
+    const sheet = document.getElementById('printPriceSheet');
+    if (state.products.length === 0) {
+      showToast('Aún no hay productos para imprimir.', 'warning');
+      return;
+    }
+
+    const categories = [...new Set([...state.categories, ...state.products.map((p) => p.category)])];
+    const sections = categories
+      .map((cat) => {
+        const prods = state.products
+          .filter((p) => p.category === cat)
+          .sort((a, b) => a.name.localeCompare(b.name));
+        if (prods.length === 0) return '';
+        return `
+          <h3 class="print-cat-title">${escapeHtml(cat)}</h3>
+          <table class="print-price-table">
+            <tbody>
+              ${prods
+                .map(
+                  (p) => `
+                  <tr>
+                    <td>${escapeHtml(p.name)}</td>
+                    <td class="print-price-val">${formatCLP(p.price)}</td>
+                  </tr>
+                `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        `;
+      })
+      .join('');
+
+    sheet.innerHTML = `
+      <div class="print-sheet-header">
+        <div>
+          <h1 style="margin:0; font-size:20pt;">🏪 ${escapeHtml(state.settings.storeName)} — Lista de Precios</h1>
+        </div>
+        <span>${escapeHtml(formatHumanDate())}</span>
+      </div>
+      ${sections}
+    `;
+    window.print();
+  }
+
+  const TUTORIAL_STEPS = [
+    {
+      title: '👋 ¡Bienvenido a Kiosco Fácil!',
+      body: 'Esta aplicación reemplaza el cuaderno y lápiz. Todo se guarda automáticamente en su celular o computador, sin internet y sin miedo a equivocarse.',
+      tip: '💡 Tranquilo: si cobra mal una venta, siempre tiene el botón "↩ Deshacer última venta" para devolver todo al instante.',
+      tab: 'vender',
+      highlight: '#btnUndoLastSale'
+    },
+    {
+      title: '💰 1. Cómo cobrar rápido (VENDER)',
+      body: 'Toque cualquier tarjeta de producto para sumarlo a la venta. Elija cómo paga el cliente y toque un billete ($5.000, $10.000) para ver el VUELTO al tiro.',
+      tip: '💡 Si un cliente pide algo que aún no anota, use "⚡ Venta Rápida ($)" o "＋ Nuevo" ahí mismo en la caja.',
+      tab: 'vender',
+      highlight: '#btnPosAddProduct'
+    },
+    {
+      title: '📦 2. Productos y Precios en un solo lugar',
+      body: 'En "PRODUCTOS Y PRECIOS" centraliza todo: nombre, cuánto le cuesta, el Precio de Venta (con botones sugeridos +30%, +40%, +50%) y su stock. Use "💲 Editar Precios Rápido" para cambiar muchos precios seguidos en una planilla simple.',
+      tip: '💡 Cuando pase el proveedor, toque "＋ Llegó mercadería": ahí mismo puede sumar stock, actualizar el costo y ajustar el precio de venta si subió.',
+      tab: 'productos',
+      highlight: '#btnTogglePriceTable'
+    },
+    {
+      title: '🧾 3. Cómo anotar compras y retiros (GASTOS)',
+      body: 'Anote aquí cuando paga mercadería al proveedor, cuentas de luz/agua, o cuando saca plata del cajón para la casa.',
+      tip: '💡 Comprar mercadería no se cuenta como pérdida del día: solo mueve efectivo del cajón hacia su estantería.',
+      tab: 'gastos',
+      highlight: '.nav-tab[data-tab="gastos"]'
+    },
+    {
+      title: '📊 4. Cuadre de caja y decisiones (MI NEGOCIO)',
+      body: 'Al cerrar el día verá cuánto vendió, cuánto ganó realmente, cuánto efectivo debería haber en el cajón, la lista de compras para WhatsApp y los fiados por cobrar.',
+      tip: '💡 En ⚙️ Ajustes puede cambiar los nombres de quienes atienden o usar "Empezar limpio" cuando quiera borrar los ejemplos.',
+      tab: 'negocio',
+      highlight: '.nav-tab[data-tab="negocio"]'
+    }
+  ];
+
+  function clearTutorialHighlights() {
+    document.querySelectorAll('.tutorial-highlight').forEach((el) => {
+      el.classList.remove('tutorial-highlight');
+    });
+  }
+
+  function renderTutorialStep() {
+    const step = TUTORIAL_STEPS[ui.tutorialStep] || TUTORIAL_STEPS[0];
+    if (step.tab && ui.activeTab !== step.tab) {
+      switchTab(step.tab);
+    }
+
+    clearTutorialHighlights();
+    if (step.highlight) {
+      const target = document.querySelector(step.highlight);
+      if (target) target.classList.add('tutorial-highlight');
+    }
+
+    const totalSteps = TUTORIAL_STEPS.length;
+    const isLast = ui.tutorialStep === totalSteps - 1;
+    document.getElementById('tutorialStepBadge').textContent = `Paso ${ui.tutorialStep + 1} de ${totalSteps}`;
+    document.getElementById('tutorialProgressBar').style.width = `${Math.round(((ui.tutorialStep + 1) / totalSteps) * 100)}%`;
+    document.getElementById('tutorialTitle').textContent = step.title;
+    document.getElementById('tutorialBody').textContent = step.body;
+    document.getElementById('tutorialTipBox').textContent = step.tip;
+    document.getElementById('chkHideTutorialAuto').checked = Boolean(state.settings.tutorialSeen);
+
+    const prevBtn = document.getElementById('btnTutPrev');
+    const nextBtn = document.getElementById('btnTutNext');
+    prevBtn.disabled = ui.tutorialStep === 0;
+    nextBtn.textContent = isLast ? '✅ ¡Empezar a usar!' : 'Siguiente →';
+  }
+
+  function openTutorial(startStep = 0) {
+    ui.tutorialStep = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, startStep));
+    document.getElementById('tutorialOverlay').classList.remove('is-hidden');
+    renderTutorialStep();
+  }
+
+  function closeTutorial(markSeen = true) {
+    clearTutorialHighlights();
+    document.getElementById('tutorialOverlay').classList.add('is-hidden');
+    if (markSeen) {
+      state.settings.tutorialSeen = true;
+      saveState();
+      applyPreferences();
+    }
+  }
+
+  /* ==================== INICIALIZACIÓN Y EVENTOS ==================== */
+
+  function bindEvents() {
+    // Navegación
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Cabecera
+    document.getElementById('btnSwitchSeller').addEventListener('click', () => {
+      state.settings.activeSellerIndex = (state.settings.activeSellerIndex + 1) % 3;
+      saveState();
+      applyPreferences();
+      showToast(`Ahora atiende: ${getActiveSellerName()}`);
+    });
+
+    const scales = ['normal', 'large', 'xlarge'];
+    document.getElementById('btnFontDecrease').addEventListener('click', () => {
+      const idx = scales.indexOf(state.settings.fontScale);
+      state.settings.fontScale = scales[Math.max(0, idx - 1)];
+      saveState();
+      applyPreferences();
+    });
+    document.getElementById('btnFontIncrease').addEventListener('click', () => {
+      const idx = scales.indexOf(state.settings.fontScale);
+      state.settings.fontScale = scales[Math.min(scales.length - 1, idx + 1)];
+      saveState();
+      applyPreferences();
+    });
+
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      state.settings.soundEnabled = !state.settings.soundEnabled;
+      saveState();
+      applyPreferences();
+      if (state.settings.soundEnabled) playBeep('ok');
+    });
+
+    document.getElementById('btnToggleTheme').addEventListener('click', () => {
+      state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyPreferences();
+    });
+
+    document.getElementById('btnOpenSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('btnOpenTutorial').addEventListener('click', () => openTutorial(0));
+    document.getElementById('btnStartTutorialBanner').addEventListener('click', () => openTutorial(0));
+    document.getElementById('btnDismissWelcomeBanner').addEventListener('click', () => {
+      state.settings.tutorialSeen = true;
+      saveState();
+      applyPreferences();
+    });
+
+    // Tutorial
+    document.getElementById('btnCloseTutorial').addEventListener('click', () => closeTutorial(true));
+    document.getElementById('chkHideTutorialAuto').addEventListener('change', (e) => {
+      state.settings.tutorialSeen = e.target.checked;
+      saveState();
+      applyPreferences();
+    });
+    document.getElementById('btnTutPrev').addEventListener('click', () => {
+      if (ui.tutorialStep > 0) {
+        ui.tutorialStep -= 1;
+        renderTutorialStep();
+      }
+    });
+    document.getElementById('btnTutNext').addEventListener('click', () => {
+      if (ui.tutorialStep < TUTORIAL_STEPS.length - 1) {
+        ui.tutorialStep += 1;
+        renderTutorialStep();
+      } else {
+        closeTutorial(true);
+        switchTab('vender');
+      }
+    });
+
+    // POS / Vender
+    document.getElementById('btnEditOpeningCash').addEventListener('click', openOpeningCashModal);
+    document.getElementById('btnPosAddProduct').addEventListener('click', () => {
+      openProductModal(null, { addToCartAfter: true });
+    });
+    document.getElementById('btnQuickSale').addEventListener('click', openQuickSaleModal);
+
+    document.getElementById('btnUndoLastSale').addEventListener('click', () => {
+      const today = getLocalDateKey();
+      const last = state.sales.find((s) => s.dateKey === today && !s.voided);
+      if (last) voidSaleById(last.id);
+    });
+
+    const posSearch = document.getElementById('posSearch');
+    const clearPos = document.getElementById('btnClearPosSearch');
+    posSearch.addEventListener('input', () => {
+      ui.posSearch = posSearch.value;
+      clearPos.classList.toggle('is-hidden', !posSearch.value);
+      renderPosGrid();
+    });
+    clearPos.addEventListener('click', () => {
+      posSearch.value = '';
+      ui.posSearch = '';
+      clearPos.classList.add('is-hidden');
+      renderPosGrid();
+      posSearch.focus();
+    });
+
+    document.getElementById('btnClearCart').addEventListener('click', () => {
+      ui.cart = [];
+      ui.discountRaw = '';
+      ui.showDiscount = false;
+      document.getElementById('cartDiscountInput').value = '';
+      renderPosGrid();
+      renderCartPanel();
+    });
+
+    document.getElementById('btnToggleDiscount').addEventListener('click', () => {
+      ui.showDiscount = !ui.showDiscount;
+      renderCartPanel();
+      if (ui.showDiscount) document.getElementById('cartDiscountInput').focus();
+    });
+
+    document.getElementById('cartDiscountInput').addEventListener('input', (e) => {
+      ui.discountRaw = e.target.value;
+      renderCartPanel();
+    });
+
+    document.getElementById('btnOpenMobileCart').addEventListener('click', () => {
+      document.getElementById('cartPanel').classList.add('mobile-open');
+    });
+    document.getElementById('btnCloseMobileCart').addEventListener('click', () => {
+      document.getElementById('cartPanel').classList.remove('mobile-open');
+    });
+
+    document.querySelectorAll('.pay-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.paymentMethod = btn.dataset.method;
+        renderCartPanel();
+      });
+    });
+
+    document.querySelectorAll('.bill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const { total } = getCartTotals();
+        const bill = btn.dataset.bill;
+        ui.cashReceivedRaw = bill === 'exact' ? String(total) : String(bill);
+        document.getElementById('cashReceivedInput').value = ui.cashReceivedRaw;
+        renderCartPanel();
+      });
+    });
+
+    document.getElementById('cashReceivedInput').addEventListener('input', (e) => {
+      ui.cashReceivedRaw = e.target.value;
+      renderCartPanel();
+    });
+
+    document.getElementById('fiadoNameInput').addEventListener('input', (e) => {
+      ui.fiadoName = e.target.value;
+      renderCartPanel();
+    });
+
+    document.getElementById('btnConfirmSale').addEventListener('click', confirmSale);
+
+    // Productos
+    document.getElementById('btnAddProduct').addEventListener('click', () => openProductModal(null));
+    document.getElementById('btnTogglePriceTable').addEventListener('click', () => {
+      ui.invViewMode = ui.invViewMode === 'table' ? 'cards' : 'table';
+      renderProductosView();
+    });
+    document.getElementById('btnManageCategories').addEventListener('click', openCategoriesModal);
+    document.getElementById('btnPrintPrices').addEventListener('click', printPriceList);
+
+    const invSearch = document.getElementById('invSearch');
+    const clearInv = document.getElementById('btnClearInvSearch');
+    invSearch.addEventListener('input', () => {
+      ui.invSearch = invSearch.value;
+      clearInv.classList.toggle('is-hidden', !invSearch.value);
+      renderProductosView();
+    });
+    clearInv.addEventListener('click', () => {
+      invSearch.value = '';
+      ui.invSearch = '';
+      clearInv.classList.add('is-hidden');
+      renderProductosView();
+      invSearch.focus();
+    });
+
+    document.querySelectorAll('[data-inv-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.invFilter = btn.dataset.invFilter;
+        renderProductosView();
+      });
+    });
+
+    // Gastos
+    document.querySelectorAll('.exp-type-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.expenseType = btn.dataset.exptype;
+        renderGastosView();
+      });
+    });
+    document.querySelectorAll('.exp-method-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.expenseMethod = btn.dataset.expmethod;
+        renderGastosView();
+      });
+    });
+    document.querySelectorAll('[data-exp-period]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.expensePeriod = btn.dataset.expPeriod;
+        renderGastosView();
+      });
+    });
+
+    document.getElementById('expenseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = parseCLP(document.getElementById('expenseAmount').value);
+      const description = document.getElementById('expenseDesc').value.trim();
+      if (amount <= 0) {
+        showToast('Escriba un monto mayor a $0.', 'warning');
+        return;
+      }
+      if (!description) {
+        showToast('Escriba un detalle corto.', 'warning');
+        return;
+      }
+
+      state.expenses.unshift({
+        id: generateId('exp'),
+        dateKey: getLocalDateKey(),
+        timestamp: Date.now(),
+        type: ui.expenseType,
+        amount,
+        description,
+        method: ui.expenseMethod,
+        seller: getActiveSellerName()
+      });
+      saveState();
+
+      document.getElementById('expenseAmount').value = '';
+      document.getElementById('expenseDesc').value = '';
+      playBeep('ok');
+      showToast(`Salida anotada: ${formatCLP(amount)}`);
+      renderGastosView();
+    });
+
+    // Mi Negocio
+    document.querySelectorAll('[data-report-period]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.reportPeriod = btn.dataset.reportPeriod;
+        renderNegocioView();
+      });
+    });
+
+    document.getElementById('btnWhatsappSummary').addEventListener('click', () => {
+      openWhatsappText(buildTodayCloseText());
+    });
+    document.getElementById('btnExportBackup').addEventListener('click', exportBackup);
+    document.getElementById('inputRestoreBackup').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) restoreBackupFile(file);
+      e.target.value = '';
+    });
+
+    // Modal cierre
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        if (!document.getElementById('tutorialOverlay').classList.contains('is-hidden')) {
+          closeTutorial(true);
+        }
+      }
+    });
+  }
+
+  function registerServiceWorker() {
+    if (
+      'serviceWorker' in navigator &&
+      (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+    ) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignorar si no se puede registrar en un entorno puntual
+      });
+    }
+  }
+
+  async function init() {
+    await resolveClientConfig();
+    await loadInitialData();
+    applyPreferences();
+    initAuthGate();
+    bindEvents();
+    registerServiceWorker();
+    renderActiveTab();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

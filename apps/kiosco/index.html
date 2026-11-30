@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es-CL" data-theme="light" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="description" content="Kiosco Fácil: caja rápida, inventario, costos, cuadre de caja y decisiones claras para kioscos de barrio.">
+  <title>Kiosco Fácil • Administración Humana</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- PANTALLA DE ACCESO SIMPLE CON PIN (SOLO SI EL CLIENTE LO REQUIERE) -->
+  <section id="authGate" class="auth-gate is-hidden" role="dialog" aria-modal="true" aria-labelledby="authStoreName">
+    <div class="auth-card">
+      <div class="auth-icon" aria-hidden="true">🏪</div>
+      <h1 id="authStoreName" class="auth-title">Kiosco Fácil</h1>
+      <p class="auth-subtitle">Ingrese su clave de acceso para abrir su caja</p>
+
+      <form id="authForm" class="stack-form" novalidate>
+        <div>
+          <label for="authPinInput" class="field-label">Clave de acceso (PIN)</label>
+          <div class="auth-pin-row">
+            <input type="password" id="authPinInput" class="input-lg input-money" inputmode="numeric" autocomplete="one-time-code" placeholder="Ej: 2026" required>
+            <button type="button" id="btnTogglePinVisible" class="btn btn-secondary">👁️ Ver</button>
+          </div>
+        </div>
+
+        <div id="authErrorMsg" class="auth-error is-hidden" role="alert">Clave incorrecta. Intente nuevamente.</div>
+
+        <label class="tutorial-checkbox">
+          <input type="checkbox" id="authRememberChk" checked>
+          Recordar acceso en este teléfono (no volver a pedir clave)
+        </label>
+
+        <button type="submit" id="btnAuthSubmit" class="btn btn-primary btn-lg-action" style="width:100%;">
+          🔓 Entrar al Kiosco
+        </button>
+      </form>
+
+      <p class="auth-footer-note">Administración Humana • Si olvidó su clave, escriba a Diego</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell">
+    <!-- CABECERA COMPACTA FIJA -->
+    <header class="app-header">
+      <div class="header-top-row">
+        <div class="header-brand">
+          <span class="brand-logo" aria-hidden="true">🏪</span>
+          <div class="brand-text">
+            <h1 id="headerStoreName" class="store-title">Kiosco Fácil</h1>
+            <span id="headerDateLabel" class="store-subtitle">Hoy</span>
+          </div>
+        </div>
+
+        <div class="header-icon-actions">
+          <div class="font-controls desktop-only-control" role="group" aria-label="Tamaño de letra">
+            <button type="button" id="btnFontDecrease" class="btn-icon-text" title="Achicar letra">A-</button>
+            <button type="button" id="btnFontIncrease" class="btn-icon-text" title="Agrandar letra">A+</button>
+          </div>
+
+          <button type="button" id="btnToggleSound" class="btn-icon desktop-only-control" title="Activar o silenciar sonido" aria-label="Sonido">🔊</button>
+          <button type="button" id="btnToggleTheme" class="btn-icon" title="Cambiar modo claro u oscuro" aria-label="Modo visual">☀️</button>
+          <button type="button" id="btnOpenSettings" class="btn-icon" title="Ajustes y copias de seguridad" aria-label="Ajustes">⚙️</button>
+        </div>
+      </div>
+
+      <div class="header-sub-row">
+        <button type="button" id="btnSwitchSeller" class="btn-chip btn-seller" title="Cambiar quién atiende">
+          <span aria-hidden="true">👤</span>
+          <span>Atiende: <strong id="activeSellerLabel">Dueño</strong></span>
+        </button>
+
+        <button type="button" id="btnOpenTutorial" class="btn-chip btn-tutorial" title="Ver guía rápida paso a paso">
+          <span aria-hidden="true">❓</span>
+          <span>Tutorial</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL (4 PESTAÑAS GRANDES) -->
+    <nav class="main-nav" aria-label="Menú principal">
+      <button type="button" class="nav-tab is-active" data-tab="vender" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">💰</span>
+        <span class="nav-label">VENDER</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="productos">
+        <span class="nav-icon" aria-hidden="true">📦</span>
+        <span class="nav-label">PRODUCTOS<span class="desktop-only-inline"> Y PRECIOS</span></span>
+        <span id="navAlertBadge" class="nav-badge is-hidden" aria-label="Productos por reponer">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="gastos">
+        <span class="nav-icon" aria-hidden="true">🧾</span>
+        <span class="nav-label">GASTOS</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="negocio">
+        <span class="nav-icon" aria-hidden="true">📊</span>
+        <span class="nav-label"><span class="desktop-only-inline">MI </span>NEGOCIO</span>
+      </button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-main">
+      <!-- BANNER DE BIENVENIDA PRIMERA VISITA -->
+      <div id="welcomeBanner" class="welcome-banner is-hidden" role="region" aria-label="Guía de inicio">
+        <div class="welcome-banner-text">
+          <strong>👋 ¿Primera vez en Kiosco Fácil?</strong>
+          <span>Aprenda en 1 minuto a vender, agregar productos y cuadrar caja.</span>
+        </div>
+        <div class="welcome-banner-actions">
+          <button type="button" id="btnStartTutorialBanner" class="btn btn-primary btn-sm">▶ Ver tutorial paso a paso</button>
+          <button type="button" id="btnDismissWelcomeBanner" class="btn btn-secondary btn-sm">Ocultar</button>
+        </div>
+      </div>
+
+      <!-- ================= 1. PESTAÑA VENDER ================= -->
+      <section id="tab-vender" class="tab-view is-active" aria-label="Caja para vender">
+        <!-- Barra superior del turno -->
+        <div class="shift-bar">
+          <button type="button" id="btnEditOpeningCash" class="shift-stat shift-stat-btn">
+            <span class="shift-label">💵 Sencillo inicial<span class="desktop-only-inline"> de hoy (tocar para editar)</span></span>
+            <strong id="openingCashDisplay" class="shift-value">$20.000</strong>
+          </button>
+
+          <div class="shift-stat">
+            <span class="shift-label">📈 Vendido hoy</span>
+            <strong id="todaySalesTotal" class="shift-value text-success">$0</strong>
+          </div>
+
+          <button type="button" id="btnUndoLastSale" class="btn btn-warning btn-undo" disabled>
+            ↩ Deshacer última venta
+          </button>
+        </div>
+
+        <div class="pos-layout">
+          <!-- Columna izquierda: Catálogo táctil -->
+          <div class="pos-catalog">
+            <div class="pos-search-row">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input type="search" id="posSearch" class="input-lg" placeholder="Buscar producto..." autocomplete="off">
+                <button type="button" id="btnClearPosSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
+              </div>
+              <button type="button" id="btnPosAddProduct" class="btn btn-primary">
+                ＋ Nuevo producto
+              </button>
+              <button type="button" id="btnQuickSale" class="btn btn-accent">
+                ⚡ Venta rápida
+              </button>
+            </div>
+
+            <div id="posCategoryPills" class="category-pills" role="tablist" aria-label="Categorías"></div>
+
+            <div id="posProductGrid" class="pos-grid"></div>
+
+            <!-- Últimas ventas de hoy -->
+            <div class="card today-sales-card">
+              <div class="card-header-row">
+                <h2>🕒 Últimas ventas de hoy</h2>
+                <span id="todaySalesCount" class="pill-muted">0 ventas</span>
+              </div>
+              <div id="todaySalesList" class="sales-history-list"></div>
+            </div>
+          </div>
+
+          <!-- Columna derecha (en PC/tablet) o cajón completo (en móvil): Carrito y Cobro -->
+          <aside id="cartPanel" class="cart-panel" aria-label="Carrito y cobro">
+            <div class="cart-panel-header">
+              <h2>🛒 Venta Actual</h2>
+              <div class="cart-header-btns">
+                <button type="button" id="btnClearCart" class="btn btn-ghost-danger btn-sm">Vaciar</button>
+                <button type="button" id="btnCloseMobileCart" class="btn btn-ghost btn-sm mobile-only">✕ Cerrar</button>
+              </div>
+            </div>
+
+            <div id="cartItems" class="cart-items-list"></div>
+
+            <div class="cart-checkout-box">
+              <div class="discount-bar">
+                <button type="button" id="btnToggleDiscount" class="btn-link-subtle">🏷️ + Hacer descuento ($)</button>
+                <span id="cartSubtotalLine" class="pill-muted is-hidden">Subtotal: $0</span>
+              </div>
+              <div id="discountRow" class="discount-row is-hidden">
+                <label for="cartDiscountInput" class="field-label" style="margin:0;">Descuento ($):</label>
+                <input type="text" id="cartDiscountInput" class="input-lg input-money" inputmode="numeric" placeholder="0">
+              </div>
+
+              <div class="cart-total-row">
+                <span>TOTAL A COBRAR</span>
+                <strong id="cartTotal" class="cart-total-amount">$0</strong>
+              </div>
+
+              <div class="payment-label">¿Cómo paga el cliente?</div>
+              <div class="payment-grid" role="radiogroup" aria-label="Medio de pago">
+                <button type="button" class="pay-btn is-selected" data-method="efectivo">💵 Efectivo</button>
+                <button type="button" class="pay-btn" data-method="tarjeta">💳 Tarjeta</button>
+                <button type="button" class="pay-btn" data-method="transferencia">📱 Transferencia</button>
+                <button type="button" class="pay-btn" data-method="fiado">📒 Fiado</button>
+              </div>
+
+              <!-- Subpanel Efectivo -->
+              <div id="cashChangeBox" class="subpanel-box">
+                <label for="cashReceivedInput" class="field-label">¿Con cuánto billete paga?</label>
+                <div class="quick-bills-grid">
+                  <button type="button" class="bill-btn" data-bill="exact">Exacto</button>
+                  <button type="button" class="bill-btn" data-bill="1000">$1.000</button>
+                  <button type="button" class="bill-btn" data-bill="2000">$2.000</button>
+                  <button type="button" class="bill-btn" data-bill="5000">$5.000</button>
+                  <button type="button" class="bill-btn" data-bill="10000">$10.000</button>
+                  <button type="button" class="bill-btn" data-bill="20000">$20.000</button>
+                </div>
+                <input type="text" id="cashReceivedInput" class="input-lg input-money" inputmode="numeric" placeholder="Otro monto (ej: 3000)">
+                <div id="cashChangeBanner" class="change-banner">
+                  <span>VUELTO A ENTREGAR:</span>
+                  <strong id="cashChangeValue">$0</strong>
+                </div>
+              </div>
+
+              <!-- Subpanel Fiado -->
+              <div id="fiadoBox" class="subpanel-box is-hidden">
+                <label for="fiadoNameInput" class="field-label">Nombre del vecino que fía:</label>
+                <input type="text" id="fiadoNameInput" class="input-lg" placeholder="Ej: Don Carlos (casa verde)">
+                <div id="fiadoSuggestions" class="fiado-chips"></div>
+              </div>
+
+              <button type="button" id="btnConfirmSale" class="btn btn-primary btn-confirm-sale" disabled>
+                ✅ CONFIRMAR VENTA
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Barra inferior flotante en móvil cuando hay productos en el carrito -->
+        <div id="mobileCartBar" class="mobile-cart-bar is-hidden">
+          <div class="mobile-cart-info">
+            <span id="mobileCartCount" class="mobile-cart-count">0 productos</span>
+            <strong id="mobileCartTotal" class="mobile-cart-total">$0</strong>
+          </div>
+          <button type="button" id="btnOpenMobileCart" class="btn btn-primary">
+            Ver y Cobrar →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 2. PESTAÑA PRODUCTOS ================= -->
+      <section id="tab-productos" class="tab-view" aria-label="Inventario y costos">
+        <div class="section-top-actions">
+          <button type="button" id="btnAddProduct" class="btn btn-primary btn-lg-action">
+            ＋ Agregar Producto Nuevo
+          </button>
+          <button type="button" id="btnTogglePriceTable" class="btn btn-accent">
+            🃏 Ver en Tarjetas
+          </button>
+          <button type="button" id="btnManageCategories" class="btn btn-secondary">
+            🏷️ Categorías
+          </button>
+          <button type="button" id="btnPrintPrices" class="btn btn-secondary">
+            🖨️ Imprimir Lista de Precios
+          </button>
+        </div>
+
+        <div id="invSummary" class="inv-summary-grid"></div>
+
+        <div class="inv-filter-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="invSearch" class="input-lg" placeholder="Buscar producto en bodega..." autocomplete="off">
+            <button type="button" id="btnClearInvSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+
+          <div class="status-pills" role="tablist" aria-label="Filtrar por estado">
+            <button type="button" class="pill-btn is-selected" data-inv-filter="all">Todos</button>
+            <button type="button" class="pill-btn" data-inv-filter="low">🟡 Quedan pocos</button>
+            <button type="button" class="pill-btn" data-inv-filter="out">🔴 Agotados</button>
+            <button type="button" class="pill-btn" data-inv-filter="lowmargin">⚠️ Margen bajo</button>
+          </div>
+        </div>
+
+        <div id="invProductList" class="inv-list"></div>
+      </section>
+
+      <!-- ================= 3. PESTAÑA GASTOS ================= -->
+      <section id="tab-gastos" class="tab-view" aria-label="Compras, cuentas y retiros">
+        <div class="expenses-layout">
+          <div class="card">
+            <h2>🧾 Anotar Compra, Cuenta o Retiro</h2>
+            <p class="helper-text">
+              Anota aquí cuando pagas mercadería, cuentas de luz/agua, cuando sacas plata para la casa o si se venció algo.
+            </p>
+
+            <form id="expenseForm" class="stack-form">
+              <div>
+                <span class="field-label">1. ¿Qué salida es?</span>
+                <div class="expense-type-grid" role="radiogroup" aria-label="Tipo de salida">
+                  <button type="button" class="exp-type-btn is-selected" data-exptype="mercaderia">📦 Proveedor / Mercadería</button>
+                  <button type="button" class="exp-type-btn" data-exptype="local">💡 Cuentas del local</button>
+                  <button type="button" class="exp-type-btn" data-exptype="retiro">🏠 Retiro para la casa</button>
+                  <button type="button" class="exp-type-btn" data-exptype="merma">🗑️ Merma / Vencido</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="expenseAmount" class="field-label">2. ¿Cuánta plata salió? ($)</label>
+                <input type="text" id="expenseAmount" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 15000" required>
+              </div>
+
+              <div>
+                <label for="expenseDesc" class="field-label">3. Detalle corto (ej: "Panadero", "Luz", "Vuelto casa")</label>
+                <input type="text" id="expenseDesc" class="input-lg" placeholder="Escribe un detalle corto..." required>
+              </div>
+
+              <div>
+                <span class="field-label">4. ¿De dónde salió la plata?</span>
+                <div class="expense-method-grid">
+                  <button type="button" class="exp-method-btn is-selected" data-expmethod="efectivo">💵 Efectivo del cajón</button>
+                  <button type="button" class="exp-method-btn" data-expmethod="banco">💳 Tarjeta o Transferencia</button>
+                </div>
+              </div>
+
+              <button type="submit" id="btnSaveExpense" class="btn btn-primary btn-lg-action">
+                💾 Anotar Salida
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h2>📋 Historial de Salidas</h2>
+              <div class="period-pills" id="expensePeriodPills">
+                <button type="button" class="pill-btn is-selected" data-exp-period="today">Hoy</button>
+                <button type="button" class="pill-btn" data-exp-period="7d">7 días</button>
+                <button type="button" class="pill-btn" data-exp-period="month">Este mes</button>
+                <button type="button" class="pill-btn" data-exp-period="all">Todo</button>
+              </div>
+            </div>
+            <div id="expensesSummaryBanner" class="expenses-summary-banner"></div>
+            <div id="expensesList" class="expenses-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. PESTAÑA MI NEGOCIO ================= -->
+      <section id="tab-negocio" class="tab-view" aria-label="Resumen, cuadre y decisiones">
+        <div class="negocio-header-row">
+          <h2>📊 Resumen y Decisiones</h2>
+          <div class="period-pills" id="reportPeriodPills">
+            <button type="button" class="pill-btn is-selected" data-report-period="today">Hoy</button>
+            <button type="button" class="pill-btn" data-report-period="7d">Últimos 7 días</button>
+            <button type="button" class="pill-btn" data-report-period="month">Este mes</button>
+            <button type="button" class="pill-btn" data-report-period="all">Todo</button>
+          </div>
+        </div>
+
+        <!-- 4 Tarjetas KPI -->
+        <div id="kpiGrid" class="kpi-grid"></div>
+
+        <!-- Cuadre de Caja de Hoy -->
+        <div id="cashDrawerCard" class="card drawer-card"></div>
+
+        <!-- Tarjetas de Decisiones Inteligentes -->
+        <div class="insights-grid">
+          <article id="restockListCard" class="card insight-card"></article>
+          <article id="fiadosCard" class="card insight-card"></article>
+          <article id="topProfitCard" class="card insight-card"></article>
+          <article id="lowMarginCard" class="card insight-card"></article>
+          <article id="deadStockCard" class="card insight-card"></article>
+          <article id="sellerBreakdownCard" class="card insight-card"></article>
+          <article id="dailyHistoryCard" class="card insight-card"></article>
+        </div>
+
+        <!-- Cierre y Respaldo -->
+        <div class="card backup-card">
+          <h2>📲 Cierre del Día y Copia de Seguridad</h2>
+          <p class="helper-text">
+            Sus datos se guardan automáticamente en este dispositivo. Haga una copia de vez en cuando por si cambia de teléfono.
+          </p>
+          <div class="backup-actions">
+            <button type="button" id="btnWhatsappSummary" class="btn btn-whatsapp">
+              📲 Enviar cierre de hoy por WhatsApp
+            </button>
+            <button type="button" id="btnExportBackup" class="btn btn-secondary">
+              💾 Guardar copia de seguridad
+            </button>
+            <label class="btn btn-secondary file-btn-label" for="inputRestoreBackup">
+              📂 Restaurar copia
+              <input type="file" id="inputRestoreBackup" accept=".json,application/json" hidden>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL ACCESIBLE PROPIO (Cero alert/prompt/confirm nativos) -->
+  <div id="modalOverlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Título</h2>
+        <button type="button" id="btnCloseModal" class="btn-icon" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TUTORIAL INTERACTIVO PASO A PASO (+60 AÑOS) -->
+  <div id="tutorialOverlay" class="tutorial-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="tutorial-card">
+      <div class="tutorial-top-row">
+        <span id="tutorialStepBadge" class="pill-muted">Paso 1 de 5</span>
+        <button type="button" id="btnCloseTutorial" class="btn btn-secondary btn-sm">✕ Cerrar guía</button>
+      </div>
+      <div class="tutorial-progress-track" aria-hidden="true">
+        <div id="tutorialProgressBar" class="tutorial-progress-bar" style="width: 20%;"></div>
+      </div>
+      <h2 id="tutorialTitle" class="tutorial-title">Bienvenido</h2>
+      <p id="tutorialBody" class="tutorial-body"></p>
+      <div id="tutorialTipBox" class="tutorial-tip"></div>
+      <label class="tutorial-checkbox">
+        <input type="checkbox" id="chkHideTutorialAuto">
+        No mostrar aviso automáticamente al abrir
+      </label>
+      <div class="tutorial-footer">
+        <button type="button" id="btnTutPrev" class="btn btn-secondary">← Anterior</button>
+        <button type="button" id="btnTutNext" class="btn btn-primary">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOJA DE IMPRESIÓN LISTA DE PRECIOS -->
+  <section id="printPriceSheet" class="print-price-sheet" aria-hidden="true"></section>
+
+  <!-- NOTIFICACIONES TOAST -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
