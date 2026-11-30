@@ -242,6 +242,7 @@
         <span class="nav-badge">Hub de Reels & Contenidos</span>
       </div>
       <div class="nav-links">
+        <a href="hub_pildoras.html" class="btn-nav" style="border-color:#38bdf8; color:#38bdf8; background:rgba(56,189,248,0.12);">⚡ Píldoras & Consejos</a>
         <button class="btn-nav btn-nav-primary" onclick="window.openNewReelModal()">+ Crear Nuevo Guion</button>
         <button class="btn-nav" onclick="window.resetOfficialReels()">🔄 Restablecer Guiones</button>
         <button class="btn-nav" onclick="window.exportReelsJson()">💾 Guardar / Exportar JSON</button>
@@ -255,7 +256,7 @@
     <div class="header-section">
       <h1 class="header-title">Estrategia & Banco de Guiones para Reels / TikTok</h1>
       <p class="header-sub">
-        Guiones estructurados por pilares con <b>guía exacta de qué grabar en pantalla para el fondo verde</b>, tiempos segundo a segundo, teleprompter en vivo y llamados a la acción al <b>Sondeo Express (90s)</b>.
+        Guiones estructurados por pilares con <b>guía exacta de qué grabar en pantalla para el fondo verde</b> sobre las 4 pestañas oficiales de la web (<b>1. Con Quién Cuentas</b>, <b>2. SGP Demo</b>, <b>3. Sondeo 6 Áreas</b> y <b>4. Sesión $35k & Planes</b>), teleprompter en vivo y guion estrella para Meta Ads.
       </p>
     </div>
 
@@ -324,108 +325,162 @@
   <script>
     const DEFAULT_REELS = [
       {
+        id: "REEL-AD",
+        pilar: "Manifiesto",
+        titulo: "¿De qué te sirve Administración Humana? (Ad Oficial 60s)",
+        formato: "🎯 Video Estrella Meta Ads • Cámara Cercana + Demos en Celular (4 Pestañas)",
+        duracion: "60 segundos",
+        estado: "Por Grabar",
+        hook: "«¿De qué te sirve Administración Humana si ya trabajas todo el día pero sientes que tu emprendimiento y tu semana igual te pasan por encima?»",
+        pantalla_fondo: {
+          resumen: "Recorrido ágil por las 4 pestañas actuales: Con Quién Cuentas ➔ SGP Demo (Horario 24H, Kanban WIP=2, Calculadora, Hoja Carta) ➔ Sondeo 6 Áreas ➔ Sesión $35k & Portal PIN.",
+          url_local: "http://localhost:8000/index.html",
+          url_label: "https://diegfire.github.io/administracionhumana/ (4 Pestañas Actuales)",
+          pasos: [
+            "Pestaña 1 (Con Quién Cuentas): Enfoca tu rol como Copiloto en Administración y la sub-pestaña de los 12 Aportes.",
+            "Pestaña 2 (SGP Demo): Toca rápido '1. Horario 24H', '2. Kanban WIP=2', '3. Calculadora Negocio' y '5. Guía + Hoja Carta'.",
+            "Pestaña 3 (Sondeo 6 Áreas): Muestra el auto-diagnóstico gratuito por áreas.",
+            "Pestaña 4 (Sesión & Planes): Muestra la Sesión Base ($35.000 CLP), la Garantía 100% y el botón '🔒 Mi Portal SGP'."
+          ]
+        },
+        bloques: [
+          {
+            tiempo: "00:00 - 00:05",
+            cue: "Gancho directo a cámara (sin saludar primero). Alternativa Hook B: 'Si tienes 20 pestañas abiertas en la cabeza y cobras al ojo... mira de qué te sirve Administración Humana.'",
+            fondo: "📱 Fondo: Cámara directa o lámina 1 de reel_ad_de_que_te_sirve_ah.html.",
+            texto: "¿De qué te sirve Administración Humana si ya trabajas todo el día pero sientes que tu emprendimiento y tu semana igual te pasan por encima?"
+          },
+          {
+            tiempo: "00:05 - 00:15",
+            cue: "Tono cercano y firme, diferenciándote de coaching y plantillas vacías.",
+            fondo: "📱 Fondo: Pestaña 1 (Con Quién Cuentas) mostrando tu perfil de Copiloto y los 12 Aportes.",
+            texto: "Te sirve para dejar de pilotar solo. No soy un coach de frases bonitas ni te voy a vender una plantilla vacía de Excel. Soy tu copiloto en administración: nos sentamos uno a uno, sin juicios, y yo diseño el sistema por ti."
+          },
+          {
+            tiempo: "00:15 - 00:38",
+            cue: "Enumerando los 3 beneficios tangibles mientras cambias entre las micro-apps.",
+            fondo: "📱 Fondo: Pestaña 2 (Sistema SGP Demo): 1s Horario 24H -> 1s Kanban WIP=2 -> 1s Calculadora Negocio -> 1s Hoja Carta.",
+            texto: "¿Para qué te sirve en la práctica? En tres cosas concretas: primero, recuperas horas de sueño y descanso ordenando tu semana en cajitas reales de colores; segundo, apagas el colapso mental con un tablero de máximo dos tareas a la vez; y tercero, dejas de cobrar al ojo, porque armamos tu calculadora de precios y finanzas en simple, en tu celular o impreso en papel."
+          },
+          {
+            tiempo: "00:38 - 00:48",
+            cue: "Mostrando el Portal Privado y la calibración continua.",
+            fondo: "📱 Fondo: Botón '🔒 Mi Portal SGP' (Usuario y Clave PIN) + sub-pestaña de acompañamiento.",
+            texto: "Todo eso queda guardado en tu propio portal privado con usuario y clave, en la palma de tu mano, y lo vamos ajustando juntos semana a semana según tu realidad."
+          },
+          {
+            tiempo: "00:48 - 01:00",
+            cue: "CTA claro apuntando abajo (botón del anuncio) con sonrisa.",
+            fondo: "📱 Fondo: Pestaña 3 (Sondeo 6 Áreas gratis) ➔ Pestaña 4 (Sesión Base $35.000 + Garantía 100%).",
+            texto: "Puedes partir probando el sondeo gratuito de seis áreas en mi perfil, o agendar tu primera sesión desde treinta y cinco mil pesos con garantía total de devolución. Toca aquí abajo y ordenemos tu operación hoy."
+          }
+        ],
+        caption: "¿Trabajas mil horas en tu emprendimiento o proyecto y aun así sientes que el desorden, los precios 'al ojo' y las mil pestañas abiertas te frenan? 🤯 En 60s te cuento de qué te sirve Administración Humana: Copiloto 1 a 1 + tu propio SGP con Portal PIN e imprimibles Carta + Sesión Base $35.000 con Garantía 100%. Haz el Sondeo gratuito de 6 Áreas en el link de mi perfil o escríbeme.",
+        hashtags: "#administracionhumana #emprendedoreschile #gestionpersonalizada #sgp #productividadreal #ordenfinanciero #concepcion"
+      },
+      {
         id: "REEL-01",
         pilar: "Manifiesto",
         titulo: "Presentación Oficial: Quién soy, qué es Administración Humana y cómo es el proceso",
-        formato: "🎙️ Cámara Frontal Cercana + Demostración Plan de Vuelo en Pantalla",
+        formato: "🎙️ Cámara Frontal Cercana + Demostración 4 Pestañas en Pantalla",
         duracion: "60 segundos",
         estado: "Por Grabar",
-        hook: "«Si sientes que trabajas todo el día pero no avanzas, que vives apagando incendios o que tu cabeza tiene 30 pestañas abiertas... déjame presentarme.»",
+        hook: "«¿Sientes que trabajas todo el día pero no avanzas, que vives apagando incendios o que tu cabeza tiene 20 pestañas abiertas al mismo tiempo?»",
         pantalla_fondo: {
-          resumen: "Portada de la web AICC ➔ Plan de Vuelo real interactivo (Rocío) ➔ Pantalla del Sondeo de 90s.",
+          resumen: "Pestaña 1 (Con Quién Cuentas) ➔ Pestaña 2 (Sistema SGP Demo) ➔ Pestaña 3 (Sondeo 6 Áreas) ➔ Pestaña 4 (Sesión $35k & Planes).",
           url_local: "http://localhost:8000/index.html",
-          url_label: "http://localhost:8000/index.html (y /planes-rocio.html)",
+          url_label: "http://localhost:8000/index.html (4 Pestañas Oficiales)",
           pasos: [
-            "Abre en el teléfono la web oficial (index.html) y haz un scroll lento por el titular principal.",
-            "Pasa a la pestaña del Plan de Vuelo interactivo (planes-rocio.html) mostrando las cajitas de colores y el mapa semanal.",
-            "Pasa a la pestaña del Sondeo Express (sondeo.html) y responde 2 preguntas de demostración mostrando que toma 90s.",
-            "Finaliza con el botón destacado de 'Hacer Sondeo Express'."
+            "Abre Pestaña '1. Con Quién Cuentas' y muestra tus 12 Aportes Clave.",
+            "Cambia a Pestaña '2. Sistema SGP (Demo)' mostrando el Visor en vivo (Horario 24H, Kanban WIP=2, Calculadora y Hoja Carta).",
+            "Pasa a Pestaña '3. Sondeo 6 Áreas' tocando 2 dolores de ejemplo.",
+            "Cierra en Pestaña '4. Sesión ($35k) & Planes' mostrando la Garantía 100% y el botón de Portal PIN."
           ]
         },
         bloques: [
           {
             tiempo: "00:00 - 00:08",
             cue: "Gancho mirando a cámara, tono cercano, empático y seguro.",
-            fondo: "📱 Fondo: Portada de la web con el titular 'No te falta disciplina, te falta un sistema'.",
-            texto: "Si sientes que trabajas todo el día pero no avanzas, que vives apagando incendios o que tu cabeza tiene 30 pestañas abiertas al mismo tiempo... déjame presentarme."
+            fondo: "📱 Fondo: Pestaña 1 (Con Quién Cuentas) con el titular sobre Copiloto y SGP.",
+            texto: "¿Sientes que trabajas todo el día pero no avanzas, que vives apagando incendios o que tu cabeza tiene veinte pestañas abiertas al mismo tiempo?"
           },
           {
             tiempo: "00:08 - 00:22",
-            cue: "Presentando a Diego y el origen de Administración Humana.",
-            fondo: "📱 Fondo: Scroll suave por la sección de problemas reales y propuesta de valor en index.html.",
-            texto: "Hola, soy Diego, creador de Administración Humana. Y después de años en ingeniería y control de gestión, me di cuenta de una gran verdad: la mayoría de los profesionales y creativos no sufren por falta de disciplina, sufren porque nadie les enseñó a diseñar un sistema que respete su vida real."
+            cue: "Presentando a Diego y tu rol de Copiloto en Administración Humana.",
+            fondo: "📱 Fondo: Scroll suave por los chips de '1. Mis 12 Aportes Clave' en Pestaña 1.",
+            texto: "Hola, soy Diego, creador de Administración Humana. La mayoría de los profesionales y emprendedores no sufren por falta de ganas: sufren por intentar pilotar todo solos sin un sistema adaptado a su vida real."
           },
           {
             tiempo: "00:22 - 00:36",
-            cue: "Mostrando de fondo el Portal de Cliente y el Plan de Vuelo interactivo.",
-            fondo: "📱 Fondo: Plan de Vuelo interactivo (planes-rocio.html) mostrando cajitas de colores, dique de contención y regla de 2 tareas.",
-            texto: "¿Qué es lo que hago? Co-creo contigo tu propio Plan de Vuelo: un sistema a tu medida con horarios en cajitas de colores, diques de contención contra interrupciones y orden financiero claro para cobrar bien y ahorrar sin culpa."
+            cue: "Mostrando de fondo la Pestaña 2: Sistema SGP (Demo).",
+            fondo: "📱 Fondo: Pestaña 2 (Sistema SGP Demo) mostrando Caso Camila / Gabriel con Horario 24H, Kanban WIP=2 y Hoja Carta.",
+            texto: "¿Qué hago contigo? Diseño y programo tu propio SGP —Sistema de Gestión Personalizado— con horarios en cajitas de colores, freno a máximo dos tareas y calculadoras claras en tu celular y en papel Carta."
           },
           {
             tiempo: "00:36 - 00:50",
-            cue: "Explicando el paso a paso del proceso de trabajo.",
-            fondo: "📱 Fondo: Pantalla del Sondeo Express (sondeo.html) completando un test de 90 segundos.",
-            texto: "¿Y cómo es el proceso? Es súper simple: primero haces un Sondeo de 90 segundos; luego nos sentamos en una sesión 1 a 1 a co-crear tus herramientas en vivo; y te entrego tu portal interactivo y fichas listo para usar al día siguiente."
+            cue: "Explicando el proceso con Sondeo 6 Áreas y Sesión Base $35.000.",
+            fondo: "📱 Fondo: Pestaña 3 (Sondeo 6 Áreas) ➔ Pestaña 4 (Sesión $35k & Garantía 100%).",
+            texto: "¿Cómo partimos? Haces el Sondeo gratuito de seis áreas en mi web, nos sentamos uno a uno en una Sesión Base online o presencial, y sales con tu portal privado con usuario y clave en la palma de tu mano."
           },
           {
             tiempo: "00:50 - 01:00",
             cue: "Llamado a la acción con sonrisa.",
-            fondo: "📱 Fondo: Botón destacado de 'Comenzar Sondeo Express' con flecha señalando arriba/bio.",
-            texto: "Sin moldes rígidos ni gurús de las 5 AM. Si quieres ordenar tu trabajo y recuperar tu paz mental, haz el Sondeo Express en el link de mi perfil."
+            fondo: "📱 Fondo: Botón de '🔒 Mi Portal SGP' y link en el perfil.",
+            texto: "Sin moldes rígidos ni gurús de las 5 AM. Haz el Sondeo de 6 Áreas en el link de mi perfil y ordenemos tu operación hoy."
           }
         ],
-        caption: "Hola, soy Diego 👋 Bienvenido a Administración Humana. Si vives colapsado entre mil tareas, neblina financiera y culpa al descansar, esto es para ti. No te falta disciplina: te falta un sistema diseñado a tu medida. 🧭 Haz el Sondeo Express de 90s en el link de mi bio para iniciar tu diagnóstico.",
+        caption: "Hola, soy Diego 👋 Bienvenido a Administración Humana. Si vives colapsado entre mil tareas, neblina financiera y culpa al descansar, esto es para ti. No te falta disciplina: te falta un sistema a tu medida. 🧭 Haz el Sondeo gratuito de 6 Áreas en el link de mi bio para iniciar tu diagnóstico.",
         hashtags: "#administracionhumana #organizacionpersonal #productividadreal #emprendedoreschile #gestiondeltiempo #freelancechile"
       },
       {
         id: "REEL-02",
         pilar: "Plan de Vuelo",
-        titulo: "Qué es el Plan de Vuelo: Escucha Activa, Carpeta Digital y Acompañamiento Real",
-        formato: "🟢 Pantalla Verde navegando dentro del Plan de Vuelo y Portal del Cliente",
+        titulo: "Qué es el Sistema SGP: Escucha Activa, Portal PIN y Acompañamiento Real",
+        formato: "🟢 Pantalla Verde navegando dentro de Pestaña 2 (Sistema SGP Demo)",
         duracion: "55 segundos",
         estado: "Por Grabar",
         hook: "«Mucha gente me pregunta: 'Diego, cuando trabajo contigo en Administración Humana, ¿qué es exactamente lo que me entregas y cómo es el proceso?'»",
         pantalla_fondo: {
-          resumen: "Navegar por el Plan de Vuelo interactivo de Rocío/Antonia: Portada con diagnóstico ➔ Horario en cajitas ➔ Ficha de calibración y seguimiento.",
-          url_local: "http://localhost:8000/planes-rocio.html",
-          url_label: "http://localhost:8000/planes-rocio.html (Portal & Plan de Vuelo)",
+          resumen: "Pestaña 2 (Sistema SGP Demo): Caso Camila / Gabriel ➔ 1. Horario 24H ➔ 2. Kanban WIP=2 ➔ 5. Guía + Hoja Carta ➔ Botón Mi Portal SGP.",
+          url_local: "http://localhost:8000/index.html#arsenal",
+          url_label: "http://localhost:8000/index.html (Pestaña 2: Sistema SGP Demo)",
           pasos: [
-            "Abre el Plan de Vuelo interactivo de Rocío (planes-rocio.html) en el teléfono.",
-            "Muestra el encabezado personalizado con el nombre, su radiografía operativa y objetivos reales.",
-            "Haz scroll por los módulos: el Mapeador 24H de cajitas de colores, el dique de contención y la estructura de finanzas.",
-            "Muestra que es una carpeta digital viva que se va editando y calibrando en conjunto."
+            "Abre Pestaña '2. Sistema SGP (Demo)' en el teléfono.",
+            "Muestra el selector de casos reales (Sofía, Camila, Lucas, Gabriel, Valeria) y cómo cada uno cambia las herramientas.",
+            "Haz clic entre '1. Horario 24H', '2. Kanban WIP=2', '3. Calculadora Negocio' y '5. Guía + Hoja Carta'.",
+            "Finaliza tocando el botón superior '🔒 Mi Portal SGP' mostrando que queda todo con Usuario y PIN."
           ]
         },
         bloques: [
           {
             tiempo: "00:00 - 00:08",
             cue: "Gancho mirando a cámara con tono cercano, transparente y reflexivo.",
-            fondo: "📱 Fondo: Portada del Plan de Vuelo interactivo con el nombre del cliente y diseño personalizado.",
+            fondo: "📱 Fondo: Pestaña '2. Sistema SGP (Demo)' con el selector de casos reales.",
             texto: "Mucha gente me pregunta: 'Diego, cuando trabajo contigo en Administración Humana, ¿qué es exactamente lo que me entregas y cómo es el proceso?'"
           },
           {
             tiempo: "00:08 - 00:22",
             cue: "Hablando con calidez sobre la escucha activa y la contextualización.",
-            fondo: "📱 Fondo: Ficha de contextualización del cliente (horarios biológicos, familia, contexto freelance real).",
-            texto: "Todo parte con escucha activa y contextualización profunda: no te paso un cuestionario frío. Me siento contigo a entender tu vida real: a qué hora rinde tu cabeza, tus imprevistos con los niños, tus miedos con las lucas y cómo funciona tu energía."
+            fondo: "📱 Fondo: Pestaña '1. Con Quién Cuentas' (Paso 1: Aterrizaje & Contexto + Escucha Cero Juicio).",
+            texto: "Todo parte con escucha activa y contextualización profunda: no te paso un cuestionario frío. Me siento contigo a entender tu vida real: a qué hora rinde tu cabeza, tus imprevistos familiares, tus miedos con las lucas y cómo funciona tu energía."
           },
           {
             tiempo: "00:22 - 00:36",
-            cue: "Señalando hacia atrás al Plan de Vuelo interactivo en la pantalla.",
-            fondo: "📱 Fondo: Scroll fluido por el Plan de Vuelo mostrando el horario en cajitas de colores y el dique de contención.",
-            texto: "Con eso co-creo tu Plan de Vuelo: una Carpeta Digital interactiva que no es un PDF muerto. Es un portal vivo con tus horarios en cajitas de colores, tus reglas para no regalar tiempo y tu estructura financiera ordenada."
+            cue: "Señalando hacia atrás al Sistema SGP interactivo en la pantalla.",
+            fondo: "📱 Fondo: Pestaña '2. Sistema SGP (Demo)' mostrando Horario 24H en cajitas, Kanban WIP=2 y Calculadora de Negocio.",
+            texto: "Con eso construyo tu SGP: un portal privado con usuario y clave que no es un PDF muerto. Tiene tus horarios en cajitas de colores, freno cognitivo WIP=2, calculadora financiera y fichas tamaño Carta listas para imprimir."
           },
           {
             tiempo: "00:36 - 00:48",
             cue: "Conectando con la tranquilidad del acompañamiento y mejora continua.",
-            fondo: "📱 Fondo: Ficha de calibración semanal y notas de ajuste en vivo.",
-            texto: "Y lo más importante: no te dejo solo. Lo pruebas en tu día a día, vemos qué funcionó y qué costó, y lo vamos calibrando y mejorando juntos hasta que te quede perfecto y sin esfuerzo."
+            fondo: "📱 Fondo: Sub-pestaña 'Las 3 Etapas de Creación del SGP' y '6. Bitácora & Logros'.",
+            texto: "Y lo más importante: no te dejo solo. Lo pruebas en tu día a día, vemos qué funcionó y qué costó, y lo vamos calibrando y mejorando juntos hasta que te quede cómodo y sin esfuerzo."
           },
           {
             tiempo: "00:48 - 00:58",
             cue: "Llamado a la acción con sonrisa.",
-            fondo: "📱 Fondo: Pantalla del Sondeo Express de 90 segundos con el botón brillante.",
-            texto: "Un sistema no se impone, se co-crea a tu medida. Haz el Sondeo Express de 90 segundos en el link de mi perfil y empecemos a diseñar tu Plan de Vuelo."
+            fondo: "📱 Fondo: Pestaña '3. Sondeo 6 Áreas' ➔ Pestaña '4. Sesión ($35k) & Planes'.",
+            texto: "Un sistema no se impone, se diseña a tu medida. Haz el Sondeo gratuito de 6 Áreas en el link de mi perfil y revisemos tu caso."
           }
         ],
         caption: "¿Qué es un Plan de Vuelo en Administración Humana? 🧭 No es una plantilla descargable ni un PDF que se queda en el olvido. Es un proceso de escucha activa, contextualización profunda de tu vida real y entrega de un portal interactivo que calibramos y mejoramos juntos con acompañamiento real. Haz el Sondeo Express en el link de mi bio para comenzar.",
@@ -440,14 +495,14 @@
         estado: "Por Grabar",
         hook: "«¿Cuántas veces te bajaste una plantilla perfecta de Notion o un horario de internet... y a los 3 días lo abandonaste sintiéndote culpable?»",
         pantalla_fondo: {
-          resumen: "Mapeador 24H en vivo pintando bloques de colores y editando categorías personalizadas.",
-          url_local: "http://localhost:8000/generador-horarios.html",
-          url_label: "http://localhost:8000/generador-horarios.html (Mapeador 24H)",
+          resumen: "Pestaña 2 (Sistema SGP Demo): Micro-app '1. Horario 24H' pintando bloques de colores en vivo + Pestaña 3 (Sondeo 6 Áreas).",
+          url_local: "http://localhost:8000/index.html#arsenal",
+          url_label: "http://localhost:8000/index.html (Pestaña 2: Sistema SGP Demo -> 1. Horario 24H)",
           pasos: [
-            "Abre el Mapeador de Horarios 24H en pantalla completa en el navegador del teléfono.",
-            "Pinta 2 o 3 bloques con color 'Trabajo Foco' (azul) y 'Descanso' (dorado).",
-            "Muestra cómo los bloques se ajustan a horarios reales (tardes, noches, descansos) sin rigidez.",
-            "Muestra el botón de '+ Categoría' para evidenciar que el sistema se adapta a la persona."
+            "Abre Pestaña '2. Sistema SGP (Demo)' en el navegador del teléfono.",
+            "Toca '⏰ 1. Horario 24H' dentro del Visor SGP en vivo.",
+            "Pinta 2 o 3 bloques con color de Foco y Descanso demostrando cómo respeta horarios reales.",
+            "Cambia a Pestaña '3. Sondeo 6 Áreas' para invitar al diagnóstico gratuito."
           ]
         },
         bloques: [
@@ -488,13 +543,13 @@
         estado: "Por Grabar",
         hook: "«Si en Chile estás colapsado, con mil cosas que hacer y no te alcanza el día... ¿qué es lo primero que te dice todo el mundo? 'Ándate al psicólogo'.»",
         pantalla_fondo: {
-          resumen: "Sección comparativa de la web (Salud mental vs Procesos) + Ficha de Regla de 2 Tareas Activas.",
-          url_local: "http://localhost:8000/index.html",
-          url_label: "http://localhost:8000/index.html (Sección Enfoque)",
+          resumen: "Pestaña 1 (Con Quién Cuentas: Sinergia con Profesiones) + Pestaña 2 (SGP Demo: Kanban WIP=2 y 24H) + Pestaña 3 (Sondeo 6 Áreas).",
+          url_local: "http://localhost:8000/index.html#sobre-diego",
+          url_label: "http://localhost:8000/index.html (Pestañas 1, 2 y 3)",
           pasos: [
-            "Abre index.html y haz scroll hasta la sección donde se compara el rol psicológico con el diseño de procesos.",
-            "Muestra una lista caótica con 20 tareas desordenadas vs la tarjeta de 'Máximo 2 Tareas Activas'.",
-            "Muestra la matriz 50/30/20 y el botón del Sondeo."
+            "Abre Pestaña '1. Con Quién Cuentas' y entra a la sub-pestaña '4. Sinergia con Profesiones'.",
+            "Pasa a Pestaña '2. Sistema SGP (Demo)' mostrando '2. Kanban WIP=2' y '1. Horario 24H'.",
+            "Finaliza en Pestaña '3. Sondeo 6 Áreas' mostrando el mapa de diagnóstico."
           ]
         },
         bloques: [
@@ -535,12 +590,12 @@
         estado: "Por Grabar",
         hook: "«¿Cansado de no poder cortar tus frutas? (Toma en blanco y negro intentando cortar naranja con cuchara).»",
         pantalla_fondo: {
-          resumen: "Clip de cocina intentando cortar naranja con cuchara en B&N ➔ Suite digital y Mapeador 24H a color.",
-          url_local: "http://localhost:8000/generador-horarios.html",
-          url_label: "Clip Casero Cocina ➔ http://localhost:8000/generador-horarios.html",
+          resumen: "Clip de cocina intentando cortar naranja con cuchara en B&N ➔ Pestaña 2 (SGP Demo) y Pestaña 3 (Sondeo 6 Áreas) a color.",
+          url_local: "http://localhost:8000/index.html#arsenal",
+          url_label: "Clip Casero Cocina ➔ http://localhost:8000/index.html (Pestaña 2: SGP Demo)",
           pasos: [
-            "Graba 10 segundos en tu cocina intentando cortar torpemente una naranja con una cuchara de sopa (aplica filtro B&N en Instagram/CapCut).",
-            "Cambia a color mostrando en pantalla la interfaz web limpia de Administración Humana y el generador de horarios."
+            "Graba 10 segundos en tu cocina intentando cortar torpemente una naranja con una cuchara de sopa (filtro B&N en Instagram/CapCut).",
+            "Cambia a color mostrando Pestaña '2. Sistema SGP (Demo)' (Horario 24H + Kanban WIP=2) y Pestaña '3. Sondeo 6 Áreas'."
           ]
         },
         bloques: [
@@ -581,13 +636,13 @@
         estado: "Por Grabar",
         hook: "«¿Sabías que la mayoría de los profesionales independientes regalan entre 15 y 25 horas a la semana sin darse cuenta?»",
         pantalla_fondo: {
-          resumen: "Mover el slider del simulador de horas en index.html subiendo en rojo a 72 horas perdidas al mes.",
-          url_local: "http://localhost:8000/index.html",
-          url_label: "http://localhost:8000/index.html (Simulador de Fuga de Tiempo)",
+          resumen: "Pestaña 3 (Sondeo 6 Áreas: Área 01 Tiempo) ➔ Pestaña 2 (SGP Demo: 1. Horario 24H) ➔ Pestaña 4 (Sesión $35k & Planes).",
+          url_local: "http://localhost:8000/index.html#sondeos",
+          url_label: "http://localhost:8000/index.html (Pestaña 3: Área 01 Tiempo -> Pestaña 2: Horario 24H)",
           pasos: [
-            "Abre index.html en el teléfono y navega hasta la tarjeta del Simulador de Tiempo.",
-            "Mueve el slider con el dedo de 15h a 28h mostrando cómo el número de horas perdidas se actualiza en vivo.",
-            "Muestra la sección del 'Dique de Contención' y los 'Bloques de Oro protegidos'."
+            "Abre Pestaña '3. Sondeo 6 Áreas' en Estación 01 (Tiempo & Soberanía 168 Horas) y marca un dolor viendo subir el % de Saturación.",
+            "Cambia a Pestaña '2. Sistema SGP (Demo)' mostrando cómo los bloques de descanso y foco protegen la semana en '1. Horario 24H'.",
+            "Finaliza invitando al link de tu bio o a Pestaña '4. Sesión ($35k) & Planes'."
           ]
         },
         bloques: [
@@ -628,13 +683,13 @@
         estado: "Por Grabar",
         hook: "«Si tienes un trabajo, estás estudiando algo, tienes un proyecto personal y además la casa... este video es para ti.»",
         pantalla_fondo: {
-          resumen: "Plan de Vuelo de Rocío/Antonia mostrando bloques de colores separados por mundo (Trabajo vs Vida Personal).",
-          url_local: "http://localhost:8000/planes-rocio.html",
-          url_label: "http://localhost:8000/planes-rocio.html (Plan de Vuelo)",
+          resumen: "Pestaña 2 (Sistema SGP Demo): Caso Sofía / Valeria mostrando bloques separados por mundo en Horario 24H + Pestaña 3 (Sondeo 6 Áreas).",
+          url_local: "http://localhost:8000/index.html#arsenal",
+          url_label: "http://localhost:8000/index.html (Pestaña 2: SGP Demo -> Caso Sofía / Valeria)",
           pasos: [
-            "Abre el Plan de Vuelo interactivo de Rocío (planes-rocio.html) en el teléfono.",
-            "Muestra los bloques de colores claramente diferenciados: Bloque Azul (Trabajo foco), Bloque Verde (Estudio) y Bloque Dorado (Descanso y Familia).",
-            "Muestra cómo no se solapan los mundos, eliminando la culpa al descansar."
+            "Abre Pestaña '2. Sistema SGP (Demo)' y selecciona 'Caso Sofía' o 'Caso Valeria'.",
+            "Muestra en '1. Horario 24H' los bloques claramente diferenciados entre Trabajo Foco, Estudio/Proyecto y Descanso sin culpa.",
+            "Pasa a Pestaña '3. Sondeo 6 Áreas' o '4. Sesión ($35k) & Planes' para el CTA."
           ]
         },
         bloques: [
@@ -675,13 +730,13 @@
         estado: "Por Grabar",
         hook: "«Si eres terapeuta, diseñador o consultor y sigues vendiendo tu tiempo por hora suelta... estás atrapado en un techo invisible.»",
         pantalla_fondo: {
-          resumen: "Módulo de Finanzas 50/30/20 y la transición de 'cobro por hora' a 'paquetes de acompañamiento'.",
-          url_local: "http://localhost:8000/planes-rocio.html",
-          url_label: "http://localhost:8000/planes-rocio.html (Módulo Finanzas 50/30/20)",
+          resumen: "Pestaña 2 (Sistema SGP Demo): Caso Camila / Gabriel en '3. Calculadora Negocio' + Pestaña 3 (Área 05: Finanzas) + Pestaña 4 (Sesión $35k).",
+          url_local: "http://localhost:8000/index.html#arsenal",
+          url_label: "http://localhost:8000/index.html (Pestaña 2: Calculadora Negocio -> Pestaña 3: Área 05 Finanzas)",
           pasos: [
-            "Abre la sección de Finanzas en el Plan de Vuelo de Rocío.",
-            "Muestra la tarjeta de cálculo con la regla 50% necesidades / 30% gustos / 20% tranquilidad.",
-            "Muestra cómo se estructura una tarifa cerrada en lugar de horas sueltas."
+            "Abre Pestaña '2. Sistema SGP (Demo)' seleccionando 'Caso Camila (Terapia Sensorial)' o 'Caso Gabriel (Negocio)'.",
+            "Toca '🧮 3. Calculadora Negocio' para mostrar paquetes de 4 sesiones / precios claros y distribución 50/30/20.",
+            "Salta a Pestaña '3. Sondeo 6 Áreas' (Área 05 Finanzas) o '4. Sesión ($35k) & Planes' para el CTA."
           ]
         },
         bloques: [
@@ -715,7 +770,7 @@
       }
     ];
 
-    const REELS_DB_VER = "2.5";
+    const REELS_DB_VER = "2.6";
     let reelsList = [];
 
     function initReelsHub() {

@@ -494,6 +494,7 @@
           <option value="demo">Cliente Demo AICC (Caso Demostrativo • Metodología AICC v4.0)</option>
           <option value="diego">Diego González Yáñez (Fundador Administración Humana • Risalfajores • Don Diego Vapor • Papá de Roma)</option>
           <option value="emi">Emi (Creadora & Gestión Multipotencial)</option>
+          <option value="fernanda">Fernanda Baeza (Tatuadora Independiente (@turquesa.tattoos) • Concepción • Iniciación de Actividades)</option>
           <option value="francisca">Francisca Lissette (Emprendedora Creativa & Servicios Profesionales)</option>
           <option value="karina">Karina (Gestión Profesional & Bienestar)</option>
           <option value="matias">Matías González (Profesional & Gestión de Proyectos Técnicos)</option>
@@ -1905,29 +1906,11 @@ ${dosage}
 
     window.addEventListener("DOMContentLoaded", () => {
       const sel = document.getElementById("clientSelect");
-      const params = new URLSearchParams(window.location.search);
-      const requestedClient = params.get("client");
-      const fromOrigin = params.get("from");
-
-      if (sel) {
-        if (requestedClient && sel.querySelector(`option[value="${requestedClient}"]`)) {
-          sel.value = requestedClient;
-        } else if (sel.querySelector('option[value="antonia"]')) {
-          sel.value = "antonia";
-        }
+      if (sel && sel.querySelector('option[value="antonia"]')) {
+        sel.value = "antonia";
       }
-
       renderToolsCatalog();
       loadClientData(getCurrentClientId());
-      updateMarkdownPreview();
-
-      if (fromOrigin === "sondeo_landing") {
-        const banner = document.getElementById("clinicalGovernanceBanner");
-        if (banner) {
-          banner.innerHTML = `✅ <strong>Contexto importado desde Sondeo 6 Áreas:</strong> Revisa los datos de desahogo, saturación y herramientas prescritas listos para tu sesión.<br>` + banner.innerHTML;
-        }
-      }
-
       const cmdEl = document.getElementById("emitterCliCmd");
       if (cmdEl) {
         cmdEl.textContent = `python _devtools/core/emit_system.py --client ${getClientSlug()} --force-hub`;

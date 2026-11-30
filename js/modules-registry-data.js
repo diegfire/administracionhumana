@@ -8,7 +8,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-01",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 1: Cimientos & Propósito",
+    "pilar": "05 Bienestar & Finanzas",
     "pilar_directorio": "05_BIENESTAR_Y_FINANZAS",
     "carpeta": "La Rueda de la Vida",
     "title": "P1-01. Auditoría de Estructura 168 Horas & Rueda de la Vida",
@@ -28,7 +28,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Rueda de la Vida/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Rueda de la Vida/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Rueda de la Vida/La Rueda de la Vida.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "finanzas",
+    "area_sondeo_label": "💰 Finanzas"
   },
   {
     "id": "mod-mapeador",
@@ -37,7 +39,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-02",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Mapeador Horarios 24H",
     "title": "P1-02. Mapeador Semanal de Horarios 24H por Bloques",
@@ -57,7 +59,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Mapeador Horarios 24H/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Mapeador Horarios 24H/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Mapeador Horarios 24H/Mapeador Horarios 24H.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-time-blocking-flexible",
@@ -66,7 +70,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-03",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Time Blocking",
     "title": "P1-03. Time Blocking Flexible & Ventanas de Oro",
@@ -86,7 +90,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Time Blocking/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Time Blocking/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Time Blocking/Time Blocking.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-gtd",
@@ -95,7 +101,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-04",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Getting Things Done (GTD)",
     "title": "P1-04. Getting Things Done (GTD - Fase Capturar y Procesar)",
@@ -115,7 +121,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Getting Things Done (GTD)/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Getting Things Done (GTD)/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Getting Things Done (GTD)/Getting Things Done (GTD).png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-kanban-wip2",
@@ -124,7 +132,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-05",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Kanban",
     "title": "P1-05. Kanban Minimalista con Límite WIP=2",
@@ -144,7 +152,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Kanban/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Kanban/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Kanban/Kanban.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-eisenhower",
@@ -153,7 +163,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-06",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Matriz de Eisenhower",
     "title": "P1-06. Matriz de Eisenhower (Urgente vs Importante)",
@@ -173,7 +183,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Matriz de Eisenhower/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Matriz de Eisenhower/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Matriz de Eisenhower/Matriz de Eisenhower.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-finanzas",
@@ -182,7 +194,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-07",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "05 Bienestar & Finanzas",
     "pilar_directorio": "05_BIENESTAR_Y_FINANZAS",
     "carpeta": "La Regla 50 30 20",
     "title": "P1-07. Presupuesto y Distribución 50/30/20",
@@ -202,7 +214,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Regla 50 30 20/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Regla 50 30 20/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Regla 50 30 20/La Regla 50 30 20.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "finanzas",
+    "area_sondeo_label": "💰 Finanzas"
   },
   {
     "id": "mod-tecnica-pomodoro-foco",
@@ -211,7 +225,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-08",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Tecnica Pomodoro",
     "title": "P1-08. Técnica Pomodoro (Microdosis de Concentración)",
@@ -231,7 +245,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Tecnica Pomodoro/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Tecnica Pomodoro/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Tecnica Pomodoro/Tecnica Pomodoro.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-batching-agrupacion-tareas",
@@ -240,7 +256,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-09",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Batching",
     "title": "P1-09. Batching (Procesamiento por Lotes)",
@@ -260,7 +276,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Batching/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Batching/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Batching/Batching.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-metodologia-5s-espacio",
@@ -269,7 +287,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-10",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Metodologia 5S",
     "title": "P1-10. Metodología 5S (Seiri, Seiton, Seiso, Seiketsu, Shitsuke)",
@@ -289,19 +307,21 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Metodologia 5S/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Metodologia 5S/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Metodologia 5S/Metodologia 5S.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-protocolo-paso-cero",
     "raw_id": "protocolo_paso_cero",
-    "code": "p1_10",
-    "codigo_oficial": "P1-10",
+    "code": "p1_11",
+    "codigo_oficial": "P1-11",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 4: Hábitos & Psicología Operativa",
+    "pilar": "06 Clínica & Módulos AICC",
     "pilar_directorio": "06_CLINICA_Y_MODULOS_AICC",
     "carpeta": "Protocolo Paso Cero",
-    "title": "P1-10. Protocolo Paso Cero (Micro-compromisos de 5 Minutos)",
+    "title": "P1-11. Protocolo Paso Cero (Micro-compromisos de 5 Minutos)",
     "humano": "Romper el Hielo sin Sufrir (La Acción Ridículamente Pequeña)",
     "icon": "fa-solid fa-shield-heart",
     "color": "#38bdf8",
@@ -318,7 +338,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Protocolo Paso Cero/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Protocolo Paso Cero/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Protocolo Paso Cero/Protocolo Paso Cero.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-inventario-cero-culpa",
@@ -327,7 +349,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P1-12",
     "block": "p1",
     "piso": 1,
-    "pilar": "Pilar 4: Hábitos & Psicología Operativa",
+    "pilar": "06 Clínica & Módulos AICC",
     "pilar_directorio": "06_CLINICA_Y_MODULOS_AICC",
     "carpeta": "Inventario Cero Culpa",
     "title": "P1-12. Inventario Cero Culpa y Registro de Micro-Victorias Nocturnas",
@@ -347,7 +369,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Inventario Cero Culpa/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Inventario Cero Culpa/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Inventario Cero Culpa/Inventario Cero Culpa.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-ventana-johari-puntos-ciegos",
@@ -356,7 +380,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-01",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "La Ventana de Johari",
     "title": "P2-01. La Ventana de Johari (Puntos Ciegos y Autoconocimiento)",
@@ -376,7 +400,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/La Ventana de Johari/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/La Ventana de Johari/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/La Ventana de Johari/La Ventana de Johari.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-foda",
@@ -385,7 +411,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-02",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "FODA",
     "title": "P2-02. Análisis FODA Dinámico & Matriz CAME",
@@ -405,7 +431,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/FODA/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/FODA/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/FODA/FODA.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-scamper-rediseno-rutina",
@@ -414,7 +442,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-03",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "SCAMPER",
     "title": "P2-03. Técnica SCAMPER de Rediseño Creativo",
@@ -434,7 +462,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/SCAMPER/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/SCAMPER/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/SCAMPER/SCAMPER.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-modelo-adkar-autotransformacion",
@@ -443,7 +473,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-04",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Modelo ADKAR",
     "title": "P2-04. Modelo ADKAR (Awareness, Desire, Knowledge, Ability, Reinforcement)",
@@ -463,7 +493,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo ADKAR/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo ADKAR/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo ADKAR/Modelo ADKAR.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-roles-belbin-sombreros",
@@ -472,7 +504,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-05",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Roles de Belbin",
     "title": "P2-05. Roles de Belbin (Gestión de Sombreros de Equipo)",
@@ -492,7 +524,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Roles de Belbin/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Roles de Belbin/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Roles de Belbin/Roles de Belbin.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-modelo-tuckman-transicion",
@@ -501,7 +535,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-06",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Modelo de Tuckman",
     "title": "P2-06. Modelo de Tuckman (Forming, Storming, Norming, Performing)",
@@ -521,7 +555,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo de Tuckman/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo de Tuckman/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo de Tuckman/Modelo de Tuckman.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-dnc-personal-aprendizaje",
@@ -530,7 +566,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-07",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "DNC",
     "title": "P2-07. DNC Personal y Organizacional (Diagnóstico de Necesidades de Capacitación)",
@@ -550,7 +586,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/DNC/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/DNC/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/DNC/DNC.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-triangulacion-roles",
@@ -559,7 +597,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-08",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "06 Clínica & Módulos AICC",
     "pilar_directorio": "06_CLINICA_Y_MODULOS_AICC",
     "carpeta": "Triangulacion de Roles",
     "title": "P2-08. Triangulación y Compartimentación de Roles Multipotenciales",
@@ -579,7 +617,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Triangulacion de Roles/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Triangulacion de Roles/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Triangulacion de Roles/Triangulacion de Roles.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-feedback-sbi-conversaciones",
@@ -588,7 +628,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-09",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Feedback SBI",
     "title": "P2-09. Feedback SBI (Situación, Comportamiento, Impacto)",
@@ -608,7 +648,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Feedback SBI/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Feedback SBI/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Feedback SBI/Feedback SBI.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-matriz-raci-hogar-equipo",
@@ -617,7 +659,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-10",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Matriz RACI",
     "title": "P2-10. Matriz RACI (Responsible, Accountable, Consulted, Informed)",
@@ -637,7 +679,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Matriz RACI/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Matriz RACI/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Matriz RACI/Matriz RACI.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-cinco-porques-raiz",
@@ -646,7 +690,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-11",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Los 5 Porques",
     "title": "P2-11. Los 5 Porqués (Análisis de Causa Raíz)",
@@ -666,7 +710,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Los 5 Porques/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Los 5 Porques/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Los 5 Porques/Los 5 Porques.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-diagrama-ishikawa-sistema",
@@ -675,7 +721,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-12",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Diagrama de Ishikawa",
     "title": "P2-12. Diagrama de Ishikawa (Causa-Efecto / Espina de Pescado)",
@@ -695,7 +741,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Diagrama de Ishikawa/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Diagrama de Ishikawa/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Diagrama de Ishikawa/Diagrama de Ishikawa.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-kaizen-mejora-continua",
@@ -704,7 +752,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-13",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Kaizen",
     "title": "P2-13. Filosofía Kaizen (Micro-Mejoras del 1%)",
@@ -724,7 +772,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Kaizen/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Kaizen/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Kaizen/Kaizen.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-arquetipos-energia",
@@ -733,7 +783,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-14",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 4: Hábitos & Psicología Operativa",
+    "pilar": "06 Clínica & Módulos AICC",
     "pilar_directorio": "06_CLINICA_Y_MODULOS_AICC",
     "carpeta": "Arquetipos de Energia",
     "title": "P2-14. Matriz de Arquetipos de Energía Operativa",
@@ -753,7 +803,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Arquetipos de Energia/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Arquetipos de Energia/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Arquetipos de Energia/Arquetipos de Energia.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-piramide-minto-comunicacion",
@@ -762,7 +814,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-15",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Piramide de Minto",
     "title": "P2-15. Principio de la Pirámide de Minto (Answer First)",
@@ -782,7 +834,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Piramide de Minto/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Piramide de Minto/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Piramide de Minto/Piramide de Minto.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-mind-mapping-visual",
@@ -791,7 +845,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-16",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Mind Mapping",
     "title": "P2-16. Mind Mapping (Mapas Mentales Radiales)",
@@ -811,7 +865,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Mind Mapping/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Mind Mapping/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Mind Mapping/Mind Mapping.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-fondo-reserva-paz",
@@ -820,7 +876,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-17",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 2: Finanzas & Rentabilidad",
+    "pilar": "06 Clínica & Módulos AICC",
     "pilar_directorio": "06_CLINICA_Y_MODULOS_AICC",
     "carpeta": "Fondo de Reserva y Paz",
     "title": "P2-17. Fondo de Reserva y Tranquilidad (3 Meses de Vida)",
@@ -840,7 +896,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Fondo de Reserva y Paz/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Fondo de Reserva y Paz/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Fondo de Reserva y Paz/Fondo de Reserva y Paz.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "finanzas",
+    "area_sondeo_label": "💰 Finanzas"
   },
   {
     "id": "mod-principio-pareto-80-20",
@@ -849,7 +907,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-18",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 2: Tiempo & Ejecución",
+    "pilar": "02 Productividad & Tiempo",
     "pilar_directorio": "02_PRODUCTIVIDAD_Y_TIEMPO",
     "carpeta": "Principio de Pareto",
     "title": "P2-18. Principio de Pareto (Regla del 80/20)",
@@ -869,7 +927,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Principio de Pareto/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Principio de Pareto/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/02_PRODUCTIVIDAD_Y_TIEMPO/Principio de Pareto/Principio de Pareto.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "tiempo",
+    "area_sondeo_label": "⏱️ Tiempo"
   },
   {
     "id": "mod-inventario-resultados-auditoria",
@@ -878,7 +938,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-19",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Inventario de Resultados",
     "title": "P2-19. Inventario de Resultados y Auditoría de Avance",
@@ -898,7 +958,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Inventario de Resultados/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Inventario de Resultados/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Inventario de Resultados/Inventario de Resultados.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-enps-termometro-lealtad",
@@ -907,7 +969,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-20",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 2: Liderazgo & Equipos",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "eNPS",
     "title": "P2-20. eNPS (Employee Net Promoter Score) — Medición de Clima y Lealtad",
@@ -927,7 +989,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/eNPS/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/eNPS/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/eNPS/eNPS.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-principio-mece-categorizacion",
@@ -936,7 +1000,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P2-21",
     "block": "p2",
     "piso": 2,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Principio MECE",
     "title": "P2-21. Principio MECE (Mutuamente Excluyentes, Colectivamente Exhaustivos)",
@@ -956,7 +1020,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Principio MECE/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Principio MECE/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Principio MECE/Principio MECE.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "orden",
+    "area_sondeo_label": "🧱 Orden & Procesos"
   },
   {
     "id": "mod-circulo-dorado",
@@ -965,7 +1031,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-01",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "Circulo Dorado",
     "title": "P3-01. El Círculo Dorado (Simon Sinek)",
@@ -985,7 +1051,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Circulo Dorado/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Circulo Dorado/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Circulo Dorado/Circulo Dorado.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-plan-estrategico-hitos",
@@ -994,7 +1062,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-02",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "Plan Estrategico",
     "title": "P3-02. Plan Estratégico Trienal e Hitos Clave",
@@ -1014,7 +1082,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Plan Estrategico/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Plan Estrategico/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Plan Estrategico/Plan Estrategico.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-metodo-smart-metas",
@@ -1023,7 +1093,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-03",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Cimientos & Propósito",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Metodo SMART",
     "title": "P3-03. Método SMART para Formulación de Metas",
@@ -1043,7 +1113,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Metodo SMART/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Metodo SMART/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Metodo SMART/Metodo SMART.png",
-    "isPreRendered": true
+    "isPreRendered": true,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-metodo-okr-trimestral",
@@ -1052,7 +1124,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-04",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Metodo OKR",
     "title": "P3-04. Método OKR (Objectives and Key Results)",
@@ -1072,7 +1144,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Metodo OKR/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Metodo OKR/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Metodo OKR/Metodo OKR.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-design-thinking-prototipado",
@@ -1081,7 +1155,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-05",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 3: Orden Mental & Operaciones",
+    "pilar": "04 Operaciones & Procesos",
     "pilar_directorio": "04_OPERACIONES_Y_PROCESOS",
     "carpeta": "Design Thinking",
     "title": "P3-05. Design Thinking (Prototipado Rápido y Validación Centrada en el Usuario)",
@@ -1101,7 +1175,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Design Thinking/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Design Thinking/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/04_OPERACIONES_Y_PROCESOS/Design Thinking/Design Thinking.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-oceano-azul-diferencial",
@@ -1110,7 +1186,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-06",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "Estrategia Oceano Azul",
     "title": "P3-06. Estrategia del Océano Azul & Factor Diferencial",
@@ -1130,7 +1206,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Estrategia Oceano Azul/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Estrategia Oceano Azul/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Estrategia Oceano Azul/Estrategia Oceano Azul.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-modelo-grow-coaching",
@@ -1139,7 +1217,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-07",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 4: Finanzas & Negocio",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Modelo GROW",
     "title": "P3-07. Modelo GROW de Coaching (Goal, Reality, Options, Will)",
@@ -1159,7 +1237,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo GROW/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo GROW/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Modelo GROW/Modelo GROW.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-cinco-fuerzas-porter",
@@ -1168,7 +1248,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-08",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "Las 5 Fuerzas de Porter",
     "title": "P3-08. Las 5 Fuerzas de Porter & Negociación de Poder",
@@ -1188,7 +1268,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Las 5 Fuerzas de Porter/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Las 5 Fuerzas de Porter/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Las 5 Fuerzas de Porter/Las 5 Fuerzas de Porter.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-paquetizacion-servicios-mes",
@@ -1197,7 +1279,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-09",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Modelo de Negocio",
+    "pilar": "06 Clínica & Módulos AICC",
     "pilar_directorio": "06_CLINICA_Y_MODULOS_AICC",
     "carpeta": "Paquetizacion de Servicios",
     "title": "P3-09. Paquetización de Servicios en Programas Mensuales",
@@ -1217,7 +1299,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Paquetizacion de Servicios/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Paquetizacion de Servicios/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/06_CLINICA_Y_MODULOS_AICC/Paquetizacion de Servicios/Paquetizacion de Servicios.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "finanzas",
+    "area_sondeo_label": "💰 Finanzas"
   },
   {
     "id": "mod-evaluacion-360-feedback",
@@ -1226,7 +1310,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-10",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 2: Liderazgo & Equipos",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Evaluacion 360",
     "title": "P3-10. Evaluación 360° Personal y Profesional",
@@ -1246,7 +1330,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Evaluacion 360/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Evaluacion 360/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Evaluacion 360/Evaluacion 360.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-matriz-9box-talento",
@@ -1255,7 +1341,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-11",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 2: Liderazgo & Equipos",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Matriz 9-Box",
     "title": "P3-11. Matriz 9-Box de Talento y Desempeño (Desempeño vs Potencial)",
@@ -1275,7 +1361,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Matriz 9-Box/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Matriz 9-Box/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Matriz 9-Box/Matriz 9-Box.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-ocho-pasos-kotter-cambio",
@@ -1284,7 +1372,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-12",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 2: Liderazgo & Equipos",
+    "pilar": "03 Liderazgo & Equipo",
     "pilar_directorio": "03_LIDERAZGO_Y_EQUIPO",
     "carpeta": "Los 8 Pasos de Kotter",
     "title": "P3-12. Los 8 Pasos de Kotter para la Gestión del Cambio",
@@ -1304,7 +1392,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Los 8 Pasos de Kotter/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Los 8 Pasos de Kotter/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/03_LIDERAZGO_Y_EQUIPO/Los 8 Pasos de Kotter/Los 8 Pasos de Kotter.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "limites",
+    "area_sondeo_label": "🤝 Límites"
   },
   {
     "id": "mod-analisis-pestel-macroentorno",
@@ -1313,7 +1403,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-13",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "PESTEL",
     "title": "P3-13. Análisis PESTEL de Macroentorno (Político, Económico, Social, Tecnológico, Ecológico, Legal)",
@@ -1333,7 +1423,9 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/PESTEL/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/PESTEL/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/PESTEL/PESTEL.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   },
   {
     "id": "mod-las-4p-marketing",
@@ -1342,7 +1434,7 @@ window.MODULES_REGISTRY_60 = [
     "codigo_oficial": "P3-14",
     "block": "p3",
     "piso": 3,
-    "pilar": "Pilar 1: Estrategia & Dirección",
+    "pilar": "01 Estrategia & Dirección",
     "pilar_directorio": "01_ESTRATEGIA_Y_DIRECCION",
     "carpeta": "Las 4P del Marketing",
     "title": "P3-14. Las 4P del Marketing (Marketing Mix: Producto, Precio, Plaza y Promoción)",
@@ -1362,6 +1454,8 @@ window.MODULES_REGISTRY_60 = [
     "sondeo_print_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Las 4P del Marketing/imprimible.html",
     "sondeo_guide_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Las 4P del Marketing/guia_humana.md",
     "sondeo_img_url": "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/01_ESTRATEGIA_Y_DIRECCION/Las 4P del Marketing/Las 4P del Marketing.png",
-    "isPreRendered": false
+    "isPreRendered": false,
+    "area_sondeo": "claridad",
+    "area_sondeo_label": "🧭 Claridad"
   }
 ];

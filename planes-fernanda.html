@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Vuelo 2.0 • Fernanda Baeza (@turquesa.tattoos) | Administración Humana</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Core & Mapeador Compartido (Zero-Fat) -->
+    <link rel="stylesheet" href="css/portal-core.css?v=3.5">
+    <link rel="stylesheet" href="css/schedule-mapper.css?v=3.5">
+
+    <!-- Librerías CDN: Chart.js, SheetJS (xlsx) y html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- Configuración del Cliente & Presets 24H antes de cargar schedule-engine.js -->
+    <script>
+        window.CLIENT_CONFIG = {
+            clientId: "fernanda",
+            clientName: "Fernanda Baeza",
+            clientUser: "fernanda.turquesa",
+            clientPIN: "AH-Turquesa2026",
+            validPins: ["ah-turquesa2026", "turquesa2026", "fernanda2026", "2026"]
+        };
+
+        window.CLIENT_SCHEDULE_CATEGORIES = [
+            { id: "sueno", name: "😴 Sueño & Descanso", color: "#6366F1", tag: "SUEÑO" },
+            { id: "tattoo", name: "🖋️ Tatuando (Sesiones)", color: "#14B8A6", tag: "TATTOO" },
+            { id: "diseno", name: "🎨 Diseño, Dibujo & Cotizaciones", color: "#38BDF8", tag: "DISEÑO" },
+            { id: "admin", name: "📱 RRSS, Agenda & Admin/SII", color: "#F59E0B", tag: "ADMIN" },
+            { id: "estudio", name: "🧼 Esterilización, Insumos & Estudio", color: "#A855F7", tag: "ESTUDIO" },
+            { id: "vida", name: "🌱 Vida Personal, Comidas & Ocio", color: "#10B981", tag: "VIDA" }
+        ];
+
+        function buildFernandaBaseSchedule(mode) {
+            const data = {};
+            for (let d = 0; d < 7; d++) {
+                for (let h = 0; h < 24; h++) {
+                    let cat = "vida";
+                    if (h < 8) {
+                        cat = "sueno";
+                    } else if (mode === "ideal") {
+                        if (d < 5 && h >= 10 && h <= 11) cat = "diseno";
+                        else if (d < 5 && h === 12) cat = "estudio";
+                        else if (d < 5 && h >= 14 && h <= 17) cat = "tattoo";
+                        else if (d < 5 && h === 18) cat = "admin";
+                        else if (d === 5 && h >= 11 && h <= 14) cat = "tattoo";
+                        else if (d === 5 && h === 15) cat = "estudio";
+                    } else {
+                        // Semana Real de arranque (editable por Fernanda)
+                        if (d < 5 && h >= 10 && h <= 11) cat = "diseno";
+                        else if (d < 5 && h >= 12 && h <= 13) cat = "estudio";
+                        else if (d < 5 && h >= 14 && h <= 18) cat = "tattoo";
+                        else if (d < 5 && h >= 20 && h <= 21) cat = "admin";
+                        else if (d === 5 && h >= 11 && h <= 16) cat = "tattoo";
+                    }
+                    data[`${d}-${h}`] = cat;
+                }
+            }
+            return data;
+        }
+
+        window.CLIENT_SCHEDULE_PRESETS = [
+            {
+                id: "semana_real_actual",
+                name: "🔍 Semana Real Actual (Diagnóstico)",
+                categories: window.CLIENT_SCHEDULE_CATEGORIES,
+                generator: () => buildFernandaBaseSchedule("real")
+            },
+            {
+                id: "semana_ideal_turquesa",
+                name: "✨ Semana Ideal Turquesa (Propuesta)",
+                categories: window.CLIENT_SCHEDULE_CATEGORIES,
+                generator: () => buildFernandaBaseSchedule("ideal")
+            }
+        ];
+    </script>
+
+    <!-- Motores Compartidos AICC -->
+    <script src="js/portal-gateway.js?v=3.5"></script>
+    <script src="js/schedule-engine.js?v=3.5"></script>
+
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --bg-card: #0c1017;
+            --bg-surface: #121824;
+            --turq: #14b8a6;
+            --turq-bright: #2dd4bf;
+            --turq-deep: #0f766e;
+            --sky: #38bdf8;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --purple: #a855f7;
+            --emerald: #10b981;
+            --indigo: #6366f1;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-turq: rgba(20, 184, 166, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(20, 184, 166, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+        }
+
+        .sgp-wrap {
+            max-width: 1420px;
+            margin: 0 auto;
+            padding: 1.4rem 1.5rem 4rem;
+        }
+
+        /* HEADER */
+        .sgp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .sgp-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .sgp-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(56, 189, 248, 0.15));
+            border: 1px solid var(--border-turq);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            flex-shrink: 0;
+        }
+        .sgp-kicker {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--turq-bright);
+        }
+        .sgp-h1 {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin: 2px 0;
+            color: #fff;
+        }
+        .sgp-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .sgp-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .pill-btn:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.09);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .pill-btn-turq {
+            background: var(--turq);
+            border-color: var(--turq);
+            color: #042f2e;
+            font-weight: 800;
+        }
+        .pill-btn-turq:hover {
+            background: var(--turq-bright);
+            border-color: var(--turq-bright);
+            color: #042f2e;
+        }
+        .pill-btn-ig {
+            background: rgba(236, 72, 153, 0.14);
+            border-color: rgba(236, 72, 153, 0.35);
+            color: #f9a8d4;
+        }
+        .pill-btn-wa {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+
+        /* TABS NAV */
+        .tabs {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+            gap: 0.65rem !important;
+            padding: 0.75rem !important;
+            background: rgba(12, 16, 23, 0.85) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: var(--radius-md) !important;
+            margin-bottom: 1.6rem !important;
+            backdrop-filter: blur(12px) !important;
+        }
+        .tab-btn {
+            width: 100% !important;
+            padding: 0.85rem 1rem !important;
+            font-size: 0.84rem !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 0.65rem !important;
+            border-radius: 10px !important;
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.07) !important;
+            color: var(--text-muted) !important;
+            transition: all 0.2s ease !important;
+            font-family: inherit !important;
+        }
+        .tab-btn:hover {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(255, 255, 255, 0.2) !important;
+        }
+        .tab-btn.active {
+            background: var(--turq) !important;
+            color: #042f2e !important;
+            border-color: var(--turq) !important;
+            font-weight: 800 !important;
+            box-shadow: 0 4px 18px rgba(20, 184, 166, 0.35) !important;
+        }
+        .tab-btn.active i {
+            color: #042f2e !important;
+        }
+        .tab-content {
+            display: none !important;
+            animation: fadeUp 0.25s ease;
+        }
+        .tab-content.active {
+            display: block !important;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS & LAYOUTS */
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem;
+            margin-bottom: 1.35rem;
+        }
+        .panel-card-turq {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(12, 16, 23, 0.96) 65%);
+            border: 1px solid var(--border-turq);
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        /* KPI GRID */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.35rem;
+        }
+        .kpi-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.05rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .kpi-lbl {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+        .kpi-val {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .kpi-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* CHARTS GRID */
+        .charts-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 14px;
+            margin-bottom: 1.35rem;
+        }
+        .charts-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 14px;
+            margin-bottom: 1.35rem;
+        }
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .chart-card h4 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .chart-box {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        /* FINANZAS: BALDES 50/30/20 + FORMULARIO */
+        .buckets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.35rem;
+        }
+        .bucket-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .bucket-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+        .bucket-amt {
+            font-family: var(--font-mono);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .progress-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        .fin-split-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+        @media (max-width: 1024px) {
+            .fin-split-grid { grid-template-columns: 1fr; }
+        }
+        .type-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+        .type-toggle-btn {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-weight: 800;
+            font-size: 0.84rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .type-toggle-btn.active-inc {
+            background: rgba(20, 184, 166, 0.18);
+            border-color: var(--turq);
+            color: var(--turq-bright);
+        }
+        .type-toggle-btn.active-exp {
+            background: rgba(244, 63, 94, 0.18);
+            border-color: var(--rose);
+            color: #fda4af;
+        }
+        .f-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 0.85rem;
+        }
+        .f-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .f-input, .f-select {
+            width: 100%;
+            background: #070a0f;
+            border: 1px solid #2a3242;
+            color: #fff;
+            padding: 9px 11px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .f-input:focus, .f-select:focus {
+            border-color: var(--turq);
+        }
+        .f-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* TABLA DE MOVIMIENTOS */
+        .tx-table-wrap {
+            overflow-x: auto;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+        .tx-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .tx-table th {
+            text-align: left;
+            padding: 9px 10px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+        }
+        .tx-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            vertical-align: middle;
+        }
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .filter-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .f-chip {
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .f-chip.active {
+            background: var(--turq);
+            border-color: var(--turq);
+            color: #042f2e;
+            font-weight: 800;
+        }
+
+        /* TOAST */
+        .sgp-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            border: 1px solid var(--turq);
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .excel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 14px;
+        }
+        .drop-zone {
+            border: 2px dashed var(--border-turq);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            background: rgba(20, 184, 166, 0.04);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .drop-zone:hover {
+            background: rgba(20, 184, 166, 0.1);
+            border-color: var(--turq-bright);
+        }
+        .alert-banner {
+            border-radius: 12px;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        /* KANBAN MUDANZA & FOCO (WIP=2) */
+        .kanban-board-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+        @media (max-width: 980px) {
+            .kanban-board-grid { grid-template-columns: 1fr; }
+        }
+        .kanban-col-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .kanban-col-box.drag-over {
+            border-color: var(--turq-bright);
+            background: rgba(20, 184, 166, 0.08);
+        }
+        .kanban-col-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        .kanban-count-pill {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: #cbd5e1;
+        }
+        .kanban-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .k-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--turq);
+            border-radius: 10px;
+            padding: 0.85rem;
+            cursor: grab;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .k-card:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .k-card-actions {
+            display: flex;
+            gap: 5px;
+        }
+        .k-act-btn {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.74rem;
+        }
+        .k-act-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY DE SEGURIDAD PORTAL GATEWAY -->
+    <div id="client-auth-overlay" class="client-auth-overlay">
+        <div class="client-auth-card">
+            <div class="gateway-avatar">🖋️🌿</div>
+            <div class="gateway-badge">
+                <i class="fa-solid fa-shield-halved"></i> SGP Privado • Turquesa Tattoos
+            </div>
+            <h2 class="gateway-title">Plan de Vuelo 2.0</h2>
+            <p class="gateway-subtitle">Claridad Financiera 50/30/20 & Soberanía de Tiempo • <strong>Fernanda Baeza</strong></p>
+
+            <form onsubmit="handleClientAuth(event)">
+                <div class="gateway-input-wrapper">
+                    <input type="password" id="auth-client-pin" class="gateway-input" placeholder="Ingresa tu PIN personal..." autocomplete="current-password" autofocus>
+                </div>
+                <button type="submit" class="btn-gateway-login" style="background:var(--turq); color:#042f2e; font-weight:800;">
+                    <span>Ingresar a mi SGP</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <div id="auth-error-msg" class="gateway-error" style="display:none;"></div>
+            <div class="gateway-footer">
+                <span>Administración Humana © 2026 • Concepción, Chile</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sgp-wrap">
+
+        <!-- HEADER SUPERIOR -->
+        <header class="sgp-header">
+            <div class="sgp-brand">
+                <div class="sgp-avatar">🖋️🌿</div>
+                <div>
+                    <div class="sgp-kicker">ADMINISTRACIÓN HUMANA • SGP TURQUESA TATTOOS</div>
+                    <h1 class="sgp-h1">Fernanda Baeza • Plan de Vuelo 2.0</h1>
+                    <p class="sgp-sub">Concepción, Chile • Tatuadora Independiente (Fine Line & Botánico) • Iniciación de Actividades (SII)</p>
+                </div>
+            </div>
+            <div class="sgp-header-actions">
+                <a href="https://www.instagram.com/turquesa.tattoos" target="_blank" rel="noopener" class="pill-btn pill-btn-ig">
+                    <i class="fa-brands fa-instagram"></i> @turquesa.tattoos
+                </a>
+                <a id="link-hub-imprimibles" href="04_Imprimibles_Fisicos/Hub_Imprimibles_Fernanda.html" target="_blank" class="pill-btn">
+                    <i class="fa-solid fa-print"></i> Imprimibles Físicos
+                </a>
+                <button type="button" onclick="exportAllToExcel()" class="pill-btn pill-btn-turq">
+                    <i class="fa-solid fa-file-excel"></i> Exportar SGP a Excel
+                </button>
+                <button type="button" onclick="sendWhatsAppSummary()" class="pill-btn pill-btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i> Resumen
+                </button>
+                <button type="button" onclick="logoutClientAuth()" class="pill-btn" title="Bloquear portal">
+                    <i class="fa-solid fa-lock"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+        <nav class="tabs" id="main-nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-dashboard')">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>1. Tablero Visual & Radiografía</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-finanzas')">
+                <i class="fa-solid fa-wallet"></i>
+                <span>2. Ingresos, Egresos & 50/30/20</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-horario')">
+                <i class="fa-solid fa-calendar-week"></i>
+                <span>3. Mapeador Horario 24H (168H)</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-kanban')">
+                <i class="fa-solid fa-boxes-packing"></i>
+                <span>4. Kanban Mudanza & Foco (WIP=2)</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-excel')">
+                <i class="fa-solid fa-file-excel"></i>
+                <span>5. Plantillas & Puente Excel</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-guia')">
+                <i class="fa-solid fa-compass"></i>
+                <span>6. Guía Paso Cero, SII & Apps</span>
+            </button>
+        </nav>
+
+        <!-- ===============================================================
+             TAB 1: TABLERO VISUAL & RADIOGRAFÍA ACTUAL
+             =============================================================== -->
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="panel-card panel-card-turq">
+                <div class="section-head" style="margin-bottom:0.6rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-sparkles" style="color:var(--turq-bright);"></i> Tu Foto Actual en Tiempo Real</h2>
+                        <p style="margin:4px 0 0; font-size:0.86rem; color:#cbd5e1; max-width:850px;">
+                            Este tablero resume automáticamente tus movimientos financieros y tu distribución semanal de 168 horas. Primero separamos los <strong>costos del estudio e impuestos SII</strong>, y sobre tu sueldo neto aplicamos la <strong>Regla 50/30/20</strong>.
+                        </p>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <label style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">Mes visible:</label>
+                        <select id="dash-month-select" class="f-select" style="width:auto; min-width:165px;" onchange="syncMonthSelection(this.value)"></select>
+                        <button type="button" class="pill-btn pill-btn-turq" onclick="switchTab('tab-finanzas')">
+                            <i class="fa-solid fa-plus"></i> Registrar Movimiento
+                        </button>
+                    </div>
+                </div>
+                <div id="demo-banner-holder"></div>
+            </div>
+
+            <!-- 5 KPI CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-box" style="border-top:3px solid var(--turq);">
+                    <span class="kpi-lbl">Ingresos Brutos del Periodo</span>
+                    <span class="kpi-val" id="kpi-ingresos">$0</span>
+                    <span class="kpi-sub" id="kpi-ingresos-sub">0 ingresos registrados</span>
+                </div>
+                <div class="kpi-box" style="border-top:3px solid var(--sky);">
+                    <span class="kpi-lbl">Estudio, Insumos & SII</span>
+                    <span class="kpi-val" id="kpi-negocio">$0</span>
+                    <span class="kpi-sub" id="kpi-negocio-sub">Estudio + Impuestos SII</span>
+                </div>
+                <div class="kpi-box" style="border-top:3px solid var(--emerald);">
+                    <span class="kpi-lbl">Sueldo Neto Base (100% 50/30/20)</span>
+                    <span class="kpi-val" id="kpi-sueldo-base" style="color:var(--turq-bright);">$0</span>
+                    <span class="kpi-sub" id="kpi-sueldo-sub">Ingresos − Estudio − SII</span>
+                </div>
+                <div class="kpi-box" style="border-top:3px solid var(--amber);">
+                    <span class="kpi-lbl">Caja Disponible / Saldo Mes</span>
+                    <span class="kpi-val" id="kpi-saldo">$0</span>
+                    <span class="kpi-sub" id="kpi-saldo-sub">Ingresos menos egresos totales</span>
+                </div>
+                <div class="kpi-box" style="border-top:3px solid var(--purple);">
+                    <span class="kpi-lbl">Tiempo Mapeado (168H)</span>
+                    <span class="kpi-val" id="kpi-horas">0h / 168h</span>
+                    <span class="kpi-sub" id="kpi-horas-sub">Tatuando vs. horas invisibles</span>
+                </div>
+            </div>
+
+            <!-- 3 GRÁFICOS PRINCIPALES -->
+            <div class="charts-grid-3">
+                <div class="chart-card">
+                    <h4>
+                        <span><i class="fa-solid fa-chart-pie" style="color:var(--turq-bright);"></i> Regla 50/30/20 Actual</span>
+                        <span style="font-size:0.72rem; color:var(--text-muted);" id="chart-badge-503020">Mes</span>
+                    </h4>
+                    <div class="chart-box"><canvas id="chartDash503020"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h4>
+                        <span><i class="fa-solid fa-chart-column" style="color:var(--sky);"></i> Flujo Completo: Estudio, SII & Baldes</span>
+                        <span style="font-size:0.72rem; color:var(--text-muted);">CLP</span>
+                    </h4>
+                    <div class="chart-box"><canvas id="chartDashFlow"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h4>
+                        <span><i class="fa-solid fa-clock" style="color:var(--purple);"></i> Tus 168 Horas Semanales</span>
+                        <a href="#" onclick="switchTab('tab-horario'); return false;" style="font-size:0.74rem; color:var(--turq-bright);">Editar 24H →</a>
+                    </h4>
+                    <div class="chart-box"><canvas id="chartDashSchedule"></canvas></div>
+                </div>
+            </div>
+
+            <!-- RESUMEN RÁPIDO KANBAN MUDANZA & FOCO -->
+            <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-left:4px solid var(--amber);">
+                <div style="flex:1; min-width:260px;">
+                    <div style="font-size:0.74rem; font-weight:800; color:#fbbf24; text-transform:uppercase; margin-bottom:4px;">
+                        <i class="fa-solid fa-boxes-packing"></i> Foco de Hoy & Avance de Mudanza (WIP = 2)
+                    </div>
+                    <div id="dash-kanban-summary" style="font-size:0.86rem; color:#e2e8f0; line-height:1.5;">
+                        Cargando tareas en foco...
+                    </div>
+                </div>
+                <button type="button" class="pill-btn" onclick="switchTab('tab-kanban')" style="border-color:rgba(245,158,11,0.45); color:#fcd34d;">
+                    <i class="fa-solid fa-arrow-right"></i> Abrir Kanban Mudanza & Foco
+                </button>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: INGRESOS, EGRESOS & REGLA 50/30/20
+             =============================================================== -->
+        <section id="tab-finanzas" class="tab-content">
+            <!-- CONTROLES DE PERIODO Y REGLA SII / BASE -->
+            <div class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-scale-balanced" style="color:var(--turq-bright);"></i> Control de Ingresos, Egresos & Regla 50/30/20</h2>
+                        <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                            Registra tus sesiones, abonos y gastos diarios. Separa automáticamente tu estudio y SII de tu presupuesto personal 50/30/20.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <select id="fin-month-select" class="f-select" style="width:auto; min-width:160px;" onchange="syncMonthSelection(this.value)"></select>
+                        <button type="button" class="pill-btn" onclick="loadSampleMonthData()" title="Cargar datos demostrativos de ejemplo">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Cargar Ejemplo
+                        </button>
+                        <button type="button" class="pill-btn" style="color:#fda4af; border-color:rgba(244,63,94,0.35);" onclick="clearAllFinanceData()">
+                            <i class="fa-solid fa-broom"></i> Empezar en Cero
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CONFIGURACIÓN SUELDO BASE Y PROVISIÓN SII -->
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; background:var(--bg-surface); border:1px solid var(--border); border-radius:12px; padding:1rem;">
+                    <div>
+                        <label class="f-label">Modo de Base 50/30/20</label>
+                        <select id="fin-base-mode" class="f-select" onchange="updateFinanceConfig()">
+                            <option value="auto">Automático (Ingresos − Estudio − SII)</option>
+                            <option value="manual">Sueldo Base Fijo Manual (Suavizar meses)</option>
+                        </select>
+                    </div>
+                    <div id="fin-manual-base-wrap" style="display:none;">
+                        <label class="f-label">Sueldo Base Objetivo (CLP)</label>
+                        <input type="number" id="fin-manual-base-input" class="f-input" step="10000" min="0" oninput="updateFinanceConfig()" placeholder="Ej: 800000">
+                    </div>
+                    <div>
+                        <label class="f-label">% Provisión SII Referencial (Boletas)</label>
+                        <input type="number" id="fin-sii-pct-input" class="f-input" min="0" max="50" step="1" oninput="updateFinanceConfig()" value="15">
+                    </div>
+                    <div>
+                        <label class="f-label">Reserva Sugerida SII del Mes</label>
+                        <div style="font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:#fbbf24; padding-top:6px;" id="fin-sii-suggested">$0</div>
+                        <div style="font-size:0.72rem; color:var(--text-muted);" id="fin-sii-paid-note">Pagado/registrado en SII: $0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 TARJETAS DE BALDES: OPERACIÓN + 50/30/20 -->
+            <div class="buckets-grid">
+                <div class="bucket-card" style="border-top:4px solid var(--sky);">
+                    <div class="bucket-top">
+                        <span style="color:var(--sky);">🖋️ ESTUDIO, INSUMOS & SII</span>
+                        <span style="color:var(--text-muted);">Capa Negocio</span>
+                    </div>
+                    <div class="bucket-amt" id="b-negocio-amt">$0</div>
+                    <div style="font-size:0.76rem; color:var(--text-muted);" id="b-negocio-detail">Estudio: $0 • SII: $0</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="b-negocio-bar" style="width:0%; background:var(--sky);"></div>
+                    </div>
+                    <div style="font-size:0.74rem; color:#93c5fd;" id="b-negocio-pct">0% de tus ingresos brutos</div>
+                </div>
+
+                <div class="bucket-card" style="border-top:4px solid var(--indigo);">
+                    <div class="bucket-top">
+                        <span style="color:#818cf8;">🪨 50% NECESIDADES VITALES</span>
+                        <span style="color:var(--text-muted);" id="b-50-target">Meta: $0</span>
+                    </div>
+                    <div class="bucket-amt" id="b-50-amt">$0</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="b-50-bar" style="width:0%; background:var(--indigo);"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
+                        <span id="b-50-pct" style="color:var(--text-muted);">0% del sueldo base</span>
+                        <span id="b-50-status" style="font-weight:700;">-</span>
+                    </div>
+                </div>
+
+                <div class="bucket-card" style="border-top:4px solid var(--amber);">
+                    <div class="bucket-top">
+                        <span style="color:#fbbf24;">☕ 30% DESEOS & ESTILO DE VIDA</span>
+                        <span style="color:var(--text-muted);" id="b-30-target">Meta: $0</span>
+                    </div>
+                    <div class="bucket-amt" id="b-30-amt">$0</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="b-30-bar" style="width:0%; background:var(--amber);"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
+                        <span id="b-30-pct" style="color:var(--text-muted);">0% del sueldo base</span>
+                        <span id="b-30-status" style="font-weight:700;">-</span>
+                    </div>
+                </div>
+
+                <div class="bucket-card" style="border-top:4px solid var(--turq);">
+                    <div class="bucket-top">
+                        <span style="color:var(--turq-bright);">🛡️ 20% AHORRO & FONDO DE PAZ</span>
+                        <span style="color:var(--text-muted);" id="b-20-target">Meta: $0</span>
+                    </div>
+                    <div class="bucket-amt" id="b-20-amt">$0</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="b-20-bar" style="width:0%; background:var(--turq);"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.74rem;">
+                        <span id="b-20-pct" style="color:var(--text-muted);">0% del sueldo base</span>
+                        <span id="b-20-status" style="font-weight:700;">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAGNÓSTICO CLÍNICO + FONDO DE PAZ -->
+            <div class="panel-card" id="fin-clinical-box" style="border-left:4px solid var(--turq); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <div style="flex:1; min-width:260px;">
+                    <div style="font-size:0.74rem; font-weight:800; color:var(--turq-bright); text-transform:uppercase; margin-bottom:4px;">
+                        <i class="fa-solid fa-stethoscope"></i> Lectura Práctica de tus Números
+                    </div>
+                    <div id="fin-diagnosis-text" style="font-size:0.86rem; color:#e2e8f0; line-height:1.5;">
+                        Registra tus movimientos para diagnosticar tu equilibrio actual.
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:10px 14px; text-align:center;">
+                        <div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Oxígeno 1 Mes (50%)</div>
+                        <div style="font-family:var(--font-mono); font-size:1.1rem; font-weight:800; color:#fff;" id="fin-oxygen-1m">$0</div>
+                    </div>
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-turq); border-radius:10px; padding:10px 14px; text-align:center;">
+                        <div style="font-size:0.68rem; color:var(--turq-bright); text-transform:uppercase; font-weight:700;">Meta Fondo de Paz (3 Meses)</div>
+                        <div style="font-family:var(--font-mono); font-size:1.1rem; font-weight:800; color:var(--turq-bright);" id="fin-oxygen-3m">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 GRÁFICOS FINANCIEROS DETALLADOS -->
+            <div class="charts-grid-3">
+                <div class="chart-card">
+                    <h4><span><i class="fa-solid fa-bars" style="color:var(--turq-bright);"></i> Meta 50/30/20 vs. Real Actual</span></h4>
+                    <div class="chart-box"><canvas id="chartFinTargetVsReal"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h4><span><i class="fa-solid fa-chart-pie" style="color:var(--amber);"></i> ¿En qué se va cada peso?</span></h4>
+                    <div class="chart-box"><canvas id="chartFinExpenseSplit"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h4><span><i class="fa-solid fa-money-bill-trend-up" style="color:var(--emerald);"></i> Ingresos vs. Egresos por Semana</span></h4>
+                    <div class="chart-box"><canvas id="chartFinWeekly"></canvas></div>
+                </div>
+            </div>
+
+            <!-- FORMULARIO DE REGISTRO + BITÁCORA -->
+            <div class="fin-split-grid">
+                <!-- FORMULARIO -->
+                <div class="panel-card" style="margin-bottom:0;">
+                    <h3 class="section-title" style="font-size:1.02rem; margin-bottom:0.9rem;">
+                        <i class="fa-solid fa-circle-plus" style="color:var(--turq-bright);"></i> Nuevo Movimiento
+                    </h3>
+
+                    <div class="type-toggle">
+                        <button type="button" id="btn-type-income" class="type-toggle-btn active-inc" onclick="setTxFormType('income')">
+                            ➕ Ingreso
+                        </button>
+                        <button type="button" id="btn-type-expense" class="type-toggle-btn" onclick="setTxFormType('expense')">
+                            ➖ Egreso / Ahorro
+                        </button>
+                    </div>
+
+                    <form id="tx-form" onsubmit="submitTransaction(event)">
+                        <div class="f-row-2">
+                            <div class="f-group">
+                                <label class="f-label">Fecha</label>
+                                <input type="date" id="tx-date" class="f-input" required>
+                            </div>
+                            <div class="f-group">
+                                <label class="f-label">Monto (CLP)</label>
+                                <input type="number" id="tx-amount" class="f-input" min="1" step="100" placeholder="Ej: 120000" required>
+                            </div>
+                        </div>
+
+                        <div class="f-group">
+                            <label class="f-label">Detalle / Cliente / Proveedor</label>
+                            <input type="text" id="tx-detail" class="f-input" placeholder="Ej: Sesión Fine Line Botánico / Insumos tintas" required>
+                        </div>
+
+                        <div class="f-group" id="wrap-income-cat">
+                            <label class="f-label">Tipo de Ingreso</label>
+                            <select id="tx-income-cat" class="f-select">
+                                <option value="Sesión Tatuaje">🖋️ Sesión Tatuaje</option>
+                                <option value="Abono / Seña">📌 Abono / Seña</option>
+                                <option value="Flash Day / Evento">⚡ Flash Day / Evento</option>
+                                <option value="Retoque / Merch">✨ Retoque / Merch</option>
+                                <option value="Otro Ingreso">💼 Otro Ingreso</option>
+                            </select>
+                        </div>
+
+                        <div class="f-group" id="wrap-expense-bucket" style="display:none;">
+                            <label class="f-label">Balde / Clasificación</label>
+                            <select id="tx-expense-bucket" class="f-select">
+                                <option value="estudio">🖋️ Estudio e Insumos (box, tintas, agujas)</option>
+                                <option value="sii">🧾 Impuestos / SII / Contador</option>
+                                <option value="needs">🪨 50% Necesidades (casa, súper, cuentas)</option>
+                                <option value="wants">☕ 30% Deseos (salidas, gustos, ocio)</option>
+                                <option value="savings">🛡️ 20% Ahorro y Paz (colchón, inversión)</option>
+                            </select>
+                        </div>
+
+                        <div class="f-row-2">
+                            <div class="f-group">
+                                <label class="f-label">Medio de Pago</label>
+                                <select id="tx-method" class="f-select">
+                                    <option value="Transferencia">📲 Transferencia</option>
+                                    <option value="Efectivo">💵 Efectivo</option>
+                                    <option value="Débito / Crédito">💳 Débito / Crédito</option>
+                                    <option value="MercadoPago">🟦 MercadoPago</option>
+                                </select>
+                            </div>
+                            <div class="f-group" id="wrap-sii-check">
+                                <label class="f-label">Boleta / Factura SII</label>
+                                <label style="display:flex; align-items:center; gap:8px; padding:9px 10px; background:#070a0f; border:1px solid #2a3242; border-radius:8px; font-size:0.82rem; cursor:pointer;">
+                                    <input type="checkbox" id="tx-sii-doc" checked style="accent-color:var(--turq); width:16px; height:16px;">
+                                    <span>Emitida (SII)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="f-group">
+                            <label class="f-label">Nota breve (opcional)</label>
+                            <input type="text" id="tx-notes" class="f-input" placeholder="Ej: Pieza antebrazo 3h / Compra proveedor">
+                        </div>
+
+                        <button type="submit" class="pill-btn pill-btn-turq" style="width:100%; justify-content:center; padding:11px;">
+                            <i class="fa-solid fa-check"></i> Guardar Movimiento
+                        </button>
+                    </form>
+                </div>
+
+                <!-- BITÁCORA -->
+                <div class="panel-card" style="margin-bottom:0;">
+                    <div class="section-head" style="margin-bottom:0.8rem;">
+                        <h3 class="section-title" style="font-size:1.02rem;">
+                            <i class="fa-solid fa-receipt" style="color:var(--turq-bright);"></i> Bitácora de Movimientos (<span id="tx-count-lbl">0</span>)
+                        </h3>
+                        <input type="text" id="tx-search" class="f-input" style="width:210px; padding:6px 10px; font-size:0.8rem;" placeholder="🔍 Buscar detalle..." oninput="renderTransactionsTable()">
+                    </div>
+
+                    <div class="filter-chips" style="margin-bottom:0.9rem;">
+                        <button type="button" class="f-chip active" data-filter="all" onclick="setTxFilter('all', this)">Todos</button>
+                        <button type="button" class="f-chip" data-filter="income" onclick="setTxFilter('income', this)">➕ Ingresos</button>
+                        <button type="button" class="f-chip" data-filter="estudio" onclick="setTxFilter('estudio', this)">🖋️ Estudio</button>
+                        <button type="button" class="f-chip" data-filter="sii" onclick="setTxFilter('sii', this)">🧾 SII</button>
+                        <button type="button" class="f-chip" data-filter="needs" onclick="setTxFilter('needs', this)">🪨 50%</button>
+                        <button type="button" class="f-chip" data-filter="wants" onclick="setTxFilter('wants', this)">☕ 30%</button>
+                        <button type="button" class="f-chip" data-filter="savings" onclick="setTxFilter('savings', this)">🛡️ 20%</button>
+                    </div>
+
+                    <div class="tx-table-wrap">
+                        <table class="tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Detalle</th>
+                                    <th>Clasificación</th>
+                                    <th>Medio</th>
+                                    <th style="text-align:right;">Monto</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-tbody"></tbody>
+                        </table>
+                        <div id="tx-empty-state" style="display:none; text-align:center; padding:2rem; color:var(--text-muted); font-size:0.85rem;">
+                            No hay movimientos para este filtro o mes. Registra uno a la izquierda o importa tu Excel.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: MAPEADOR HORARIO 24H (168 HORAS) + GRÁFICOS
+             =============================================================== -->
+        <section id="tab-horario" class="tab-content">
+            <div class="panel-card panel-card-turq">
+                <div class="section-head" style="margin-bottom:0.5rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-clock" style="color:var(--turq-bright);"></i> Mapeador de Horarios 24H • ¿Dónde está tu tiempo?</h2>
+                        <p style="margin:4px 0 0; font-size:0.84rem; color:#cbd5e1;">
+                            Pinta tus bloques hora a hora, crea o edita tus propias categorías (p. ej. <em>Procreate, Flash, Box, Descanso</em>) y mira en vivo la proporción entre <strong>horas facturables</strong> y <strong>horas invisibles del oficio</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="section-head">
+                    <span style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#fff;">
+                        ⏰ Tablero Semanal 168 Horas
+                    </span>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <span style="font-size:0.74rem; color:var(--turq-bright); font-weight:700;">
+                            <i class="fa-solid fa-circle" style="font-size:7px;"></i> Auto-guardado
+                        </span>
+                        <button type="button" class="btn-schedule-action" id="btn-manual-save-schedule" onclick="manualSaveSchedule()" style="background:#ffffff; color:#000000; font-weight:800;">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Horario
+                        </button>
+                        <button type="button" class="btn-schedule-action" onclick="openRangeFillModal()">⚡ Rellenar por Rango</button>
+                        <button type="button" class="btn-schedule-action btn-manage-cat" onclick="openCategoryManagerModal()">⚙️ + Categoría / Editar</button>
+                        <button type="button" class="btn-schedule-action" onclick="exportSchedulePNG('Fernanda Baeza')">📸 Exportar PNG</button>
+                        <button type="button" class="btn-schedule-action" onclick="exportScheduleToExcel()">📥 Descargar Excel 24H</button>
+                        <button type="button" class="btn-schedule-action" onclick="resetScheduleToDefault()" style="color:#f87171;">🔄 Restablecer</button>
+                    </div>
+                </div>
+
+                <!-- Controles del Mapeador 24H (schedule-engine.js) -->
+                <div class="schedule-controls">
+                    <div style="font-size:0.75rem; font-weight:700; color:#888; text-transform:uppercase; margin-bottom:4px;">Pincel Activo (clic o arrastra sobre la grilla):</div>
+                    <div class="brush-selector" id="brush-selector-container"></div>
+                </div>
+
+                <div class="schedule-scroll-wrapper" id="schedule-export-container" style="overflow-x:auto;">
+                    <table class="schedule-grid-table" id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th style="width:70px;">Hora</th>
+                                <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th><th>Domingo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="schedule-stats-bar" id="schedule-stats-container" style="margin-top:1rem;"></div>
+            </div>
+
+            <!-- LECTURA CLÍNICA DEL TIEMPO + 2 GRÁFICOS EN VIVO -->
+            <div class="panel-card" id="schedule-insight-card" style="border-left:4px solid var(--purple);">
+                <div style="font-size:0.74rem; font-weight:800; color:#c084fc; text-transform:uppercase; margin-bottom:4px;">
+                    <i class="fa-solid fa-hourglass-half"></i> Lectura de Soberanía Horaria (Tatuadora Independiente)
+                </div>
+                <div id="schedule-insight-text" style="font-size:0.86rem; color:#e2e8f0; line-height:1.5;">
+                    Calculando distribución de tus 168 horas...
+                </div>
+            </div>
+
+            <div class="charts-grid-2">
+                <div class="chart-card">
+                    <h4><span><i class="fa-solid fa-chart-pie" style="color:var(--turq-bright);"></i> Proporción Semanal (168 Horas)</span></h4>
+                    <div class="chart-box"><canvas id="chartScheduleDonut"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h4><span><i class="fa-solid fa-chart-bar" style="color:var(--sky);"></i> Horas por Categoría</span></h4>
+                    <div class="chart-box"><canvas id="chartScheduleBars"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: KANBAN MUDANZA & FOCO (WIP = 2 ESTRICTO)
+             =============================================================== -->
+        <section id="tab-kanban" class="tab-content">
+            <div class="panel-card panel-card-turq">
+                <div class="section-head" style="margin-bottom:0.5rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-boxes-packing" style="color:var(--turq-bright);"></i> Kanban de Mudanza & Foco Diario (Límite WIP = 2)</h2>
+                        <p style="margin:4px 0 0; font-size:0.84rem; color:#cbd5e1; max-width:900px;">
+                            Organiza toda la mudanza con tus categorías reales (<strong>Cajas, Bolsas, Cosas Delicadas, Muebles, Electrodomésticos Grandes</strong>) más tus frentes del estudio, manteniendo máximo <strong>2 tareas en la columna "En Foco Hoy"</strong> para avanzar sin colapsar.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="pill-btn" onclick="resetKanbanDefaultFernanda()">
+                            <i class="fa-solid fa-rotate-left"></i> Cargar Base Mudanza
+                        </button>
+                        <button type="button" class="pill-btn" style="color:#fda4af; border-color:rgba(244,63,94,0.35);" onclick="clearKanbanBoard()">
+                            <i class="fa-solid fa-broom"></i> Vaciar Tablero
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de Progreso Global -->
+                <div style="margin-top:0.9rem;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; margin-bottom:5px;">
+                        <span style="color:var(--turq-bright);">AVANCE GLOBAL DEL TABLERO</span>
+                        <span id="kanban-progress-label" style="color:#fff;">0 / 0 completadas (0%)</span>
+                    </div>
+                    <div class="progress-track" style="height:10px;">
+                        <div class="progress-fill" id="kanban-progress-fill" style="width:0%; background:linear-gradient(90deg, var(--turq), var(--emerald));"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario rápido + Gráfico de avance por categoría -->
+            <div class="charts-grid-2" style="align-items:stretch;">
+                <div class="panel-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <h3 class="section-title" style="font-size:1rem; margin-bottom:0.85rem;">
+                            <i class="fa-solid fa-circle-plus" style="color:var(--turq-bright);"></i> Agregar Tarjeta de Mudanza o Foco
+                        </h3>
+                        <form id="kanban-add-form" onsubmit="addKanbanCardFromForm(event)">
+                            <div class="f-group">
+                                <label class="f-label">¿Qué hay que embalar, mover o resolver?</label>
+                                <input type="text" id="kanban-new-text" class="f-input" placeholder="Ej: Embalar lámpara e insumos frágiles del estudio" required>
+                            </div>
+                            <div class="f-row-2">
+                                <div class="f-group">
+                                    <label class="f-label">Categoría</label>
+                                    <select id="kanban-new-cat" class="f-select">
+                                        <option value="cajas">📦 Cajas</option>
+                                        <option value="bolsas">🛍️ Bolsas</option>
+                                        <option value="delicadas">🫧 Cosas Delicadas</option>
+                                        <option value="muebles">🛋️ Muebles</option>
+                                        <option value="electro">🔌 Electrodomésticos Grandes</option>
+                                        <option value="estudio">🖋️ Estudio / Tattoo</option>
+                                        <option value="general">📋 Trámites / Foco Diario</option>
+                                    </select>
+                                </div>
+                                <div class="f-group">
+                                    <label class="f-label">Columna Inicial</label>
+                                    <select id="kanban-new-col" class="f-select">
+                                        <option value="todo">📥 Por Hacer (Bandeja)</option>
+                                        <option value="doing">🔥 En Foco Hoy (Máx. 2)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="pill-btn pill-btn-turq" style="width:100%; justify-content:center; padding:10px;">
+                                <i class="fa-solid fa-plus"></i> Agregar al Tablero
+                            </button>
+                        </form>
+                    </div>
+                    <div style="margin-top:0.9rem; font-size:0.76rem; color:var(--text-muted); border-top:1px solid var(--border); padding-top:0.7rem;">
+                        💡 <strong>Regla de oro WIP=2:</strong> Si miras 20 cajas al mismo tiempo el cerebro se paraliza. Elige solo <strong>2 tareas en "En Foco Hoy"</strong>, ciérralas, y recién ahí baja otra.
+                    </div>
+                </div>
+
+                <div class="chart-card" style="margin-bottom:0;">
+                    <h4><span><i class="fa-solid fa-chart-bar" style="color:var(--turq-bright);"></i> Avance por Categoría (Mudanza & Estudio)</span></h4>
+                    <div class="chart-box"><canvas id="chartKanbanProgress"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Filtros por Categoría -->
+            <div class="panel-card" style="padding:0.9rem 1.2rem; margin-top:1.35rem;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                    <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Filtrar por categoría:</span>
+                    <div class="filter-chips" id="kanban-filter-pills"></div>
+                </div>
+            </div>
+
+            <!-- 3 Columnas Kanban -->
+            <div class="kanban-board-grid">
+                <div class="kanban-col-box" data-col="todo" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'todo')">
+                    <div class="kanban-col-head">
+                        <span style="color:#93c5fd;"><i class="fa-solid fa-inbox"></i> Por Hacer (Bandeja)</span>
+                        <span class="kanban-count-pill" id="k-count-todo">0</span>
+                    </div>
+                    <div class="kanban-cards-list" id="k-list-todo"></div>
+                </div>
+
+                <div class="kanban-col-box" data-col="doing" style="border-color:rgba(245,158,11,0.35);" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'doing')">
+                    <div class="kanban-col-head">
+                        <span style="color:#fbbf24;"><i class="fa-solid fa-bolt"></i> En Foco Hoy (WIP = 2)</span>
+                        <span class="kanban-count-pill" id="k-count-doing" style="color:#fbbf24; border-color:rgba(245,158,11,0.4);">0 / 2</span>
+                    </div>
+                    <div class="kanban-cards-list" id="k-list-doing"></div>
+                </div>
+
+                <div class="kanban-col-box" data-col="done" style="border-color:rgba(16,185,129,0.3);" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'done')">
+                    <div class="kanban-col-head">
+                        <span style="color:#6ee7b7;"><i class="fa-solid fa-circle-check"></i> Listo / Victoria</span>
+                        <span class="kanban-count-pill" id="k-count-done" style="color:#6ee7b7;">0</span>
+                    </div>
+                    <div class="kanban-cards-list" id="k-list-done"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: PLANTILLAS EXCEL & SINCRONIZACIÓN SGP ↔ EXCEL
+             =============================================================== -->
+        <section id="tab-excel" class="tab-content">
+            <div class="panel-card panel-card-turq">
+                <h2 class="section-title"><i class="fa-solid fa-file-excel" style="color:var(--turq-bright);"></i> Puente Bidireccional SGP ↔ Excel (.xlsx)</h2>
+                <p style="margin:6px 0 0; font-size:0.86rem; color:#cbd5e1; max-width:900px;">
+                    Todo lo que registres en el SGP puede descargarse en un archivo <strong>Excel (.xlsx) con fórmulas listas</strong>, y si prefieres llenar información en tu computador desde la planilla, puedes volver a cargarla aquí para actualizar tus gráficos al instante.
+                </p>
+            </div>
+
+            <div class="excel-grid">
+                <!-- EXPORTAR DESDE SGP -->
+                <div class="panel-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+                    <div>
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--turq-bright); text-transform:uppercase; margin-bottom:6px;">
+                            Paso A • Desde tu SGP hacia Excel
+                        </div>
+                        <h3 class="section-title" style="font-size:1.05rem;">Exportar mi SGP Actual a .XLSX</h3>
+                        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+                            Genera al instante un libro Excel con <strong>5 hojas</strong>: <code>Resumen_50_30_20</code> (con fórmulas), <code>Registro_Ingresos</code>, <code>Registro_Egresos</code>, <code>Mapeador_Horario_24H</code> y <code>Resumen_Horas_168H</code> con toda la info que tengas cargada hoy.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" class="pill-btn pill-btn-turq" style="justify-content:center;" onclick="exportAllToExcel()">
+                            <i class="fa-solid fa-download"></i> Descargar Excel Completo (Finanzas + 24H)
+                        </button>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                            <button type="button" class="pill-btn" style="justify-content:center; font-size:0.76rem;" onclick="exportFinanceToExcel()">
+                                <i class="fa-solid fa-coins"></i> Solo Finanzas
+                            </button>
+                            <button type="button" class="pill-btn" style="justify-content:center; font-size:0.76rem;" onclick="exportScheduleToExcel()">
+                                <i class="fa-solid fa-clock"></i> Solo Horario 24H
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IMPORTAR DESDE EXCEL AL SGP -->
+                <div class="panel-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+                    <div>
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:6px;">
+                            Paso B • Desde Excel hacia tu SGP
+                        </div>
+                        <h3 class="section-title" style="font-size:1.05rem;">Cargar Planilla .XLSX al SGP</h3>
+                        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+                            Sube cualquiera de las plantillas (o el Excel exportado) para poblar tus movimientos de ingresos/egresos y/o tu grilla de 24H en este navegador.
+                        </p>
+                        <div style="margin-bottom:0.8rem;">
+                            <label class="f-label">Al importar finanzas:</label>
+                            <select id="import-mode-select" class="f-select">
+                                <option value="replace">Reemplazar registros actuales con los del Excel</option>
+                                <option value="append">Sumar registros del Excel a los actuales</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label class="drop-zone">
+                        <i class="fa-solid fa-file-arrow-up" style="font-size:1.8rem; color:var(--turq-bright); margin-bottom:6px;"></i>
+                        <div style="font-weight:800; font-size:0.88rem; color:#fff;">Haz clic para seleccionar tu archivo .xlsx</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">Lee hojas Registro_Ingresos, Registro_Egresos y Mapeador_Horario_24H</div>
+                        <input type="file" id="xlsx-import-input" accept=".xlsx,.xls" style="display:none;" onchange="handleExcelImport(this)">
+                    </label>
+                </div>
+
+                <!-- PLANTILLAS BASE CON GRÁFICOS NATIVOS -->
+                <div class="panel-card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
+                    <div>
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--amber); text-transform:uppercase; margin-bottom:6px;">
+                            Plantillas Maestras Pre-Armadas
+                        </div>
+                        <h3 class="section-title" style="font-size:1.05rem;">Plantillas Excel con Gráficos Nativos</h3>
+                        <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
+                            Archivos base diseñados específicamente para <strong>Turquesa Tattoos</strong> con listas desplegables, formato CLP, fórmulas automáticas y gráficos nativos listos en Excel / Google Sheets.
+                        </p>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <a id="dl-tpl-finanzas" href="Plantillas/01_Flujo_Caja_y_50_30_20_Turquesa_Tattoos.xlsx" download class="pill-btn" style="justify-content:space-between; border-color:rgba(20,184,166,0.35);">
+                            <span><i class="fa-solid fa-file-excel" style="color:#10b981;"></i> 01_Flujo_Caja_y_50_30_20_Turquesa_Tattoos.xlsx</span>
+                            <i class="fa-solid fa-download"></i>
+                        </a>
+                        <a id="dl-tpl-horario" href="Plantillas/02_Mapeador_Horario_168H_Fernanda.xlsx" download class="pill-btn" style="justify-content:space-between; border-color:rgba(56,189,248,0.35);">
+                            <span><i class="fa-solid fa-file-excel" style="color:#38bdf8;"></i> 02_Mapeador_Horario_168H_Fernanda.xlsx</span>
+                            <i class="fa-solid fa-download"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: GUÍA PASO CERO, SII & MICROAPPS AICC
+             =============================================================== -->
+        <section id="tab-guia" class="tab-content">
+            <div class="charts-grid-2">
+                <div class="panel-card panel-card-turq" style="margin-bottom:0;">
+                    <h2 class="section-title"><i class="fa-solid fa-bolt" style="color:var(--turq-bright);"></i> Ruta en 3 Pasos (Sin Abrumarte)</h2>
+                    <ol style="padding-left:1.2rem; color:#cbd5e1; font-size:0.86rem; line-height:1.7; margin-top:0.8rem;">
+                        <li><strong>Paso 1 — Foto Real de Horarios (10 min):</strong> Abre la pestaña <em>Mapeador Horario 24H</em>, elige <em>"Semana Real Actual"</em> y pinta cómo fue realmente tu última semana. Agrega las categorías que sientas que faltan.</li>
+                        <li><strong>Paso 2 — Caja Limpia por 30 Días (2 min/día):</strong> Cada vez que recibas un abono, sesión o pagues insumos/cuentas, regístralo en la pestaña 2. Al llegar a fin de mes tendrás tus primeros gráficos reales de 50/30/20.</li>
+                        <li><strong>Paso 3 — Ajuste Sin Culpa:</strong> Con esos números reales sobre la mesa, recalibramos juntas/os tus precios por sesión, días de diseño y meta de Fondo de Paz.</li>
+                    </ol>
+                </div>
+
+                <div class="panel-card" style="margin-bottom:0; border-color:rgba(245, 158, 11, 0.35);">
+                    <h2 class="section-title"><i class="fa-solid fa-landmark" style="color:var(--amber);"></i> Orden Práctico con Iniciación de Actividades (SII)</h2>
+                    <ul style="padding-left:1.2rem; color:#cbd5e1; font-size:0.86rem; line-height:1.7; margin-top:0.8rem;">
+                        <li><strong>Regla de oro de caja:</strong> Lo que entra con boleta o factura contiene una parte que pertenece al SII (IVA / PPM / F29 según tu régimen tributario) y otra que repone tintas, agujas y arriendo de box.</li>
+                        <li><strong>Separación inmediata:</strong> Usa la casilla <em>"Boleta/Factura SII emitida"</em> en tus ingresos para ver tu provisión referencial y aparta ese monto antes de repartir tu 50/30/20.</li>
+                        <li><strong>Nota operativa:</strong> Este SGP ordena tu flujo visual y decisiones diarias; el cálculo tributario exacto de tu F29 y renta siempre se valida con tu contadora/contador en el portal SII.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="panel-card" style="margin-top:1.35rem;">
+                <h2 class="section-title" style="margin-bottom:0.9rem;"><i class="fa-solid fa-toolbox" style="color:var(--turq-bright);"></i> Microapps & Recursos Complementarios del Ecosistema</h2>
+                <div class="excel-grid">
+                    <a id="card-hub-imprimibles" href="04_Imprimibles_Fisicos/Hub_Imprimibles_Fernanda.html" target="_blank" class="panel-card" style="margin-bottom:0; text-decoration:none; border-color:var(--border-turq);">
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--turq-bright);">IMPRIMIBLE EN CARTA</div>
+                        <h4 style="margin:6px 0; color:#fff; font-size:1rem;">🖨️ Hub Maestro de Imprimibles Físicos</h4>
+                        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">Tus 8 fichas clínicas personalizadas listas para imprimir en hoja Carta (individual o cuadernillo completo).</p>
+                    </a>
+                    <a id="card-app-503020" href="../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Regla 50 30 20/app.html" target="_blank" class="panel-card" style="margin-bottom:0; text-decoration:none;">
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--emerald);">MICROAPP P1-07</div>
+                        <h4 style="margin:6px 0; color:#fff; font-size:1rem;">🛡️ Simulador Rápido 50/30/20</h4>
+                        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">Versión express por baldes editables para proyectar escenarios mensuales.</p>
+                    </a>
+                    <a id="card-app-gtd" href="apps/gtd/index.html" target="_blank" class="panel-card" style="margin-bottom:0; text-decoration:none;">
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--sky);">MICROAPP P1-04 / P1-05</div>
+                        <h4 style="margin:6px 0; color:#fff; font-size:1rem;">📥 Vaciador Mental GTD & Kanban WIP=2</h4>
+                        <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">Para sacar de tu cabeza diseños pendientes, pedidos de insumos y trámites.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="sgpToast" class="sgp-toast"></div>
+
+    <script>
+        // =========================================================================
+        // 1. RESOLUTOR DE RUTAS RELATIVAS (LOCAL, planes-fernanda.html, planes/fernanda/)
+        // =========================================================================
+        function resolveClientRelativeUrl(relPath) {
+            const p = decodeURIComponent(window.location.pathname || "").toLowerCase();
+            if (p.includes("/02_clientes_activos/")) {
+                return relPath;
+            }
+            if (p.includes("/planes/fernanda/") || p.includes("planes-fernanda.html")) {
+                return "planes/fernanda/" + relPath;
+            }
+            return relPath;
+        }
+
+        function resolveEcosystemUrl(fromSondeoRel, fromClientFolderRel) {
+            const p = decodeURIComponent(window.location.pathname || "").toLowerCase();
+            if (p.includes("/02_clientes_activos/")) {
+                return fromClientFolderRel;
+            }
+            return fromSondeoRel;
+        }
+
+        function applyResolvedLinks() {
+            const hubHref = resolveClientRelativeUrl("04_Imprimibles_Fisicos/Hub_Imprimibles_Fernanda.html");
+            const tplFinHref = resolveClientRelativeUrl("Plantillas/01_Flujo_Caja_y_50_30_20_Turquesa_Tattoos.xlsx");
+            const tplHorHref = resolveClientRelativeUrl("Plantillas/02_Mapeador_Horario_168H_Fernanda.xlsx");
+
+            const elHubTop = document.getElementById("link-hub-imprimibles");
+            const elHubCard = document.getElementById("card-hub-imprimibles");
+            const elTplFin = document.getElementById("dl-tpl-finanzas");
+            const elTplHor = document.getElementById("dl-tpl-horario");
+            const elApp503020 = document.getElementById("card-app-503020");
+            const elAppGtd = document.getElementById("card-app-gtd");
+
+            if (elHubTop) elHubTop.href = hubHref;
+            if (elHubCard) elHubCard.href = hubHref;
+            if (elTplFin) elTplFin.href = tplFinHref;
+            if (elTplHor) elTplHor.href = tplHorHref;
+            if (elApp503020) {
+                elApp503020.href = resolveEcosystemUrl(
+                    "../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Regla 50 30 20/app.html",
+                    "../../../02_METODOLOGIA_Y_HERRAMIENTAS/PILARES/05_BIENESTAR_Y_FINANZAS/La Regla 50 30 20/app.html"
+                );
+            }
+            if (elAppGtd) {
+                elAppGtd.href = resolveEcosystemUrl(
+                    "apps/gtd/index.html?cliente=fernanda",
+                    "../../../03_PRODUCTOS_Y_APLICACIONES/00_Sondeo_Maestro/apps/gtd/index.html?cliente=fernanda"
+                );
+            }
+        }
+
+        // =========================================================================
+        // 2. ESTADO FINANCIERO & DATOS DE ARRANQUE (CON DEMO CLARA Y BORRABLE)
+        // =========================================================================
+        const FIN_STORAGE_KEY = "ah_finanzas_fernanda_v1";
+        let currentTxType = "income";
+        let currentTxFilter = "all";
+        let activeMonth = new Date().toISOString().slice(0, 7);
+        const chartInstances = {};
+
+        function getSampleTransactions(monthStr) {
+            const m = monthStr || new Date().toISOString().slice(0, 7);
+            return [
+                { id: "demo_1", isDemo: true, type: "income", date: `${m}-02`, detail: "[Ejemplo] Sesión Fine Line Botánico Antebrazo", category: "Sesión Tatuaje", method: "Transferencia", amount: 140000, siiDoc: true, notes: "Cliente Instagram" },
+                { id: "demo_2", isDemo: true, type: "income", date: `${m}-05`, detail: "[Ejemplo] Abono Diseño Floral Personalizado", category: "Abono / Seña", method: "Transferencia", amount: 35000, siiDoc: true, notes: "Reserva semana 2" },
+                { id: "demo_3", isDemo: true, type: "income", date: `${m}-11`, detail: "[Ejemplo] Flash Day Fauna Concepción (3 piezas)", category: "Flash Day / Evento", method: "Efectivo", amount: 210000, siiDoc: true, notes: "Jornada flash" },
+                { id: "demo_4", isDemo: true, type: "income", date: `${m}-17`, detail: "[Ejemplo] Sesión Micro-realismo + Blackwork", category: "Sesión Tatuaje", method: "Transferencia", amount: 180000, siiDoc: true, notes: "Pieza 4h" },
+                { id: "demo_5", isDemo: true, type: "income", date: `${m}-22`, detail: "[Ejemplo] Dos sesiones Fine Line medianas", category: "Sesión Tatuaje", method: "Débito / Crédito", amount: 220000, siiDoc: true, notes: "Agenda viernes" },
+                { id: "demo_6", isDemo: true, type: "expense", date: `${m}-03`, detail: "[Ejemplo] Arriendo estación / box estudio", category: "estudio", method: "Transferencia", amount: 120000, siiDoc: false, notes: "Mensualidad estudio" },
+                { id: "demo_7", isDemo: true, type: "expense", date: `${m}-06`, detail: "[Ejemplo] Tintas, agujas fine line, guantes y film", category: "estudio", method: "Débito / Crédito", amount: 68000, siiDoc: false, notes: "Reposición insumos" },
+                { id: "demo_8", isDemo: true, type: "expense", date: `${m}-12`, detail: "[Ejemplo] Pago F29 SII + Contador", category: "sii", method: "Transferencia", amount: 75000, siiDoc: false, notes: "Iniciación actividades" },
+                { id: "demo_9", isDemo: true, type: "expense", date: `${m}-04`, detail: "[Ejemplo] Arriendo hogar + gastos comunes", category: "needs", method: "Transferencia", amount: 195000, siiDoc: false, notes: "50% Necesidades" },
+                { id: "demo_10", isDemo: true, type: "expense", date: `${m}-09`, detail: "[Ejemplo] Supermercado y feria Concepción", category: "needs", method: "Débito / Crédito", amount: 90000, siiDoc: false, notes: "Alimentación" },
+                { id: "demo_11", isDemo: true, type: "expense", date: `${m}-14`, detail: "[Ejemplo] Café, salidas y panorama fin de semana", category: "wants", method: "Débito / Crédito", amount: 85000, siiDoc: false, notes: "30% Deseos" },
+                { id: "demo_12", isDemo: true, type: "expense", date: `${m}-18`, detail: "[Ejemplo] Transferencia a Fondo de Paz", category: "savings", method: "Transferencia", amount: 100000, siiDoc: false, notes: "20% Ahorro" }
+            ];
+        }
+
+        function loadFinanceState() {
+            try {
+                const raw = localStorage.getItem(FIN_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.transactions)) {
+                        return {
+                            baseMode: parsed.baseMode || "auto",
+                            manualBase: Number(parsed.manualBase) || 700000,
+                            siiPct: parsed.siiPct !== undefined ? Number(parsed.siiPct) : 15,
+                            transactions: parsed.transactions
+                        };
+                    }
+                }
+            } catch (e) {
+                console.warn("Error cargando estado financiero:", e);
+            }
+            const initial = {
+                baseMode: "auto",
+                manualBase: 700000,
+                siiPct: 15,
+                transactions: getSampleTransactions(activeMonth)
+            };
+            localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(initial));
+            return initial;
+        }
+
+        let finState = loadFinanceState();
+
+        function saveFinanceState() {
+            localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(finState));
+        }
+
+        function formatCLP(n) {
+            const val = Math.round(Number(n) || 0);
+            const sign = val < 0 ? "-" : "";
+            return sign + "$" + Math.abs(val).toLocaleString("es-CL");
+        }
+
+        function showSgpToast(msg) {
+            const el = document.getElementById("sgpToast");
+            if (!el) return;
+            el.innerHTML = `<i class="fa-solid fa-circle-check" style="color:var(--turq-bright);"></i> <span>${escapeHtml(msg)}</span>`;
+            el.style.display = "flex";
+            clearTimeout(window.__sgpToastTimer);
+            window.__sgpToastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str == null ? "" : String(str);
+            return div.innerHTML;
+        }
+
+        // =========================================================================
+        // 3. CÁLCULO FINANCIERO & RENDERIZADO DE KPIs + BALDES + GRÁFICOS
+        // =========================================================================
+        function getAvailableMonths() {
+            const set = new Set([new Date().toISOString().slice(0, 7)]);
+            finState.transactions.forEach(tx => {
+                if (tx.date && tx.date.length >= 7) set.add(tx.date.slice(0, 7));
+            });
+            return Array.from(set).sort().reverse();
+        }
+
+        function populateMonthSelectors() {
+            const months = getAvailableMonths();
+            if (activeMonth !== "all" && !months.includes(activeMonth)) {
+                activeMonth = months[0] || "all";
+            }
+            const optionsHtml = months.map(m => `<option value="${m}">${m}</option>`).join("") + `<option value="all">📅 Todos los meses</option>`;
+            ["dash-month-select", "fin-month-select"].forEach(id => {
+                const sel = document.getElementById(id);
+                if (sel) {
+                    sel.innerHTML = optionsHtml;
+                    sel.value = activeMonth;
+                }
+            });
+        }
+
+        function syncMonthSelection(val) {
+            activeMonth = val;
+            populateMonthSelectors();
+            renderAllFinanceViews();
+        }
+
+        function getFilteredTransactionsByMonth() {
+            if (activeMonth === "all") return finState.transactions;
+            return finState.transactions.filter(tx => (tx.date || "").startsWith(activeMonth));
+        }
+
+        function computeFinanceSummary() {
+            const txs = getFilteredTransactionsByMonth();
+            const incomes = txs.filter(t => t.type === "income");
+            const expenses = txs.filter(t => t.type === "expense");
+
+            const totalIncome = incomes.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const siiDocumentedIncome = incomes.filter(t => t.siiDoc).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const estudioTotal = expenses.filter(t => t.category === "estudio").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const siiPaidTotal = expenses.filter(t => t.category === "sii").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const needsTotal = expenses.filter(t => t.category === "needs").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const wantsTotal = expenses.filter(t => t.category === "wants").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const savingsTotal = expenses.filter(t => t.category === "savings").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            const negocioTotal = estudioTotal + siiPaidTotal;
+            const autoBase = Math.max(0, totalIncome - negocioTotal);
+            const base503020 = finState.baseMode === "manual" ? Math.max(0, Number(finState.manualBase) || 0) : autoBase;
+
+            const totalExpensesAll = negocioTotal + needsTotal + wantsTotal + savingsTotal;
+            const totalPersonalSpent = needsTotal + wantsTotal + savingsTotal;
+            const cashSaldo = totalIncome - totalExpensesAll;
+            const siiSuggested = Math.round(siiDocumentedIncome * ((Number(finState.siiPct) || 0) / 100));
+
+            const target50 = Math.round(base503020 * 0.50);
+            const target30 = Math.round(base503020 * 0.30);
+            const target20 = Math.round(base503020 * 0.20);
+
+            return {
+                txs, incomes, expenses,
+                totalIncome, siiDocumentedIncome, siiSuggested,
+                estudioTotal, siiPaidTotal, negocioTotal,
+                autoBase, base503020,
+                needsTotal, wantsTotal, savingsTotal,
+                target50, target30, target20,
+                totalExpensesAll, totalPersonalSpent, cashSaldo
+            };
+        }
+
+        function renderAllFinanceViews() {
+            populateMonthSelectors();
+            const s = computeFinanceSummary();
+
+            // Banner si hay datos de ejemplo
+            const hasDemo = finState.transactions.some(t => t.isDemo);
+            const demoHolder = document.getElementById("demo-banner-holder");
+            if (demoHolder) {
+                demoHolder.innerHTML = hasDemo ? `
+                    <div class="alert-banner" style="margin-top:0.9rem; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#fde68a;">
+                        <i class="fa-solid fa-flask" style="margin-top:3px;"></i>
+                        <div style="flex:1;">
+                            <strong>Vista con datos de ejemplo ([Ejemplo]):</strong> Cargamos un mes ficticio para que veas cómo se dibujan tus gráficos al tiro. Cuando quieras partir con tus números reales, pulsa el botón.
+                        </div>
+                        <button type="button" class="pill-btn" style="background:#f59e0b; color:#000; border-color:#f59e0b; font-weight:800;" onclick="clearDemoOnly()">
+                            🧹 Quitar ejemplo y partir en $0
+                        </button>
+                    </div>
+                ` : "";
+            }
+
+            // Config inputs sync
+            const modeSel = document.getElementById("fin-base-mode");
+            const manWrap = document.getElementById("fin-manual-base-wrap");
+            const manIn = document.getElementById("fin-manual-base-input");
+            const siiIn = document.getElementById("fin-sii-pct-input");
+            if (modeSel) modeSel.value = finState.baseMode;
+            if (manWrap) manWrap.style.display = finState.baseMode === "manual" ? "block" : "none";
+            if (manIn) manIn.value = finState.manualBase;
+            if (siiIn) siiIn.value = finState.siiPct;
+
+            const elSiiSug = document.getElementById("fin-sii-suggested");
+            const elSiiNote = document.getElementById("fin-sii-paid-note");
+            if (elSiiSug) elSiiSug.textContent = formatCLP(s.siiSuggested);
+            if (elSiiNote) elSiiNote.textContent = `Registrado en SII: ${formatCLP(s.siiPaidTotal)} • Ingresos con boleta: ${formatCLP(s.siiDocumentedIncome)}`;
+
+            // Dashboard KPIs
+            document.getElementById("kpi-ingresos").textContent = formatCLP(s.totalIncome);
+            document.getElementById("kpi-ingresos-sub").textContent = `${s.incomes.length} ingresos en el periodo`;
+            document.getElementById("kpi-negocio").textContent = formatCLP(s.negocioTotal);
+            document.getElementById("kpi-negocio-sub").textContent = `Estudio ${formatCLP(s.estudioTotal)} + SII ${formatCLP(s.siiPaidTotal)}`;
+            document.getElementById("kpi-sueldo-base").textContent = formatCLP(s.base503020);
+            document.getElementById("kpi-sueldo-sub").textContent = finState.baseMode === "manual" ? "Modo Sueldo Fijo Manual" : "Ingresos − Estudio − SII";
+            document.getElementById("kpi-saldo").textContent = formatCLP(s.cashSaldo);
+            document.getElementById("kpi-saldo").style.color = s.cashSaldo >= 0 ? "#fbbf24" : "#f43f5e";
+            document.getElementById("kpi-saldo-sub").textContent = s.cashSaldo >= 0 ? "Superávit sin asignar aún" : "Egresos superan ingresos";
+            document.getElementById("chart-badge-503020").textContent = activeMonth === "all" ? "Acumulado" : activeMonth;
+
+            // Baldes Tab 2
+            document.getElementById("b-negocio-amt").textContent = formatCLP(s.negocioTotal);
+            document.getElementById("b-negocio-detail").textContent = `Estudio: ${formatCLP(s.estudioTotal)} • SII: ${formatCLP(s.siiPaidTotal)}`;
+            const pctNeg = s.totalIncome > 0 ? Math.round((s.negocioTotal / s.totalIncome) * 100) : 0;
+            document.getElementById("b-negocio-bar").style.width = `${Math.min(pctNeg, 100)}%`;
+            document.getElementById("b-negocio-pct").textContent = `${pctNeg}% de tus ingresos brutos`;
+
+            updateBucketCard("50", s.needsTotal, s.target50, 50, s.base503020, false);
+            updateBucketCard("30", s.wantsTotal, s.target30, 30, s.base503020, false);
+            updateBucketCard("20", s.savingsTotal, s.target20, 20, s.base503020, true);
+
+            // Fondo de Paz & Diagnóstico
+            document.getElementById("fin-oxygen-1m").textContent = formatCLP(s.needsTotal);
+            document.getElementById("fin-oxygen-3m").textContent = formatCLP(s.needsTotal * 3);
+            document.getElementById("fin-diagnosis-text").innerHTML = buildClinicalDiagnosis(s);
+
+            renderTransactionsTable();
+            renderFinanceCharts(s);
+        }
+
+        function updateBucketCard(key, realAmt, targetAmt, targetPct, baseAmt, isSavings) {
+            const pctOfBase = baseAmt > 0 ? Math.round((realAmt / baseAmt) * 100) : 0;
+            document.getElementById(`b-${key}-amt`).textContent = formatCLP(realAmt);
+            document.getElementById(`b-${key}-target`).textContent = `Meta: ${formatCLP(targetAmt)}`;
+            document.getElementById(`b-${key}-pct`).textContent = `${pctOfBase}% del sueldo base`;
+
+            const fillPct = targetAmt > 0 ? Math.min(100, Math.round((realAmt / targetAmt) * 100)) : 0;
+            const bar = document.getElementById(`b-${key}-bar`);
+            const status = document.getElementById(`b-${key}-status`);
+            bar.style.width = `${fillPct}%`;
+
+            if (baseAmt === 0 && realAmt === 0) {
+                status.textContent = "Sin movimientos";
+                status.style.color = "var(--text-muted)";
+                return;
+            }
+
+            if (isSavings) {
+                if (realAmt >= targetAmt && targetAmt > 0) {
+                    status.textContent = "Meta cumplida 🛡️";
+                    status.style.color = "var(--emerald)";
+                } else {
+                    status.textContent = `Faltan ${formatCLP(Math.max(0, targetAmt - realAmt))}`;
+                    status.style.color = "var(--amber)";
+                }
+            } else {
+                if (realAmt <= targetAmt) {
+                    status.textContent = `Holgura ${formatCLP(targetAmt - realAmt)} ✨`;
+                    status.style.color = "var(--emerald)";
+                } else {
+                    status.textContent = `Excedido +${formatCLP(realAmt - targetAmt)} ⚠️`;
+                    status.style.color = "var(--rose)";
+                }
+            }
+        }
+
+        function buildClinicalDiagnosis(s) {
+            if (s.totalIncome === 0 && s.totalExpensesAll === 0) {
+                return "Aún no hay movimientos cargados en este mes. Registra tus sesiones de tatuaje y tus gastos para calcular tu 50/30/20 real.";
+            }
+            if (s.totalIncome > 0 && s.base503020 <= 0) {
+                return `⚠️ Los costos de estudio y SII (${formatCLP(s.negocioTotal)}) absorbieron todo el ingreso del periodo. Revisa si hay una compra grande de insumos o ajusta precios de sesiones.`;
+            }
+            const p50 = s.base503020 > 0 ? Math.round((s.needsTotal / s.base503020) * 100) : 0;
+            const p30 = s.base503020 > 0 ? Math.round((s.wantsTotal / s.base503020) * 100) : 0;
+            const p20 = s.base503020 > 0 ? Math.round((s.savingsTotal / s.base503020) * 100) : 0;
+
+            if (p50 > 55) {
+                return `🚨 Tus <strong>Necesidades Vitales</strong> están consumiendo el <strong>${p50}%</strong> de tu sueldo base (techo sugerido 50%). Conviene mirar qué gasto fijo personal se puede alivianar o cuánto necesitas facturar en sesiones para quedar holgada.`;
+            }
+            if (p30 > 35) {
+                return `☕ Tus <strong>Deseos</strong> van en <strong>${p30}%</strong> (techo 30%). Disfrutar está perfecto, solo asegúrate de apartar primero tu 20% de paz antes de gastar el resto.`;
+            }
+            if (p20 >= 20) {
+                return `✨ <strong>Equilibrio Turquesa sólido:</strong> Estás en <strong>${p50}% Necesidades / ${p30}% Deseos / ${p20}% Ahorro</strong> sobre tu sueldo neto (${formatCLP(s.base503020)}). Ya estás construyendo tu Fondo de Paz de ${formatCLP(s.needsTotal * 3)}.`;
+            }
+            return `📊 Vas en <strong>${p50}% Necesidades / ${p30}% Deseos / ${p20}% Ahorro</strong>. Tienes ${formatCLP(Math.max(0, s.cashSaldo))} de saldo en caja; separar aunque sea un monto fijo semanal al 20% te acerca a tu colchón de 3 meses.`;
+        }
+
+        // =========================================================================
+        // 4. FORMULARIO Y BITÁCORA DE TRANSACCIONES
+        // =========================================================================
+        function setTxFormType(type) {
+            currentTxType = type;
+            const btnInc = document.getElementById("btn-type-income");
+            const btnExp = document.getElementById("btn-type-expense");
+            const wInc = document.getElementById("wrap-income-cat");
+            const wExp = document.getElementById("wrap-expense-bucket");
+            const wSii = document.getElementById("wrap-sii-check");
+
+            if (type === "income") {
+                btnInc.className = "type-toggle-btn active-inc";
+                btnExp.className = "type-toggle-btn";
+                wInc.style.display = "flex";
+                wExp.style.display = "none";
+                wSii.style.display = "flex";
+            } else {
+                btnInc.className = "type-toggle-btn";
+                btnExp.className = "type-toggle-btn active-exp";
+                wInc.style.display = "none";
+                wExp.style.display = "flex";
+                wSii.style.display = "none";
+            }
+        }
+
+        function submitTransaction(e) {
+            e.preventDefault();
+            const dateVal = document.getElementById("tx-date").value || new Date().toISOString().slice(0, 10);
+            const amountVal = parseInt(document.getElementById("tx-amount").value, 10) || 0;
+            const detailVal = document.getElementById("tx-detail").value.trim();
+            const methodVal = document.getElementById("tx-method").value;
+            const notesVal = document.getElementById("tx-notes").value.trim();
+
+            if (!detailVal || amountVal <= 0) {
+                alert("Ingresa un detalle válido y un monto mayor a $0.");
+                return;
+            }
+
+            const catVal = currentTxType === "income"
+                ? document.getElementById("tx-income-cat").value
+                : document.getElementById("tx-expense-bucket").value;
+            const siiDoc = currentTxType === "income" ? document.getElementById("tx-sii-doc").checked : false;
+
+            finState.transactions.unshift({
+                id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                isDemo: false,
+                type: currentTxType,
+                date: dateVal,
+                detail: detailVal,
+                category: catVal,
+                method: methodVal,
+                amount: amountVal,
+                siiDoc: siiDoc,
+                notes: notesVal
+            });
+
+            activeMonth = dateVal.slice(0, 7);
+            saveFinanceState();
+            renderAllFinanceViews();
+
+            document.getElementById("tx-detail").value = "";
+            document.getElementById("tx-amount").value = "";
+            document.getElementById("tx-notes").value = "";
+            showSgpToast(`${currentTxType === "income" ? "Ingreso" : "Egreso"} guardado (${formatCLP(amountVal)}).`);
+        }
+
+        function setTxFilter(filterKey, btnEl) {
+            currentTxFilter = filterKey;
+            document.querySelectorAll(".f-chip").forEach(c => c.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderTransactionsTable();
+        }
+
+        function deleteTransaction(id) {
+            finState.transactions = finState.transactions.filter(t => t.id !== id);
+            saveFinanceState();
+            renderAllFinanceViews();
+            showSgpToast("Movimiento eliminado.");
+        }
+
+        function clearDemoOnly() {
+            finState.transactions = finState.transactions.filter(t => !t.isDemo);
+            saveFinanceState();
+            renderAllFinanceViews();
+            showSgpToast("Ejemplos eliminados. Ya puedes cargar tus datos reales.");
+        }
+
+        function clearAllFinanceData() {
+            if (confirm("¿Vaciar todos los ingresos y egresos registrados en este navegador?")) {
+                finState.transactions = [];
+                saveFinanceState();
+                renderAllFinanceViews();
+                showSgpToast("Bitácora financiera limpia en cero.");
+            }
+        }
+
+        function loadSampleMonthData() {
+            if (confirm("¿Cargar un mes de ejemplo para visualizar todos los gráficos?")) {
+                const targetM = activeMonth === "all" ? new Date().toISOString().slice(0, 7) : activeMonth;
+                finState.transactions = getSampleTransactions(targetM);
+                activeMonth = targetM;
+                saveFinanceState();
+                renderAllFinanceViews();
+                showSgpToast("Mes de ejemplo cargado.");
+            }
+        }
+
+        function updateFinanceConfig() {
+            finState.baseMode = document.getElementById("fin-base-mode").value;
+            finState.manualBase = parseInt(document.getElementById("fin-manual-base-input").value, 10) || 0;
+            finState.siiPct = parseFloat(document.getElementById("fin-sii-pct-input").value) || 0;
+            saveFinanceState();
+            renderAllFinanceViews();
+        }
+
+        const BUCKET_META = {
+            estudio: { label: "🖋️ Estudio e Insumos", bg: "rgba(56,189,248,0.16)", color: "#7dd3fc" },
+            sii: { label: "🧾 Impuestos / SII", bg: "rgba(244,63,94,0.16)", color: "#fda4af" },
+            needs: { label: "🪨 50% Necesidades", bg: "rgba(99,102,241,0.18)", color: "#a5b4fc" },
+            wants: { label: "☕ 30% Deseos", bg: "rgba(245,158,11,0.18)", color: "#fcd34d" },
+            savings: { label: "🛡️ 20% Ahorro y Paz", bg: "rgba(20,184,166,0.18)", color: "#5eead4" }
+        };
+
+        function renderTransactionsTable() {
+            const tbody = document.getElementById("tx-tbody");
+            const emptyEl = document.getElementById("tx-empty-state");
+            const countEl = document.getElementById("tx-count-lbl");
+            if (!tbody) return;
+
+            const query = (document.getElementById("tx-search")?.value || "").trim().toLowerCase();
+            let list = getFilteredTransactionsByMonth().slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+            if (currentTxFilter === "income") {
+                list = list.filter(t => t.type === "income");
+            } else if (currentTxFilter !== "all") {
+                list = list.filter(t => t.type === "expense" && t.category === currentTxFilter);
+            }
+
+            if (query) {
+                list = list.filter(t =>
+                    (t.detail || "").toLowerCase().includes(query) ||
+                    (t.notes || "").toLowerCase().includes(query) ||
+                    (t.category || "").toLowerCase().includes(query)
+                );
+            }
+
+            if (countEl) countEl.textContent = list.length;
+
+            if (list.length === 0) {
+                tbody.innerHTML = "";
+                if (emptyEl) emptyEl.style.display = "block";
+                return;
+            }
+            if (emptyEl) emptyEl.style.display = "none";
+
+            tbody.innerHTML = list.map(tx => {
+                const isInc = tx.type === "income";
+                const meta = isInc
+                    ? { label: `➕ ${tx.category || "Ingreso"}`, bg: "rgba(16,185,129,0.16)", color: "#6ee7b7" }
+                    : (BUCKET_META[tx.category] || { label: tx.category, bg: "rgba(255,255,255,0.1)", color: "#fff" });
+                const siiPill = isInc && tx.siiDoc ? `<span style="font-size:0.68rem; color:#fbbf24; margin-left:4px;">(SII)</span>` : "";
+                return `
+                    <tr>
+                        <td style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); white-space:nowrap;">${escapeHtml(tx.date)}</td>
+                        <td>
+                            <div style="font-weight:700; color:#f8fafc;">${escapeHtml(tx.detail)}${siiPill}</div>
+                            ${tx.notes ? `<div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(tx.notes)}</div>` : ""}
+                        </td>
+                        <td><span class="badge-tag" style="background:${meta.bg}; color:${meta.color};">${escapeHtml(meta.label)}</span></td>
+                        <td style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(tx.method || "")}</td>
+                        <td style="text-align:right; font-family:var(--font-mono); font-weight:800; color:${isInc ? "#2dd4bf" : "#fda4af"}; white-space:nowrap;">
+                            ${isInc ? "+" : "-"}${formatCLP(tx.amount)}
+                        </td>
+                        <td style="text-align:right;">
+                            <button type="button" onclick="deleteTransaction('${tx.id}')" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:1rem;" title="Eliminar">&times;</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // =========================================================================
+        // 5. GRÁFICOS CHART.JS (FINANZAS + DASHBOARD)
+        // =========================================================================
+        function upsertChart(canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || typeof Chart === "undefined") return;
+            if (chartInstances[canvasId]) {
+                chartInstances[canvasId].destroy();
+            }
+            chartInstances[canvasId] = new Chart(canvas.getContext("2d"), config);
+        }
+
+        const CLP_TICK_CB = (v) => "$" + Number(v).toLocaleString("es-CL");
+
+        function renderFinanceCharts(s) {
+            const unassigned = Math.max(0, s.base503020 - (s.needsTotal + s.wantsTotal + s.savingsTotal));
+
+            // 1. Dashboard Donut 50/30/20
+            upsertChart("chartDash503020", {
+                type: "doughnut",
+                data: {
+                    labels: ["50% Necesidades", "30% Deseos", "20% Ahorro y Paz", "Por Asignar"],
+                    datasets: [{
+                        data: [s.needsTotal, s.wantsTotal, s.savingsTotal, unassigned],
+                        backgroundColor: ["#6366f1", "#f59e0b", "#14b8a6", "#1e293b"],
+                        borderColor: "#0c1017",
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${formatCLP(ctx.raw)}` } }
+                    }
+                }
+            });
+
+            // 2. Dashboard Flujo Completo
+            upsertChart("chartDashFlow", {
+                type: "bar",
+                data: {
+                    labels: ["Ingresos", "Estudio", "SII", "50% Nec.", "30% Des.", "20% Ahorro"],
+                    datasets: [{
+                        label: "Monto CLP",
+                        data: [s.totalIncome, s.estudioTotal, s.siiPaidTotal, s.needsTotal, s.wantsTotal, s.savingsTotal],
+                        backgroundColor: ["#10b981", "#38bdf8", "#f43f5e", "#6366f1", "#f59e0b", "#14b8a6"],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { display: false } },
+                        y: { ticks: { color: "#94a3b8", callback: CLP_TICK_CB }, grid: { color: "rgba(255,255,255,0.06)" } }
+                    }
+                }
+            });
+
+            // 3. Finanzas: Meta 50/30/20 vs Real
+            upsertChart("chartFinTargetVsReal", {
+                type: "bar",
+                data: {
+                    labels: ["50% Necesidades", "30% Deseos", "20% Ahorro"],
+                    datasets: [
+                        { label: "Meta Ideal", data: [s.target50, s.target30, s.target20], backgroundColor: "rgba(148, 163, 184, 0.35)", borderRadius: 6 },
+                        { label: "Real Actual", data: [s.needsTotal, s.wantsTotal, s.savingsTotal], backgroundColor: ["#6366f1", "#f59e0b", "#14b8a6"], borderRadius: 6 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12 } } },
+                    scales: {
+                        x: { ticks: { color: "#cbd5e1" }, grid: { display: false } },
+                        y: { ticks: { color: "#94a3b8", callback: CLP_TICK_CB }, grid: { color: "rgba(255,255,255,0.06)" } }
+                    }
+                }
+            });
+
+            // 4. Finanzas: Donut Todos los Egresos
+            upsertChart("chartFinExpenseSplit", {
+                type: "doughnut",
+                data: {
+                    labels: ["Estudio e Insumos", "Impuestos / SII", "50% Necesidades", "30% Deseos", "20% Ahorro"],
+                    datasets: [{
+                        data: [s.estudioTotal, s.siiPaidTotal, s.needsTotal, s.wantsTotal, s.savingsTotal],
+                        backgroundColor: ["#38bdf8", "#f43f5e", "#6366f1", "#f59e0b", "#14b8a6"],
+                        borderColor: "#0c1017",
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12, font: { size: 11 } } },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${formatCLP(ctx.raw)}` } }
+                    }
+                }
+            });
+
+            // 5. Finanzas: Ingresos vs Egresos por Semana del Mes (Sem 1..5)
+            const weekInc = [0, 0, 0, 0, 0];
+            const weekExp = [0, 0, 0, 0, 0];
+            s.txs.forEach(t => {
+                const day = parseInt((t.date || "").slice(8, 10), 10) || 1;
+                const wIdx = Math.min(4, Math.floor((day - 1) / 7));
+                if (t.type === "income") weekInc[wIdx] += Number(t.amount) || 0;
+                else weekExp[wIdx] += Number(t.amount) || 0;
+            });
+
+            upsertChart("chartFinWeekly", {
+                type: "bar",
+                data: {
+                    labels: ["Sem 1 (1-7)", "Sem 2 (8-14)", "Sem 3 (15-21)", "Sem 4 (22-28)", "Cierre (29+)"],
+                    datasets: [
+                        { label: "Ingresos", data: weekInc, backgroundColor: "#14b8a6", borderRadius: 5 },
+                        { label: "Egresos", data: weekExp, backgroundColor: "#f43f5e", borderRadius: 5 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12 } } },
+                    scales: {
+                        x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { display: false } },
+                        y: { ticks: { color: "#94a3b8", callback: CLP_TICK_CB }, grid: { color: "rgba(255,255,255,0.06)" } }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 6. SINCRONIZACIÓN DE GRÁFICOS DEL MAPEADOR 24H (168 HORAS)
+        // =========================================================================
+        function readScheduleFromStorage() {
+            let categories = window.CLIENT_SCHEDULE_CATEGORIES || [];
+            let gridData = {};
+            try {
+                const rawCats = localStorage.getItem("fernanda_schedule_categories_v2");
+                if (rawCats) {
+                    const parsedCats = JSON.parse(rawCats);
+                    if (Array.isArray(parsedCats) && parsedCats.length > 0) categories = parsedCats;
+                }
+                const rawGrid = localStorage.getItem("fernanda_schedule_data_v2");
+                if (rawGrid) {
+                    gridData = JSON.parse(rawGrid) || {};
+                }
+            } catch (e) {}
+            return { categories, gridData };
+        }
+
+        function refreshScheduleCharts() {
+            const { categories, gridData } = readScheduleFromStorage();
+            const counts = {};
+            categories.forEach(c => { counts[c.id] = 0; });
+            let assigned = 0;
+
+            for (let d = 0; d < 7; d++) {
+                for (let h = 0; h < 24; h++) {
+                    const cid = gridData[`${d}-${h}`];
+                    if (cid && cid !== "libre" && cid !== "blanco" && cid !== "vacio" && counts[cid] !== undefined) {
+                        counts[cid]++;
+                        assigned++;
+                    }
+                }
+            }
+            const freeHours = Math.max(0, 168 - assigned);
+
+            // Actualizar KPI Dashboard
+            const kpiHoras = document.getElementById("kpi-horas");
+            const kpiHorasSub = document.getElementById("kpi-horas-sub");
+            const hTattoo = counts["tattoo"] || 0;
+            const hInvisibles = (counts["diseno"] || 0) + (counts["admin"] || 0) + (counts["estudio"] || 0);
+            const hSueno = counts["sueno"] || 0;
+
+            if (kpiHoras) kpiHoras.textContent = `${assigned}h / 168h`;
+            if (kpiHorasSub) kpiHorasSub.textContent = `Tatuando: ${hTattoo}h • Diseño/Admin/Estudio: ${hInvisibles}h`;
+
+            const insightEl = document.getElementById("schedule-insight-text");
+            if (insightEl) {
+                const totalWork = hTattoo + hInvisibles;
+                const pctBillable = totalWork > 0 ? Math.round((hTattoo / totalWork) * 100) : 0;
+                const sleepNote = hSueno > 0 && hSueno < 49
+                    ? ` <span style="color:#fda4af;">⚠️ Atención: registras ${hSueno}h de sueño (${(hSueno/7).toFixed(1)}h/día); protege al menos 49h/sem para cuidar tu pulso y energía.</span>`
+                    : ` Sueño registrado: <strong>${hSueno}h/sem</strong> (${(hSueno/7).toFixed(1)}h/noche).`;
+                insightEl.innerHTML = `Dedicas <strong>${totalWork}h semanales</strong> al oficio en total: <strong>${hTattoo}h</strong> tatuando directamente (<strong>${pctBillable}%</strong> facturable) y <strong>${hInvisibles}h</strong> de trabajo invisible (diseño, RRSS/SII, esterilización).${sleepNote}`;
+            }
+
+            const labels = categories.map(c => c.name).concat(["⚪ Libre / Sin Asignar"]);
+            const values = categories.map(c => counts[c.id] || 0).concat([freeHours]);
+            const colors = categories.map(c => c.color || "#38bdf8").concat(["#334155"]);
+
+            const donutCfg = {
+                type: "doughnut",
+                data: {
+                    labels,
+                    datasets: [{ data: values, backgroundColor: colors, borderColor: "#0c1017", borderWidth: 2 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 11, font: { size: 10 } } },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw}h (${((ctx.raw / 168) * 100).toFixed(1)}%)` } }
+                    }
+                }
+            };
+
+            upsertChart("chartDashSchedule", donutCfg);
+            upsertChart("chartScheduleDonut", JSON.parse(JSON.stringify(donutCfg)));
+
+            upsertChart("chartScheduleBars", {
+                type: "bar",
+                data: {
+                    labels,
+                    datasets: [{
+                        label: "Horas / Semana",
+                        data: values,
+                        backgroundColor: colors,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.06)" } },
+                        y: { ticks: { color: "#cbd5e1", font: { size: 11 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function observeScheduleUpdates() {
+            const statsTarget = document.getElementById("schedule-stats-container");
+            if (!statsTarget) return;
+            const obs = new MutationObserver(() => {
+                refreshScheduleCharts();
+            });
+            obs.observe(statsTarget, { childList: true, subtree: true });
+        }
+
+        // =========================================================================
+        // 7. EXPORTACIÓN E IMPORTACIÓN EXCEL (.XLSX) CON SHEETJS
+        // =========================================================================
+        function ensureXlsxLoaded() {
+            if (typeof XLSX === "undefined") {
+                alert("La librería SheetJS (.xlsx) no pudo cargar. Verifica conexión a internet.");
+                return false;
+            }
+            return true;
+        }
+
+        function appendFinanceSheetsToWb(wb) {
+            const s = computeFinanceSummary();
+
+            const resumenAoA = [
+                ["TURQUESA TATTOOS (@turquesa.tattoos) — RESUMEN SGP 50/30/20"],
+                [`Periodo exportado: ${activeMonth === "all" ? "Todos los meses" : activeMonth}`, `Fecha: ${new Date().toLocaleDateString("es-CL")}`],
+                [],
+                ["Concepto", "Monto (CLP)", "Detalle"],
+                ["Ingresos Brutos Totales", { t: "n", v: s.totalIncome, f: "SUM(Registro_Ingresos!F5:F500)" }, "Sesiones, abonos, flash days"],
+                ["(-) Estudio e Insumos", { t: "n", v: s.estudioTotal, f: 'SUMIF(Registro_Egresos!D5:D500,"Estudio e Insumos",Registro_Egresos!F5:F500)' }, "Box, tintas, agujas"],
+                ["(-) Impuestos / SII / Contador", { t: "n", v: s.siiPaidTotal, f: 'SUMIF(Registro_Egresos!D5:D500,"Impuestos / SII / Contador",Registro_Egresos!F5:F500)' }, "F29 / IVA / PPM"],
+                ["(=) Sueldo Neto Base 50/30/20", { t: "n", v: s.autoBase, f: "B5-B6-B7" }, "Base 100% personal"],
+                [],
+                ["Balde 50/30/20", "% Meta", "Meta Ideal (CLP)", "Real Actual (CLP)", "Diferencia"],
+                ["50% Necesidades", 0.5, { t: "n", v: s.target50, f: "MAX(B8,0)*B11" }, { t: "n", v: s.needsTotal, f: 'SUMIF(Registro_Egresos!D5:D500,"50% Necesidades",Registro_Egresos!F5:F500)' }, { t: "n", v: s.target50 - s.needsTotal, f: "C11-D11" }],
+                ["30% Deseos", 0.3, { t: "n", v: s.target30, f: "MAX(B8,0)*B12" }, { t: "n", v: s.wantsTotal, f: 'SUMIF(Registro_Egresos!D5:D500,"30% Deseos",Registro_Egresos!F5:F500)' }, { t: "n", v: s.target30 - s.wantsTotal, f: "C12-D12" }],
+                ["20% Ahorro y Paz", 0.2, { t: "n", v: s.target20, f: "MAX(B8,0)*B13" }, { t: "n", v: s.savingsTotal, f: 'SUMIF(Registro_Egresos!D5:D500,"20% Ahorro y Paz",Registro_Egresos!F5:F500)' }, { t: "n", v: s.target20 - s.savingsTotal, f: "C13-D13" }]
+            ];
+            const wsRes = XLSX.utils.aoa_to_sheet(resumenAoA);
+            wsRes["!cols"] = [{ wch: 36 }, { wch: 18 }, { wch: 22 }, { wch: 22 }, { wch: 18 }];
+            XLSX.utils.book_append_sheet(wb, wsRes, "Resumen_50_30_20");
+
+            const ingAoA = [
+                ["REGISTRO DE INGRESOS — TURQUESA TATTOOS"],
+                ["Exportado desde SGP Fernanda Baeza"],
+                [],
+                ["Fecha", "Mes", "Detalle / Cliente", "Categoría Ingreso", "Medio de Pago", "Monto (CLP)", "Boleta/Factura SII", "Notas"]
+            ];
+            finState.transactions.filter(t => t.type === "income").forEach(t => {
+                ingAoA.push([
+                    t.date || "",
+                    (t.date || "").slice(0, 7),
+                    t.detail || "",
+                    t.category || "Sesión Tatuaje",
+                    t.method || "Transferencia",
+                    Number(t.amount) || 0,
+                    t.siiDoc ? "Sí" : "No",
+                    t.notes || ""
+                ]);
+            });
+            const wsIng = XLSX.utils.aoa_to_sheet(ingAoA);
+            wsIng["!cols"] = [{ wch: 13 }, { wch: 10 }, { wch: 40 }, { wch: 22 }, { wch: 18 }, { wch: 15 }, { wch: 18 }, { wch: 26 }];
+            XLSX.utils.book_append_sheet(wb, wsIng, "Registro_Ingresos");
+
+            const bucketExportMap = {
+                estudio: "Estudio e Insumos",
+                sii: "Impuestos / SII / Contador",
+                needs: "50% Necesidades",
+                wants: "30% Deseos",
+                savings: "20% Ahorro y Paz"
+            };
+            const egrAoA = [
+                ["REGISTRO DE EGRESOS — ESTUDIO, SII Y 50/30/20"],
+                ["Exportado desde SGP Fernanda Baeza"],
+                [],
+                ["Fecha", "Mes", "Detalle / Proveedor", "Balde / Clasificación", "Medio de Pago", "Monto (CLP)", "Notas"]
+            ];
+            finState.transactions.filter(t => t.type === "expense").forEach(t => {
+                egrAoA.push([
+                    t.date || "",
+                    (t.date || "").slice(0, 7),
+                    t.detail || "",
+                    bucketExportMap[t.category] || t.category || "50% Necesidades",
+                    t.method || "Transferencia",
+                    Number(t.amount) || 0,
+                    t.notes || ""
+                ]);
+            });
+            const wsEgr = XLSX.utils.aoa_to_sheet(egrAoA);
+            wsEgr["!cols"] = [{ wch: 13 }, { wch: 10 }, { wch: 40 }, { wch: 28 }, { wch: 18 }, { wch: 15 }, { wch: 26 }];
+            XLSX.utils.book_append_sheet(wb, wsEgr, "Registro_Egresos");
+        }
+
+        function appendScheduleSheetsToWb(wb) {
+            const { categories, gridData } = readScheduleFromStorage();
+            const catById = {};
+            categories.forEach(c => { catById[c.id] = c; });
+
+            const aoa = [
+                ["MAPEADOR HORARIO 24H (168 HORAS) — FERNANDA BAEZA"],
+                ["Exportado desde SGP Turquesa Tattoos"],
+                [],
+                ["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+            ];
+
+            for (let h = 0; h < 24; h++) {
+                const row = [`${String(h).padStart(2, "0")}:00`];
+                for (let d = 0; d < 7; d++) {
+                    const cid = gridData[`${d}-${h}`];
+                    const c = catById[cid];
+                    row.push(c ? c.tag : "LIBRE");
+                }
+                aoa.push(row);
+            }
+            const wsHor = XLSX.utils.aoa_to_sheet(aoa);
+            wsHor["!cols"] = Array(8).fill({ wch: 15 });
+            XLSX.utils.book_append_sheet(wb, wsHor, "Mapeador_Horario_24H");
+
+            const sumAoA = [
+                ["DISTRIBUCIÓN SEMANAL 168H — FERNANDA BAEZA"],
+                [],
+                [],
+                ["Tag", "Categoría", "Horas / Semana", "% de 168H"]
+            ];
+            categories.forEach((c, idx) => {
+                const r = 5 + idx;
+                sumAoA.push([
+                    c.tag,
+                    c.name,
+                    { t: "n", v: 0, f: `COUNTIF(Mapeador_Horario_24H!$B$5:$H$28, A${r})` },
+                    { t: "n", v: 0, f: `C${r}/168` }
+                ]);
+            });
+            const wsSum = XLSX.utils.aoa_to_sheet(sumAoA);
+            wsSum["!cols"] = [{ wch: 14 }, { wch: 36 }, { wch: 16 }, { wch: 14 }];
+            XLSX.utils.book_append_sheet(wb, wsSum, "Resumen_Horas_168H");
+        }
+
+        function appendKanbanSheetToWb(wb) {
+            const colNames = { todo: "Por Hacer", doing: "En Foco Hoy (WIP=2)", done: "Listo / Victoria" };
+            const aoa = [
+                ["KANBAN DE MUDANZA & FOCO (WIP = 2) — FERNANDA BAEZA"],
+                ["Exportado desde SGP Turquesa Tattoos"],
+                [],
+                ["Columna", "Categoría", "Tarea / Ítem", "Estado"]
+            ];
+            kanbanState.tasks.forEach(t => {
+                const cat = KANBAN_CAT_META[t.cat] || { label: t.cat };
+                aoa.push([
+                    colNames[t.col] || t.col,
+                    cat.label,
+                    t.text || "",
+                    t.col === "done" ? "Completado" : (t.col === "doing" ? "En Foco" : "Pendiente")
+                ]);
+            });
+            const wsK = XLSX.utils.aoa_to_sheet(aoa);
+            wsK["!cols"] = [{ wch: 24 }, { wch: 28 }, { wch: 52 }, { wch: 16 }];
+            XLSX.utils.book_append_sheet(wb, wsK, "Kanban_Mudanza_Foco");
+        }
+
+        function exportAllToExcel() {
+            if (!ensureXlsxLoaded()) return;
+            const wb = XLSX.utils.book_new();
+            appendFinanceSheetsToWb(wb);
+            appendScheduleSheetsToWb(wb);
+            appendKanbanSheetToWb(wb);
+            const stamp = new Date().toISOString().slice(0, 10);
+            XLSX.writeFile(wb, `SGP_Fernanda_Turquesa_Tattoos_${stamp}.xlsx`);
+            showSgpToast("Excel completo descargado (.xlsx).");
+        }
+
+        function exportFinanceToExcel() {
+            if (!ensureXlsxLoaded()) return;
+            const wb = XLSX.utils.book_new();
+            appendFinanceSheetsToWb(wb);
+            XLSX.writeFile(wb, `Finanzas_503020_Turquesa_Tattoos_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showSgpToast("Excel financiero descargado.");
+        }
+
+        function exportScheduleToExcel() {
+            if (!ensureXlsxLoaded()) return;
+            const wb = XLSX.utils.book_new();
+            appendScheduleSheetsToWb(wb);
+            XLSX.writeFile(wb, `Horario_168H_Fernanda_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showSgpToast("Excel de horario 24H descargado.");
+        }
+
+        function normalizeImportedBucket(raw) {
+            const s = String(raw || "").toLowerCase();
+            if (s.includes("estudio") || s.includes("insumo")) return "estudio";
+            if (s.includes("sii") || s.includes("impuesto") || s.includes("contador")) return "sii";
+            if (s.includes("50") || s.includes("necesid")) return "needs";
+            if (s.includes("30") || s.includes("deseo") || s.includes("ocio")) return "wants";
+            if (s.includes("20") || s.includes("ahorro") || s.includes("paz")) return "savings";
+            return "needs";
+        }
+
+        function parseExcelDateCell(val) {
+            if (typeof val === "number" && typeof XLSX !== "undefined" && XLSX.SSF) {
+                const d = XLSX.SSF.parse_date_code(val);
+                if (d) return `${d.y}-${String(d.m).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
+            }
+            const str = String(val || "").trim();
+            if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function handleExcelImport(inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file || !ensureXlsxLoaded()) return;
+
+            const mode = document.getElementById("import-mode-select")?.value || "replace";
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                try {
+                    const wb = XLSX.read(new Uint8Array(evt.target.result), { type: "array" });
+                    const importedTx = [];
+                    let importedScheduleCount = 0;
+
+                    // 1. Leer Registro_Ingresos
+                    if (wb.Sheets["Registro_Ingresos"]) {
+                        const rows = XLSX.utils.sheet_to_json(wb.Sheets["Registro_Ingresos"], { header: 1, defval: "" });
+                        for (let i = 4; i < rows.length; i++) {
+                            const r = rows[i];
+                            const detail = String(r[2] || "").trim();
+                            const amount = Number(String(r[5] || "0").replace(/[^0-9.-]/g, "")) || 0;
+                            if (!detail || amount <= 0) continue;
+                            importedTx.push({
+                                id: "imp_inc_" + Date.now() + "_" + i,
+                                isDemo: false,
+                                type: "income",
+                                date: parseExcelDateCell(r[0]),
+                                detail,
+                                category: String(r[3] || "Sesión Tatuaje").trim() || "Sesión Tatuaje",
+                                method: String(r[4] || "Transferencia").trim() || "Transferencia",
+                                amount,
+                                siiDoc: String(r[6] || "").toLowerCase().startsWith("s"),
+                                notes: String(r[7] || "").trim()
+                            });
+                        }
+                    }
+
+                    // 2. Leer Registro_Egresos
+                    if (wb.Sheets["Registro_Egresos"]) {
+                        const rows = XLSX.utils.sheet_to_json(wb.Sheets["Registro_Egresos"], { header: 1, defval: "" });
+                        for (let i = 4; i < rows.length; i++) {
+                            const r = rows[i];
+                            const detail = String(r[2] || "").trim();
+                            const amount = Number(String(r[5] || "0").replace(/[^0-9.-]/g, "")) || 0;
+                            if (!detail || amount <= 0) continue;
+                            importedTx.push({
+                                id: "imp_exp_" + Date.now() + "_" + i,
+                                isDemo: false,
+                                type: "expense",
+                                date: parseExcelDateCell(r[0]),
+                                detail,
+                                category: normalizeImportedBucket(r[3]),
+                                method: String(r[4] || "Transferencia").trim() || "Transferencia",
+                                amount,
+                                siiDoc: false,
+                                notes: String(r[6] || "").trim()
+                            });
+                        }
+                    }
+
+                    if (importedTx.length > 0) {
+                        if (mode === "replace") {
+                            finState.transactions = importedTx;
+                        } else {
+                            finState.transactions = importedTx.concat(finState.transactions.filter(t => !t.isDemo));
+                        }
+                        if (importedTx[0].date) activeMonth = importedTx[0].date.slice(0, 7);
+                        saveFinanceState();
+                        renderAllFinanceViews();
+                    }
+
+                    // 3. Leer Mapeador_Horario_24H
+                    if (wb.Sheets["Mapeador_Horario_24H"]) {
+                        const rows = XLSX.utils.sheet_to_json(wb.Sheets["Mapeador_Horario_24H"], { header: 1, defval: "" });
+                        const { categories } = readScheduleFromStorage();
+                        const newGrid = {};
+                        const tagToCat = {};
+                        categories.forEach(c => {
+                            tagToCat[(c.tag || "").toUpperCase()] = c.id;
+                            tagToCat[(c.name || "").toUpperCase()] = c.id;
+                        });
+
+                        for (let h = 0; h < 24; h++) {
+                            const row = rows[4 + h];
+                            if (!row) continue;
+                            for (let d = 0; d < 7; d++) {
+                                const rawVal = String(row[1 + d] || "").trim().toUpperCase();
+                                if (!rawVal || rawVal === "LIBRE" || rawVal === "BLANCO") {
+                                    newGrid[`${d}-${h}`] = "libre";
+                                } else if (tagToCat[rawVal]) {
+                                    newGrid[`${d}-${h}`] = tagToCat[rawVal];
+                                    importedScheduleCount++;
+                                } else {
+                                    // Crear categoría nueva automáticamente si Fernanda agregó una en Excel
+                                    const palette = ["#ec4899", "#06b6d4", "#84cc16", "#f97316", "#8b5cf6"];
+                                    const newCat = {
+                                        id: "cat_xls_" + rawVal.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + categories.length,
+                                        name: rawVal,
+                                        color: palette[categories.length % palette.length],
+                                        tag: rawVal.slice(0, 7)
+                                    };
+                                    categories.push(newCat);
+                                    tagToCat[rawVal] = newCat.id;
+                                    newGrid[`${d}-${h}`] = newCat.id;
+                                    importedScheduleCount++;
+                                }
+                            }
+                        }
+
+                        // Guardar en el calendario activo del motor 24H
+                        const activeCalId = localStorage.getItem("fernanda_schedule_active_calendar_id_v3") || "semana_real_actual";
+                        const savedRaw = localStorage.getItem("fernanda_schedule_saved_calendars_v3");
+                        if (savedRaw) {
+                            const cals = JSON.parse(savedRaw);
+                            const target = cals.find(c => c.id === activeCalId) || cals[0];
+                            if (target) {
+                                target.data = newGrid;
+                                target.categories = categories;
+                                target.updatedAt = new Date().toISOString();
+                                localStorage.setItem("fernanda_schedule_saved_calendars_v3", JSON.stringify(cals));
+                            }
+                        }
+                        localStorage.setItem("fernanda_schedule_data_v2", JSON.stringify(newGrid));
+                        localStorage.setItem("fernanda_schedule_categories_v2", JSON.stringify(categories));
+                        if (typeof initScheduleEngine === "function") {
+                            initScheduleEngine({
+                                storageKey: "fernanda_schedule",
+                                defaultCategories: window.CLIENT_SCHEDULE_CATEGORIES,
+                                presets: window.CLIENT_SCHEDULE_PRESETS
+                            });
+                        }
+                        refreshScheduleCharts();
+                    }
+
+                    if (importedTx.length === 0 && importedScheduleCount === 0) {
+                        alert("No se detectaron filas válidas en las hojas 'Registro_Ingresos', 'Registro_Egresos' o 'Mapeador_Horario_24H'.");
+                    } else {
+                        showSgpToast(`Importado: ${importedTx.length} movimientos y ${importedScheduleCount} bloques horarios.`);
+                        switchTab("tab-dashboard");
+                    }
+                } catch (err) {
+                    alert("Error leyendo el archivo Excel: " + err.message);
+                } finally {
+                    inputEl.value = "";
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // =========================================================================
+        // 8. KANBAN MUDANZA & FOCO (WIP = 2)
+        // =========================================================================
+        const KANBAN_STORAGE_KEY = "ah_kanban_fernanda_v1";
+        const KANBAN_CAT_META = {
+            cajas: { label: "📦 Cajas", short: "Cajas", color: "#38bdf8", bg: "rgba(56,189,248,0.16)" },
+            bolsas: { label: "🛍️ Bolsas", short: "Bolsas", color: "#c084fc", bg: "rgba(168,85,247,0.16)" },
+            delicadas: { label: "🫧 Cosas Delicadas", short: "Delicadas", color: "#fda4af", bg: "rgba(244,63,94,0.16)" },
+            muebles: { label: "🛋️ Muebles", short: "Muebles", color: "#fcd34d", bg: "rgba(245,158,11,0.16)" },
+            electro: { label: "🔌 Electrodomésticos Grandes", short: "Electrodomésticos", color: "#5eead4", bg: "rgba(20,184,166,0.16)" },
+            estudio: { label: "🖋️ Estudio / Tattoo", short: "Estudio", color: "#6ee7b7", bg: "rgba(16,185,129,0.16)" },
+            general: { label: "📋 Trámites / Foco Diario", short: "Foco Diario", color: "#cbd5e1", bg: "rgba(148,163,184,0.16)" }
+        };
+
+        const DEFAULT_KANBAN_TASKS = [
+            { id: "kf_1", col: "doing", cat: "delicadas", text: "Embalar con burbuja y rotular 'FRÁGIL': espejos, loza y cosas delicadas" },
+            { id: "kf_2", col: "doing", cat: "estudio", text: "Separar y proteger máquina, fuentes, tintas y agujas del estudio en caja prioritaria" },
+            { id: "kf_3", col: "todo", cat: "cajas", text: "Rotular todas las cajas por habitación / destino con plumón grueso" },
+            { id: "kf_4", col: "todo", cat: "bolsas", text: "Cerrar y etiquetar bolsas de ropa de temporada, sábanas y toallas" },
+            { id: "kf_5", col: "todo", cat: "muebles", text: "Desarmar muebles necesarios, guardar tornillos en bolsa rotulada y medir puertas" },
+            { id: "kf_6", col: "todo", cat: "electro", text: "Desconectar y vaciar refrigerador/lavadora con anticipación y asegurar cables" },
+            { id: "kf_7", col: "todo", cat: "general", text: "Dejar mochila de primeros días (llaves, cargador, documentos, muda de ropa)" },
+            { id: "kf_8", col: "done", cat: "cajas", text: "Categorización inicial lista: Cajas, Bolsas, Delicadas, Muebles y Electrodomésticos" }
+        ];
+
+        let kanbanFilterCat = "all";
+        let draggedKanbanId = null;
+
+        function loadKanbanState() {
+            try {
+                const raw = localStorage.getItem(KANBAN_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.tasks)) return parsed;
+                }
+            } catch (e) {}
+            const init = { tasks: JSON.parse(JSON.stringify(DEFAULT_KANBAN_TASKS)) };
+            localStorage.setItem(KANBAN_STORAGE_KEY, JSON.stringify(init));
+            return init;
+        }
+
+        let kanbanState = loadKanbanState();
+
+        function saveKanbanState() {
+            localStorage.setItem(KANBAN_STORAGE_KEY, JSON.stringify(kanbanState));
+        }
+
+        function renderKanbanBoard() {
+            const tasks = kanbanState.tasks;
+            const total = tasks.length;
+            const doneCount = tasks.filter(t => t.col === "done").length;
+            const doingListAll = tasks.filter(t => t.col === "doing");
+            const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            const progLbl = document.getElementById("kanban-progress-label");
+            const progFill = document.getElementById("kanban-progress-fill");
+            if (progLbl) progLbl.textContent = `${doneCount} / ${total} completadas (${pct}%)`;
+            if (progFill) progFill.style.width = `${pct}%`;
+
+            // Dashboard mini summary
+            const dashSum = document.getElementById("dash-kanban-summary");
+            if (dashSum) {
+                const focusNames = doingListAll.map(t => `<strong>${escapeHtml((KANBAN_CAT_META[t.cat]?.short || t.cat))}:</strong> ${escapeHtml(t.text)}`).join(" • ");
+                dashSum.innerHTML = doingListAll.length > 0
+                    ? `En Foco Hoy (${doingListAll.length}/2): ${focusNames} <span style="color:var(--turq-bright);">(${pct}% mudanza completada)</span>`
+                    : `No tienes tareas en "En Foco Hoy" (0/2). Avance tablero: <strong>${doneCount}/${total} (${pct}%)</strong>.`;
+            }
+
+            // Filter pills
+            const filterContainer = document.getElementById("kanban-filter-pills");
+            if (filterContainer) {
+                let html = `<button type="button" class="f-chip ${kanbanFilterCat === "all" ? "active" : ""}" onclick="setKanbanCatFilter('all')">Todas (${total})</button>`;
+                Object.keys(KANBAN_CAT_META).forEach(k => {
+                    const cnt = tasks.filter(t => t.cat === k).length;
+                    const m = KANBAN_CAT_META[k];
+                    html += `<button type="button" class="f-chip ${kanbanFilterCat === k ? "active" : ""}" onclick="setKanbanCatFilter('${k}')">${m.label} (${cnt})</button>`;
+                });
+                filterContainer.innerHTML = html;
+            }
+
+            const filtered = kanbanFilterCat === "all" ? tasks : tasks.filter(t => t.cat === kanbanFilterCat);
+            const cols = {
+                todo: filtered.filter(t => t.col === "todo"),
+                doing: filtered.filter(t => t.col === "doing"),
+                done: filtered.filter(t => t.col === "done")
+            };
+
+            const cTodo = document.getElementById("k-count-todo");
+            const cDoing = document.getElementById("k-count-doing");
+            const cDone = document.getElementById("k-count-done");
+            if (cTodo) cTodo.textContent = cols.todo.length;
+            if (cDoing) {
+                cDoing.textContent = `${doingListAll.length} / 2`;
+                cDoing.style.color = doingListAll.length >= 2 ? "#f43f5e" : "#fbbf24";
+            }
+            if (cDone) cDone.textContent = cols.done.length;
+
+            ["todo", "doing", "done"].forEach(colKey => {
+                const container = document.getElementById(`k-list-${colKey}`);
+                if (!container) return;
+                if (cols[colKey].length === 0) {
+                    container.innerHTML = `<div style="text-align:center; padding:1.5rem 0.6rem; color:var(--text-muted); font-size:0.78rem; border:1px dashed var(--border); border-radius:8px;">${colKey === "doing" ? "Arrastra máximo 2 tareas aquí para hoy" : "Sin tarjetas en esta vista"}</div>`;
+                    return;
+                }
+                container.innerHTML = cols[colKey].map(t => {
+                    const m = KANBAN_CAT_META[t.cat] || KANBAN_CAT_META.general;
+                    const leftTarget = t.col === "done" ? "doing" : (t.col === "doing" ? "todo" : null);
+                    const rightTarget = t.col === "todo" ? "doing" : (t.col === "doing" ? "done" : null);
+                    return `
+                        <div class="k-card" draggable="true" ondragstart="onKanbanDragStart(event, '${t.id}')" style="border-left-color:${m.color};">
+                            <div style="font-size:0.84rem; color:${t.col === "done" ? "#94a3b8" : "#f8fafc"}; text-decoration:${t.col === "done" ? "line-through" : "none"}; line-height:1.45; margin-bottom:0.65rem;">
+                                ${escapeHtml(t.text)}
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="badge-tag" style="background:${m.bg}; color:${m.color};">${m.label}</span>
+                                <div class="k-card-actions">
+                                    ${leftTarget ? `<button type="button" class="k-act-btn" onclick="moveKanbanCard('${t.id}', '${leftTarget}')" title="Mover atrás"><i class="fa-solid fa-chevron-left"></i></button>` : ""}
+                                    ${rightTarget ? `<button type="button" class="k-act-btn" onclick="moveKanbanCard('${t.id}', '${rightTarget}')" title="Avanzar"><i class="fa-solid fa-chevron-right"></i></button>` : ""}
+                                    <button type="button" class="k-act-btn" onclick="deleteKanbanCard('${t.id}')" style="color:#fda4af;" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            });
+
+            renderKanbanChart();
+        }
+
+        function renderKanbanChart() {
+            const catKeys = Object.keys(KANBAN_CAT_META);
+            const labels = catKeys.map(k => KANBAN_CAT_META[k].short);
+            const doneVals = catKeys.map(k => kanbanState.tasks.filter(t => t.cat === k && t.col === "done").length);
+            const pendingVals = catKeys.map(k => kanbanState.tasks.filter(t => t.cat === k && t.col !== "done").length);
+
+            upsertChart("chartKanbanProgress", {
+                type: "bar",
+                data: {
+                    labels,
+                    datasets: [
+                        { label: "Listas", data: doneVals, backgroundColor: "#14b8a6", borderRadius: 4 },
+                        { label: "Pendientes / En Foco", data: pendingVals, backgroundColor: "#334155", borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 12 } } },
+                    scales: {
+                        x: { stacked: true, ticks: { color: "#94a3b8", stepSize: 1 }, grid: { color: "rgba(255,255,255,0.06)" } },
+                        y: { stacked: true, ticks: { color: "#cbd5e1", font: { size: 11 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function setKanbanCatFilter(catKey) {
+            kanbanFilterCat = catKey;
+            renderKanbanBoard();
+        }
+
+        function addKanbanCardFromForm(e) {
+            e.preventDefault();
+            const textEl = document.getElementById("kanban-new-text");
+            const catEl = document.getElementById("kanban-new-cat");
+            const colEl = document.getElementById("kanban-new-col");
+            const text = (textEl?.value || "").trim();
+            if (!text) return;
+            const col = colEl?.value || "todo";
+            if (col === "doing" && kanbanState.tasks.filter(t => t.col === "doing").length >= 2) {
+                alert("⚠️ Límite de Foco alcanzado (WIP = 2).\n\nTienes 2 tareas en 'En Foco Hoy'. Agrégala a 'Por Hacer' o cierra una primero para no saturarte.");
+                return;
+            }
+            kanbanState.tasks.unshift({
+                id: "kf_" + Date.now(),
+                col,
+                cat: catEl?.value || "general",
+                text
+            });
+            textEl.value = "";
+            saveKanbanState();
+            renderKanbanBoard();
+            showSgpToast("Tarjeta agregada al Kanban.");
+        }
+
+        function moveKanbanCard(id, targetCol) {
+            const task = kanbanState.tasks.find(t => t.id === id);
+            if (!task) return;
+            if (targetCol === "doing" && task.col !== "doing") {
+                const currentDoing = kanbanState.tasks.filter(t => t.col === "doing").length;
+                if (currentDoing >= 2) {
+                    alert("⚠️ Límite de Foco alcanzado (WIP = 2).\n\nCierra o devuelve una de tus 2 tareas activas antes de subir otra a 'En Foco Hoy'.");
+                    return;
+                }
+            }
+            task.col = targetCol;
+            saveKanbanState();
+            renderKanbanBoard();
+        }
+
+        function deleteKanbanCard(id) {
+            kanbanState.tasks = kanbanState.tasks.filter(t => t.id !== id);
+            saveKanbanState();
+            renderKanbanBoard();
+        }
+
+        function resetKanbanDefaultFernanda() {
+            if (confirm("¿Cargar las tarjetas base de mudanza (Cajas, Bolsas, Delicadas, Muebles, Electrodomésticos, Estudio)?")) {
+                kanbanState.tasks = JSON.parse(JSON.stringify(DEFAULT_KANBAN_TASKS));
+                saveKanbanState();
+                renderKanbanBoard();
+                showSgpToast("Tablero de mudanza restaurado.");
+            }
+        }
+
+        function clearKanbanBoard() {
+            if (confirm("¿Vaciar todas las tarjetas del Kanban para armarlo desde cero?")) {
+                kanbanState.tasks = [];
+                saveKanbanState();
+                renderKanbanBoard();
+                showSgpToast("Tablero Kanban limpio.");
+            }
+        }
+
+        function onKanbanDragStart(e, id) {
+            draggedKanbanId = id;
+            if (e.dataTransfer) {
+                e.dataTransfer.setData("text/plain", id);
+                e.dataTransfer.effectAllowed = "move";
+            }
+        }
+        function onKanbanDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add("drag-over");
+        }
+        function onKanbanDragLeave(e) {
+            e.currentTarget.classList.remove("drag-over");
+        }
+        function onKanbanDrop(e, targetCol) {
+            e.preventDefault();
+            e.currentTarget.classList.remove("drag-over");
+            const id = (e.dataTransfer && e.dataTransfer.getData("text/plain")) || draggedKanbanId;
+            if (id) moveKanbanCard(id, targetCol);
+            draggedKanbanId = null;
+        }
+
+        // =========================================================================
+        // 9. NAVEGACIÓN & WHATSAPP
+        // =========================================================================
+        function switchTab(tabId) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add("active");
+
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                const fn = btn.getAttribute("onclick") || "";
+                btn.classList.toggle("active", fn.includes(tabId));
+            });
+
+            // Reajustar Chart.js al mostrar pestañas previamente ocultas
+            setTimeout(() => {
+                Object.values(chartInstances).forEach(ch => {
+                    if (ch && typeof ch.resize === "function") ch.resize();
+                });
+                if (tabId === "tab-horario" || tabId === "tab-dashboard") {
+                    refreshScheduleCharts();
+                }
+                if (tabId === "tab-kanban") {
+                    renderKanbanBoard();
+                }
+            }, 60);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function sendWhatsAppSummary() {
+            const s = computeFinanceSummary();
+            const kDone = kanbanState.tasks.filter(t => t.col === "done").length;
+            const kTot = kanbanState.tasks.length;
+            const txt = [
+                `🖋️ *Resumen SGP Turquesa Tattoos (${activeMonth === "all" ? "Acumulado" : activeMonth})*`,
+                `💰 *Ingresos Brutos:* ${formatCLP(s.totalIncome)}`,
+                `🧴 *Estudio e Insumos:* ${formatCLP(s.estudioTotal)}`,
+                `🧾 *SII / Impuestos:* ${formatCLP(s.siiPaidTotal)} (Ref. ${finState.siiPct}%: ${formatCLP(s.siiSuggested)})`,
+                `✨ *Sueldo Base 50/30/20:* ${formatCLP(s.base503020)}`,
+                ``,
+                `🪨 *50% Necesidades:* ${formatCLP(s.needsTotal)} (Meta ${formatCLP(s.target50)})`,
+                `☕ *30% Deseos:* ${formatCLP(s.wantsTotal)} (Meta ${formatCLP(s.target30)})`,
+                `🛡️ *20% Ahorro/Paz:* ${formatCLP(s.savingsTotal)} (Meta ${formatCLP(s.target20)})`,
+                ``,
+                `📦 *Kanban Mudanza & Foco:* ${kDone}/${kTot} tareas listas`
+            ].join("\n");
+            window.open(`https://wa.me/56975590132?text=${encodeURIComponent(txt)}`, "_blank");
+        }
+
+        // =========================================================================
+        // 10. INICIALIZACIÓN
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            applyResolvedLinks();
+            const todayInput = document.getElementById("tx-date");
+            if (todayInput) todayInput.value = new Date().toISOString().slice(0, 10);
+
+            renderAllFinanceViews();
+            renderKanbanBoard();
+            setTimeout(() => {
+                refreshScheduleCharts();
+                observeScheduleUpdates();
+            }, 150);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Píldoras Movilizadoras & Estudio Anti-Shadowban | Administración Humana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070c;
+      --surface: #0c1018;
+      --surface-2: #121824;
+      --surface-3: #1a2232;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --rose: #f43f5e;
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius: 12px;
+      --radius-lg: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070a10; }
+    ::-webkit-scrollbar-thumb { background: #232d40; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sky); }
+
+    /* TOP NAV */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 7, 12, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-strong);
+      padding: 3px;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--sky);
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: var(--sky); color: #fff; transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #10b981); color: #041019; border: none; font-weight: 800; }
+    .btn-primary:hover { filter: brightness(1.08); color: #041019; }
+    .btn-amber { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .btn-pink { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.45); color: #f472b6; }
+    .btn-emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .btn-white { background: #fff; color: #000; border-color: #fff; font-weight: 800; }
+    .btn-white:hover { background: #e2e8f0; color: #000; }
+    .btn.active-mode { background: var(--sky); color: #03111c; border-color: var(--sky); font-weight: 800; }
+    .btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+    /* MAIN STUDIO WORKSPACE (3 COLUMNS) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 360px minmax(360px, 1fr) 370px;
+      flex: 1;
+      min-height: calc(100vh - 64px);
+    }
+
+    @media (max-width: 1220px) {
+      .studio-grid { grid-template-columns: 320px 1fr; }
+      .panel-right { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--border); }
+    }
+
+    @media (max-width: 820px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .panel-left { max-height: 460px; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    /* LEFT PANEL: LIBRARY */
+    .panel-left {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 64px);
+      overflow: hidden;
+    }
+
+    .source-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.015);
+    }
+
+    .source-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .source-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--sky);
+      color: #fff;
+    }
+
+    .lib-controls {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .input-dark, .select-dark, .textarea-dark {
+      width: 100%;
+      background: #070a10;
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-dark:focus, .select-dark:focus, .textarea-dark:focus {
+      border-color: var(--sky);
+    }
+
+    .textarea-dark { resize: vertical; min-height: 70px; line-height: 1.45; }
+
+    .chip-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .ctx-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ctx-chip:hover { color: #fff; border-color: var(--border-strong); }
+    .ctx-chip.active { background: #fff; color: #000; border-color: #fff; }
+
+    .pills-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pill-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+    }
+
+    .pill-item:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: #161e2e;
+    }
+
+    .pill-item.active {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.1);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+
+    .pill-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .pill-ctx-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: var(--sky);
+    }
+
+    .pill-status-dot {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .st-pending { background: rgba(245,158,11,0.14); color: #fbbf24; }
+    .st-done { background: rgba(16,185,129,0.16); color: #34d399; }
+
+    .pill-item-title {
+      font-family: var(--font-head);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .pill-item-quote {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    /* CENTER PANEL: CANVAS STAGE */
+    .panel-center {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.08), transparent 55%),
+        #060910;
+      padding: 18px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .stage-toolbar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: #070a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: #000;
+    }
+
+    .canvas-stage-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(255,255,255,0.12);
+      background-image:
+        linear-gradient(45deg, #161b26 25%, transparent 25%),
+        linear-gradient(-45deg, #161b26 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #161b26 75%),
+        linear-gradient(-45deg, transparent 75%, #161b26 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #0d111a;
+      transition: width 0.2s, height 0.2s;
+    }
+
+    .canvas-stage-wrap.ratio-916 { width: 324px; height: 576px; }
+    .canvas-stage-wrap.ratio-45 { width: 360px; height: 450px; }
+
+    #pillCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* IG SAFE ZONE OVERLAY (PREVIEW ONLY) */
+    .safe-zones {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .safe-zones.visible { display: block; }
+    .sz-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 13%;
+      background: rgba(244, 63, 94, 0.14);
+      border-bottom: 1px dashed rgba(244, 63, 94, 0.7);
+      display: flex; align-items: flex-end; justify-content: center;
+      font-size: 9px; font-family: var(--font-mono); color: #fda4af; padding-bottom: 3px;
+    }
+    .sz-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 21%;
+      background: rgba(244, 63, 94, 0.14);
+      border-top: 1px dashed rgba(244, 63, 94, 0.7);
+      display: flex; align-items: flex-start; justify-content: center;
+      font-size: 9px; font-family: var(--font-mono); color: #fda4af; padding-top: 3px;
+    }
+    .sz-right {
+      position: absolute; right: 0; top: 45%; bottom: 21%; width: 15%;
+      background: rgba(245, 158, 11, 0.12);
+      border-left: 1px dashed rgba(245, 158, 11, 0.65);
+    }
+
+    .rec-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(239, 68, 68, 0.95);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(239,68,68,0.5);
+    }
+    .rec-badge.recording { display: inline-flex; }
+    .rec-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #fff;
+      animation: pulseRec 0.8s infinite;
+    }
+    @keyframes pulseRec { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .export-bar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .bg-quick-bar {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-mini-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bg-presets {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .bg-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .bg-preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+
+    .bg-preset-btn:hover { border-color: var(--sky); color: #fff; }
+    .bg-preset-btn.active {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.16);
+      color: #fff;
+    }
+
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .upload-label {
+      flex: 1;
+      min-width: 150px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .upload-label:hover { background: rgba(56, 189, 248, 0.2); color: #fff; }
+
+    /* RIGHT PANEL: EDITOR + COPY + ANTI-SHADOWBAN */
+    .panel-right {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 16px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+
+    .card-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--sky);
+    }
+
+    /* ANTI-SHADOWBAN METER */
+    .shield-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+      color: #a7f3d0;
+    }
+    .shield-box.warn {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+    }
+
+    .funnel-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 0.68rem;
+    }
+    .funnel-step {
+      background: #070a10;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px;
+      text-align: center;
+    }
+    .funnel-step.current {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .funnel-step strong { display: block; color: #fff; font-size: 0.72rem; margin-bottom: 2px; }
+    .funnel-step span { color: var(--muted); }
+
+    /* GALLERY VIEW (MODO MURO DE CONSEJOS) */
+    .gallery-view {
+      display: none;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+    .gallery-view.active { display: block; }
+    .studio-grid.hidden { display: none; }
+
+    .gallery-hero {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(16,185,129,0.08));
+      border: 1px solid rgba(56,189,248,0.28);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .gallery-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .g-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.18s;
+    }
+    .g-card:hover { border-color: var(--sky); transform: translateY(-2px); }
+    .g-quote {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.32;
+      white-space: pre-line;
+    }
+    .g-remate {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(56,189,248,0.08);
+      border-left: 3px solid var(--sky);
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    /* MODAL NUEVA PÍLDORA */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(10px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #10b981;
+      color: #03150e;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      z-index: 900;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand-group">
+      <img src="logo_oficial.png" alt="Administración Humana" class="brand-logo" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">
+          Píldoras Movilizadoras
+          <span class="brand-pill">Audiencia + Anti-Shadowban</span>
+        </div>
+        <div class="brand-sub">Consejos simples de impacto inmediato • Videos de cielo 7s, Overlays PNG y Tarjetas con marca @administracionhumana</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn active-mode" id="btnModeStudio" onclick="setViewMode('studio')">🎨 Estudio 9:16</button>
+      <button class="btn" id="btnModeGallery" onclick="setViewMode('gallery')">📚 Muro de Consejos</button>
+      <button class="btn btn-primary" onclick="openNewModal()">+ Nueva Píldora (20s)</button>
+      <button class="btn btn-emerald" onclick="exportDatabaseJson()" title="Descargar JSON actualizado para data/pildoras_consejos.json">💾 Exportar JSON</button>
+      <a href="hub_reels.html" class="btn btn-pink">🎬 Hub de Reels</a>
+      <a href="panel_admin.html" class="btn">← Panel</a>
+    </div>
+  </header>
+
+  <!-- STUDIO MODE (3 COLUMNS) -->
+  <main class="studio-grid" id="studioView">
+
+    <!-- LEFT: PILLS LIBRARY -->
+    <aside class="panel-left">
+      <div class="source-tabs">
+        <button class="source-tab active" id="tabCurated" onclick="switchSource('curated')">⚡ Píldoras (<span id="countCurated">0</span>)</button>
+        <button class="source-tab" id="tabTools" onclick="switchSource('tools')">🧩 47 Herramientas (<span id="countTools">0</span>)</button>
+      </div>
+
+      <div class="lib-controls">
+        <input type="text" id="searchInput" class="input-dark" placeholder="🔍 Buscar (ej: pizarra, culpa, cobrar, descanso...)" oninput="renderList()" />
+        <div class="chip-row" id="contextChips"></div>
+      </div>
+
+      <div class="pills-list" id="pillsList"></div>
+    </aside>
+
+    <!-- CENTER: LIVE CANVAS STAGE -->
+    <section class="panel-center">
+      <div class="stage-toolbar">
+        <div class="seg-group" title="Formato de exportación">
+          <button class="seg-btn active" id="ratio916" onclick="setAspectRatio('916')">9:16 Reel / Story</button>
+          <button class="seg-btn" id="ratio45" onclick="setAspectRatio('45')">4:5 Feed IG</button>
+        </div>
+
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn" style="padding:5px 9px; font-size:0.72rem;" id="btnSafeZone" onclick="toggleSafeZones()">📐 Zonas Seguras IG</button>
+          <button class="btn" style="padding:5px 9px; font-size:0.72rem;" onclick="replayAnimation()">▶ Previsualizar Entrada</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage-wrap ratio-916" id="stageWrap">
+        <canvas id="pillCanvas" width="1080" height="1920"></canvas>
+        <div class="safe-zones" id="safeZones">
+          <div class="sz-top">ZONA UI SUPERIOR IG / TIKTOK</div>
+          <div class="sz-right"></div>
+          <div class="sz-bottom">ZONA CAPTION + BOTONES INFERIORES</div>
+        </div>
+        <div class="rec-badge" id="recBadge"><span class="rec-dot"></span> <span id="recTimer">REC 0.0s</span></div>
+      </div>
+
+      <!-- EXPORT BUTTONS -->
+      <div class="export-bar">
+        <button class="btn btn-primary" id="btnRecordVideo" onclick="recordVideoReel()">🎬 Exportar Video (<span id="lblDuration">7</span>s)</button>
+        <button class="btn btn-white" onclick="downloadPng(false)">🖼️ Descargar PNG HD</button>
+        <button class="btn btn-amber" onclick="downloadPng(true)" title="Solo texto + marca sin fondo, ideal para pegar encima de un video del cielo directo en Instagram o CapCut">✨ Overlay Transparente PNG</button>
+      </div>
+
+      <!-- BACKGROUND & VIDEO UPLOAD CONTROLS -->
+      <div class="bg-quick-bar">
+        <div class="section-mini-title">
+          <span>☁️ Fondo del Video / Tarjeta</span>
+          <span id="mediaStatusTag" style="color:var(--muted); font-weight:600;">Fondo Ambiental Activo</span>
+        </div>
+
+        <div class="bg-presets">
+          <button class="bg-preset-btn active" data-bg="cielo_atardecer" onclick="setBgMode('cielo_atardecer')"><span>🌅</span>Cielo Tarde</button>
+          <button class="bg-preset-btn" data-bg="cielo_noche" onclick="setBgMode('cielo_noche')"><span>🌌</span>Noche Calma</button>
+          <button class="bg-preset-btn" data-bg="lluvia_conce" onclick="setBgMode('lluvia_conce')"><span>🌧️</span>Lluvia Conce</button>
+          <button class="bg-preset-btn" data-bg="editorial_bn" onclick="setBgMode('editorial_bn')"><span>◼️</span>Editorial B&N</button>
+          <button class="bg-preset-btn" data-bg="transparente" onclick="setBgMode('transparente')"><span>🏁</span>Sin Fondo</button>
+        </div>
+
+        <div class="upload-row">
+          <label class="upload-label">
+            📹 Subir Video Real (Cielo / Café / Pizarra)
+            <input type="file" id="videoUpload" accept="video/*" style="display:none;" onchange="handleVideoUpload(event)" />
+          </label>
+          <label class="upload-label" style="border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.08); color: #a7f3d0;">
+            📸 Subir Foto Real
+            <input type="file" id="imageUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(event)" />
+          </label>
+          <button class="btn" id="btnClearMedia" style="display:none; padding:8px 10px;" onclick="clearUploadedMedia()">✕ Quitar archivo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE TEXT, BRANDING & ANTI-SHADOWBAN COPY -->
+    <aside class="panel-right">
+
+      <!-- TEXT EDITOR -->
+      <div class="card-box">
+        <div class="section-mini-title">
+          <span>✍️ Texto en Pantalla (En Vivo)</span>
+          <button class="btn" style="padding:3px 8px; font-size:0.68rem;" id="btnTogglePublished" onclick="toggleCurrentStatus()">🟡 Por Subir</button>
+        </div>
+
+        <div>
+          <label class="field-label"><span>Etiqueta superior (opcional)</span><span style="color:var(--subtle);">ej: DESTRABE DE ENTORNO</span></label>
+          <input type="text" id="editEtiqueta" class="input-dark" oninput="onLiveEdit()" />
+        </div>
+
+        <div>
+          <label class="field-label"><span>Frase Movilizadora Principal</span><span id="wordCountLbl">0 palabras</span></label>
+          <textarea id="editFrase" class="textarea-dark" rows="3" oninput="onLiveEdit()"></textarea>
+        </div>
+
+        <div>
+          <label class="field-label"><span>Micro-Acción / Remate (Opcional)</span><label style="cursor:pointer; text-transform:none; color:var(--sky);"><input type="checkbox" id="chkShowRemate" checked onchange="onLiveEdit()" /> Mostrar</label></label>
+          <textarea id="editRemate" class="textarea-dark" rows="2" oninput="onLiveEdit()"></textarea>
+        </div>
+
+        <div style="display:flex; gap:6px; justify-content:flex-end;">
+          <button class="btn btn-emerald" style="padding:5px 10px; font-size:0.72rem;" onclick="saveCurrentEdits()">💾 Guardar cambios en píldora</button>
+        </div>
+      </div>
+
+      <!-- VISUAL & BRAND SETTINGS -->
+      <div class="card-box">
+        <div class="section-mini-title"><span>🎨 Estilo & Marca @administracionhumana</span></div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Estilo Visual</label>
+            <select id="selStyle" class="select-dark" onchange="drawFrame()">
+              <option value="cine_cielo">✨ Cine sobre Cielo</option>
+              <option value="tarjeta_glass">🪟 Tarjeta Cristal (Glass)</option>
+              <option value="editorial_contraste">◼️ Editorial B&N Fuerte</option>
+              <option value="papel_pizarra">📋 Pizarra / Papel Carta</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Posición de Marca</label>
+            <select id="selBrandPos" class="select-dark" onchange="drawFrame()">
+              <option value="pie_centro">⬇️ Pie Centrado</option>
+              <option value="arriba_izq">↖️ Arriba Izquierda</option>
+              <option value="esquina_der">↘️ Esquina Derecha</option>
+              <option value="arriba_centro">⬆️ Arriba Centrado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label"><span>Velo Oscuro</span><span id="lblScrim">38%</span></label>
+            <div class="range-row">
+              <input type="range" id="rngScrim" min="0" max="85" value="38" oninput="document.getElementById('lblScrim').textContent=this.value+'%'; drawFrame();" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label"><span>Tamaño Texto</span><span id="lblFontSize">100%</span></label>
+            <div class="range-row">
+              <input type="range" id="rngFontSize" min="75" max="130" value="100" oninput="document.getElementById('lblFontSize').textContent=this.value+'%'; drawFrame();" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Duración Video Reel</label>
+            <select id="selDuration" class="select-dark" onchange="document.getElementById('lblDuration').textContent=this.value;">
+              <option value="6">6 segundos (Loop rápido)</option>
+              <option value="7" selected>7 segundos (Óptimo lectura)</option>
+              <option value="9">9 segundos (Con remate)</option>
+              <option value="12">12 segundos (Pausa larga)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Logo + Handle</label>
+            <select id="selBrandMode" class="select-dark" onchange="drawFrame()">
+              <option value="full">Logo + @administracionhumana</option>
+              <option value="handle">Solo @administracionhumana</option>
+              <option value="marca">ADMINISTRACIÓN HUMANA</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- COPY & ANTI-SHADOWBAN SHIELD -->
+      <div class="card-box">
+        <div class="section-mini-title">
+          <span>🛡️ Copy & Semáforo Anti-Shadowban</span>
+          <span id="originToolBadge" style="color:var(--muted); font-weight:600; font-size:0.65rem;"></span>
+        </div>
+
+        <div class="shield-box" id="shieldBox">
+          ✅ <strong>Limpio para No-Seguidores:</strong> Sin señales de venta agresiva ni precios en el texto. Diseñado para lectura pausada (loop + dwell time), Guardados y Envíos por DM.
+        </div>
+
+        <div style="font-size:0.74rem; color:#94a3b8; background:#070a10; padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+          <strong style="color:#fff;">🎥 Sugerencia de plano rápido:</strong>
+          <span id="videoTipText">Graba 7 segundos del cielo o tu espacio con luz natural.</span>
+        </div>
+
+        <div>
+          <label class="field-label"><span>Caption Conversacional (Para Audiencia)</span></label>
+          <textarea id="editCaption" class="textarea-dark" rows="4" oninput="evaluateAntiShadowban()"></textarea>
+        </div>
+
+        <div>
+          <label class="field-label"><span>Hashtags Limpios</span></label>
+          <input type="text" id="editHashtags" class="input-dark" oninput="evaluateAntiShadowban()" />
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="copyFullCaption()">📋 Copiar Copy + Hashtags</button>
+          <button class="btn" onclick="copyPhraseOnly()">💬 Solo Frase</button>
+        </div>
+      </div>
+
+      <!-- COMPLEMENTO CON REELS -->
+      <div class="card-box" style="background: rgba(56,189,248,0.04); border-color: rgba(56,189,248,0.22);">
+        <div class="section-mini-title"><span>🧭 Cómo complementa tus Reels</span></div>
+        <div class="funnel-strip">
+          <div class="funnel-step current">
+            <strong>1. Píldora 7s</strong>
+            <span>Atrae ojos nuevos (cielo + frase)</span>
+          </div>
+          <div class="funnel-step">
+            <strong>2. Reel 60s</strong>
+            <span>Tu voz + método genera confianza</span>
+          </div>
+          <div class="funnel-step">
+            <strong>3. Sondeo/DM</strong>
+            <span>Convierte a Sesión Base</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- GALLERY / READING VIEW -->
+  <section class="gallery-view" id="galleryView">
+    <div class="gallery-hero">
+      <div>
+        <h1 style="font-family:var(--font-head); font-size:1.55rem; font-weight:800; color:#fff; margin-bottom:4px;">
+          💡 Consejos que Destraban — Administración Humana
+        </h1>
+        <p style="color:var(--muted); font-size:0.86rem; max-width:740px;">
+          Micro-cambios simples de entorno, foco y criterio que generan alivio inmediato. Toca cualquier píldora para llevarla directo al Estudio 9:16 y montarla sobre un video del cielo o descargar su overlay.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openNewModal()">+ Agregar Consejo del Día</button>
+        <button class="btn" onclick="setViewMode('studio')">🎨 Volver al Estudio 9:16</button>
+      </div>
+    </div>
+
+    <div class="chip-row" id="galleryContextChips" style="margin-bottom:18px;"></div>
+    <div class="gallery-cards" id="galleryCards"></div>
+  </section>
+
+  <!-- MODAL: NEW PILL (20 SECONDS CAPTURE) -->
+  <div class="modal-bg" id="newModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-family:var(--font-head); font-size:1.15rem; font-weight:800;">⚡ Capturar Nueva Píldora (20s)</h2>
+        <button class="btn" style="padding:4px 9px;" onclick="closeNewModal()">✕</button>
+      </div>
+      <p style="font-size:0.78rem; color:var(--muted);">
+        ¿Notaste hoy un cambio simple con impacto inmediato (como lo de la pizarra)? Anótalo aquí y pásalo al lienzo 9:16 al tiro.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Título corto</label>
+          <input type="text" id="newTitulo" class="input-dark" placeholder="Ej: La pizarra disponible" />
+        </div>
+        <div>
+          <label class="field-label">Contexto que destraba</label>
+          <select id="newContexto" class="select-dark">
+            <option value="sobrecarga">🧠 Sobrecarga Mental</option>
+            <option value="paralisis">⚡ Parálisis & Arrancar</option>
+            <option value="tiempo">⏳ Tiempo & Bordes</option>
+            <option value="negocio">💼 Negocio & Cobro</option>
+            <option value="limites">🤝 Límites & Equipos</option>
+            <option value="energia">🔋 Cero Culpa & Energía</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Etiqueta breve (arriba de la frase)</label>
+        <input type="text" id="newEtiqueta" class="input-dark" placeholder="Ej: DESTRABE DE ENTORNO" value="DESTRABE REAL" />
+      </div>
+
+      <div>
+        <label class="field-label">Frase Movilizadora (usa Enter para 2 tiempos: Tensión → Giro)</label>
+        <textarea id="newFrase" class="textarea-dark" rows="3" placeholder="Si lo tienes solo en la cabeza, te quita paz.&#10;Si lo pones en una pizarra a la vista, te devuelve el control."></textarea>
+      </div>
+
+      <div>
+        <label class="field-label">Micro-paso inmediato (Remate abajo)</label>
+        <input type="text" id="newRemate" class="input-dark" placeholder="Ej: Despeja una hoja o pizarra hoy y saca 3 pendientes de tu mente." />
+      </div>
+
+      <div>
+        <label class="field-label">Herramienta o experiencia que la inspira</label>
+        <input type="text" id="newOrigen" class="input-dark" placeholder="Ej: Experiencia real de hoy / Vaciado Mental" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button class="btn" onclick="closeNewModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="createNewPill()">⚡ Guardar y Abrir en Estudio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN VIDEO ELEMENT FOR USER UPLOADS -->
+  <video id="bgVideoEl" loop muted playsinline style="display:none;"></video>
+
+  <div class="toast" id="toast">✨ Listo</div>
+
+  <script>
+    // =========================================================================
+    // STATE & DATA-FIRST LOADER
+    // =========================================================================
+    const STORAGE_CUSTOM_KEY = 'ah_pildoras_custom_v1';
+    const STORAGE_EDITS_KEY = 'ah_pildoras_edits_v1';
+    const STORAGE_STATUS_KEY = 'ah_pildoras_status_v1';
+
+    let CONTEXTS = [];
+    let CURATED_PILLS = [];
+    let TOOL_PILLS = [];
+    let activeSource = 'curated'; // 'curated' | 'tools'
+    let activeContext = 'ALL';
+    let galleryContext = 'ALL';
+    let selectedPillId = null;
+
+    // Canvas & Media state
+    const canvas = document.getElementById('pillCanvas');
+    const ctx = canvas.getContext('2d');
+    const bgVideo = document.getElementById('bgVideoEl');
+    let uploadedImage = null;
+    let hasUploadedVideo = false;
+    let bgMode = 'cielo_atardecer'; // cielo_atardecer | cielo_noche | lluvia_conce | editorial_bn | transparente | custom_video | custom_image
+    let aspectRatio = '916'; // '916' (1080x1920) | '45' (1080x1350)
+    let logoImg = new Image();
+    let logoReady = false;
+    logoImg.onload = () => { logoReady = true; };
+    logoImg.src = 'logo_oficial.png';
+
+    // Animation loop state
+    let animStartTime = performance.now();
+    let isRecording = false;
+    let rainDrops = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      len: 0.03 + Math.random() * 0.07,
+      speed: 0.002 + Math.random() * 0.005,
+      alpha: 0.08 + Math.random() * 0.22
+    }));
+    let stars = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.72,
+      r: 0.8 + Math.random() * 2.1,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function getEditsMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_EDITS_KEY) || '{}'); } catch { return {}; }
+    }
+    function getStatusMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_STATUS_KEY) || '{}'); } catch { return {}; }
+    }
+    function getCustomPills() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_CUSTOM_KEY) || '[]'); } catch { return []; }
+    }
+
+    function sanitizePublicText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/\bAICC\b/gi, 'Administración Humana')
+        .replace(/\bP[123]-\d{2}\b/g, '')
+        .replace(/\s+\d+\.\s*$/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    function inferContextFromSeed(seed) {
+      const txt = `${seed.titulo_herramienta} ${seed.dolor_que_cura} ${seed.regla_de_oro_cierre}`.toLowerCase();
+      if (/50\/30\/20|finanz|precio|cobr|reserva|paquet|4p|marketing|océano|margen/.test(txt)) return 'negocio';
+      if (/raci|equipo|deleg|feedback|johari|kotter|tuckman|belbin|grow|adkar|enps|360|rol/.test(txt)) return 'limites';
+      if (/24h|168|time blocking|batching|eisenhower|pareto|horario|sueño|descanso/.test(txt)) return 'tiempo';
+      if (/paso cero|pomodoro|kaizen|parálisis|procrastin|inercia|smart|okr/.test(txt)) return 'paralisis';
+      if (/culpa|energía|rueda de la vida|triangul|multipotencial/.test(txt)) return 'energia';
+      return 'sobrecarga';
+    }
+
+    async function loadDatabases() {
+      try {
+        const res = await fetch('data/pildoras_consejos.json?v=' + Date.now());
+        const data = await res.json();
+        CONTEXTS = data.contextos || [];
+        const custom = getCustomPills();
+        const edits = getEditsMap();
+        const statusMap = getStatusMap();
+
+        CURATED_PILLS = [...custom, ...(data.pildoras || [])].map(p => ({
+          ...p,
+          ...(edits[p.id] || {}),
+          estado: statusMap[p.id] || p.estado || 'Por Subir'
+        }));
+      } catch (e) {
+        console.error('Error cargando pildoras_consejos.json:', e);
+        showToast('⚠️ Abre vía http://localhost:8000 para cargar los JSON');
+      }
+
+      try {
+        const resSeeds = await fetch('data/semillas_contenido_aicc.json?v=' + Date.now());
+        const seedData = await resSeeds.json();
+        const edits = getEditsMap();
+        const statusMap = getStatusMap();
+        TOOL_PILLS = (seedData.semillas || []).map((s, idx) => {
+          const id = 'TOOL-' + String(idx + 1).padStart(2, '0');
+          const cleanTitle = sanitizePublicText(s.metafora_mentor_sultor || s.titulo_herramienta).split(':')[0].trim();
+          const cleanGolden = sanitizePublicText(s.regla_de_oro_cierre || s.gancho_reel_pregunta);
+          const cleanStep = sanitizePublicText(s.paso_cero_5min_cta || '');
+          const cleanQuestion = sanitizePublicText(s.gancho_reel_pregunta || '');
+          const base = {
+            id,
+            contexto: inferContextFromSeed(s),
+            etiqueta: 'VISIÓN QUE DESTRABA',
+            titulo: cleanTitle,
+            frase: cleanGolden,
+            remate: cleanStep,
+            herramienta_origen: sanitizePublicText(s.titulo_herramienta),
+            fondo_sugerido: idx % 3 === 0 ? 'cielo_atardecer' : (idx % 3 === 1 ? 'cielo_noche' : 'editorial_bn'),
+            sugerencia_video: 'Video corto de 7s (cielo, café o libreta) dejando que la frase se lea dos veces.',
+            caption: `${cleanQuestion}\n\n${cleanGolden}\n\nPaso simple para hoy: ${cleanStep}\n\nGuarda esta píldora si hoy te tocó justo en el clavo.`,
+            pregunta_cta: cleanQuestion,
+            hashtags: '#administracionhumana #claridad #ordenreal #gestionhumana #herramientaspracticas',
+            estado: statusMap[id] || 'Por Subir',
+            fromTool: true
+          };
+          return { ...base, ...(edits[id] || {}), estado: statusMap[id] || 'Por Subir' };
+        });
+      } catch (e) {
+        console.warn('No se pudo cargar semillas_contenido_aicc.json:', e);
+      }
+
+      document.getElementById('countCurated').textContent = CURATED_PILLS.length;
+      document.getElementById('countTools').textContent = TOOL_PILLS.length;
+
+      renderContextChips();
+      renderList();
+      renderGallery();
+
+      if (CURATED_PILLS.length > 0) {
+        selectPill(CURATED_PILLS[0].id, 'curated');
+      }
+    }
+
+    function getCurrentPool() {
+      return activeSource === 'curated' ? CURATED_PILLS : TOOL_PILLS;
+    }
+
+    function getSelectedPill() {
+      return [...CURATED_PILLS, ...TOOL_PILLS].find(p => p.id === selectedPillId) || null;
+    }
+
+    function getContextMeta(ctxId) {
+      return CONTEXTS.find(c => c.id === ctxId) || { id: ctxId, nombre: 'General', icono: '💡', color: '#38bdf8' };
+    }
+
+    // =========================================================================
+    // UI RENDERERS
+    // =========================================================================
+    function renderContextChips() {
+      const container = document.getElementById('contextChips');
+      const galContainer = document.getElementById('galleryContextChips');
+      const chipsHtml = (currentVal, fnName) => {
+        const allBtn = `<button class="ctx-chip ${currentVal === 'ALL' ? 'active' : ''}" onclick="${fnName}('ALL')">Todos</button>`;
+        const rest = CONTEXTS.map(c => `
+          <button class="ctx-chip ${currentVal === c.id ? 'active' : ''}" onclick="${fnName}('${c.id}')">${c.icono} ${c.nombre.split(' ')[0]}</button>
+        `).join('');
+        return allBtn + rest;
+      };
+      container.innerHTML = chipsHtml(activeContext, 'setContextFilter');
+      galContainer.innerHTML = chipsHtml(galleryContext, 'setGalleryContext');
+    }
+
+    function setContextFilter(ctxId) {
+      activeContext = ctxId;
+      renderContextChips();
+      renderList();
+    }
+
+    function setGalleryContext(ctxId) {
+      galleryContext = ctxId;
+      renderContextChips();
+      renderGallery();
+    }
+
+    function switchSource(src) {
+      activeSource = src;
+      document.getElementById('tabCurated').classList.toggle('active', src === 'curated');
+      document.getElementById('tabTools').classList.toggle('active', src === 'tools');
+      renderList();
+    }
+
+    function renderList() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const pool = getCurrentPool();
+      const filtered = pool.filter(p => {
+        const matchCtx = activeContext === 'ALL' || p.contexto === activeContext;
+        const matchQ = !q ||
+          (p.titulo || '').toLowerCase().includes(q) ||
+          (p.frase || '').toLowerCase().includes(q) ||
+          (p.remate || '').toLowerCase().includes(q) ||
+          (p.herramienta_origen || '').toLowerCase().includes(q);
+        return matchCtx && matchQ;
+      });
+
+      const listEl = document.getElementById('pillsList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; color:var(--muted); padding:28px 10px; font-size:0.8rem;">No hay píldoras con ese filtro.<br><br><button class="btn btn-primary" onclick="openNewModal()">+ Crear una ahora</button></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const c = getContextMeta(p.contexto);
+        const isDone = p.estado === 'Publicada';
+        return `
+          <div class="pill-item ${p.id === selectedPillId ? 'active' : ''}" onclick="selectPill('${p.id}', '${activeSource}')">
+            <div class="pill-item-head">
+              <span class="pill-ctx-badge" style="color:${c.color};">${c.icono} ${p.id}${p.destacada ? ' ★' : ''}</span>
+              <span class="pill-status-dot ${isDone ? 'st-done' : 'st-pending'}">${isDone ? '🟢 Publicada' : '🟡 Por Subir'}</span>
+            </div>
+            <div class="pill-item-title">${escapeHtml(p.titulo)}</div>
+            <div class="pill-item-quote">${escapeHtml(p.frase)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryCards');
+      const filtered = CURATED_PILLS.filter(p => galleryContext === 'ALL' || p.contexto === galleryContext);
+      grid.innerHTML = filtered.map(p => {
+        const c = getContextMeta(p.contexto);
+        return `
+          <article class="g-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="pill-ctx-badge" style="color:${c.color};">${c.icono} ${c.nombre}</span>
+              <span style="font-size:0.68rem; font-family:var(--font-mono); color:var(--subtle);">${p.id}</span>
+            </div>
+            <div class="g-quote">“${escapeHtml(p.frase)}”</div>
+            ${p.remate ? `<div class="g-remate"><strong>Micro-paso hoy:</strong> ${escapeHtml(p.remate)}</div>` : ''}
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); gap:8px;">
+              <span style="font-size:0.7rem; color:var(--subtle);">🧩 ${escapeHtml(p.herramienta_origen || 'Administración Humana')}</span>
+              <button class="btn btn-primary" style="padding:5px 10px; font-size:0.72rem;" onclick="openInStudioFromGallery('${p.id}')">🎨 Llevar al Estudio</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openInStudioFromGallery(id) {
+      activeSource = 'curated';
+      switchSource('curated');
+      selectPill(id, 'curated');
+      setViewMode('studio');
+    }
+
+    function setViewMode(mode) {
+      const studio = document.getElementById('studioView');
+      const gallery = document.getElementById('galleryView');
+      const btnStudio = document.getElementById('btnModeStudio');
+      const btnGallery = document.getElementById('btnModeGallery');
+      if (mode === 'gallery') {
+        studio.classList.add('hidden');
+        gallery.classList.add('active');
+        btnStudio.classList.remove('active-mode');
+        btnGallery.classList.add('active-mode');
+        renderGallery();
+      } else {
+        studio.classList.remove('hidden');
+        gallery.classList.remove('active');
+        btnStudio.classList.add('active-mode');
+        btnGallery.classList.remove('active-mode');
+      }
+    }
+
+    function selectPill(id, src) {
+      selectedPillId = id;
+      const p = getSelectedPill();
+      if (!p) return;
+
+      document.getElementById('editEtiqueta').value = p.etiqueta || '';
+      document.getElementById('editFrase').value = p.frase || '';
+      document.getElementById('editRemate').value = p.remate || '';
+      document.getElementById('editCaption').value = p.caption || '';
+      document.getElementById('editHashtags').value = p.hashtags || '';
+      document.getElementById('videoTipText').textContent = p.sugerencia_video || 'Graba 7 segundos del cielo, un café o tu espacio con luz natural.';
+      document.getElementById('originToolBadge').textContent = p.herramienta_origen ? `Origen: ${p.herramienta_origen}` : '';
+
+      updateStatusButton(p.estado);
+
+      // Apply suggested background if user hasn't uploaded custom video/photo
+      if (!hasUploadedVideo && !uploadedImage && p.fondo_sugerido) {
+        setBgMode(p.fondo_sugerido, true);
+      }
+
+      onLiveEdit();
+      evaluateAntiShadowban();
+      replayAnimation();
+      renderList();
+    }
+
+    function updateStatusButton(estado) {
+      const btn = document.getElementById('btnTogglePublished');
+      if (estado === 'Publicada') {
+        btn.textContent = '🟢 Publicada';
+        btn.style.borderColor = 'rgba(16,185,129,0.5)';
+        btn.style.color = '#34d399';
+      } else {
+        btn.textContent = '🟡 Por Subir';
+        btn.style.borderColor = 'rgba(245,158,11,0.5)';
+        btn.style.color = '#fbbf24';
+      }
+    }
+
+    function toggleCurrentStatus() {
+      const p = getSelectedPill();
+      if (!p) return;
+      p.estado = p.estado === 'Publicada' ? 'Por Subir' : 'Publicada';
+      const map = getStatusMap();
+      map[p.id] = p.estado;
+      localStorage.setItem(STORAGE_STATUS_KEY, JSON.stringify(map));
+      updateStatusButton(p.estado);
+      renderList();
+      showToast(p.estado === 'Publicada' ? '🟢 Marcada como Publicada' : '🟡 Vuelta a Por Subir');
+    }
+
+    function onLiveEdit() {
+      const frase = document.getElementById('editFrase').value || '';
+      const words = frase.trim() ? frase.trim().split(/\s+/).length : 0;
+      const lbl = document.getElementById('wordCountLbl');
+      lbl.textContent = `${words} palabras ${words <= 24 ? '• ideal 7s' : '• un poco larga'}`;
+      lbl.style.color = words <= 24 ? '#34d399' : '#fbbf24';
+      drawFrame();
+    }
+
+    function saveCurrentEdits() {
+      const p = getSelectedPill();
+      if (!p) return;
+      const patch = {
+        etiqueta: document.getElementById('editEtiqueta').value.trim(),
+        frase: document.getElementById('editFrase').value.trim(),
+        remate: document.getElementById('editRemate').value.trim(),
+        caption: document.getElementById('editCaption').value.trim(),
+        hashtags: document.getElementById('editHashtags').value.trim()
+      };
+      Object.assign(p, patch);
+
+      const edits = getEditsMap();
+      edits[p.id] = patch;
+      localStorage.setItem(STORAGE_EDITS_KEY, JSON.stringify(edits));
+      renderList();
+      renderGallery();
+      showToast('💾 Cambios guardados en esta píldora');
+    }
+
+    function evaluateAntiShadowban() {
+      const text = `${document.getElementById('editFrase').value} ${document.getElementById('editCaption').value} ${document.getElementById('editHashtags').value}`;
+      const warnings = [];
+      if (/\$\s*\d|\bprecio\b|\bcomprar\b|\boferta\b|\bdescuento\b/i.test(text)) {
+        warnings.push('Detectamos lenguaje comercial o signo "$" (mejor reservar precios para Stories/DM y dejar el Reel 100% limpio para no-seguidores).');
+      }
+      if (/https?:\/\/|link en bio|ve a mi perfil a comprar/i.test(text)) {
+        warnings.push('Evita empujar fuera de la app en píldoras de audiencia; prioriza una pregunta humana que invite a comentar o guardar.');
+      }
+      const hashtagCount = (text.match(/#\w+/g) || []).length;
+      if (hashtagCount > 8) {
+        warnings.push(`Tienes ${hashtagCount} hashtags. Usa entre 3 y 6 hashtags limpios para evitar señal de spam.`);
+      }
+      if (/\bAICC\b/i.test(text)) {
+        warnings.push('Regla de marca: evita la sigla interna "AICC" en textos públicos; usa "Administración Humana".');
+      }
+
+      const box = document.getElementById('shieldBox');
+      if (warnings.length === 0) {
+        box.classList.remove('warn');
+        box.innerHTML = '✅ <strong>Óptimo para Audiencia y Anti-Shadowban:</strong> Lenguaje humano sin fricción comercial. Ideal para retención en loop (6–8s), Guardados y Envíos por DM.';
+      } else {
+        box.classList.add('warn');
+        box.innerHTML = '⚠️ <strong>Ajuste sugerido:</strong><br>' + warnings.map(w => `• ${w}`).join('<br>');
+      }
+    }
+
+    // =========================================================================
+    // CANVAS & MEDIA CONTROLS
+    // =========================================================================
+    function setAspectRatio(ratio) {
+      aspectRatio = ratio;
+      const wrap = document.getElementById('stageWrap');
+      document.getElementById('ratio916').classList.toggle('active', ratio === '916');
+      document.getElementById('ratio45').classList.toggle('active', ratio === '45');
+      if (ratio === '916') {
+        canvas.width = 1080;
+        canvas.height = 1920;
+        wrap.className = 'canvas-stage-wrap ratio-916';
+      } else {
+        canvas.width = 1080;
+        canvas.height = 1350;
+        wrap.className = 'canvas-stage-wrap ratio-45';
+      }
+      drawFrame();
+    }
+
+    function toggleSafeZones() {
+      const sz = document.getElementById('safeZones');
+      const btn = document.getElementById('btnSafeZone');
+      sz.classList.toggle('visible');
+      btn.classList.toggle('active-mode');
+    }
+
+    function setBgMode(mode, silent = false) {
+      bgMode = mode;
+      if (!['custom_video', 'custom_image'].includes(mode)) {
+        document.querySelectorAll('.bg-preset-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.bg === mode);
+        });
+        const labels = {
+          cielo_atardecer: '🌅 Cielo Atardecer Animado',
+          cielo_noche: '🌌 Cielo Nocturno Animado',
+          lluvia_conce: '🌧️ Lluvia Minimal Animada',
+          editorial_bn: '◼️ Editorial B&N AH',
+          transparente: '🏁 Transparente (Modo Overlay)'
+        };
+        document.getElementById('mediaStatusTag').textContent = labels[mode] || 'Fondo Activo';
+      }
+      if (!silent) drawFrame();
+    }
+
+    function handleVideoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgVideo.src = url;
+      bgVideo.play().catch(() => {});
+      hasUploadedVideo = true;
+      uploadedImage = null;
+      bgMode = 'custom_video';
+      document.querySelectorAll('.bg-preset-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('mediaStatusTag').textContent = `📹 Video Real: ${file.name.slice(0, 22)}`;
+      document.getElementById('btnClearMedia').style.display = 'inline-flex';
+      showToast('📹 Video cargado en el lienzo 9:16');
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImage = img;
+          hasUploadedVideo = false;
+          bgVideo.pause();
+          bgMode = 'custom_image';
+          document.querySelectorAll('.bg-preset-btn').forEach(b => b.classList.remove('active'));
+          document.getElementById('mediaStatusTag').textContent = `📸 Foto Real: ${file.name.slice(0, 22)}`;
+          document.getElementById('btnClearMedia').style.display = 'inline-flex';
+          showToast('📸 Foto cargada en el lienzo');
+          drawFrame();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadedMedia() {
+      hasUploadedVideo = false;
+      uploadedImage = null;
+      bgVideo.pause();
+      bgVideo.removeAttribute('src');
+      document.getElementById('videoUpload').value = '';
+      document.getElementById('imageUpload').value = '';
+      document.getElementById('btnClearMedia').style.display = 'none';
+      setBgMode('cielo_atardecer');
+    }
+
+    function replayAnimation() {
+      animStartTime = performance.now();
+    }
+
+    // =========================================================================
+    // CANVAS RENDERING ENGINE (1080x1920 / 1080x1350)
+    // =========================================================================
+    function drawCover(source, sw, sh, cw, ch, zoom = 1) {
+      const scale = Math.max(cw / sw, ch / sh) * zoom;
+      const dw = sw * scale;
+      const dh = sh * scale;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+      ctx.drawImage(source, dx, dy, dw, dh);
+    }
+
+    function drawProceduralBackground(mode, tSec, W, H) {
+      if (mode === 'transparente') {
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+
+      if (mode === 'cielo_atardecer') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#0b1830');
+        g.addColorStop(0.38, '#1e3a5f');
+        g.addColorStop(0.72, '#4c5b7c');
+        g.addColorStop(1, '#c97b63');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft drifting clouds
+        ctx.save();
+        for (let i = 0; i < 6; i++) {
+          const cx = ((i * 290 + tSec * (12 + i * 3)) % (W + 560)) - 280;
+          const cy = H * (0.18 + i * 0.11);
+          const rx = 280 + (i % 3) * 110;
+          const ry = 75 + (i % 2) * 35;
+          const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, rx);
+          cg.addColorStop(0, i > 3 ? 'rgba(255, 214, 186, 0.24)' : 'rgba(210, 232, 255, 0.16)');
+          cg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (mode === 'cielo_noche') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#03060f');
+        g.addColorStop(0.55, '#0b132b');
+        g.addColorStop(1, '#14213d');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle breathing sky glow
+        const glowY = H * (0.28 + Math.sin(tSec * 0.45) * 0.03);
+        const ag = ctx.createRadialGradient(W * 0.5, glowY, 20, W * 0.5, glowY, W * 0.72);
+        ag.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+        ag.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = ag;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle twinkling stars
+        stars.forEach(st => {
+          const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(tSec * 1.3 + st.phase));
+          ctx.fillStyle = `rgba(241, 245, 249, ${tw})`;
+          ctx.beginPath();
+          ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (mode === 'lluvia_conce') {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#0a111a');
+        g.addColorStop(0.5, '#132030');
+        g.addColorStop(1, '#090d14');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft warm bokeh circles
+        const bokeh = [
+          { x: 0.2, y: 0.75, r: 160, c: 'rgba(245,158,11,0.08)' },
+          { x: 0.82, y: 0.25, r: 210, c: 'rgba(56,189,248,0.09)' },
+          { x: 0.55, y: 0.65, r: 190, c: 'rgba(16,185,129,0.06)' }
+        ];
+        bokeh.forEach(b => {
+          const bg = ctx.createRadialGradient(b.x * W, b.y * H, 10, b.x * W, b.y * H, b.r);
+          bg.addColorStop(0, b.c);
+          bg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+        });
+
+        // Minimal rain streaks
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.2)';
+        ctx.lineWidth = 2;
+        rainDrops.forEach(d => {
+          const y = ((d.y + tSec * d.speed * 26) % 1.2) - 0.1;
+          ctx.globalAlpha = d.alpha;
+          ctx.beginPath();
+          ctx.moveTo(d.x * W, y * H);
+          ctx.lineTo(d.x * W - 10, (y + d.len) * H);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      } else if (mode === 'editorial_bn') {
+        ctx.fillStyle = '#07080b';
+        ctx.fillRect(0, 0, W, H);
+        // Subtle architectural grid
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.lineWidth = 1.5;
+        const step = 90;
+        for (let x = 0; x <= W; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 0; y <= H; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        const rg = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.42, W * 0.7);
+        rg.addColorStop(0, 'rgba(255,255,255,0.06)');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function wrapTextLines(text, maxWidth, font) {
+      ctx.font = font;
+      const paragraphs = (text || '').split('\n');
+      const lines = [];
+      paragraphs.forEach(par => {
+        const words = par.trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          lines.push('');
+          return;
+        }
+        let current = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = current + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            lines.push(current);
+            current = words[i];
+          }
+        }
+        lines.push(current);
+      });
+      return lines;
+    }
+
+    function roundRectPath(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function easeOutCubic(x) {
+      const c = Math.max(0, Math.min(1, x));
+      return 1 - Math.pow(1 - c, 3);
+    }
+
+    function drawFrame(forceTransparent = false) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const now = performance.now();
+      const elapsedSec = (now - animStartTime) / 1000;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const styleMode = document.getElementById('selStyle').value;
+      const brandPos = document.getElementById('selBrandPos').value;
+      const brandMode = document.getElementById('selBrandMode').value;
+      const scrimVal = Number(document.getElementById('rngScrim').value) / 100;
+      const fontScale = Number(document.getElementById('rngFontSize').value) / 100;
+
+      const etiqueta = (document.getElementById('editEtiqueta').value || '').trim().toUpperCase();
+      const frase = (document.getElementById('editFrase').value || '').trim();
+      const showRemate = document.getElementById('chkShowRemate').checked;
+      const remate = showRemate ? (document.getElementById('editRemate').value || '').trim() : '';
+
+      // 1. BACKGROUND LAYER
+      if (!forceTransparent) {
+        if (styleMode === 'papel_pizarra' && bgMode !== 'custom_video' && bgMode !== 'custom_image' && bgMode !== 'transparente') {
+          ctx.fillStyle = '#f5f4ef';
+          ctx.fillRect(0, 0, W, H);
+          // Subtle dot grid like a real whiteboard / dotted notebook
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.11)';
+          for (let x = 54; x < W; x += 54) {
+            for (let y = 54; y < H; y += 54) {
+              ctx.beginPath();
+              ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else if (bgMode === 'custom_video' && hasUploadedVideo && bgVideo.readyState >= 2) {
+          drawCover(bgVideo, bgVideo.videoWidth || 1080, bgVideo.videoHeight || 1920, W, H, 1);
+        } else if (bgMode === 'custom_image' && uploadedImage) {
+          const zoom = isRecording ? 1 + (elapsedSec * 0.012) : 1;
+          drawCover(uploadedImage, uploadedImage.width, uploadedImage.height, W, H, zoom);
+        } else {
+          drawProceduralBackground(bgMode, elapsedSec, W, H);
+        }
+
+        // Scrim overlay for contrast (not applied on transparent or solid paper)
+        if (bgMode !== 'transparente' && !(styleMode === 'papel_pizarra' && !hasUploadedVideo && !uploadedImage)) {
+          const scGrad = ctx.createLinearGradient(0, 0, 0, H);
+          scGrad.addColorStop(0, `rgba(4, 7, 14, ${scrimVal * 0.9})`);
+          scGrad.addColorStop(0.5, `rgba(4, 7, 14, ${scrimVal * 1.15})`);
+          scGrad.addColorStop(1, `rgba(4, 7, 14, ${scrimVal * 1.25})`);
+          ctx.fillStyle = scGrad;
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      // Animation progress (subtle & calm)
+      const pTag = easeOutCubic(elapsedSec / 0.55);
+      const pMain = easeOutCubic((elapsedSec - 0.2) / 0.75);
+      const pRemate = easeOutCubic((elapsedSec - 0.9) / 0.75);
+      const pBrand = easeOutCubic((elapsedSec - 0.35) / 0.65);
+
+      const isPaper = styleMode === 'papel_pizarra' && !forceTransparent && !hasUploadedVideo && !uploadedImage && bgMode !== 'transparente';
+      const inkMain = isPaper ? '#0f172a' : '#ffffff';
+      const inkMuted = isPaper ? '#334155' : 'rgba(226, 232, 240, 0.9)';
+      const accentColor = isPaper ? '#0284c7' : '#38bdf8';
+
+      // Typography sizing
+      const mainSize = Math.round((aspectRatio === '916' ? 66 : 60) * fontScale);
+      const mainLineH = Math.round(mainSize * 1.28);
+      const remateSize = Math.round(33 * fontScale);
+      const remateLineH = Math.round(remateSize * 1.42);
+      const padX = styleMode === 'tarjeta_glass' || styleMode === 'editorial_contraste' ? 145 : 108;
+      const maxTextW = W - padX * 2;
+
+      const mainFont = `800 ${mainSize}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
+      const remateFont = `500 ${remateSize}px "Plus Jakarta Sans", sans-serif`;
+      const mainLines = wrapTextLines(frase, maxTextW, mainFont);
+      const remateLines = remate ? wrapTextLines(remate, maxTextW - 10, remateFont) : [];
+
+      const tagBlockH = etiqueta ? 70 : 0;
+      const mainBlockH = mainLines.length * mainLineH;
+      const remateBlockH = remateLines.length ? (56 + remateLines.length * remateLineH) : 0;
+      const totalBlockH = tagBlockH + mainBlockH + remateBlockH;
+
+      // Center vertically inside IG safe zone (slightly above dead center for 9:16)
+      const centerY = aspectRatio === '916' ? H * 0.46 : H * 0.48;
+      let cursorY = centerY - totalBlockH / 2;
+
+      // 2. OPTIONAL CARD CONTAINER (GLASS / EDITORIAL / PAPER-ON-VIDEO)
+      if (styleMode === 'tarjeta_glass' || styleMode === 'editorial_contraste' || (styleMode === 'papel_pizarra' && (hasUploadedVideo || uploadedImage || forceTransparent))) {
+        const boxX = 78;
+        const boxW = W - 156;
+        const boxPadY = 74;
+        const boxY = cursorY - boxPadY;
+        const boxH = totalBlockH + boxPadY * 2;
+
+        ctx.save();
+        ctx.globalAlpha = pMain;
+        roundRectPath(boxX, boxY, boxW, boxH, 34);
+        if (styleMode === 'tarjeta_glass') {
+          ctx.fillStyle = 'rgba(8, 12, 22, 0.72)';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.stroke();
+        } else if (styleMode === 'editorial_contraste') {
+          ctx.fillStyle = 'rgba(5, 7, 11, 0.92)';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.stroke();
+          // Top crisp accent line
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(boxX + 48, boxY, 160, 8);
+        } else {
+          // Paper card floating on real sky video
+          ctx.fillStyle = 'rgba(248, 247, 242, 0.94)';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#0f172a';
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      const paperFloating = styleMode === 'papel_pizarra' && (hasUploadedVideo || uploadedImage || forceTransparent);
+      const effectiveInk = (isPaper || paperFloating) ? '#0f172a' : '#ffffff';
+      const effectiveMuted = (isPaper || paperFloating) ? '#334155' : 'rgba(236, 242, 250, 0.92)';
+      const useShadow = styleMode === 'cine_cielo' && !isPaper && !paperFloating;
+
+      // 3. ETIQUETA SUPERIOR
+      if (etiqueta) {
+        ctx.save();
+        ctx.globalAlpha = pTag;
+        const tagY = cursorY + (1 - pTag) * 16;
+        ctx.font = '700 24px "JetBrains Mono", monospace';
+        const tw = ctx.measureText(etiqueta).width;
+        const pillW = tw + 44;
+        const pillH = 46;
+        const pillX = (W - pillW) / 2;
+
+        roundRectPath(pillX, tagY, pillW, pillH, 99);
+        ctx.fillStyle = (isPaper || paperFloating) ? 'rgba(2, 132, 199, 0.12)' : 'rgba(56, 189, 248, 0.2)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = (isPaper || paperFloating) ? 'rgba(2, 132, 199, 0.45)' : 'rgba(56, 189, 248, 0.65)';
+        ctx.stroke();
+
+        ctx.fillStyle = (isPaper || paperFloating) ? '#0369a1' : '#e0f2fe';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(etiqueta, W / 2, tagY + pillH / 2 + 1);
+        ctx.restore();
+        cursorY += tagBlockH;
+      }
+
+      // 4. FRASE MOVILIZADORA PRINCIPAL
+      ctx.save();
+      ctx.globalAlpha = pMain;
+      ctx.font = mainFont;
+      ctx.fillStyle = effectiveInk;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      if (useShadow) {
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
+        ctx.shadowBlur = 26;
+        ctx.shadowOffsetY = 6;
+      }
+      const shiftMain = (1 - pMain) * 24;
+      mainLines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, cursorY + shiftMain + idx * mainLineH);
+      });
+      ctx.restore();
+      cursorY += mainBlockH;
+
+      // 5. REMATE / MICRO-ACCIÓN
+      if (remateLines.length > 0) {
+        ctx.save();
+        ctx.globalAlpha = pRemate;
+        const shiftRem = (1 - pRemate) * 18;
+        // Thin accent divider
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(W / 2 - 48, cursorY + 24 + shiftRem, 96, 4);
+
+        ctx.font = remateFont;
+        ctx.fillStyle = effectiveMuted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        if (useShadow) {
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 4;
+        }
+        remateLines.forEach((line, idx) => {
+          ctx.fillText(line, W / 2, cursorY + 52 + shiftRem + idx * remateLineH);
+        });
+        ctx.restore();
+      }
+
+      // 6. BRANDING MARK (@administracionhumana + logo)
+      drawBrandWatermark(W, H, brandPos, brandMode, isPaper, pBrand, useShadow);
+    }
+
+    function drawBrandWatermark(W, H, pos, mode, isPaper, alpha, useShadow) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      const label = mode === 'marca' ? 'ADMINISTRACIÓN HUMANA' : '@administracionhumana';
+      const showLogo = mode === 'full' && logoReady;
+      ctx.font = mode === 'marca'
+        ? '800 24px "Space Grotesk", sans-serif'
+        : '700 28px "Plus Jakarta Sans", sans-serif';
+
+      const textW = ctx.measureText(label).width;
+      const logoSize = showLogo ? 44 : 0;
+      const gap = showLogo ? 14 : 0;
+      const padX = 28;
+      const pillW = textW + logoSize + gap + padX * 2;
+      const pillH = 66;
+
+      // Safe coordinates inside IG/TikTok visible area
+      let x = (W - pillW) / 2;
+      let y = aspectRatio === '916' ? H - 430 : H - 125;
+
+      if (pos === 'arriba_izq') {
+        x = 68;
+        y = aspectRatio === '916' ? 275 : 70;
+      } else if (pos === 'arriba_centro') {
+        x = (W - pillW) / 2;
+        y = aspectRatio === '916' ? 275 : 70;
+      } else if (pos === 'esquina_der') {
+        x = W - pillW - 68;
+        y = aspectRatio === '916' ? H - 430 : H - 125;
+      }
+
+      // Discreet glass pill behind brand so it is ALWAYS readable over sky or video
+      roundRectPath(x, y, pillW, pillH, 99);
+      ctx.fillStyle = isPaper ? 'rgba(15, 23, 42, 0.08)' : 'rgba(5, 8, 16, 0.56)';
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = isPaper ? 'rgba(15, 23, 42, 0.22)' : 'rgba(255, 255, 255, 0.24)';
+      ctx.stroke();
+
+      let contentX = x + padX;
+      if (showLogo) {
+        ctx.save();
+        roundRectPath(contentX, y + (pillH - logoSize) / 2, logoSize, logoSize, 10);
+        ctx.clip();
+        ctx.drawImage(logoImg, contentX, y + (pillH - logoSize) / 2, logoSize, logoSize);
+        ctx.restore();
+        contentX += logoSize + gap;
+      }
+
+      ctx.fillStyle = isPaper ? '#0f172a' : '#ffffff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      if (useShadow) {
+        ctx.shadowColor = 'rgba(0,0,0,0.6)';
+        ctx.shadowBlur = 10;
+      }
+      ctx.fillText(label, contentX, y + pillH / 2 + 1);
+      ctx.restore();
+    }
+
+    function animationLoop() {
+      drawFrame(false);
+      requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // EXPORTS: PNG HD, TRANSPARENT OVERLAY, AND VIDEO REEL (MediaRecorder)
+    // =========================================================================
+    function getSafeFilename(prefix, ext) {
+      const p = getSelectedPill();
+      const slug = (p ? p.titulo : 'pildora')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '');
+      return `${prefix}_${slug || 'ah'}_${aspectRatio}.${ext}`;
+    }
+
+    function downloadPng(transparentOverlay = false) {
+      // Ensure animation is fully settled
+      const prevStart = animStartTime;
+      animStartTime = performance.now() - 5000;
+      drawFrame(transparentOverlay);
+
+      const link = document.createElement('a');
+      link.download = getSafeFilename(transparentOverlay ? 'overlay_ah' : 'pildora_ah', 'png');
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      animStartTime = prevStart;
+      showToast(transparentOverlay ? '✨ Overlay PNG Transparente descargado' : '🖼️ Imagen PNG HD descargada');
+    }
+
+    async function recordVideoReel() {
+      if (isRecording) return;
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('⚠️ Tu navegador no soporta MediaRecorder. Usa PNG Overlay.');
+        return;
+      }
+
+      const durationSec = Number(document.getElementById('selDuration').value) || 7;
+      const btn = document.getElementById('btnRecordVideo');
+      const badge = document.getElementById('recBadge');
+      const timerEl = document.getElementById('recTimer');
+
+      isRecording = true;
+      btn.disabled = true;
+      badge.classList.add('recording');
+      animStartTime = performance.now();
+
+      if (hasUploadedVideo) {
+        try { bgVideo.currentTime = 0; await bgVideo.play(); } catch {}
+      }
+
+      const stream = canvas.captureStream(30);
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1.42E01E',
+        'video/mp4',
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
+        'video/webm'
+      ];
+      const selectedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const ext = selectedMime.includes('mp4') ? 'mp4' : 'webm';
+
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, {
+        ...(selectedMime ? { mimeType: selectedMime } : {}),
+        videoBitsPerSecond: 6000000
+      });
+
+      recorder.ondataavailable = e => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: selectedMime || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = getSafeFilename('reel_pildora_ah', ext);
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        isRecording = false;
+        btn.disabled = false;
+        badge.classList.remove('recording');
+        showToast(`🎬 Video ${durationSec}s exportado (.${ext})`);
+      };
+
+      recorder.start();
+      const startTs = performance.now();
+      const iv = setInterval(() => {
+        const sec = (performance.now() - startTs) / 1000;
+        timerEl.textContent = `REC ${sec.toFixed(1)}s / ${durationSec}s`;
+        if (sec >= durationSec) {
+          clearInterval(iv);
+          if (recorder.state !== 'inactive') recorder.stop();
+        }
+      }, 100);
+    }
+
+    // =========================================================================
+    // COPY & MODAL & JSON EXPORT
+    // =========================================================================
+    function copyFullCaption() {
+      const cap = (document.getElementById('editCaption').value || '').trim();
+      const tags = (document.getElementById('editHashtags').value || '').trim();
+      const full = tags ? `${cap}\n\n${tags}` : cap;
+      navigator.clipboard.writeText(full).then(() => showToast('📋 Copy + Hashtags copiados'));
+    }
+
+    function copyPhraseOnly() {
+      const frase = (document.getElementById('editFrase').value || '').trim();
+      const remate = document.getElementById('chkShowRemate').checked
+        ? (document.getElementById('editRemate').value || '').trim()
+        : '';
+      const out = remate ? `${frase}\n\n${remate}\n— @administracionhumana` : `${frase}\n— @administracionhumana`;
+      navigator.clipboard.writeText(out).then(() => showToast('💬 Frase copiada'));
+    }
+
+    function openNewModal() {
+      document.getElementById('newModal').classList.add('open');
+      document.getElementById('newTitulo').focus();
+    }
+
+    function closeNewModal() {
+      document.getElementById('newModal').classList.remove('open');
+    }
+
+    function createNewPill() {
+      const titulo = document.getElementById('newTitulo').value.trim();
+      const frase = document.getElementById('newFrase').value.trim();
+      if (!titulo || !frase) {
+        showToast('⚠️ Escribe al menos un título y la frase movilizadora');
+        return;
+      }
+
+      const contexto = document.getElementById('newContexto').value;
+      const etiqueta = (document.getElementById('newEtiqueta').value || 'DESTRABE REAL').trim().toUpperCase();
+      const remate = document.getElementById('newRemate').value.trim();
+      const origen = document.getElementById('newOrigen').value.trim() || 'Observación Real del Día';
+      const nextNum = CURATED_PILLS.length + 1;
+      const newObj = {
+        id: 'PIL-' + String(nextNum).padStart(2, '0'),
+        contexto,
+        etiqueta,
+        titulo,
+        frase,
+        remate,
+        herramienta_origen: origen,
+        fondo_sugerido: 'cielo_atardecer',
+        sugerencia_video: 'Graba 7 segundos del cielo o de lo que tienes enfrente en este momento.',
+        caption: `${frase.replace(/\n+/g, ' ')}\n\n${remate ? remate + '\n\n' : ''}A veces no falta fuerza de voluntad: falta un cambio chico que te devuelva claridad hoy.\n\n¿Te hace sentido esto en tu semana? 👇`,
+        pregunta_cta: '¿Te hace sentido esto en tu semana?',
+        hashtags: '#administracionhumana #claridad #ordenreal #habitosreales #productividadhumana',
+        estado: 'Por Subir',
+        destacada: true
+      };
+
+      const custom = getCustomPills();
+      custom.unshift(newObj);
+      localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(custom));
+      CURATED_PILLS.unshift(newObj);
+
+      document.getElementById('countCurated').textContent = CURATED_PILLS.length;
+      document.getElementById('newTitulo').value = '';
+      document.getElementById('newFrase').value = '';
+      document.getElementById('newRemate').value = '';
+      document.getElementById('newOrigen').value = '';
+      closeNewModal();
+
+      activeSource = 'curated';
+      activeContext = 'ALL';
+      switchSource('curated');
+      renderContextChips();
+      selectPill(newObj.id, 'curated');
+      setViewMode('studio');
+      showToast('⚡ Nueva píldora creada y lista en el lienzo');
+    }
+
+    function exportDatabaseJson() {
+      const payload = {
+        schema_version: '1.0.0',
+        marca: 'Administración Humana',
+        handle: '@administracionhumana',
+        updated_at: new Date().toISOString().slice(0, 10),
+        filosofia: 'Píldoras movilizadoras: micro-cambios concretos de mirada o entorno que destraban contextos reales hoy mismo.',
+        contextos: CONTEXTS,
+        pildoras: CURATED_PILLS
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pildoras_consejos.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast('💾 pildoras_consejos.json exportado');
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDatabases();
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>

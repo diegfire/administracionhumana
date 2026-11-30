@@ -64,6 +64,15 @@ const CLIENT_ACCOUNTS = [
         storageKey: "ah_auth_francisca"
     },
     {
+        id: "fernanda",
+        name: "Fernanda Baeza",
+        subtitle: "Turquesa Tattoos • Fine Line & Botánico",
+        usernames: ["fernanda.turquesa", "fernanda", "turquesa", "turquesa.tattoos", "@turquesa.tattoos", "fernandabaeza", "fernanda.baeza", "fernanda@administracionhumana.com"],
+        passwords: ["ah-turquesa2026", "ah-turquesa-2026", "turquesa2026", "fernanda2026", "2026"],
+        url: "planes-fernanda.html",
+        storageKey: "ah_auth_fernanda"
+    },
+    {
         id: "diego",
         name: "Diego González (Consultor)",
         subtitle: "Administrador & Director AICC",
@@ -241,6 +250,8 @@ function handleClientAuth(e) {
         allowed.push('alejandra.mattei', 'alejandra', 'juanamattei', 'mattei', 'ah-mattei6251', 'ah-mattei-6251', 'mattei6251', 'alejandra2026');
     } else if (storageId === 'francisca') {
         allowed.push('francisca.lissette', 'francisca', 'lissette', 'franciscalissette', 'lizeth', 'ah-lissette2026', 'ah-lissette-2026', 'lissette2026', 'francisca2026', '1234', 'ah-lizeth2026', 'lizeth2026');
+    } else if (storageId === 'fernanda') {
+        allowed.push('fernanda.turquesa', 'fernanda', 'turquesa', 'turquesa.tattoos', '@turquesa.tattoos', 'fernandabaeza', 'fernanda.baeza', 'ah-turquesa2026', 'ah-turquesa-2026', 'turquesa2026', 'fernanda2026');
     } else if (storageId === 'melissa') {
         allowed.push('melissa.trafmen', 'melissa', 'trafmen', 'melissatrafmen', 'ah-trafmen8416', 'ah-trafmen-8416', 'trafmen8416', 'melissa2026');
     } else if (storageId === 'diego') {
