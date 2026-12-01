@@ -88,11 +88,11 @@
     <nav class="main-nav" aria-label="Menú principal">
       <button type="button" class="nav-tab is-active" data-tab="vender" aria-current="page">
         <span class="nav-icon" aria-hidden="true">💰</span>
-        <span class="nav-label">VENDER</span>
+        <span class="nav-label">VENTA</span>
       </button>
       <button type="button" class="nav-tab" data-tab="productos">
         <span class="nav-icon" aria-hidden="true">📦</span>
-        <span class="nav-label">PRODUCTOS<span class="desktop-only-inline"> Y PRECIOS</span></span>
+        <span class="nav-label">INVENTARIO</span>
         <span id="navAlertBadge" class="nav-badge is-hidden" aria-label="Productos por reponer">0</span>
       </button>
       <button type="button" class="nav-tab" data-tab="gastos">
@@ -101,7 +101,7 @@
       </button>
       <button type="button" class="nav-tab" data-tab="negocio">
         <span class="nav-icon" aria-hidden="true">📊</span>
-        <span class="nav-label"><span class="desktop-only-inline">MI </span>NEGOCIO</span>
+        <span class="nav-label">NEGOCIO</span>
       </button>
     </nav>
 
@@ -248,26 +248,24 @@
         </div>
       </section>
 
-      <!-- ================= 2. PESTAÑA PRODUCTOS ================= -->
+      <!-- ================= 2. PESTAÑA INVENTARIO ================= -->
       <section id="tab-productos" class="tab-view" aria-label="Inventario y costos">
         <div class="section-top-actions">
           <button type="button" id="btnAddProduct" class="btn btn-primary btn-lg-action">
-            ＋ Agregar Producto Nuevo
+            ＋ Nuevo Producto
           </button>
           <button type="button" id="btnTogglePriceTable" class="btn btn-accent">
-            🃏 Ver en Tarjetas
+            🃏 Tarjetas
           </button>
           <button type="button" id="btnManageCategories" class="btn btn-secondary">
             🏷️ Categorías
           </button>
           <button type="button" id="btnPrintPrices" class="btn btn-secondary">
-            🖨️ Imprimir Lista de Precios
+            🖨️ Imprimir
           </button>
         </div>
 
         <div id="invSummary" class="inv-summary-grid"></div>
-
-        <section id="invChartCard" class="card chart-card" aria-label="Gráfico de inventario"></section>
 
         <div class="inv-filter-bar">
           <div class="search-box">
@@ -342,16 +340,15 @@
               </div>
             </div>
             <div id="expensesSummaryBanner" class="expenses-summary-banner"></div>
-            <div id="expensesChartBox" class="embedded-chart-box"></div>
             <div id="expensesList" class="expenses-list"></div>
           </div>
         </div>
       </section>
 
-      <!-- ================= 4. PESTAÑA MI NEGOCIO ================= -->
+      <!-- ================= 4. PESTAÑA NEGOCIO ================= -->
       <section id="tab-negocio" class="tab-view" aria-label="Resumen, cuadre y decisiones">
         <div class="negocio-header-row">
-          <h2>📊 Resumen y Decisiones</h2>
+          <h2>📊 Resumen del Negocio</h2>
           <div class="period-pills" id="reportPeriodPills">
             <button type="button" class="pill-btn is-selected" data-report-period="today">Hoy</button>
             <button type="button" class="pill-btn" data-report-period="7d">Últimos 7 días</button>
@@ -365,10 +362,8 @@
 
         <!-- Gráficos Visuales del Negocio -->
         <div id="negocioChartsGrid" class="charts-grid" aria-label="Gráficos del negocio">
-          <article id="chartPaymentsCard" class="card chart-card"></article>
-          <article id="chartCategoriesCard" class="card chart-card"></article>
-          <article id="chartFinancialCard" class="card chart-card"></article>
-          <article id="chartDailyCard" class="card chart-card"></article>
+          <article id="chartInvestedCard" class="card chart-card"></article>
+          <article id="chartBusinessCard" class="card chart-card"></article>
         </div>
 
         <!-- Cuadre de Caja de Hoy -->
@@ -380,10 +375,16 @@
           <article id="fiadosCard" class="card insight-card"></article>
           <article id="topProfitCard" class="card insight-card"></article>
           <article id="lowMarginCard" class="card insight-card"></article>
-          <article id="deadStockCard" class="card insight-card"></article>
-          <article id="sellerBreakdownCard" class="card insight-card"></article>
-          <article id="dailyHistoryCard" class="card insight-card"></article>
         </div>
+
+        <details id="moreReportsBox" class="card more-reports-box">
+          <summary class="more-reports-summary">📂 Ver más reportes (Plata dormida, Turnos y Día por día)</summary>
+          <div class="insights-grid more-reports-grid">
+            <article id="deadStockCard" class="card insight-card"></article>
+            <article id="sellerBreakdownCard" class="card insight-card"></article>
+            <article id="dailyHistoryCard" class="card insight-card"></article>
+          </div>
+        </details>
 
         <!-- Cierre y Respaldo -->
         <div class="card backup-card">

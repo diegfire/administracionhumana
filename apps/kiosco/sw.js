@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiosco-facil-v13';
+const CACHE_NAME = 'kiosco-facil-v15';
 const ASSETS = [
   './',
   './index.html',

@@ -89,7 +89,7 @@
     invFilter: 'all',
     invViewMode: 'table',
     invChartMode: 'category',
-    invChartCollapsed: false,
+    bizChartTopic: 'payments',
     expenseType: 'mercaderia',
     expenseMethod: 'efectivo',
     expensePeriod: 'today',
@@ -909,15 +909,17 @@
     const qRaw = ui.posSearch.trim();
     const q = qRaw.toLowerCase();
 
-    const filtered = state.products.filter((p) => {
-      const codeMatch = p.code && String(p.code).toLowerCase().includes(q);
-      if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !codeMatch) {
-        return false;
-      }
-      if (ui.posCategory === 'fav') return Boolean(p.favorite);
-      if (ui.posCategory !== 'all') return p.category === ui.posCategory;
-      return true;
-    });
+    const filtered = state.products
+      .filter((p) => {
+        const codeMatch = p.code && String(p.code).toLowerCase().includes(q);
+        if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !codeMatch) {
+          return false;
+        }
+        if (ui.posCategory === 'fav') return Boolean(p.favorite);
+        if (ui.posCategory !== 'all') return p.category === ui.posCategory;
+        return true;
+      })
+      .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es-CL', { sensitivity: 'base', numeric: true }));
 
     if (filtered.length === 0) {
       const createLabel = qRaw
@@ -1364,7 +1366,7 @@
     });
   }
 
-  /* ==================== 2. PESTAÑA PRODUCTOS ==================== */
+  /* ==================== 2. PESTAÑA INVENTARIO ==================== */
 
   function renderInvSummaryAndBadge() {
     const totalCount = state.products.length;
@@ -1373,94 +1375,19 @@
 
     document.getElementById('invSummary').innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-label">Productos registrados</div>
+        <div class="kpi-label">Productos</div>
         <div class="kpi-value">${totalCount}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Plata en mercadería (al costo)</div>
+        <div class="kpi-label">Dinero invertido</div>
         <div class="kpi-value">${formatCLP(totalCostValue)}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Para comprar pronto</div>
+        <div class="kpi-label">Por reponer</div>
         <div class="kpi-value ${lowOrOut > 0 ? 'text-danger' : 'text-success'}">${lowOrOut}</div>
       </div>
     `;
-    renderInventoryChart();
     applyPreferences();
-  }
-
-  function renderInventoryChart() {
-    const container = document.getElementById('invChartCard');
-    if (!container) return;
-
-    const subTabs = [
-      { id: 'category', label: '💰 Plata por categoría' },
-      { id: 'stock', label: '📦 Estado del stock' }
-    ];
-
-    let items = [];
-    let formatValue = formatCLP;
-    let totalLabel = 'Total inventario';
-    let subtitle = 'Dónde tienes invertida la plata de tu bodega (al costo).';
-    let emptyText = 'Agrega productos con stock para ver el gráfico.';
-
-    if (ui.invChartMode === 'stock') {
-      const normalCount = state.products.filter((p) => p.stock > p.minStock).length;
-      const lowCount = state.products.filter((p) => p.stock > 0 && p.stock <= p.minStock).length;
-      const outCount = state.products.filter((p) => p.stock <= 0).length;
-
-      items = [
-        { label: 'Stock normal', value: normalCount, color: 'var(--chart-6)' },
-        { label: 'Quedan pocos', value: lowCount, color: 'var(--chart-3)' },
-        { label: 'Agotados (0)', value: outCount, color: 'var(--chart-5)' }
-      ];
-      formatValue = (v) => `${Math.round(v)} prod.`;
-      totalLabel = 'Productos';
-      subtitle = 'Cuántos productos están bien, por acabarse o agotados.';
-      emptyText = 'Aún no tienes productos registrados.';
-    } else {
-      const catMap = new Map();
-      for (const p of state.products) {
-        const val = Math.max(0, (Number(p.cost) || 0) * (Number(p.stock) || 0));
-        if (val <= 0) continue;
-        const cat = p.category || 'Varios';
-        catMap.set(cat, (catMap.get(cat) || 0) + val);
-      }
-      const sorted = Array.from(catMap.entries()).sort((a, b) => b[1] - a[1]);
-      const top = sorted.slice(0, 5);
-      const restSum = sorted.slice(5).reduce((a, [, val]) => a + val, 0);
-      items = top.map(([label, value], idx) => ({
-        label,
-        value,
-        color: CHART_COLORS[idx % CHART_COLORS.length]
-      }));
-      if (restSum > 0) {
-        items.push({ label: 'Otras', value: restSum, color: CHART_COLORS[5] });
-      }
-    }
-
-    renderChartWidget(container, {
-      id: `inv_${ui.invChartMode}`,
-      title: '📊 Radiografía de tus Productos',
-      subtitle,
-      defaultType: 'donut',
-      items,
-      formatValue,
-      totalLabel,
-      emptyText,
-      subTabs,
-      activeSubTab: ui.invChartMode,
-      onSubTabChange: (mode) => {
-        ui.invChartMode = mode;
-        renderInventoryChart();
-      },
-      collapsible: true,
-      collapsed: ui.invChartCollapsed,
-      onToggleCollapse: () => {
-        ui.invChartCollapsed = !ui.invChartCollapsed;
-        renderInventoryChart();
-      }
-    });
   }
 
   function renderProductosView() {
@@ -1468,7 +1395,7 @@
 
     const toggleBtn = document.getElementById('btnTogglePriceTable');
     if (toggleBtn) {
-      toggleBtn.textContent = ui.invViewMode === 'table' ? '🃏 Ver en Tarjetas' : '💲 Ver Planilla Rápida';
+      toggleBtn.textContent = ui.invViewMode === 'table' ? '🃏 Tarjetas' : '💲 Planilla';
     }
 
     document.querySelectorAll('[data-inv-filter]').forEach((b) => {
@@ -1766,8 +1693,6 @@
       <span>Salió del cajón (efectivo): <strong>${formatCLP(totalCash)}</strong></span>
     `;
 
-    renderExpensesChart(filtered);
-
     const typeLabels = {
       mercaderia: '📦 Proveedor / Mercadería',
       local: '💡 Cuentas del local',
@@ -1815,39 +1740,7 @@
     });
   }
 
-  function renderExpensesChart(filteredExpenses) {
-    const box = document.getElementById('expensesChartBox');
-    if (!box) return;
-
-    const sums = { mercaderia: 0, local: 0, retiro: 0, merma: 0 };
-    for (const e of filteredExpenses) {
-      if (Object.prototype.hasOwnProperty.call(sums, e.type)) {
-        sums[e.type] += e.amount;
-      } else {
-        sums.local += e.amount;
-      }
-    }
-
-    const items = [
-      { label: '📦 Mercadería / Proveedor', value: sums.mercaderia, color: 'var(--chart-2)' },
-      { label: '💡 Cuentas del local', value: sums.local, color: 'var(--chart-3)' },
-      { label: '🏠 Retiro para la casa', value: sums.retiro, color: 'var(--chart-4)' },
-      { label: '🗑️ Merma / Vencido', value: sums.merma, color: 'var(--chart-5)' }
-    ];
-
-    renderChartWidget(box, {
-      id: 'exp_types',
-      title: '📊 En qué salió la plata',
-      subtitle: 'Distribución de compras, cuentas y retiros del período.',
-      defaultType: 'donut',
-      items,
-      formatValue: formatCLP,
-      totalLabel: 'Total salidas',
-      emptyText: 'Aún no hay salidas anotadas en este período para graficar.'
-    });
-  }
-
-  /* ==================== 4. PESTAÑA MI NEGOCIO ==================== */
+  /* ==================== 4. PESTAÑA NEGOCIO ==================== */
 
   function computeMetricsForPeriod(period) {
     const startKey = getPeriodStartKey(period);
@@ -1956,6 +1849,10 @@
     });
 
     const m = computeMetricsForPeriod(ui.reportPeriod);
+    const investedInventoryTotal = state.products.reduce(
+      (acc, p) => acc + Math.max(0, (Number(p.cost) || 0) * (Number(p.stock) || 0)),
+      0
+    );
 
     document.getElementById('kpiGrid').innerHTML = `
       <div class="kpi-card">
@@ -1967,27 +1864,26 @@
         </div>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-label">Costo de lo vendido</div>
-        <div class="kpi-value">${formatCLP(m.totalCostOfGoods)}</div>
-        <div class="kpi-sub">Lo que te costó la mercadería que salió en esas ventas.</div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label">Gastos, Retiros y Compras</div>
-        <div class="kpi-value">${formatCLP(m.totalExpensesAll)}</div>
+      <div class="kpi-card is-highlight">
+        <div class="kpi-label">Ganancia de ventas</div>
+        <div class="kpi-value ${m.operatingProfit < 0 ? 'text-danger' : 'text-success'}">${formatCLP(m.operatingProfit)}</div>
         <div class="kpi-sub">
-          📦 Mercadería: ${formatCLP(m.mercaderiaExp)} • 💡 Local: ${formatCLP(m.localExp)}<br>
-          🏠 Casa: ${formatCLP(m.retiroExp)} • 🗑️ Mermas: ${formatCLP(m.mermaExp)}
+          En mano (descontando compras y retiros): <strong>${formatCLP(m.cashFlowNet)}</strong>.
         </div>
       </div>
 
-      <div class="kpi-card is-highlight">
-        <div class="kpi-label">Ganancia de tus ventas</div>
-        <div class="kpi-value ${m.operatingProfit < 0 ? 'text-danger' : 'text-success'}">${formatCLP(m.operatingProfit)}</div>
+      <div class="kpi-card">
+        <div class="kpi-label">Dinero invertido</div>
+        <div class="kpi-value">${formatCLP(investedInventoryTotal)}</div>
+        <div class="kpi-sub">En mercadería actual (${state.products.length} productos).</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Gastos y retiros</div>
+        <div class="kpi-value">${formatCLP(m.totalExpensesAll)}</div>
         <div class="kpi-sub">
-          Plata que quedó en mano (con compras y retiros): <strong>${formatCLP(m.cashFlowNet)}</strong>.<br>
-          <em>Comprar mercadería no es pérdida: queda en la estantería.</em>
+          📦 Merc.: ${formatCLP(m.mercaderiaExp)} • 💡 Local: ${formatCLP(m.localExp)}<br>
+          🏠 Casa: ${formatCLP(m.retiroExp)} • 🗑️ Mermas: ${formatCLP(m.mermaExp)}
         </div>
       </div>
     `;
@@ -1998,104 +1894,205 @@
   }
 
   function renderNegocioCharts(m) {
-    // 1. Cómo te pagaron
-    renderChartWidget(document.getElementById('chartPaymentsCard'), {
-      id: 'neg_payments',
-      title: '💳 Cómo te pagaron',
-      subtitle: 'Reparto de lo vendido según medio de pago.',
-      defaultType: 'donut',
-      items: [
-        { label: '💵 Efectivo', value: m.byMethod.efectivo, color: 'var(--chart-1)' },
-        { label: '💳 Tarjeta', value: m.byMethod.tarjeta, color: 'var(--chart-2)' },
-        { label: '📱 Transferencia', value: m.byMethod.transferencia, color: 'var(--chart-3)' },
-        { label: '📒 Fiado', value: m.byMethod.fiado, color: 'var(--chart-4)' }
-      ],
-      formatValue: formatCLP,
-      totalLabel: 'Vendido',
-      emptyText: 'Aún no hay ventas en este período para graficar.'
-    });
-
-    // 2. Ventas por categoría
-    const sortedCats = Array.from(m.categorySalesMap.entries()).sort((a, b) => b[1] - a[1]);
-    const topCats = sortedCats.slice(0, 5);
-    const otherCatsSum = sortedCats.slice(5).reduce((a, [, v]) => a + v, 0);
-    const catItems = topCats.map(([label, value], idx) => ({
-      label,
-      value,
-      color: CHART_COLORS[idx % CHART_COLORS.length]
-    }));
-    if (otherCatsSum > 0) {
-      catItems.push({ label: 'Otras', value: otherCatsSum, color: CHART_COLORS[5] });
-    }
-
-    renderChartWidget(document.getElementById('chartCategoriesCard'), {
-      id: 'neg_categories',
-      title: '🏷️ Ventas por categoría',
-      subtitle: 'Qué secciones del kiosco generan más ventas ($).',
-      defaultType: 'bar',
-      items: catItems,
-      formatValue: formatCLP,
-      totalLabel: 'Total',
-      emptyText: 'Aún no hay ventas por categoría en este período.'
-    });
-
-    // 3. Resumen de plata (Barras comparativas vs Circular de reparto de venta)
-    const barFinancialItems = [
-      { label: 'Lo que vendiste', value: m.totalSales, color: 'var(--chart-2)' },
-      { label: 'Costo mercadería', value: m.totalCostOfGoods, color: 'var(--chart-3)' },
-      { label: 'Gastos y retiros', value: m.totalExpensesAll, color: 'var(--chart-5)' },
-      { label: 'Ganancia ventas', value: m.operatingProfit, color: m.operatingProfit < 0 ? 'var(--danger)' : 'var(--chart-6)' }
-    ];
-    const donutFinancialItems = [
-      { label: 'Costo mercadería', value: m.totalCostOfGoods, color: 'var(--chart-3)' },
-      { label: 'Gastos local / Merma', value: m.localExp + m.mermaExp, color: 'var(--chart-5)' },
-      { label: 'Ganancia positiva', value: Math.max(0, m.operatingProfit), color: 'var(--chart-6)' }
+    // 1. Dinero Invertido (Inventario al costo o estado de stock)
+    const invSubTabs = [
+      { id: 'category', label: '💰 Por categoría' },
+      { id: 'stock', label: '📦 Estado stock' }
     ];
 
-    renderChartWidget(document.getElementById('chartFinancialCard'), {
-      id: 'neg_financial',
-      title: '📈 Resumen de plata',
-      subtitleByType: {
-        bar: 'Comparación entre ventas, costos, gastos y ganancia.',
-        donut: 'Cómo se reparte lo que vendiste entre costo, gastos y ganancia.'
-      },
-      defaultType: 'bar',
-      itemsByType: {
-        bar: barFinancialItems,
-        donut: donutFinancialItems
-      },
-      formatValue: formatCLP,
-      totalLabel: 'Vendido',
-      emptyText: 'Registra ventas o gastos para ver el resumen gráfico.',
-      showPctInBar: false,
-      showZeroInBar: true
-    });
+    let invItems = [];
+    let invFormatValue = formatCLP;
+    let invTotalLabel = 'Invertido';
+    let invSubtitle = 'Dónde está invertido tu dinero en mercadería (al costo).';
+    let invEmptyText = 'Agrega productos con stock para ver el dinero invertido.';
 
-    // 4. Ventas día por día
-    const dayMap = new Map();
-    for (const s of m.sales) {
-      dayMap.set(s.dateKey, (dayMap.get(s.dateKey) || 0) + s.total);
-    }
-    const dayItems = Array.from(dayMap.entries())
-      .sort((a, b) => a[0].localeCompare(b[0]))
-      .slice(-7)
-      .map(([dateKey, value], idx) => ({
-        label: formatShortDateKey(dateKey),
+    if (ui.invChartMode === 'stock') {
+      const normalCount = state.products.filter((p) => p.stock > p.minStock).length;
+      const lowCount = state.products.filter((p) => p.stock > 0 && p.stock <= p.minStock).length;
+      const outCount = state.products.filter((p) => p.stock <= 0).length;
+      invItems = [
+        { label: 'Stock normal', value: normalCount, color: 'var(--chart-6)' },
+        { label: 'Quedan pocos', value: lowCount, color: 'var(--chart-3)' },
+        { label: 'Agotados (0)', value: outCount, color: 'var(--chart-5)' }
+      ];
+      invFormatValue = (v) => `${Math.round(v)} prod.`;
+      invTotalLabel = 'Productos';
+      invSubtitle = 'Cuántos productos están bien, por acabarse o agotados.';
+      invEmptyText = 'Aún no tienes productos registrados.';
+    } else {
+      const catMap = new Map();
+      for (const p of state.products) {
+        const val = Math.max(0, (Number(p.cost) || 0) * (Number(p.stock) || 0));
+        if (val <= 0) continue;
+        const cat = p.category || 'Varios';
+        catMap.set(cat, (catMap.get(cat) || 0) + val);
+      }
+      const sortedInv = Array.from(catMap.entries()).sort((a, b) => b[1] - a[1]);
+      const topInv = sortedInv.slice(0, 5);
+      const restInvSum = sortedInv.slice(5).reduce((a, [, val]) => a + val, 0);
+      invItems = topInv.map(([label, value], idx) => ({
+        label,
         value,
         color: CHART_COLORS[idx % CHART_COLORS.length]
       }));
+      if (restInvSum > 0) {
+        invItems.push({ label: 'Otras', value: restInvSum, color: CHART_COLORS[5] });
+      }
+    }
 
-    renderChartWidget(document.getElementById('chartDailyCard'), {
-      id: 'neg_daily',
-      title: '📅 Ventas día por día',
-      subtitle: 'Comparación de los últimos días con movimiento.',
-      defaultType: 'bar',
-      items: dayItems,
-      formatValue: formatCLP,
-      totalLabel: 'Período',
-      emptyText: 'Aún no hay días con ventas en este período.',
-      showPctInBar: false
+    renderChartWidget(document.getElementById('chartInvestedCard'), {
+      id: `inv_${ui.invChartMode}`,
+      title: '💰 Dinero Invertido',
+      subtitle: invSubtitle,
+      defaultType: 'donut',
+      items: invItems,
+      formatValue: invFormatValue,
+      totalLabel: invTotalLabel,
+      emptyText: invEmptyText,
+      subTabs: invSubTabs,
+      activeSubTab: ui.invChartMode,
+      onSubTabChange: (mode) => {
+        ui.invChartMode = mode;
+        renderNegocioCharts(m);
+      }
     });
+
+    // 2. Gráfico unificado de Ventas y Gastos con selector de tema
+    const bizSubTabs = [
+      { id: 'payments', label: '💳 Pagos' },
+      { id: 'categories', label: '🏷️ Categorías' },
+      { id: 'financial', label: '📈 Resumen' },
+      { id: 'expenses', label: '🧾 Gastos' },
+      { id: 'top_profit', label: '🏆 Top ganancia' },
+      { id: 'daily', label: '📅 Por día' }
+    ];
+
+    const topic = bizSubTabs.some((t) => t.id === ui.bizChartTopic) ? ui.bizChartTopic : 'payments';
+    let bizConfig = {
+      id: `neg_${topic}`,
+      title: '📊 Ventas y Gastos',
+      formatValue: formatCLP,
+      totalLabel: 'Total',
+      subTabs: bizSubTabs,
+      activeSubTab: topic,
+      onSubTabChange: (nextTopic) => {
+        ui.bizChartTopic = nextTopic;
+        renderNegocioCharts(m);
+      }
+    };
+
+    if (topic === 'payments') {
+      bizConfig = {
+        ...bizConfig,
+        subtitle: 'Reparto de lo vendido según medio de pago.',
+        defaultType: 'donut',
+        totalLabel: 'Vendido',
+        emptyText: 'Aún no hay ventas en este período para graficar.',
+        items: [
+          { label: '💵 Efectivo', value: m.byMethod.efectivo, color: 'var(--chart-1)' },
+          { label: '💳 Tarjeta', value: m.byMethod.tarjeta, color: 'var(--chart-2)' },
+          { label: '📱 Transferencia', value: m.byMethod.transferencia, color: 'var(--chart-3)' },
+          { label: '📒 Fiado', value: m.byMethod.fiado, color: 'var(--chart-4)' }
+        ]
+      };
+    } else if (topic === 'categories') {
+      const sortedCats = Array.from(m.categorySalesMap.entries()).sort((a, b) => b[1] - a[1]);
+      const topCats = sortedCats.slice(0, 5);
+      const otherCatsSum = sortedCats.slice(5).reduce((a, [, v]) => a + v, 0);
+      const catItems = topCats.map(([label, value], idx) => ({
+        label,
+        value,
+        color: CHART_COLORS[idx % CHART_COLORS.length]
+      }));
+      if (otherCatsSum > 0) {
+        catItems.push({ label: 'Otras', value: otherCatsSum, color: CHART_COLORS[5] });
+      }
+      bizConfig = {
+        ...bizConfig,
+        subtitle: 'Qué secciones del kiosco generan más ventas ($).',
+        defaultType: 'bar',
+        totalLabel: 'Vendido',
+        emptyText: 'Aún no hay ventas por categoría en este período.',
+        items: catItems
+      };
+    } else if (topic === 'financial') {
+      bizConfig = {
+        ...bizConfig,
+        subtitleByType: {
+          bar: 'Comparación entre vendido, costo, gastos y ganancia.',
+          donut: 'Cómo se reparte lo que vendiste entre costo, gastos y ganancia.'
+        },
+        defaultType: 'bar',
+        totalLabel: 'Vendido',
+        emptyText: 'Registra ventas o gastos para ver el resumen.',
+        showPctInBar: false,
+        showZeroInBar: true,
+        itemsByType: {
+          bar: [
+            { label: 'Lo que vendiste', value: m.totalSales, color: 'var(--chart-2)' },
+            { label: 'Costo mercadería', value: m.totalCostOfGoods, color: 'var(--chart-3)' },
+            { label: 'Gastos y retiros', value: m.totalExpensesAll, color: 'var(--chart-5)' },
+            { label: 'Ganancia ventas', value: m.operatingProfit, color: m.operatingProfit < 0 ? 'var(--danger)' : 'var(--chart-6)' }
+          ],
+          donut: [
+            { label: 'Costo mercadería', value: m.totalCostOfGoods, color: 'var(--chart-3)' },
+            { label: 'Gastos local / Merma', value: m.localExp + m.mermaExp, color: 'var(--chart-5)' },
+            { label: 'Ganancia positiva', value: Math.max(0, m.operatingProfit), color: 'var(--chart-6)' }
+          ]
+        }
+      };
+    } else if (topic === 'expenses') {
+      bizConfig = {
+        ...bizConfig,
+        subtitle: 'En qué salió el dinero durante este período.',
+        defaultType: 'donut',
+        totalLabel: 'Salidas',
+        emptyText: 'Aún no hay gastos o compras en este período.',
+        items: [
+          { label: '📦 Mercadería / Proveedor', value: m.mercaderiaExp, color: 'var(--chart-2)' },
+          { label: '💡 Cuentas del local', value: m.localExp, color: 'var(--chart-3)' },
+          { label: '🏠 Retiro para la casa', value: m.retiroExp, color: 'var(--chart-4)' },
+          { label: '🗑️ Merma / Vencido', value: m.mermaExp, color: 'var(--chart-5)' }
+        ]
+      };
+    } else if (topic === 'top_profit') {
+      bizConfig = {
+        ...bizConfig,
+        subtitle: 'Los 5 productos que más ganancia dejaron.',
+        defaultType: 'bar',
+        totalLabel: 'Top 5',
+        emptyText: 'Aún no hay ventas registradas en este período.',
+        items: m.topProfitProducts.map((item, idx) => ({
+          label: item.name,
+          value: item.profit,
+          color: CHART_COLORS[idx % CHART_COLORS.length]
+        }))
+      };
+    } else {
+      const dayMap = new Map();
+      for (const s of m.sales) {
+        dayMap.set(s.dateKey, (dayMap.get(s.dateKey) || 0) + s.total);
+      }
+      const dayItems = Array.from(dayMap.entries())
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .slice(-7)
+        .map(([dateKey, value], idx) => ({
+          label: formatShortDateKey(dateKey),
+          value,
+          color: CHART_COLORS[idx % CHART_COLORS.length]
+        }));
+      bizConfig = {
+        ...bizConfig,
+        subtitle: 'Evolución de ventas en los últimos días con movimiento.',
+        defaultType: 'bar',
+        totalLabel: 'Período',
+        emptyText: 'Aún no hay días con ventas en este período.',
+        showPctInBar: false,
+        items: dayItems
+      };
+    }
+
+    renderChartWidget(document.getElementById('chartBusinessCard'), bizConfig);
   }
 
   function renderDrawerCard() {
@@ -2256,7 +2253,6 @@
     topCard.innerHTML = `
       <h2>🏆 Lo que más plata te deja</h2>
       <p class="helper-text">Productos que más ganancia total dejaron en el período.</p>
-      ${m.topProfitProducts.length > 0 ? '<div id="topProfitChartBox" class="embedded-chart-box"></div>' : ''}
       <div class="insight-list">
         ${
           m.topProfitProducts.length === 0
@@ -2274,21 +2270,6 @@
         }
       </div>
     `;
-    if (m.topProfitProducts.length > 0) {
-      renderChartWidget(document.getElementById('topProfitChartBox'), {
-        id: 'neg_top_profit',
-        title: 'Gráfico de ganancia por producto',
-        defaultType: 'bar',
-        items: m.topProfitProducts.map((item, idx) => ({
-          label: item.name,
-          value: item.profit,
-          color: CHART_COLORS[idx % CHART_COLORS.length]
-        })),
-        formatValue: formatCLP,
-        totalLabel: 'Top 5',
-        showPctInBar: true
-      });
-    }
 
     // 4. Ojo con el precio (margen < 20%)
     const lowMargin = state.products.filter((p) => calcMarginInfo(p.cost, p.price).pct < 20);
@@ -2362,7 +2343,6 @@
     document.getElementById('sellerBreakdownCard').innerHTML = `
       <h2>👥 Ventas por Persona / Turno</h2>
       <p class="helper-text">Cuánto vendió cada persona que atendió en el período.</p>
-      ${sellerRows.length > 0 ? '<div id="sellerChartBox" class="embedded-chart-box"></div>' : ''}
       <div class="insight-list">
         ${
           sellerRows.length === 0
@@ -2380,20 +2360,6 @@
         }
       </div>
     `;
-    if (sellerRows.length > 0) {
-      renderChartWidget(document.getElementById('sellerChartBox'), {
-        id: 'neg_sellers',
-        title: 'Gráfico por persona',
-        defaultType: 'donut',
-        items: sellerRows.map(([who, info], idx) => ({
-          label: who,
-          value: info.total,
-          color: CHART_COLORS[idx % CHART_COLORS.length]
-        })),
-        formatValue: formatCLP,
-        totalLabel: 'Vendido'
-      });
-    }
 
     // 7. Resumen día por día
     const dayMap = new Map();
@@ -3323,16 +3289,16 @@
       highlight: '#btnUndoLastSale'
     },
     {
-      title: '💰 1. Cómo cobrar rápido (VENDER)',
-      body: 'Toque cualquier tarjeta de producto para sumarlo a la venta. Elija cómo paga el cliente y toque un billete ($5.000, $10.000) para ver el VUELTO al tiro.',
+      title: '💰 1. Cómo cobrar rápido (VENTA)',
+      body: 'Toque cualquier producto para sumarlo a la venta. Elija cómo paga el cliente y toque un billete ($5.000, $10.000) para ver el VUELTO al tiro.',
       tip: '💡 Si un cliente pide algo que aún no anota, use "⚡ Venta Rápida ($)" o "＋ Nuevo" ahí mismo en la caja.',
       tab: 'vender',
       highlight: '#btnPosAddProduct'
     },
     {
-      title: '📦 2. Productos y Precios en un solo lugar',
-      body: 'En "PRODUCTOS Y PRECIOS" centraliza todo: nombre, cuánto le cuesta, el Precio de Venta (con botones sugeridos +30%, +40%, +50%) y su stock. Use "💲 Editar Precios Rápido" para cambiar muchos precios seguidos en una planilla simple.',
-      tip: '💡 Cuando pase el proveedor, toque "＋ Llegó mercadería": ahí mismo puede sumar stock, actualizar el costo y ajustar el precio de venta si subió.',
+      title: '📦 2. Productos y Precios en un solo lugar (INVENTARIO)',
+      body: 'En "INVENTARIO" centraliza todo: nombre, cuánto le cuesta, el Precio de Venta y su stock. Puede editar directo en la planilla o cambiar a Tarjetas.',
+      tip: '💡 Cuando pase el proveedor, toque "＋ Stock" o "＋ Llegó mercadería" para sumar unidades y actualizar el costo.',
       tab: 'productos',
       highlight: '#btnTogglePriceTable'
     },
@@ -3344,8 +3310,8 @@
       highlight: '.nav-tab[data-tab="gastos"]'
     },
     {
-      title: '📊 4. Cuadre de caja y decisiones (MI NEGOCIO)',
-      body: 'Al cerrar el día verá cuánto vendió, cuánto ganó realmente, cuánto efectivo debería haber en el cajón, la lista de compras para WhatsApp y los fiados por cobrar.',
+      title: '📊 4. Dinero invertido, gráficos y cuadre (NEGOCIO)',
+      body: 'Al cerrar el día verá cuánto vendió, su ganancia real, el dinero invertido en bodega con gráficos en Circular o Barras, la caja y los fiados.',
       tip: '💡 En ⚙️ Ajustes puede cambiar los nombres de quienes atienden o usar "Empezar limpio" cuando quiera borrar los ejemplos.',
       tab: 'negocio',
       highlight: '.nav-tab[data-tab="negocio"]'
