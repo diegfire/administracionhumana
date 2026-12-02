@@ -2612,6 +2612,7 @@
             diego: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Diego Gonzalez/Ficha_Maestra.json",
             francisca: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Francisca Lissette/Ficha_Maestra.json",
             fernanda: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Fernanda Baeza/Ficha_Maestra.json",
+            agustin: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Agustin Gonzalez/Ficha_Maestra.json",
             alvaro: "../../05_CLIENTES_Y_OPERACIONES/03_HISTORICO_PILOTOS/CLIENTES_EN_PAUSA/Alvaro - Del Analisis a la Accion/Ficha_Maestra.json",
             carlos: "../../05_CLIENTES_Y_OPERACIONES/03_HISTORICO_PILOTOS/CLIENTES_EN_PAUSA/Carlos Z/Ficha_Maestra.json",
             karina: "../../05_CLIENTES_Y_OPERACIONES/03_HISTORICO_PILOTOS/CLIENTES_EN_PAUSA/Karina - Road to Sidney 2.0/Ficha_Maestra.json",
@@ -2625,7 +2626,8 @@
             antonia: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Antonia Jofre/04_Imprimibles_Fisicos/Hub_Imprimibles_Antonia.html",
             alejandra: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Alejandra/04_Imprimibles_Fisicos/Hub_Imprimibles_Alejandra.html",
             francisca: "04_Imprimibles_Fisicos/Hub_Imprimibles_Francisca_Lissette.html",
-            fernanda: "04_Imprimibles_Fisicos/Hub_Imprimibles_Fernanda.html"
+            fernanda: "04_Imprimibles_Fisicos/Hub_Imprimibles_Fernanda.html",
+            agustin: "04_Imprimibles_Fisicos/Hub_Imprimibles_Agustin.html"
         };
 
         // INICIALIZACIÓN AL CARGAR
@@ -2924,7 +2926,8 @@
                 { id: "antonia", name: "💃 Antonia" },
                 { id: "alejandra", name: "📊 Alejandra" },
                 { id: "francisca", name: "🥗 Francisca Lissette" },
-                { id: "fernanda", name: "🖋️ Fernanda Baeza" }
+                { id: "fernanda", name: "🖋️ Fernanda Baeza" },
+                { id: "agustin", name: "🩺📱 Agustín González", href: "planes/agustin/index.html" }
             ];
             const archivedClients = [
                 { id: "alvaro", name: "📁 Álvaro" },
@@ -2934,7 +2937,7 @@
             ];
 
             const activeHtml = activeClients.map(cl => `
-                <a href="plan.html?cliente=${cl.id}" class="chip-client ${cl.id === currentClientId ? 'active' : ''}">
+                <a href="${cl.href || ('plan.html?cliente=' + cl.id)}" class="chip-client ${cl.id === currentClientId ? 'active' : ''}">
                     ${cl.name}
                 </a>
             `).join("");

@@ -73,6 +73,15 @@ const CLIENT_ACCOUNTS = [
         storageKey: "ah_auth_fernanda"
     },
     {
+        id: "agustin",
+        name: "Agustín González",
+        subtitle: "TENS • Estudiante de Marketing • Influencer",
+        usernames: ["agustin.gonzalez", "agustin", "agusting", "agustingonzalez", "agu", "@agustin.gonzalez", "agustin@administracionhumana.com"],
+        passwords: ["ah-agustin2026", "ah-agustin-2026", "agustin2026", "agustin", "2026"],
+        url: "planes-agustin.html",
+        storageKey: "ah_auth_agustin"
+    },
+    {
         id: "diego",
         name: "Diego González (Consultor)",
         subtitle: "Administrador & Director AICC",

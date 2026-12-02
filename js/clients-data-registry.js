@@ -1,6 +1,222 @@
 // ARCHIVO COMPILADO DE FICHAS MAESTRAS (GENERADO AUTOMÁTICAMENTE)
 // Fuente de verdad: Ficha_Maestra.json en la carpeta de cada cliente
 window.CLIENTS_MASTER_DATA = {
+  "agustin": {
+    "cliente": {
+      "id": "agustin",
+      "nombre": "Agustín González",
+      "edad": 23,
+      "avatar": "🩺📱",
+      "usuario": "agustin.gonzalez",
+      "pin": "AH-Agustin2026",
+      "subtitulo": "Maqueta Base v1.0 • Triple Frente: TENS, Marketing e Influencer",
+      "tagline": "TENS • Estudiante de Marketing • Influencer | Caja de Herramientas & Microapps de Foco",
+      "ciudad": "Concepción / Peñaflor, Chile",
+      "rol_principal": "23 años • TENS • Estudiante de Marketing • Influencer (@elsucioagus)",
+      "instagram": "https://www.instagram.com/elsucioagus/?hl=es",
+      "instagram_handle": "@elsucioagus",
+      "correo_comercial": "Contactosucioagus@gmail.com",
+      "ultima_actualizacion": "2026-12-02"
+    },
+    "modulos_activos": [
+      "gtd_vaciado_mental",
+      "kanban_gtd_wip2",
+      "mapeador_24h",
+      "matriz_eisenhower",
+      "principio_pareto_80_20",
+      "time_blocking_flexible"
+    ],
+    "categorias_gestion": [
+      "01_Perfil_y_Diagnostico",
+      "02_Gestion_Operativa_y_Metas",
+      "04_Imprimibles_Fisicos"
+    ],
+    "diagnostico": {
+      "resumen_humano": "Agustín González (23 años) sostiene tres frentes exigentes en paralelo: su trabajo como TENS, sus estudios de Marketing y su actividad como influencer/creador de contenido. Esta es una maqueta base diseñada para darle desde el inicio su Caja de Herramientas (teoría + tutoriales), un checklist editable para afinar en sesión y las 6 microaplicaciones interactivas clave (Mapeador 24H, Time Blocking, GTD, Kanban WIP=2, Matriz de Eisenhower y Principio de Pareto 80/20).",
+      "stats": [
+        {
+          "valor": "3 Frentes",
+          "etiqueta": "TENS · Marketing · Influencer",
+          "color": "#38bdf8",
+          "sub": "Estructura sin solapamiento"
+        },
+        {
+          "valor": "6 Herramientas",
+          "etiqueta": "Teoría + Tutorial + App",
+          "color": "#14b8a6",
+          "sub": "Caja de herramientas completa"
+        },
+        {
+          "valor": "168 Horas",
+          "etiqueta": "Mapeador 24H Editable",
+          "color": "#a855f7",
+          "sub": "Categorías y turnos ajustables"
+        },
+        {
+          "valor": "Maqueta v1.0",
+          "etiqueta": "Lista para Afinar",
+          "color": "#f59e0b",
+          "sub": "Calibración con contexto real"
+        }
+      ],
+      "mapeador_24h_actual": {
+        "nombre": "Semana Base Triple Frente (Maqueta Editable 168H)",
+        "total_horas": 168,
+        "distribucion": {
+          "sueno": 52.5,
+          "tens": 36.0,
+          "marketing": 22.0,
+          "influencer": 14.0,
+          "admin": 7.0,
+          "vida": 36.5
+        },
+        "cinco_ejes": [
+          {
+            "id": "sueno",
+            "nombre": "😴 Sueño & Descanso",
+            "color": "#6366f1",
+            "tag": "SUEÑO",
+            "enfoque": "Recuperación biológica crítica para sostener turnos de salud, estudio y energía frente a cámara."
+          },
+          {
+            "id": "tens",
+            "nombre": "🩺 Turno / Trabajo TENS",
+            "color": "#14b8a6",
+            "tag": "TENS",
+            "enfoque": "Turnos clínicos, traslados y entrega de turno en salud."
+          },
+          {
+            "id": "marketing",
+            "nombre": "🎓 Clases & Estudio Marketing",
+            "color": "#38bdf8",
+            "tag": "MKT",
+            "enfoque": "Clases, trabajos en grupo, preparación de pruebas y proyectos de carrera."
+          },
+          {
+            "id": "influencer",
+            "nombre": "🎬 Contenido, Grabación & Edición",
+            "color": "#ec4899",
+            "tag": "CONT",
+            "enfoque": "Guiones, grabación en lote, edición de reels/videos y publicación."
+          },
+          {
+            "id": "admin",
+            "nombre": "📩 Marcas, DMs & Admin",
+            "color": "#f59e0b",
+            "tag": "ADMIN",
+            "enfoque": "Mensajes de marcas, canjes, métricas, correos y organización semanal."
+          },
+          {
+            "id": "vida",
+            "nombre": "⚡ Gym, Vida Personal & Ocio",
+            "color": "#10b981",
+            "tag": "VIDA",
+            "enfoque": "Comidas, entrenamiento, familia, amigos y desconexión sin culpa."
+          }
+        ]
+      }
+    },
+    "horario_24h": {
+      "categorias": [
+        {
+          "id": "sueno",
+          "name": "😴 Sueño & Descanso",
+          "color": "#6366f1",
+          "tag": "SUEÑO"
+        },
+        {
+          "id": "tens",
+          "name": "🩺 Turno / Trabajo TENS",
+          "color": "#14b8a6",
+          "tag": "TENS"
+        },
+        {
+          "id": "marketing",
+          "name": "🎓 Clases & Estudio Marketing",
+          "color": "#38bdf8",
+          "tag": "MKT"
+        },
+        {
+          "id": "influencer",
+          "name": "🎬 Contenido, Grabación & Edición",
+          "color": "#ec4899",
+          "tag": "CONT"
+        },
+        {
+          "id": "admin",
+          "name": "📩 Marcas, DMs & Admin",
+          "color": "#f59e0b",
+          "tag": "ADMIN"
+        },
+        {
+          "id": "vida",
+          "name": "⚡ Gym, Vida Personal & Ocio",
+          "color": "#10b981",
+          "tag": "VIDA"
+        }
+      ]
+    },
+    "acuerdos_clinicos_operativos": [
+      {
+        "id": "revision_maqueta_v1",
+        "acuerdo": "Explorar la maqueta base (teoría, tutoriales, checklist y microapps) y anotar qué herramientas resuenan más con su rutina actual."
+      },
+      {
+        "id": "mapa_168h_real",
+        "acuerdo": "Pintar en el Mapeador 24H sus turnos TENS y horarios reales de Marketing antes de comprometer horas extra de contenido."
+      },
+      {
+        "id": "wip2_multifrente",
+        "acuerdo": "Mantener un límite estricto de WIP = 2 en el Kanban para cerrar piezas de contenido y entregas académicas sin dispersión."
+      }
+    ],
+    "herramientas_activas": [
+      "mapeador_24h",
+      "time_blocking_flexible",
+      "gtd_vaciado_mental",
+      "kanban_gtd_wip2",
+      "matriz_eisenhower",
+      "principio_pareto_80_20"
+    ],
+    "contrato": {
+      "schema_version": "4.0.0",
+      "client_slug": "agustin",
+      "updated_at": "2026-12-02",
+      "nombre": "Agustín González",
+      "hub_filename": "Hub_Imprimibles_Agustin.html",
+      "rol_contexto": "23 años • TENS • Estudiante de Marketing • Influencer",
+      "area_critica": "Equilibrio de 3 Frentes (Turnos TENS, Estudios de Marketing y Creación de Contenido)",
+      "saturacion_operativa": 72,
+      "frase_raiz_culpa": "Tengo tres frentes exigentes al mismo tiempo y necesito un sistema simple que ordene mi semana sin quemarme.",
+      "hora_de_oro": "Por calibrar en sesión (Bloques protegidos de foco creativo y estudio)",
+      "valvula_descompresion": "Por calibrar en sesión (Descanso real y desconexión post-turno)",
+      "numero_paz_financiera": "Por calibrar en sesión (Fase 2 opcional)",
+      "herramientas_prescritas": [
+        "mapeador_24h",
+        "time_blocking_flexible",
+        "gtd_vaciado_mental",
+        "kanban_gtd_wip2",
+        "matriz_eisenhower",
+        "principio_pareto_80_20"
+      ]
+    },
+    "herramientas_prescritas": [
+      "mapeador_24h",
+      "time_blocking_flexible",
+      "gtd_vaciado_mental",
+      "kanban_gtd_wip2",
+      "matriz_eisenhower",
+      "principio_pareto_80_20"
+    ],
+    "rol_contexto": "23 años • TENS • Estudiante de Marketing • Influencer",
+    "area_critica": "Equilibrio de 3 Frentes (Turnos TENS, Estudios de Marketing y Creación de Contenido)",
+    "saturacion_operativa": 72,
+    "frase_raiz_culpa": "Tengo tres frentes exigentes al mismo tiempo y necesito un sistema simple que ordene mi semana sin quemarme.",
+    "hora_de_oro": "Por calibrar en sesión (Bloques protegidos de foco creativo y estudio)",
+    "valvula_descompresion": "Por calibrar en sesión (Descanso real y desconexión post-turno)",
+    "numero_paz_financiera": "Por calibrar en sesión (Fase 2 opcional)",
+    "hub_filename": "Hub_Imprimibles_Agustin.html"
+  },
   "alejandra": {
     "cliente": {
       "id": "alejandra",
