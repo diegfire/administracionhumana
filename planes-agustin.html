@@ -864,6 +864,57 @@
             position: relative;
             z-index: 10001 !important;
         }
+
+        /* TUTORIAL EN CRISTIANO DENTRO DE CADA MICROAPP */
+        .app-guide-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(20, 184, 166, 0.06));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 14px;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 1.05rem;
+        }
+        .app-guide-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .app-guide-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--sky-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-guide-body {
+            margin-top: 0.85rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1rem;
+        }
+        .app-guide-box.collapsed .app-guide-body { display: none; }
+        @media (max-width: 820px) {
+            .app-guide-body { grid-template-columns: 1fr; }
+        }
+        .app-guide-plain p {
+            margin: 0 0 8px;
+            font-size: 0.83rem;
+            color: #e2e8f0;
+            line-height: 1.52;
+        }
+        .app-guide-steps {
+            margin: 0;
+            padding-left: 1.15rem;
+            font-size: 0.81rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+        }
+        .app-guide-steps li { margin-bottom: 4px; }
     </style>
 </head>
 <body>
@@ -1243,6 +1294,26 @@
                         </p>
                     </div>
                 </div>
+                <div class="app-guide-box" id="guide-mapeador" style="margin-top:0.85rem; margin-bottom:0;">
+                    <div class="app-guide-head" onclick="toggleAppGuide('guide-mapeador')">
+                        <span class="app-guide-title"><i class="fa-solid fa-book-open-reader"></i> En cristiano: ¿Qué es el Mapeador 24H y cómo se usa?</span>
+                        <span class="mini-btn">Ocultar / Ver tutorial</span>
+                    </div>
+                    <div class="app-guide-body">
+                        <div class="app-guide-plain">
+                            <p><strong>En simple:</strong> Es una radiografía en colores de las <strong>168 horas reales</strong> que tiene tu semana. Sirve para dejar de adivinar "por qué no me alcanza el día" y ver en 5 segundos cuánto tiempo se llevan tus turnos TENS, clases y sueño.</p>
+                            <p style="margin-bottom:0; color:#99f6e4;"><strong>¿Para qué te sirve hoy?</strong> Para no prometer grabaciones o entregas en días donde ya estás reventado de turno, y proteger horas reales de descanso y contenido.</p>
+                        </div>
+                        <div>
+                            <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Tutorial rápido (3 pasos):</div>
+                            <ol class="app-guide-steps">
+                                <li>Elige un <strong>Pincel</strong> arriba (o crea uno nuevo con <strong>⚙️ + Categoría / Editar</strong>).</li>
+                                <li>Haz clic o arrastra sobre la tabla para pintar primero <strong>Sueño</strong>, <strong>Turnos TENS</strong> y <strong>Clases</strong>.</li>
+                                <li>Mira los gráficos de abajo y usa el selector de calendario para comparar tu <em>Semana Base</em> vs. tu <em>Semana Ideal</em>.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="panel-card">
@@ -1342,7 +1413,31 @@
                                 Regla de oro: máximo <strong>2 tarjetas en "En Foco Hoy"</strong>. Termina una antes de pasar otra.
                             </p>
                         </div>
-                        <button type="button" class="mini-btn" onclick="resetKanbanAgustin()">🔄 Cargar Ejemplos Base</button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-kanban')" style="border-color:rgba(56,189,248,0.4); color:var(--sky-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetKanbanAgustin()">🔄 Cargar Ejemplos Base</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-kanban">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-kanban')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué te sirve el Kanban WIP=2?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Es un tablero de 3 columnas para dejar de abrir 10 cosas a la vez y no cerrar ninguna. El <strong>WIP = 2</strong> te obliga a elegir solo <strong>2 tareas activas</strong> a la vez.</p>
+                                <p style="margin-bottom:0; color:#f9a8d4;"><strong>Utilidad real para ti:</strong> Evita que tengas 6 borradores de reels a medias y 3 trabajos de Marketing sin cerrar. Cierras una tarjeta y recién metes la siguiente.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Agrega tus pendientes concretos arriba eligiendo su frente (<strong>Influencer, Marketing, TENS o Personal</strong>).</li>
+                                    <li>Presiona <strong>🔥 A Foco</strong> solo en las <strong>2 cosas</strong> que vas a cerrar hoy (si intentas una 3ª, la app te avisa).</li>
+                                    <li>Apenas termines una, mándala a <strong>✅ Listo</strong> para ver tu avance real sin culpa.</li>
+                                </ol>
+                            </div>
+                        </div>
                     </div>
 
                     <form onsubmit="addKanbanAgustin(event)" class="form-inline" style="margin-bottom:0.9rem;">
@@ -1397,7 +1492,31 @@
                                 Paso 1: Saca todo de tu cabeza al <strong>Inbox</strong>. Paso 2: Decide con 1 clic si toma <strong>&lt;2 min</strong>, pasa a <strong>Próxima Acción</strong>, <strong>Proyecto</strong>, <strong>En Espera</strong> o <strong>Incubar</strong>.
                             </p>
                         </div>
-                        <button type="button" class="mini-btn" onclick="resetGtdAgustin()">🔄 Cargar Ejemplos Base</button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-gtd')" style="border-color:rgba(56,189,248,0.4); color:var(--sky-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetGtdAgustin()">🔄 Cargar Ejemplos Base</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-gtd">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-gtd')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué te sirve el Vaciado Mental GTD?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Tu cerebro es pésimo como disco duro. Cada idea de video, mensaje de marca o entrega de la U que "intentas recordar" te quita energía de fondo y te estresa en la noche.</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real para ti:</strong> Sacas todo de tu cabeza en 2 minutos al <em>Inbox</em> y luego decides qué hacer con calma según dónde estés (en el PC, grabando o en el campus).</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Anota arriba todo lo que te da vueltas y elige su etiqueta (<strong>@grabacion, @pc-edicion, @campus-mkt, @turno-tens, @celu-marcas</strong>).</li>
+                                    <li>Revisa tu <strong>📥 Inbox</strong>: si algo toma menos de 2 minutos, hazlo ya y aprieta <strong>⚡ &lt;2m Hecho</strong>.</li>
+                                    <li>El resto muévelo con 1 clic a <strong>🎯 Próxima</strong>, <strong>🚀 Proyecto</strong>, <strong>⏳ Espera</strong> (si depende de otro) o <strong>💡 Incubar</strong> (ideas para después).</li>
+                                </ol>
+                            </div>
+                        </div>
                     </div>
 
                     <form onsubmit="addGtdAgustin(event)" class="form-inline" style="margin-bottom:1rem;">
@@ -1427,7 +1546,31 @@
                                 Meta saludable: invertir energía en <strong>Q2 (Bloques de Oro)</strong> para que menos cosas exploten como incendios en Q1.
                             </p>
                         </div>
-                        <button type="button" class="mini-btn" onclick="resetEisenAgustin()">🔄 Cargar Ejemplos Base</button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-eisen')" style="border-color:rgba(56,189,248,0.4); color:var(--sky-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetEisenAgustin()">🔄 Cargar Ejemplos Base</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-eisen">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-eisen')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué te sirve la Matriz de Eisenhower?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Es un filtro anti-incendios para distinguir entre lo que <strong>grita fuerte</strong> (un DM apurado, notificaciones) y lo que <strong>de verdad te hace crecer</strong> (grabar tranquilo, dormir bien, preparar una prueba).</p>
+                                <p style="margin-bottom:0; color:#fda4af;"><strong>Utilidad real para ti:</strong> Te saca del "modo bombero". Si dedicas bloques a <strong>Q2 (Oro)</strong>, cada vez tendrás menos crisis en Q1.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Escribe tus pendientes más pesados de la semana y asígnalos a uno de los 4 cuadrantes.</li>
+                                    <li>Resuelve primero lo de <strong>🔥 Q1</strong> y agenda en tu calendario al menos 1 tarea de <strong>🌟 Q2</strong>.</li>
+                                    <li>Revisa el diagnóstico celeste arriba: busca que <strong>Q2</strong> siempre sea igual o mayor que <strong>Q1</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
                     </div>
 
                     <form onsubmit="addEisenAgustin(event)" class="form-inline" style="margin-bottom:1rem;">
@@ -1457,7 +1600,31 @@
                                 Identifica el <strong>20% Vital</strong> (los formatos de video, hábitos de estudio o acciones que generan el 80% de tus resultados) y separa el <strong>80% Trivial</strong> que solo consume batería.
                             </p>
                         </div>
-                        <button type="button" class="mini-btn" onclick="resetParetoAgustin()">🔄 Cargar Ejemplos Base</button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-pareto')" style="border-color:rgba(56,189,248,0.4); color:var(--sky-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetParetoAgustin()">🔄 Cargar Ejemplos Base</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-pareto">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-pareto')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué te sirve Pareto 80/20?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> No todo lo que haces vale lo mismo. Un pequeño <strong>20% de tus acciones</strong> produce el <strong>80% de tus vistas, notas y lucas</strong>; el resto suele ser desgaste innecesario.</p>
+                                <p style="margin-bottom:0; color:#f9a8d4;"><strong>Utilidad real para ti:</strong> Como llevas 3 mundos a la vez, te da permiso inteligente para repetir los formatos de @elsucioagus que más rinden y podar horas de edición perfeccionista que nadie nota.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Anota las tareas, formatos de reel o hábitos en los que más tiempo inviertes esta semana.</li>
+                                    <li>Clasifica arriba si son <strong>💎 20% Vital</strong> (mueven la aguja) o <strong>🌫️ 80% Trivial</strong> (ruido/desgaste).</li>
+                                    <li>Usa el botón <strong>⇄</strong> para recalibrar hasta quedarte con máximo <strong>3 o 4 prioridades Vitales</strong> clarísimas.</li>
+                                </ol>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="panel-card" style="background:rgba(15,23,42,0.75); margin-bottom:1rem;">
@@ -1505,7 +1672,31 @@
                                 Selecciona un pincel de energía y haz clic en los bloques del día (08:00 a 22:00) para blindar tus <strong>Ventanas de Oro</strong> sin saturar tu semana.
                             </p>
                         </div>
-                        <button type="button" class="mini-btn" onclick="resetTimeBlockAgustin()">🔄 Cargar Base Sugerida</button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-tb')" style="border-color:rgba(56,189,248,0.4); color:var(--sky-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetTimeBlockAgustin()">🔄 Cargar Base Sugerida</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-tb">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-tb')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿En qué se diferencia Time Blocking del Mapeador 24H?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Mientras el Mapeador 24H muestra tus actividades concretas, el <strong>Time Blocking</strong> protege tu <strong>tipo de energía</strong>: cuándo estás en foco creativo sin celular, cuándo en modo operativo y cuándo recargando batería.</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real para ti:</strong> Te asegura que tus horas de mayor lucidez queden blindadas para grabar/estudiar Marketing y no se pierdan respondiendo mensajes sueltos.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Elige uno de los 4 pinceles de energía (<strong>Foco, Operativo, Recuperación o Personal</strong>).</li>
+                                    <li>Haz clic en las celdas de la grilla para reservar al menos <strong>2 o 3 Ventanas de Oro</strong> a la semana.</li>
+                                    <li>Mira los porcentajes arriba: si tienes 0% de <strong>Recuperación</strong>, vas directo a quemarte.</li>
+                                </ol>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="filter-row" id="tb-brushes" style="margin-bottom:0.85rem;"></div>
@@ -1650,6 +1841,11 @@
                 switchTab("tab-microapps");
                 switchMicroapp(target);
             }
+        }
+
+        function toggleAppGuide(id) {
+            const box = document.getElementById(id);
+            if (box) box.classList.toggle("collapsed");
         }
 
         function escapeHtml(str) {

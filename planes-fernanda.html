@@ -690,6 +690,203 @@
         .k-act-btn:hover {
             background: rgba(255, 255, 255, 0.18);
         }
+
+        /* TUTORIAL EN CRISTIANO DENTRO DE CADA MICROAPP */
+        .app-guide-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.09), rgba(56, 189, 248, 0.06));
+            border: 1px solid rgba(20, 184, 166, 0.34);
+            border-radius: 14px;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 1.05rem;
+        }
+        .app-guide-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .app-guide-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--turq-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-guide-body {
+            margin-top: 0.85rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1rem;
+        }
+        .app-guide-box.collapsed .app-guide-body { display: none; }
+        @media (max-width: 820px) {
+            .app-guide-body { grid-template-columns: 1fr; }
+        }
+        .app-guide-plain p {
+            margin: 0 0 8px;
+            font-size: 0.83rem;
+            color: #e2e8f0;
+            line-height: 1.52;
+        }
+        .app-guide-steps {
+            margin: 0;
+            padding-left: 1.15rem;
+            font-size: 0.81rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+        }
+        .app-guide-steps li { margin-bottom: 4px; }
+
+        /* SUBNAV MICROAPPS FERNANDA */
+        .subnav-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 0.8rem;
+        }
+        .subnav-btn {
+            padding: 9px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .subnav-btn.active {
+            background: rgba(20, 184, 166, 0.2);
+            border-color: var(--turq);
+            color: #fff;
+        }
+        .microapp-pane { display: none; }
+        .microapp-pane.active { display: block; animation: fadeIn 0.2s ease; }
+        .mini-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: #e2e8f0;
+            border-radius: 7px;
+            padding: 4px 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .mini-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+        .mini-btn-danger:hover { background: rgba(244, 63, 94, 0.24); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+        .filter-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 0.9rem; }
+        .filter-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .filter-chip.active { background: var(--turq); color: #042f2e; border-color: var(--turq); }
+        .form-inline-f {
+            display: grid;
+            grid-template-columns: 1fr 185px auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 0.95rem;
+        }
+        @media (max-width: 720px) { .form-inline-f { grid-template-columns: 1fr; } }
+        .tb-table-f { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+        .tb-table-f th, .tb-table-f td { border: 1px solid rgba(255, 255, 255, 0.08); padding: 6px; text-align: center; }
+        .tb-table-f th { background: rgba(255, 255, 255, 0.04); color: #cbd5e1; font-weight: 700; }
+        .tb-cell-f { cursor: pointer; height: 30px; border-radius: 4px; font-weight: 700; font-size: 0.68rem; user-select: none; }
+        .tb-cell-f:hover { opacity: 0.85; }
+        .tag-badge-f {
+            font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+            text-transform: uppercase; letter-spacing: 0.4px; display: inline-block;
+        }
+        .f-micro-card {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 0.78rem 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        /* CAPA TUTORIAL / TOUR GUIADO INTERACTIVO (TURQUESA) */
+        .tour-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 14, 0.72);
+            backdrop-filter: blur(2.5px);
+            -webkit-backdrop-filter: blur(2.5px);
+            z-index: 10000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        .tour-backdrop.active { display: block; opacity: 1; }
+        .tour-spotlight {
+            position: fixed;
+            z-index: 10001;
+            border-radius: 14px;
+            border: 2px solid var(--turq-bright);
+            box-shadow: 0 0 0 9999px rgba(3, 6, 14, 0.72), 0 0 28px rgba(45, 212, 191, 0.55);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            display: none;
+        }
+        .tour-spotlight.active { display: block; }
+        .tour-card {
+            position: fixed;
+            z-index: 10002;
+            width: min(460px, calc(100vw - 24px));
+            background: rgba(12, 16, 23, 0.98);
+            border: 1px solid rgba(45, 212, 191, 0.48);
+            border-radius: 18px;
+            padding: 1.35rem 1.4rem;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(20, 184, 166, 0.18);
+            color: #f8fafc;
+            display: none;
+            transition: top 0.28s ease, left 0.28s ease, transform 0.28s ease;
+        }
+        .tour-card.active { display: block; animation: fadeIn 0.22s ease; }
+        .tour-card.centered {
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+        }
+        .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+        .tour-step-pill {
+            font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+            color: var(--turq-bright); background: rgba(20, 184, 166, 0.16);
+            border: 1px solid rgba(45, 212, 191, 0.4); padding: 3px 9px; border-radius: 999px;
+        }
+        .tour-close-x { background: transparent; border: none; color: #94a3b8; font-size: 1rem; cursor: pointer; padding: 4px 7px; border-radius: 8px; }
+        .tour-close-x:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .tour-title { font-family: var(--font-display); font-size: 1.16rem; font-weight: 800; margin: 0 0 0.45rem; color: #fff; display: flex; align-items: center; gap: 9px; }
+        .tour-body { font-size: 0.86rem; color: #cbd5e1; line-height: 1.56; margin: 0 0 0.8rem; }
+        .tour-tip {
+            background: rgba(20, 184, 166, 0.12); border-left: 3px solid var(--turq-bright);
+            border-radius: 8px; padding: 8px 11px; font-size: 0.79rem; color: #ccfbf1;
+            line-height: 1.45; margin-bottom: 0.9rem;
+        }
+        .tour-dots { display: flex; gap: 5px; margin-bottom: 0.9rem; }
+        .tour-dot { height: 5px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.12); transition: background 0.2s; }
+        .tour-dot.done { background: var(--turq); }
+        .tour-dot.current { background: var(--turq-bright); }
+        .tour-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .tour-remember { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.8rem; cursor: pointer; }
+        .tour-remember input { accent-color: var(--turq); cursor: pointer; }
     </style>
 </head>
 <body>
@@ -733,6 +930,9 @@
                 </div>
             </div>
             <div class="sgp-header-actions">
+                <button type="button" onclick="startFernandaTour(0)" class="pill-btn" style="border-color:rgba(45,212,191,0.45); color:var(--turq-bright);">
+                    <i class="fa-solid fa-graduation-cap"></i> Tour Guiado
+                </button>
                 <a href="https://www.instagram.com/turquesa.tattoos" target="_blank" rel="noopener" class="pill-btn pill-btn-ig">
                     <i class="fa-brands fa-instagram"></i> @turquesa.tattoos
                 </a>
@@ -769,13 +969,17 @@
                 <i class="fa-solid fa-boxes-packing"></i>
                 <span>4. Kanban Mudanza & Foco (WIP=2)</span>
             </button>
+            <button class="tab-btn" onclick="switchTab('tab-microapps')">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>5. Microapps & Tutoriales (5)</span>
+            </button>
             <button class="tab-btn" onclick="switchTab('tab-excel')">
                 <i class="fa-solid fa-file-excel"></i>
-                <span>5. Plantillas & Puente Excel</span>
+                <span>6. Plantillas & Puente Excel</span>
             </button>
             <button class="tab-btn" onclick="switchTab('tab-guia')">
                 <i class="fa-solid fa-compass"></i>
-                <span>6. Guía Paso Cero, SII & Apps</span>
+                <span>7. Guía Paso Cero & SII</span>
             </button>
         </nav>
 
@@ -917,6 +1121,27 @@
                         <label class="f-label">Reserva Sugerida SII del Mes</label>
                         <div style="font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:#fbbf24; padding-top:6px;" id="fin-sii-suggested">$0</div>
                         <div style="font-size:0.72rem; color:var(--text-muted);" id="fin-sii-paid-note">Pagado/registrado en SII: $0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-guide-box" id="fguide-finanzas">
+                <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-finanzas')">
+                    <span class="app-guide-title"><i class="fa-solid fa-book-open-reader"></i> En cristiano: ¿Cómo funciona la separación Estudio/SII + Regla 50/30/20?</span>
+                    <span class="mini-btn">Ocultar / Ver tutorial</span>
+                </div>
+                <div class="app-guide-body">
+                    <div class="app-guide-plain">
+                        <p><strong>En simple:</strong> Cuando tatúas independiente, no toda la plata que entra a tu cuenta es "tu sueldo". Primero se aparta lo del <strong>estudio (tintas, agujas, arriendo de box)</strong> y lo del <strong>SII (boletas/impuestos)</strong>.</p>
+                        <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Recién sobre lo que te queda limpio aplicamos el <strong>50% Necesidades / 30% Gustos sin culpa / 20% Ahorro y Fondo de Paz</strong>, para que nunca más te sorprenda fin de mes.</p>
+                    </div>
+                    <div>
+                        <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Tutorial rápido (3 pasos):</div>
+                        <ol class="app-guide-steps">
+                            <li>Cada vez que te transfieran un abono o sesión, regístralo abajo en <strong>Ingresos</strong> (marca la casilla SII si emitiste boleta).</li>
+                            <li>Cuando compres insumos o pagues cuentas personales, regístralo en <strong>Egresos</strong> eligiendo el balde correcto.</li>
+                            <li>Mira los 4 baldes y gráficos de abajo: sabrás al peso cuánto te queda libre para gastar sin culpa.</li>
+                        </ol>
                     </div>
                 </div>
             </div>
@@ -1160,6 +1385,26 @@
                         </p>
                     </div>
                 </div>
+                <div class="app-guide-box" id="fguide-horario" style="margin-top:0.8rem; margin-bottom:0;">
+                    <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-horario')">
+                        <span class="app-guide-title"><i class="fa-solid fa-book-open-reader"></i> En cristiano: ¿Para qué te sirve el Mapeador 24H como tatuadora?</span>
+                        <span class="mini-btn">Ocultar / Ver tutorial</span>
+                    </div>
+                    <div class="app-guide-body">
+                        <div class="app-guide-plain">
+                            <p><strong>En simple:</strong> Al tatuar independiente parece que "solo trabajas las horas de aguja", pero dibujar en Procreate, cotizar por DM, armar stencils y esterilizar también consumen tu semana.</p>
+                            <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Ver en colores tus 168 horas te muestra dónde se fuga tu tiempo para proteger tus horas de diseño y descanso sin culpa.</p>
+                        </div>
+                        <div>
+                            <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Tutorial rápido (3 pasos):</div>
+                            <ol class="app-guide-steps">
+                                <li>Elige un <strong>Pincel</strong> o presiona <strong>⚙️ + Categoría / Editar</strong> para agregar tus propios bloques (ej. Mudanza, Flash).</li>
+                                <li>Haz clic o arrastra sobre la grilla para pintar tu semana real (incluyendo sueño y horas de diseño/RRSS).</li>
+                                <li>Mira los gráficos de abajo y usa el selector de calendario para comparar <em>Semana Real</em> vs. <em>Semana Ideal</em>.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="panel-card">
@@ -1257,6 +1502,26 @@
                         <div class="progress-fill" id="kanban-progress-fill" style="width:0%; background:linear-gradient(90deg, var(--turq), var(--emerald));"></div>
                     </div>
                 </div>
+                <div class="app-guide-box" id="fguide-kanban" style="margin-top:0.95rem; margin-bottom:0;">
+                    <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-kanban')">
+                        <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué te sirve el Kanban WIP=2?</span>
+                        <span class="mini-btn">Ocultar / Ver tutorial</span>
+                    </div>
+                    <div class="app-guide-body">
+                        <div class="app-guide-plain">
+                            <p><strong>En simple:</strong> Cuando estás en mudanza + estudio, la cabeza colapsa por querer embalar, cotizar y diseñar todo a la vez. El <strong>WIP = 2</strong> te protege dejando solo <strong>2 tareas en "En Foco Hoy"</strong>.</p>
+                            <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Dejas de tener 10 cajas a medio cerrar y sientes el alivio concreto de ver cómo sube tu barra de progreso real.</p>
+                        </div>
+                        <div>
+                            <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Tutorial rápido (3 pasos):</div>
+                            <ol class="app-guide-steps">
+                                <li>Agrega tus pendientes abajo eligiendo su categoría (<strong>Cajas, Bolsas, Delicadas, Muebles, Estudio</strong>).</li>
+                                <li>Mueve máximo <strong>2 tarjetas</strong> a la columna central <strong>"En Foco Hoy"</strong>.</li>
+                                <li>Apenas termines una, pásala a <strong>"Terminado"</strong> y recién elige la siguiente.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Formulario rápido + Gráfico de avance por categoría -->
@@ -1346,6 +1611,306 @@
 
         <!-- ===============================================================
              TAB 5: PLANTILLAS EXCEL & SINCRONIZACIÓN SGP ↔ EXCEL
+             =============================================================== -->
+        <!-- ===============================================================
+             TAB 5: MÓDULO DE MICROAPPS INTERACTIVAS + EXPLICACIÓN EN CRISTIANO
+             =============================================================== -->
+        <section id="tab-microapps" class="tab-content">
+            <div class="panel-card panel-card-turq" style="padding-bottom:1.1rem;">
+                <div class="section-head" style="margin-bottom:0.4rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-layer-group" style="color:var(--turq-bright);"></i> Centro de Microapps • Herramientas Diarias en Cristiano</h2>
+                        <p style="margin:4px 0 0; font-size:0.84rem; color:#cbd5e1; max-width:920px;">
+                            Aquí tienes reunidas tus <strong>5 microaplicaciones de apoyo diario</strong> (además de Finanzas 50/30/20, Mapeador 24H y Kanban). Cada una trae su <strong>explicación en simple</strong>, para qué te sirve como tatuadora independiente y su <strong>tutorial en 3 pasos</strong>. Todo se guarda automáticamente.
+                        </p>
+                    </div>
+                    <button type="button" class="pill-btn" onclick="switchTab('tab-horario')">
+                        <i class="fa-solid fa-clock"></i> Ir al Mapeador 24H
+                    </button>
+                </div>
+                <div class="subnav-pills">
+                    <button type="button" class="subnav-btn active" data-fapp="fapp-gtd" onclick="switchFernandaMicroapp('fapp-gtd')">
+                        <i class="fa-solid fa-inbox"></i> GTD Vaciado Mental
+                    </button>
+                    <button type="button" class="subnav-btn" data-fapp="fapp-tb" onclick="switchFernandaMicroapp('fapp-tb')">
+                        <i class="fa-solid fa-stopwatch"></i> Time Blocking
+                    </button>
+                    <button type="button" class="subnav-btn" data-fapp="fapp-pasocero" onclick="switchFernandaMicroapp('fapp-pasocero')">
+                        <i class="fa-solid fa-rocket"></i> Paso Cero (5 Min)
+                    </button>
+                    <button type="button" class="subnav-btn" data-fapp="fapp-culpa" onclick="switchFernandaMicroapp('fapp-culpa')">
+                        <i class="fa-solid fa-moon"></i> Cierre Cero Culpa
+                    </button>
+                    <button type="button" class="subnav-btn" data-fapp="fapp-paz" onclick="switchFernandaMicroapp('fapp-paz')">
+                        <i class="fa-solid fa-shield-heart"></i> Fondo de Paz (3 Meses)
+                    </button>
+                </div>
+            </div>
+
+            <!-- MICROAPP 1: GTD VACIADO MENTAL -->
+            <div id="fapp-gtd" class="microapp-pane active">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🧠 GTD • Vaciado Mental & Bandeja Cero</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Saca de tu cabeza diseños pendientes, DMs de cotización, compras de insumos, boletas SII y cosas de la mudanza.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleFernandaGuide('fguide-gtd')" style="border-color:rgba(45,212,191,0.45); color:var(--turq-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetFernandaGtd()">🔄 Cargar Ejemplos</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="fguide-gtd">
+                        <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-gtd')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué te sirve el Vaciado Mental GTD?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Tu cabeza está hecha para <em>dibujar, crear y tatuar</em>, no para intentar recordar 30 mensajes de Instagram ni qué aguja falta comprar. Cada pendiente en la memoria te quita tranquilidad.</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Vuelcas todo en un solo buzón (<em>Inbox</em>) y luego decides con calma en qué momento hacerlo, sin despertarte a las 2 AM recordando una cotización.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Anota arriba cualquier pendiente suelto y elige su contexto (<strong>@procreate, @instagram-dm, @estudio-insumos, @mudanza, @sii</strong>).</li>
+                                    <li>Revisa tu <strong>📥 Inbox</strong>: si algo toma menos de 2 minutos, hazlo ya y marca <strong>⚡ &lt;2m Hecho</strong>.</li>
+                                    <li>El resto ordénalo con 1 clic en <strong>🎯 Próxima</strong>, <strong>🚀 Proyecto</strong>, <strong>⏳ En Espera</strong> (ej. esperando abono) o <strong>💡 Algún Día</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addFernandaGtd(event)" class="form-inline-f">
+                        <input type="text" id="fgtd-text" class="f-input" placeholder="Anota cualquier idea o pendiente sin filtro (ej: responder DM cotización helecho, pedir tintas)..." required>
+                        <select id="fgtd-ctx" class="f-select">
+                            <option value="@procreate">🎨 @procreate / diseño</option>
+                            <option value="@instagram-dm">📱 @instagram-dm</option>
+                            <option value="@estudio-insumos">🧴 @estudio-insumos</option>
+                            <option value="@mudanza">📦 @mudanza</option>
+                            <option value="@sii-admin">🧾 @sii-admin</option>
+                        </select>
+                        <button type="submit" class="pill-btn pill-btn-turq"><i class="fa-solid fa-plus"></i> Capturar</button>
+                    </form>
+
+                    <div class="filter-row" id="fgtd-tabs"></div>
+                    <div id="fgtd-list"></div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 2: TIME BLOCKING -->
+            <div id="fapp-tb" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">⏱️ Time Blocking • Ventanas de Oro & Energía</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Protege tus mejores horas de energía para ilustrar en Procreate y tatuar con pulso firme, dejando espacios reales de descanso.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleFernandaGuide('fguide-tb')" style="border-color:rgba(45,212,191,0.45); color:var(--turq-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetFernandaTb()">🔄 Cargar Base Sugerida</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="fguide-tb">
+                        <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-tb')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿En qué te ayuda Time Blocking (además del Mapeador 24H)?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Si no le pones "cita reservada" a tus bloques de dibujo y preparación de stencils, terminas dibujando apurada de noche antes de la sesión del día siguiente.</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Aquí miras tu semana por <strong>tipo de energía</strong> (Foco Creativo, Sesiones/Estudio, Recuperación y Vida Personal) para que el trabajo no se coma tus tardes.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Elige un pincel de energía arriba (<strong>🎨 Foco Creativo, 🖋️ Estudio/Sesión, 🌿 Recuperación, 🤝 Personal</strong>).</li>
+                                    <li>Haz clic en las celdas horarias (09:00 a 21:00) para blindar al menos <strong>2 Ventanas de Oro</strong> sin WhatsApp para diseñar.</li>
+                                    <li>Revisa el balance superior para asegurar horas reales de recuperación física y muñeca/vista.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-row" id="ftb-brushes"></div>
+                    <div class="kpi-grid" id="ftb-stats" style="margin-bottom:1rem;"></div>
+                    <div style="overflow-x:auto;">
+                        <table class="tb-table-f">
+                            <thead>
+                                <tr><th style="width:74px;">Hora</th><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th><th>Dom</th></tr>
+                            </thead>
+                            <tbody id="ftb-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 3: PROTOCOLO PASO CERO (5 MINUTOS) -->
+            <div id="fapp-pasocero" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🚀 Protocolo Paso Cero • Desbloqueador de 5 Minutos</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Para esos momentos en que una tarea parece una montaña (embalar mudanza, revisar boletas SII o empezar un diseño difícil).
+                            </p>
+                        </div>
+                        <button type="button" class="mini-btn" onclick="toggleFernandaGuide('fguide-pasocero')" style="border-color:rgba(45,212,191,0.45); color:var(--turq-bright);">❓ Tutorial</button>
+                    </div>
+
+                    <div class="app-guide-box" id="fguide-pasocero">
+                        <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-pasocero')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Por qué funciona el truco de los 5 minutos?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Uno no posterga por flojera; posterga porque el cerebro ve una tarea gigante ("ordenar todo el SII" o "embalar toda la pieza") y se paraliza.</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Te das permiso legal de trabajar <strong>solo 5 minutos</strong> en una acción ridículamente chica. Si a los 5 min quieres parar, paras sin culpa; casi siempre, al romper el hielo ya te cuesta mucho menos seguir.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Escribe abajo una <strong>micro-acción mínima</strong> (ej. "Juntar solo 5 boletas de este mes" o "Cerrar 1 sola caja").</li>
+                                    <li>Presiona <strong>▶ Iniciar 5:00</strong> y enfócate solo en eso hasta que suene el aviso.</li>
+                                    <li>Al terminar, presiona <strong>✅ Registrar Micro-Arranque</strong> para acumular tus victorias contra la inercia.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-2" style="margin-top:0;">
+                        <div class="panel-card" style="margin-bottom:0; text-align:center; background:var(--bg-surface);">
+                            <div style="font-size:0.74rem; font-weight:800; color:var(--turq-bright); text-transform:uppercase; letter-spacing:1px;">MICRO-COMPROMISO ACTUAL</div>
+                            <input type="text" id="fp0-task" class="f-input" style="margin:10px 0 14px; text-align:center;" placeholder="Ej: Abrir Procreate y tirar solo el boceto base (5 min)...">
+                            <div id="fp0-timer" style="font-family:var(--font-mono); font-size:3.2rem; font-weight:800; color:#fff; margin:6px 0 14px;">05:00</div>
+                            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                                <button type="button" class="pill-btn pill-btn-turq" id="fp0-btn-start" onclick="togglePasoCeroTimer()"><i class="fa-solid fa-play"></i> Iniciar 5:00</button>
+                                <button type="button" class="pill-btn" onclick="resetPasoCeroTimer()"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+                                <button type="button" class="pill-btn pill-btn-wa" onclick="completePasoCero()"><i class="fa-solid fa-check"></i> ¡Lo logré!</button>
+                            </div>
+                        </div>
+                        <div class="panel-card" style="margin-bottom:0; background:var(--bg-surface);">
+                            <h4 style="margin:0 0 10px; color:#fff; font-size:0.95rem;">🏆 Historial de Inercias Rotas</h4>
+                            <div id="fp0-log"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 4: INVENTARIO CERO CULPA -->
+            <div id="fapp-culpa" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🌙 Inventario Cero Culpa • Cierre del Día en Paz</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Antes de cerrar el día, anota 1 a 3 cosas que <strong>SÍ sostuviste hoy</strong> (incluyendo trabajo invisible, mudanza o descanso).
+                            </p>
+                        </div>
+                        <button type="button" class="mini-btn" onclick="toggleFernandaGuide('fguide-culpa')" style="border-color:rgba(45,212,191,0.45); color:var(--turq-bright);">❓ Tutorial</button>
+                    </div>
+
+                    <div class="app-guide-box" id="fguide-culpa">
+                        <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-culpa')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué sirve el Inventario Cero Culpa?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Al final del día la mente casi siempre hace trampa: borra todo lo que sí hiciste y solo te muestra los 3 pendientes que faltaron, haciéndote sentir que "no mereces descansar".</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Dejas evidencia real de tu esfuerzo diario (tatuar, responder DMs, esterilizar, embalar cajas, cuidarte) para apagar la cabeza y dormir mejor.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Al terminar tu jornada, escribe 1 a 3 micro-victorias reales de hoy (por pequeñas que parezcan).</li>
+                                    <li>Marca qué tipo de cuidado/avance fue (<strong>Estudio, Creatividad, Mudanza o Autocuidado</strong>).</li>
+                                    <li>Léelo una vez, cierra la pantalla y descansa sin culpa.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addFernandaVictoria(event)" class="form-inline-f">
+                        <input type="text" id="fvic-text" class="f-input" placeholder="¿Qué SÍ lograste o sostuviste hoy? (ej: terminé 2 diseños botánicos y cerré 3 cajas)..." required>
+                        <select id="fvic-tag" class="f-select">
+                            <option value="Estudio / Tattoo">🖋️ Estudio / Tattoo</option>
+                            <option value="Creatividad">🎨 Creatividad / Diseño</option>
+                            <option value="Mudanza / Hogar">📦 Mudanza / Hogar</option>
+                            <option value="Autocuidado">🌿 Autocuidado / Pausa</option>
+                        </select>
+                        <button type="submit" class="pill-btn pill-btn-turq"><i class="fa-solid fa-sparkles"></i> Guardar Victoria</button>
+                    </form>
+                    <div id="fvic-list"></div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 5: FONDO DE PAZ (3 MESES) -->
+            <div id="fapp-paz" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🛡️ Calculadora Fondo de Paz • Colchón de 3 Meses</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Calcula cuánto dinero necesitas juntar para tener <strong>3 meses cubiertos de tranquilidad</strong> como tatuadora independiente.
+                            </p>
+                        </div>
+                        <button type="button" class="mini-btn" onclick="toggleFernandaGuide('fguide-paz')" style="border-color:rgba(45,212,191,0.45); color:var(--turq-bright);">❓ Tutorial</button>
+                    </div>
+
+                    <div class="app-guide-box" id="fguide-paz">
+                        <div class="app-guide-head" onclick="toggleFernandaGuide('fguide-paz')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Qué es el Fondo de Paz y por qué cambia tu vida independiente?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Cuando trabajas independiente los meses suben y bajan. El <strong>Fondo de Paz</strong> es una cuenta aparte con 3 meses de tus gastos básicos (arriendo, cuentas, comida y piso mínimo).</p>
+                                <p style="margin-bottom:0; color:#99f6e4;"><strong>Utilidad real:</strong> Te permite decir "no" a trabajos que no te representan, tomarte vacaciones o pasar un mes lento sin angustia ni deudas.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--sky); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Ingresa cuánto cuesta tu <strong>piso básico mensual</strong> (arriendo, cuentas, comida, transporte).</li>
+                                    <li>Pon cuánto tienes ahorrado hoy y cuánto planeas aportar por mes desde tu <strong>balde del 20%</strong>.</li>
+                                    <li>Mira tu meta exacta de 3 meses, tu % de avance y en cuántos meses la alcanzas.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:1.1rem;">
+                        <div>
+                            <label class="f-label">Gasto Básico Mensual (1 mes CLP)</label>
+                            <input type="number" id="fpaz-mensual" class="f-input" step="10000" min="0" oninput="calcFondoPazFernanda()">
+                        </div>
+                        <div>
+                            <label class="f-label">Ahorro Actual en Fondo (CLP)</label>
+                            <input type="number" id="fpaz-actual" class="f-input" step="10000" min="0" oninput="calcFondoPazFernanda()">
+                        </div>
+                        <div>
+                            <label class="f-label">Aporte Mensual Estimado (del 20%)</label>
+                            <input type="number" id="fpaz-aporte" class="f-input" step="10000" min="0" oninput="calcFondoPazFernanda()">
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid" id="fpaz-kpis" style="margin-bottom:1rem;"></div>
+                    <div class="progress-track" style="height:12px;">
+                        <div class="progress-fill" id="fpaz-bar" style="width:0%; background:linear-gradient(90deg, var(--turq), var(--emerald));"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 6: PLANTILLAS & PUENTE BIDIRECCIONAL EXCEL
              =============================================================== -->
         <section id="tab-excel" class="tab-content">
             <div class="panel-card panel-card-turq">
@@ -1482,6 +2047,37 @@
     </div>
 
     <div id="sgpToast" class="sgp-toast"></div>
+
+    <!-- CAPA TUTORIAL INTERACTIVA DE PRIMERA VISITA (FERNANDA BAEZA) -->
+    <div id="ftour-backdrop" class="tour-backdrop" onclick="closeFernandaTour(false)"></div>
+    <div id="ftour-spotlight" class="tour-spotlight"></div>
+    <div id="ftour-card" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="ftour-title-text">
+        <div class="tour-head">
+            <span id="ftour-step-pill" class="tour-step-pill">PASO 1 DE 8</span>
+            <button type="button" class="tour-close-x" onclick="closeFernandaTour(true)" title="Cerrar tutorial (Esc)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="ftour-dots" class="tour-dots"></div>
+        <h3 id="ftour-title-text" class="tour-title"></h3>
+        <p id="ftour-body-text" class="tour-body"></p>
+        <div id="ftour-tip-box" class="tour-tip"></div>
+        <label class="tour-remember">
+            <input type="checkbox" id="ftour-dont-show" checked>
+            <span>No volver a mostrar automáticamente al entrar (puedes abrirlo siempre en "Tour Guiado")</span>
+        </label>
+        <div class="tour-footer">
+            <button type="button" class="mini-btn" onclick="closeFernandaTour(true)">Saltar</button>
+            <div style="display:flex; gap:8px;">
+                <button type="button" id="ftour-prev-btn" class="pill-btn" style="padding:7px 12px;" onclick="prevFernandaTourStep()">
+                    <i class="fa-solid fa-arrow-left"></i> Anterior
+                </button>
+                <button type="button" id="ftour-next-btn" class="pill-btn pill-btn-turq" style="padding:7px 14px;" onclick="nextFernandaTourStep()">
+                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script>
         // =========================================================================
@@ -2844,7 +3440,7 @@
         // =========================================================================
         // 9. NAVEGACIÓN & WHATSAPP
         // =========================================================================
-        function switchTab(tabId) {
+        function switchTab(tabId, skipScroll) {
             document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
             const target = document.getElementById(tabId);
             if (target) target.classList.add("active");
@@ -2866,8 +3462,493 @@
                     renderKanbanBoard();
                 }
             }, 60);
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (!skipScroll) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
         }
+
+        function toggleFernandaGuide(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle("collapsed");
+        }
+
+        function switchFernandaMicroapp(appId) {
+            document.querySelectorAll("#tab-microapps .microapp-pane").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll("#tab-microapps .subnav-btn").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-fapp") === appId);
+            });
+            const pane = document.getElementById(appId);
+            if (pane) pane.classList.add("active");
+        }
+
+        function escHtmlF(s) {
+            return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // =========================================================================
+        // 9B. MICROAPPS INTERACTIVAS DE FERNANDA (GTD, TIME BLOCKING, PASO CERO, CERO CULPA, FONDO PAZ)
+        // =========================================================================
+        const FGTD_KEY = "ah_fernanda_gtd_v1";
+        const FGTD_DEFAULTS = [
+            { id: "fg1", status: "inbox", ctx: "@instagram-dm", text: "Responder 3 cotizaciones de fine line botánico pendientes" },
+            { id: "fg2", status: "inbox", ctx: "@estudio-insumos", text: "Revisar stock de agujas RL y papel hectográfico antes del viernes" },
+            { id: "fg3", status: "proximas", ctx: "@procreate", text: "Terminar boceto de manga floral y enviar referencia de tamaño" },
+            { id: "fg4", status: "proyectos", ctx: "@mudanza", text: "Armar inventario de cajas delicadas del estudio para el traslado" },
+            { id: "fg5", status: "espera", ctx: "@instagram-dm", text: "Esperando transferencia de abono para confirmar cupo del jueves" },
+            { id: "fg6", status: "incubadora", ctx: "@procreate", text: "Preparar lámina de Flash Day botánico para fin de mes" }
+        ];
+        const FGTD_BUCKETS = [
+            { id: "inbox", label: "📥 Inbox" },
+            { id: "proximas", label: "🎯 Próximas" },
+            { id: "proyectos", label: "🚀 Proyectos" },
+            { id: "espera", label: "⏳ En Espera" },
+            { id: "incubadora", label: "💡 Algún Día" },
+            { id: "hecho", label: "✅ Hecho (<2m)" }
+        ];
+        let fgtdItems = [];
+        let fgtdBucket = "inbox";
+
+        function loadFernandaGtd() {
+            try {
+                const raw = localStorage.getItem(FGTD_KEY);
+                fgtdItems = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(FGTD_DEFAULTS));
+            } catch (e) { fgtdItems = JSON.parse(JSON.stringify(FGTD_DEFAULTS)); }
+            renderFernandaGtd();
+        }
+        function saveFernandaGtd() { localStorage.setItem(FGTD_KEY, JSON.stringify(fgtdItems)); renderFernandaGtd(); }
+        function renderFernandaGtd() {
+            const tEl = document.getElementById("fgtd-tabs");
+            const lEl = document.getElementById("fgtd-list");
+            if (!tEl || !lEl) return;
+            tEl.innerHTML = FGTD_BUCKETS.map(b => {
+                const cnt = fgtdItems.filter(i => i.status === b.id).length;
+                return `<button type="button" class="filter-chip ${fgtdBucket === b.id ? 'active' : ''}" onclick="setFernandaGtdBucket('${b.id}')">${b.label} (${cnt})</button>`;
+            }).join("");
+            const list = fgtdItems.filter(i => i.status === fgtdBucket);
+            if (!list.length) {
+                lEl.innerHTML = `<div style="padding:1.2rem; text-align:center; color:var(--text-muted); font-size:0.84rem;">Bandeja limpia aquí ✨</div>`;
+                return;
+            }
+            lEl.innerHTML = list.map(i => `
+                <div class="f-micro-card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:210px;">
+                        <span class="tag-badge-f" style="background:rgba(20,184,166,0.18); color:var(--turq-bright); margin-bottom:4px;">${escHtmlF(i.ctx)}</span>
+                        <div style="font-size:0.86rem; color:#f1f5f9;">${escHtmlF(i.text)}</div>
+                    </div>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                        ${i.status !== 'hecho' ? `<button type="button" class="mini-btn" onclick="moveFernandaGtd('${i.id}','hecho')">⚡ &lt;2m Hecho</button>` : ''}
+                        ${i.status !== 'proximas' ? `<button type="button" class="mini-btn" onclick="moveFernandaGtd('${i.id}','proximas')">🎯 Próxima</button>` : ''}
+                        ${i.status !== 'proyectos' ? `<button type="button" class="mini-btn" onclick="moveFernandaGtd('${i.id}','proyectos')">🚀 Proyecto</button>` : ''}
+                        ${i.status !== 'espera' ? `<button type="button" class="mini-btn" onclick="moveFernandaGtd('${i.id}','espera')">⏳ Espera</button>` : ''}
+                        ${i.status !== 'incubadora' ? `<button type="button" class="mini-btn" onclick="moveFernandaGtd('${i.id}','incubadora')">💡 Incubar</button>` : ''}
+                        <button type="button" class="mini-btn mini-btn-danger" onclick="delFernandaGtd('${i.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join("");
+        }
+        function setFernandaGtdBucket(b) { fgtdBucket = b; renderFernandaGtd(); }
+        function addFernandaGtd(ev) {
+            ev.preventDefault();
+            const txt = (document.getElementById("fgtd-text").value || "").trim();
+            const ctx = document.getElementById("fgtd-ctx").value;
+            if (!txt) return;
+            fgtdItems.unshift({ id: "fg_" + Date.now(), status: "inbox", ctx, text: txt });
+            document.getElementById("fgtd-text").value = "";
+            fgtdBucket = "inbox";
+            saveFernandaGtd();
+            showSgpToast("Capturado en tu Inbox GTD");
+        }
+        function moveFernandaGtd(id, st) { const it = fgtdItems.find(x => x.id === id); if (it) { it.status = st; saveFernandaGtd(); } }
+        function delFernandaGtd(id) { fgtdItems = fgtdItems.filter(x => x.id !== id); saveFernandaGtd(); }
+        function resetFernandaGtd() { fgtdItems = JSON.parse(JSON.stringify(FGTD_DEFAULTS)); saveFernandaGtd(); showSgpToast("Ejemplos GTD restaurados"); }
+
+        // TIME BLOCKING FERNANDA
+        const FTB_KEY = "ah_fernanda_tb_v1";
+        const FTB_CATS = [
+            { id: "creativo", label: "🎨 Foco Creativo (Diseño/Procreate)", tag: "DISEÑO", color: "#38bdf8" },
+            { id: "estudio", label: "🖋️ Estudio / Sesiones Tattoo", tag: "TATTOO", color: "#14b8a6" },
+            { id: "recup", label: "🌿 Recuperación / Pausa", tag: "PAUSA", color: "#a855f7" },
+            { id: "personal", label: "🤝 Personal / Mudanza / Vida", tag: "VIDA", color: "#10b981" },
+            { id: "vacio", label: "🧹 Borrar", tag: "", color: "transparent" }
+        ];
+        let ftbBrush = "creativo";
+        let ftbBlocks = {};
+        function buildDefaultFernandaTb() {
+            const b = {};
+            for (let d = 0; d < 7; d++) {
+                for (let h = 9; h <= 21; h++) {
+                    if (d < 5 && h >= 10 && h <= 11) b[`${d}-${h}`] = "creativo";
+                    else if (d < 5 && h >= 14 && h <= 17) b[`${d}-${h}`] = "estudio";
+                    else if (d === 5 && h >= 11 && h <= 14) b[`${d}-${h}`] = "estudio";
+                    else if (d < 6 && h === 19) b[`${d}-${h}`] = "recup";
+                    else if (d === 6 && h >= 11 && h <= 16) b[`${d}-${h}`] = "personal";
+                }
+            }
+            return b;
+        }
+        function loadFernandaTb() {
+            try { const raw = localStorage.getItem(FTB_KEY); ftbBlocks = raw ? JSON.parse(raw) : buildDefaultFernandaTb(); }
+            catch (e) { ftbBlocks = buildDefaultFernandaTb(); }
+            renderFernandaTb();
+        }
+        function saveFernandaTb() { localStorage.setItem(FTB_KEY, JSON.stringify(ftbBlocks)); renderFernandaTb(); }
+        function renderFernandaTb() {
+            const bEl = document.getElementById("ftb-brushes");
+            const sEl = document.getElementById("ftb-stats");
+            const bodyEl = document.getElementById("ftb-body");
+            if (!bEl || !bodyEl) return;
+            bEl.innerHTML = FTB_CATS.map(c => `<button type="button" class="filter-chip ${ftbBrush === c.id ? 'active' : ''}" onclick="setFernandaTbBrush('${c.id}')">${c.label}</button>`).join("");
+            const cnt = { creativo: 0, estudio: 0, recup: 0, personal: 0 };
+            Object.values(ftbBlocks).forEach(v => { if (cnt[v] !== undefined) cnt[v]++; });
+            const tot = Object.values(cnt).reduce((a, b) => a + b, 0) || 1;
+            sEl.innerHTML = FTB_CATS.filter(c => c.id !== "vacio").map(c => {
+                const hrs = cnt[c.id], pct = Math.round((hrs / tot) * 100);
+                return `<div class="kpi-box" style="border-top:3px solid ${c.color};"><span class="kpi-lbl">${c.label}</span><span class="kpi-val" style="font-size:1.25rem; color:${c.color};">${hrs}h (${pct}%)</span></div>`;
+            }).join("");
+            let rows = "";
+            for (let h = 9; h <= 21; h++) {
+                rows += `<tr><td style="font-family:var(--font-mono); color:#94a3b8;">${String(h).padStart(2,"0")}:00</td>`;
+                for (let d = 0; d < 7; d++) {
+                    const k = `${d}-${h}`, v = ftbBlocks[k], m = FTB_CATS.find(c => c.id === v);
+                    rows += `<td class="tb-cell-f" style="background:${m ? m.color + '33' : 'rgba(255,255,255,0.02)'}; color:${m ? m.color : '#475569'};" onclick="paintFernandaTb('${k}')">${m ? m.tag : '·'}</td>`;
+                }
+                rows += `</tr>`;
+            }
+            bodyEl.innerHTML = rows;
+        }
+        function setFernandaTbBrush(id) { ftbBrush = id; renderFernandaTb(); }
+        function paintFernandaTb(k) { if (ftbBrush === "vacio") delete ftbBlocks[k]; else ftbBlocks[k] = ftbBrush; saveFernandaTb(); }
+        function resetFernandaTb() { ftbBlocks = buildDefaultFernandaTb(); saveFernandaTb(); showSgpToast("Base de Time Blocking cargada"); }
+
+        // PASO CERO (5 MINUTOS)
+        const FP0_KEY = "ah_fernanda_pasocero_v1";
+        let fp0Seconds = 300;
+        let fp0Interval = null;
+        let fp0Log = [];
+        function loadPasoCero() {
+            try { fp0Log = JSON.parse(localStorage.getItem(FP0_KEY) || "[]"); } catch (e) { fp0Log = []; }
+            renderPasoCeroLog();
+            updatePasoCeroDisplay();
+        }
+        function updatePasoCeroDisplay() {
+            const el = document.getElementById("fp0-timer");
+            if (!el) return;
+            const m = String(Math.floor(fp0Seconds / 60)).padStart(2, "0");
+            const s = String(fp0Seconds % 60).padStart(2, "0");
+            el.textContent = `${m}:${s}`;
+        }
+        function togglePasoCeroTimer() {
+            const btn = document.getElementById("fp0-btn-start");
+            if (fp0Interval) {
+                clearInterval(fp0Interval); fp0Interval = null;
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Continuar`;
+                return;
+            }
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-pause"></i> Pausar`;
+            fp0Interval = setInterval(() => {
+                if (fp0Seconds > 0) {
+                    fp0Seconds--;
+                    updatePasoCeroDisplay();
+                } else {
+                    clearInterval(fp0Interval); fp0Interval = null;
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar 5:00`;
+                    showSgpToast("🎉 ¡5 minutos cumplidos! Ya rompiste la inercia.");
+                }
+            }, 1000);
+        }
+        function resetPasoCeroTimer() {
+            if (fp0Interval) { clearInterval(fp0Interval); fp0Interval = null; }
+            fp0Seconds = 300;
+            updatePasoCeroDisplay();
+            const btn = document.getElementById("fp0-btn-start");
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar 5:00`;
+        }
+        function completePasoCero() {
+            const inp = document.getElementById("fp0-task");
+            const txt = (inp?.value || "").trim() || "Micro-acción de 5 minutos completada";
+            fp0Log.unshift({ id: "p0_" + Date.now(), text: txt, date: new Date().toLocaleDateString("es-CL") });
+            if (inp) inp.value = "";
+            localStorage.setItem(FP0_KEY, JSON.stringify(fp0Log.slice(0, 20)));
+            resetPasoCeroTimer();
+            renderPasoCeroLog();
+            showSgpToast("¡Inercia rota registrada!");
+        }
+        function renderPasoCeroLog() {
+            const box = document.getElementById("fp0-log");
+            if (!box) return;
+            if (!fp0Log.length) {
+                box.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">Aún no registras arranques de 5 minutos. ¡Prueba el primero hoy!</div>`;
+                return;
+            }
+            box.innerHTML = fp0Log.map(l => `
+                <div class="f-micro-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span style="font-size:0.82rem; color:#f1f5f9;">✅ ${escHtmlF(l.text)}</span>
+                    <span style="font-size:0.72rem; color:var(--text-muted);">${escHtmlF(l.date)}</span>
+                </div>
+            `).join("");
+        }
+
+        // INVENTARIO CERO CULPA
+        const FVIC_KEY = "ah_fernanda_victorias_v1";
+        let fvicItems = [];
+        function loadFernandaVictorias() {
+            try {
+                const raw = localStorage.getItem(FVIC_KEY);
+                fvicItems = raw ? JSON.parse(raw) : [
+                    { id: "v1", tag: "Estudio / Tattoo", text: "Dejé ordenado el registro de mis sesiones e insumos sin juzgarme", date: "Hoy" }
+                ];
+            } catch (e) { fvicItems = []; }
+            renderFernandaVictorias();
+        }
+        function addFernandaVictoria(ev) {
+            ev.preventDefault();
+            const txt = (document.getElementById("fvic-text").value || "").trim();
+            const tag = document.getElementById("fvic-tag").value;
+            if (!txt) return;
+            fvicItems.unshift({ id: "v_" + Date.now(), tag, text: txt, date: new Date().toLocaleDateString("es-CL") });
+            document.getElementById("fvic-text").value = "";
+            localStorage.setItem(FVIC_KEY, JSON.stringify(fvicItems));
+            renderFernandaVictorias();
+            showSgpToast("Micro-victoria guardada 🌙");
+        }
+        function delFernandaVictoria(id) {
+            fvicItems = fvicItems.filter(x => x.id !== id);
+            localStorage.setItem(FVIC_KEY, JSON.stringify(fvicItems));
+            renderFernandaVictorias();
+        }
+        function renderFernandaVictorias() {
+            const box = document.getElementById("fvic-list");
+            if (!box) return;
+            box.innerHTML = fvicItems.map(v => `
+                <div class="f-micro-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <div>
+                        <span class="tag-badge-f" style="background:rgba(16,185,129,0.18); color:#6ee7b7; margin-right:6px;">${escHtmlF(v.tag)}</span>
+                        <span style="font-size:0.84rem; color:#f1f5f9;">${escHtmlF(v.text)}</span>
+                        <span style="font-size:0.72rem; color:var(--text-muted); margin-left:6px;">(${escHtmlF(v.date)})</span>
+                    </div>
+                    <button type="button" class="mini-btn mini-btn-danger" onclick="delFernandaVictoria('${v.id}')"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join("") || `<div style="font-size:0.82rem; color:var(--text-muted);">Anota tu primera micro-victoria del día.</div>`;
+        }
+
+        // FONDO DE PAZ (3 MESES)
+        const FPAZ_KEY = "ah_fernanda_fondopaz_v1";
+        function loadFondoPazFernanda() {
+            let d = { mensual: 550000, actual: 150000, aporte: 120000 };
+            try { const raw = localStorage.getItem(FPAZ_KEY); if (raw) d = { ...d, ...JSON.parse(raw) }; } catch (e) {}
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            set("fpaz-mensual", d.mensual); set("fpaz-actual", d.actual); set("fpaz-aporte", d.aporte);
+            calcFondoPazFernanda();
+        }
+        function calcFondoPazFernanda() {
+            const mensual = Math.max(0, Number(document.getElementById("fpaz-mensual")?.value || 0));
+            const actual = Math.max(0, Number(document.getElementById("fpaz-actual")?.value || 0));
+            const aporte = Math.max(0, Number(document.getElementById("fpaz-aporte")?.value || 0));
+            localStorage.setItem(FPAZ_KEY, JSON.stringify({ mensual, actual, aporte }));
+            const meta = mensual * 3;
+            const faltante = Math.max(0, meta - actual);
+            const pct = meta > 0 ? Math.min(100, Math.round((actual / meta) * 100)) : 0;
+            const meses = aporte > 0 ? Math.ceil(faltante / aporte) : "∞";
+            const kEl = document.getElementById("fpaz-kpis");
+            if (kEl) {
+                kEl.innerHTML = `
+                    <div class="kpi-box" style="border-top:3px solid var(--turq);"><span class="kpi-lbl">Meta 3 Meses de Paz</span><span class="kpi-val">${formatCLP(meta)}</span></div>
+                    <div class="kpi-box" style="border-top:3px solid var(--emerald);"><span class="kpi-lbl">Avance Actual</span><span class="kpi-val" style="color:var(--emerald);">${pct}%</span><span class="kpi-sub">${formatCLP(actual)} ahorrados</span></div>
+                    <div class="kpi-box" style="border-top:3px solid var(--sky);"><span class="kpi-lbl">Falta por Juntar</span><span class="kpi-val">${formatCLP(faltante)}</span></div>
+                    <div class="kpi-box" style="border-top:3px solid var(--amber);"><span class="kpi-lbl">Tiempo Estimado</span><span class="kpi-val">${meses} ${meses === 1 ? 'mes' : 'meses'}</span><span class="kpi-sub">Aportando ${formatCLP(aporte)}/mes</span></div>
+                `;
+            }
+            const bar = document.getElementById("fpaz-bar");
+            if (bar) bar.style.width = pct + "%";
+        }
+
+        // =========================================================================
+        // 9C. CAPA TUTORIAL / TOUR GUIADO INTERACTIVO (8 PASOS - FERNANDA)
+        // =========================================================================
+        const FTOUR_SEEN_KEY = "ah_fernanda_tour_seen_v1";
+        let currentFTourStep = 0;
+        let isFTourOpen = false;
+
+        const FERNANDA_TOUR_STEPS = [
+            {
+                tab: "tab-dashboard",
+                selector: null,
+                icon: "🖋️🌿",
+                title: "¡Bienvenida a tu SGP Turquesa Tattoos, Fernanda!",
+                body: "Este portal reúne tu <strong>claridad financiera (Estudio + SII + 50/30/20)</strong>, tu <strong>Mapeador de 168 horas</strong>, tu <strong>Kanban de Mudanza</strong> y tus <strong>Microapps diarias</strong> en un solo lugar. Todo se guarda automáticamente.",
+                tip: "💡 Este recorrido dura menos de 1 minuto para que sepas exactamente dónde está cada herramienta y para qué te sirve."
+            },
+            {
+                tab: "tab-dashboard",
+                selector: "#main-nav-tabs",
+                icon: "🧭",
+                title: "Tus 7 Estaciones de Control",
+                body: "Desde esta barra te mueves entre <strong>Tablero Visual</strong>, <strong>Finanzas 50/30/20</strong>, <strong>Mapeador 24H</strong>, <strong>Kanban Mudanza</strong>, <strong>Microapps & Tutoriales</strong>, <strong>Puente Excel</strong> y <strong>Guía SII</strong>.",
+                tip: "💡 No necesitas usar todo a la vez: parte con Finanzas y Mapeador 24H esta semana."
+            },
+            {
+                tab: "tab-finanzas",
+                selector: "#fguide-finanzas",
+                icon: "💰",
+                title: "Ingresos, Estudio/SII y Regla 50/30/20",
+                body: "Primero separamos los <strong>costos del estudio e impuestos SII</strong> de tus ingresos brutos. Sobre lo que queda limpio calculamos tu <strong>50% Necesidades / 30% Gustos / 20% Ahorro</strong>.",
+                tip: "💡 Cada módulo trae una caja verde 'En cristiano' que puedes ocultar o abrir cuando quieras recordar cómo se usa."
+            },
+            {
+                tab: "tab-horario",
+                selector: ".btn-manage-cat",
+                icon: "⏰",
+                title: "Mapeador 24H (168 Horas Reales)",
+                body: "Pinta tus sesiones de tatuaje, horas de diseño en Procreate, RRSS, esterilización y descanso. Con <strong>⚙️ + Categoría / Editar</strong> puedes crear o editar tus propios colores y etiquetas.",
+                tip: "💡 Ideal para visibilizar las 'horas invisibles' del oficio antes de agendar de más."
+            },
+            {
+                tab: "tab-kanban",
+                selector: "#fguide-kanban",
+                icon: "📦",
+                title: "Kanban Mudanza & Foco (WIP = 2)",
+                body: "Organiza cajas, bolsas, cosas delicadas, muebles y estudio manteniendo máximo <strong>2 tareas en 'En Foco Hoy'</strong> para avanzar sin abrumarte.",
+                tip: "💡 Termina o cierra 1 tarjeta antes de meter la siguiente."
+            },
+            {
+                tab: "tab-microapps",
+                selector: "#tab-microapps .subnav-pills",
+                icon: "⚡",
+                title: "Nuevo Módulo de 5 Microapps + Explicación en Cristiano",
+                body: "Aquí tienes reunidas tus 5 herramientas de apoyo diario: <strong>GTD Vaciado Mental</strong>, <strong>Time Blocking</strong>, <strong>Paso Cero (5 min)</strong>, <strong>Cierre Cero Culpa</strong> y <strong>Fondo de Paz (3 meses)</strong>.",
+                tip: "💡 Cada una explica en palabras simples qué es, para qué te sirve y cómo usarla en 3 pasos."
+            },
+            {
+                tab: "tab-excel",
+                selector: "#tab-excel .panel-card",
+                icon: "📑",
+                title: "Puente Bidireccional con Excel (.xlsx)",
+                body: "Si te acomoda trabajar en Excel, puedes descargar tus plantillas con fórmulas, editarlas y volver a importarlas aquí sin perder datos.",
+                tip: "💡 También tienes el botón rápido 'Exportar SGP a Excel' arriba a la derecha."
+            },
+            {
+                tab: "tab-dashboard",
+                selector: ".sgp-header-actions",
+                icon: "✨",
+                title: "Imprimibles, Resumen por WhatsApp y Repetir Tour",
+                body: "En esta barra superior siempre tienes tu <strong>Hub de Imprimibles en Carta</strong>, el botón de <strong>Resumen a WhatsApp</strong> y <strong>Tour Guiado</strong> por si quieres repetir este recorrido cuando necesites.",
+                tip: "🎯 Paso Cero sugerido: registra tus próximos 3 movimientos en Finanzas o pinta 1 día en tu Mapeador 24H."
+            }
+        ];
+
+        function initFernandaFirstVisitTour() {
+            if (localStorage.getItem(FTOUR_SEEN_KEY) === "true") return;
+            const isPinBlocking = () => {
+                const ov = document.getElementById("client-auth-overlay");
+                if (!ov) return false;
+                const st = window.getComputedStyle(ov);
+                return !ov.classList.contains("unlocked") && st.display !== "none" && st.visibility !== "hidden";
+            };
+            if (!isPinBlocking()) {
+                setTimeout(() => { if (!localStorage.getItem(FTOUR_SEEN_KEY)) startFernandaTour(0); }, 450);
+                return;
+            }
+            const ov = document.getElementById("client-auth-overlay");
+            if (ov && typeof MutationObserver !== "undefined") {
+                const obs = new MutationObserver(() => {
+                    if (!isPinBlocking()) {
+                        obs.disconnect();
+                        setTimeout(() => { if (!localStorage.getItem(FTOUR_SEEN_KEY)) startFernandaTour(0); }, 380);
+                    }
+                });
+                obs.observe(ov, { attributes: true, attributeFilter: ["class", "style"] });
+            }
+        }
+        function startFernandaTour(idx) {
+            currentFTourStep = typeof idx === "number" ? idx : 0;
+            isFTourOpen = true;
+            document.getElementById("ftour-backdrop").classList.add("active");
+            document.getElementById("ftour-card").classList.add("active");
+            renderFernandaTourStep();
+        }
+        function positionFernandaTourCard(targetEl) {
+            const card = document.getElementById("ftour-card");
+            const spot = document.getElementById("ftour-spotlight");
+            const backdrop = document.getElementById("ftour-backdrop");
+            if (!card || !spot) return;
+            if (!targetEl) {
+                spot.classList.remove("active");
+                backdrop.style.background = "rgba(3, 6, 14, 0.76)";
+                card.classList.add("centered");
+                card.style.top = ""; card.style.left = "";
+                return;
+            }
+            const rect = targetEl.getBoundingClientRect();
+            const pad = 8;
+            spot.style.top = Math.max(4, rect.top - pad) + "px";
+            spot.style.left = Math.max(4, rect.left - pad) + "px";
+            spot.style.width = Math.min(window.innerWidth - 8, rect.width + pad * 2) + "px";
+            spot.style.height = (rect.height + pad * 2) + "px";
+            spot.classList.add("active");
+            backdrop.style.background = "transparent";
+
+            card.classList.remove("centered");
+            const cardW = Math.min(460, window.innerWidth - 24);
+            const cardH = card.offsetHeight || 290;
+            let top = rect.bottom + 18;
+            if (top + cardH > window.innerHeight - 14) top = rect.top - cardH - 18;
+            if (top < 14) top = Math.max(14, (window.innerHeight - cardH) / 2);
+            let left = rect.left + (rect.width / 2) - (cardW / 2);
+            left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
+            card.style.top = top + "px"; card.style.left = left + "px";
+        }
+        function renderFernandaTourStep() {
+            const step = FERNANDA_TOUR_STEPS[currentFTourStep];
+            if (!step) return;
+            if (step.tab) switchTab(step.tab, true);
+            const total = FERNANDA_TOUR_STEPS.length;
+            document.getElementById("ftour-step-pill").textContent = `PASO ${currentFTourStep + 1} DE ${total}`;
+            document.getElementById("ftour-title-text").innerHTML = `<span>${step.icon}</span><span>${step.title}</span>`;
+            document.getElementById("ftour-body-text").innerHTML = step.body;
+            document.getElementById("ftour-tip-box").innerHTML = step.tip;
+            document.getElementById("ftour-dots").innerHTML = FERNANDA_TOUR_STEPS.map((_, i) => `<span class="tour-dot ${i < currentFTourStep ? 'done' : (i === currentFTourStep ? 'current' : '')}"></span>`).join("");
+            document.getElementById("ftour-prev-btn").style.visibility = currentFTourStep === 0 ? "hidden" : "visible";
+            document.getElementById("ftour-next-btn").innerHTML = currentFTourStep === total - 1
+                ? `<i class="fa-solid fa-check"></i> ¡Listo, a explorar!`
+                : `Siguiente <i class="fa-solid fa-arrow-right"></i>`;
+            const targetEl = step.selector ? document.querySelector(step.selector) : null;
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                setTimeout(() => positionFernandaTourCard(targetEl), 260);
+            } else {
+                positionFernandaTourCard(null);
+            }
+        }
+        function nextFernandaTourStep() {
+            if (currentFTourStep < FERNANDA_TOUR_STEPS.length - 1) { currentFTourStep++; renderFernandaTourStep(); }
+            else { closeFernandaTour(true); showSgpToast("¡Listo! Puedes repetirlo siempre en 'Tour Guiado'"); }
+        }
+        function prevFernandaTourStep() { if (currentFTourStep > 0) { currentFTourStep--; renderFernandaTourStep(); } }
+        function closeFernandaTour(respectChk) {
+            isFTourOpen = false;
+            document.getElementById("ftour-backdrop").classList.remove("active");
+            document.getElementById("ftour-spotlight").classList.remove("active");
+            document.getElementById("ftour-card").classList.remove("active");
+            const chk = document.getElementById("ftour-dont-show");
+            if (respectChk && chk && chk.checked) localStorage.setItem(FTOUR_SEEN_KEY, "true");
+        }
+        window.addEventListener("resize", () => {
+            if (!isFTourOpen) return;
+            const st = FERNANDA_TOUR_STEPS[currentFTourStep];
+            positionFernandaTourCard(st && st.selector ? document.querySelector(st.selector) : null);
+        });
+        window.addEventListener("scroll", () => {
+            if (!isFTourOpen) return;
+            const st = FERNANDA_TOUR_STEPS[currentFTourStep];
+            const el = st && st.selector ? document.querySelector(st.selector) : null;
+            if (el) positionFernandaTourCard(el);
+        }, { passive: true });
+        document.addEventListener("keydown", (e) => {
+            if (!isFTourOpen) return;
+            if (e.key === "Escape") closeFernandaTour(true);
+            else if (e.key === "ArrowRight") nextFernandaTourStep();
+            else if (e.key === "ArrowLeft") prevFernandaTourStep();
+        });
 
         function sendWhatsAppSummary() {
             const s = computeFinanceSummary();
@@ -2899,10 +3980,16 @@
 
             renderAllFinanceViews();
             renderKanbanBoard();
+            loadFernandaGtd();
+            loadFernandaTb();
+            loadPasoCero();
+            loadFernandaVictorias();
+            loadFondoPazFernanda();
             setTimeout(() => {
                 refreshScheduleCharts();
                 observeScheduleUpdates();
             }, 150);
+            initFernandaFirstVisitTour();
         });
     </script>
 </body>
