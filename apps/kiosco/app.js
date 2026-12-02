@@ -70,6 +70,7 @@
       theme: 'light',
       soundEnabled: true,
       tutorialSeen: false,
+      chartType: 'donut',
       chartTypes: {}
     },
     categories: [...DEFAULT_CATEGORIES],
@@ -242,15 +243,43 @@
 
   /* ==================== TOASTS Y MODALES PROPIOS ==================== */
 
-  function showToast(message, variant = 'ok') {
+  let toastTimer = null;
+
+  function showToast(message, variant = 'ok', options = {}) {
     const container = document.getElementById('toastContainer');
+    container.innerHTML = '';
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+
     const toast = document.createElement('div');
     toast.className = `toast ${variant === 'warning' ? 'is-warning' : variant === 'danger' ? 'is-danger' : ''}`;
-    toast.textContent = message;
+
+    const msgSpan = document.createElement('span');
+    msgSpan.className = 'toast-msg';
+    msgSpan.textContent = message;
+    toast.appendChild(msgSpan);
+
+    if (options.actionLabel && typeof options.onAction === 'function') {
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.className = 'toast-undo-btn';
+      actionBtn.textContent = options.actionLabel;
+      actionBtn.addEventListener('click', () => {
+        if (toastTimer) clearTimeout(toastTimer);
+        toast.remove();
+        options.onAction();
+      });
+      toast.appendChild(actionBtn);
+    }
+
     container.appendChild(toast);
-    setTimeout(() => {
+    const duration = typeof options.durationMs === 'number' ? options.durationMs : 3400;
+    toastTimer = setTimeout(() => {
       toast.remove();
-    }, 3400);
+      toastTimer = null;
+    }, duration);
   }
 
   function openModal({ title, bodyHtml, footerHtml = '', onMount = null }) {
@@ -438,6 +467,7 @@
       theme: raw.settings?.theme === 'dark' ? 'dark' : 'light',
       soundEnabled: raw.settings?.soundEnabled !== false,
       tutorialSeen: Boolean(raw.settings?.tutorialSeen),
+      chartType: raw.settings?.chartType === 'bar' ? 'bar' : 'donut',
       chartTypes: raw.settings?.chartTypes && typeof raw.settings.chartTypes === 'object'
         ? { ...raw.settings.chartTypes }
         : {}
@@ -526,6 +556,7 @@
       sec.classList.toggle('is-active', sec.id === `tab-${tabName}`);
     });
     renderActiveTab();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function renderActiveTab() {
@@ -547,9 +578,11 @@
     'var(--chart-6)'
   ];
 
-  function getChartType(chartId, defaultType = 'donut') {
-    const saved = state.settings.chartTypes && state.settings.chartTypes[chartId];
-    return saved === 'bar' || saved === 'donut' ? saved : defaultType;
+  function getChartType(_chartId, defaultType = 'donut') {
+    if (state.settings.chartType === 'bar' || state.settings.chartType === 'donut') {
+      return state.settings.chartType;
+    }
+    return defaultType;
   }
 
   function polarToCartesian(cx, cy, r, angleDeg) {
@@ -768,12 +801,13 @@
       btn.addEventListener('click', () => {
         const nextType = btn.dataset.chartType;
         if (nextType === currentType) return;
-        if (!state.settings.chartTypes || typeof state.settings.chartTypes !== 'object') {
-          state.settings.chartTypes = {};
-        }
-        state.settings.chartTypes[id] = nextType;
+        state.settings.chartType = nextType;
         saveState();
-        renderChartWidget(container, config);
+        if (ui.activeTab === 'negocio') {
+          renderNegocioCharts(computeMetricsForPeriod(ui.reportPeriod));
+        } else {
+          renderChartWidget(container, config);
+        }
       });
     });
 
@@ -955,7 +989,9 @@
         const rightHint =
           inCartQty > 0
             ? `<span class="pos-in-cart-badge">✓ ${inCartQty} en bolsa</span>`
-            : `<span class="pos-row-hint">＋ Agregar</span>`;
+            : p.stock <= 0
+              ? `<span class="pos-row-hint">Sin stock (vender igual)</span>`
+              : `<span class="pos-row-hint">＋ Agregar</span>`;
         return `
         <button type="button" class="pos-card pos-list-item ${p.stock <= 0 ? 'is-out' : ''} ${inCartQty > 0 ? 'is-in-cart' : ''}" data-add-prod="${escapeHtml(p.id)}">
           <div class="pos-row-main">
@@ -1005,17 +1041,46 @@
     renderCartPanel();
   }
 
-  function addQuickSaleToCart(description, price, cost) {
-    ui.cart.push({
-      productId: null,
-      name: description || 'Venta rápida',
-      qty: 1,
-      unitPrice: price,
-      unitCost: cost,
-      isQuickSale: true
-    });
+  function recordQuickCashSale(description, price, cost) {
+    const today = getLocalDateKey();
+    const sale = {
+      id: generateId('sale'),
+      dateKey: today,
+      timestamp: Date.now(),
+      seller: getActiveSellerName(),
+      items: [
+        {
+          productId: null,
+          name: description || 'Venta rápida',
+          qty: 1,
+          unitPrice: price,
+          unitCost: cost,
+          stockDeducted: 0,
+          isQuickSale: true
+        }
+      ],
+      subtotal: price,
+      discount: 0,
+      total: price,
+      totalCost: cost,
+      paymentMethod: 'efectivo',
+      cashReceived: price,
+      change: 0,
+      customerName: '',
+      fiadoPaid: true,
+      fiadoPaidDate: null,
+      fiadoPaidMethod: null,
+      voided: false
+    };
+    state.sales.unshift(sale);
+    saveState();
     playBeep('ok');
-    renderCartPanel();
+    showToast(`✅ Cobrado en efectivo: ${formatCLP(price)}`, 'ok', {
+      actionLabel: '↩ Deshacer',
+      onAction: () => voidSaleById(sale.id),
+      durationMs: 5500
+    });
+    renderActiveTab();
   }
 
   function updateCartItemQty(index, delta) {
@@ -1147,7 +1212,7 @@
       const received = parseCLP(ui.cashReceivedRaw);
       if (!ui.cashReceivedRaw.trim() || total === 0) {
         cashBanner.classList.remove('is-insufficient');
-        cashChangeVal.textContent = total > 0 ? `Exacto (${formatCLP(total)})` : '$0';
+        cashChangeVal.textContent = total > 0 ? '$0 (pago justo)' : '$0';
       } else if (received < total) {
         cashBanner.classList.add('is-insufficient');
         cashChangeVal.textContent = `Falta ${formatCLP(total - received)}`;
@@ -1282,7 +1347,11 @@
         sale.paymentMethod === 'efectivo' && sale.change > 0
           ? `✅ Venta guardada (${formatCLP(sale.total)}). Vuelto: ${formatCLP(sale.change)}`
           : `✅ Venta guardada por ${formatCLP(sale.total)}`;
-      showToast(msg);
+      showToast(msg, 'ok', {
+        actionLabel: '↩ Deshacer',
+        onAction: () => voidSaleById(sale.id),
+        durationMs: 5500
+      });
       renderActiveTab();
     } finally {
       ui.isProcessing = false;
@@ -1353,7 +1422,7 @@
             ${
               s.voided
                 ? '<span class="pill-muted">Anulada</span>'
-                : `<button type="button" class="btn btn-ghost-danger btn-sm" data-void-sale="${escapeHtml(s.id)}">Anular</button>`
+                : `<button type="button" class="btn btn-ghost-danger btn-sm" data-void-sale="${escapeHtml(s.id)}">↩ Deshacer</button>`
             }
           </div>
         </div>
@@ -1390,12 +1459,14 @@
     applyPreferences();
   }
 
+  const inlineSaveTimers = new Map();
+
   function renderProductosView() {
     renderInvSummaryAndBadge();
 
     const toggleBtn = document.getElementById('btnTogglePriceTable');
     if (toggleBtn) {
-      toggleBtn.textContent = ui.invViewMode === 'table' ? '🃏 Tarjetas' : '💲 Planilla';
+      toggleBtn.textContent = ui.invViewMode === 'table' ? '📋 Ver Tarjetas' : '📋 Ver Planilla';
     }
 
     document.querySelectorAll('[data-inv-filter]').forEach((b) => {
@@ -1403,21 +1474,19 @@
     });
 
     const q = ui.invSearch.trim().toLowerCase();
-    const filtered = state.products.filter((p) => {
-      const codeMatch = p.code && String(p.code).toLowerCase().includes(q);
-      if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !codeMatch) return false;
-      if (ui.invFilter === 'low') return p.stock > 0 && p.stock <= p.minStock;
-      if (ui.invFilter === 'out') return p.stock <= 0;
-      if (ui.invFilter === 'lowmargin') return calcMarginInfo(p.cost, p.price).pct < 20;
-      return true;
-    });
+    const filtered = state.products
+      .filter((p) => {
+        const codeMatch = p.code && String(p.code).toLowerCase().includes(q);
+        if (q && !p.name.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q) && !codeMatch) return false;
+        if (ui.invFilter === 'low') return p.stock > 0 && p.stock <= p.minStock;
+        if (ui.invFilter === 'out') return p.stock <= 0;
+        if (ui.invFilter === 'lowmargin') return calcMarginInfo(p.cost, p.price).pct < 20;
+        return true;
+      })
+      .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'es-CL', { sensitivity: 'base', numeric: true }));
 
     const listEl = document.getElementById('invProductList');
     if (ui.invViewMode === 'table') {
-      const catOptions = state.categories
-        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
-        .join('');
-
       listEl.className = '';
       listEl.innerHTML = `
         <div class="price-table-wrap">
@@ -1433,28 +1502,9 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="price-add-row">
-                <td class="cell-prod">
-                  <input type="text" id="quickRowName" class="price-inline-name" placeholder="Nombre del producto">
-                  <select id="quickRowCat" class="price-inline-select" aria-label="Categoría de nuevo producto">${catOptions}</select>
-                </td>
-                <td class="cell-cost" data-label="Costo ($)">
-                  <input type="text" id="quickRowCost" class="price-inline-input" inputmode="numeric" placeholder="0" aria-label="Costo nuevo producto">
-                </td>
-                <td class="cell-price" data-label="Venta ($)">
-                  <input type="text" id="quickRowPrice" class="price-inline-input is-price" inputmode="numeric" placeholder="0" aria-label="Precio venta nuevo producto">
-                </td>
-                <td id="quickRowProfit" class="cell-profit" data-label="Ganancia:" style="font-weight:800; line-height:1.2;">$0 (0%)</td>
-                <td class="cell-stock" data-label="Stock">
-                  <input type="text" id="quickRowStock" class="price-inline-input is-stock" inputmode="numeric" value="10" aria-label="Stock inicial">
-                </td>
-                <td class="cell-actions">
-                  <button type="button" id="btnQuickRowAdd" class="btn btn-primary btn-xs">＋ Agregar producto</button>
-                </td>
-              </tr>
               ${
                 filtered.length === 0
-                  ? `<tr class="price-empty-row"><td colspan="6" style="text-align:center; padding:16px; color:var(--text-muted); font-weight:700;">No hay productos en este filtro. Puede agregar uno nuevo arriba.</td></tr>`
+                  ? `<tr class="price-empty-row"><td colspan="6" style="text-align:center; padding:16px; color:var(--text-muted); font-weight:700;">No hay productos en este filtro. Toque "+ Nuevo Producto" arriba para agregar uno.</td></tr>`
                   : filtered
                       .map((p) => {
                         const { profit, pct } = calcMarginInfo(p.cost, p.price);
@@ -1494,72 +1544,6 @@
         </div>
       `;
 
-      const qName = document.getElementById('quickRowName');
-      const qCat = document.getElementById('quickRowCat');
-      const qCost = document.getElementById('quickRowCost');
-      const qPrice = document.getElementById('quickRowPrice');
-      const qStock = document.getElementById('quickRowStock');
-      const qProfit = document.getElementById('quickRowProfit');
-
-      function updateQuickRowProfit() {
-        const c = parseCLP(qCost.value);
-        const p = parseCLP(qPrice.value);
-        if (p <= 0) {
-          qProfit.className = '';
-          qProfit.textContent = '$0 (0%)';
-          return;
-        }
-        const { profit, pct } = calcMarginInfo(c, p);
-        qProfit.className = profit <= 0 ? 'text-danger' : pct < 20 ? 'text-warning' : 'text-success';
-        qProfit.textContent = `${formatCLP(profit)} (${pct}%)`;
-      }
-
-      function addFromQuickRow() {
-        const name = qName.value.trim();
-        const cost = parseCLP(qCost.value);
-        const price = parseCLP(qPrice.value);
-        const stock = parseCLP(qStock.value);
-        if (!name) {
-          showToast('Escriba el nombre del producto nuevo.', 'warning');
-          qName.focus();
-          return;
-        }
-        if (price <= 0) {
-          showToast('Escriba el precio de venta mayor a $0.', 'warning');
-          qPrice.focus();
-          return;
-        }
-        state.products.unshift({
-          id: generateId('prod'),
-          name,
-          code: '',
-          category: qCat.value || state.categories[0] || 'Varios',
-          cost,
-          price,
-          stock,
-          minStock: 5,
-          favorite: false
-        });
-        saveState();
-        playBeep('ok');
-        showToast(`"${name}" agregado a la lista.`);
-        renderProductosView();
-        const nextFocus = document.getElementById('quickRowName');
-        if (nextFocus) nextFocus.focus();
-      }
-
-      qCost.addEventListener('input', updateQuickRowProfit);
-      qPrice.addEventListener('input', updateQuickRowProfit);
-      document.getElementById('btnQuickRowAdd').addEventListener('click', addFromQuickRow);
-      [qName, qCost, qPrice, qStock].forEach((el) => {
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            addFromQuickRow();
-          }
-        });
-      });
-
       listEl.querySelectorAll('[data-inline-field]').forEach((input) => {
         input.addEventListener('input', () => {
           const prod = state.products.find((x) => x.id === input.dataset.prodId);
@@ -1571,8 +1555,18 @@
           const { profit, pct } = calcMarginInfo(prod.cost, prod.price);
           const profitCell = listEl.querySelector(`[data-row-profit="${CSS.escape(prod.id)}"]`);
           if (profitCell) {
-            profitCell.className = profit <= 0 ? 'text-danger' : pct < 20 ? 'text-warning' : 'text-success';
-            profitCell.textContent = `${formatCLP(profit)} (${pct}%)`;
+            profitCell.className = `cell-profit ${profit <= 0 ? 'text-danger' : pct < 20 ? 'text-warning' : 'text-success'}`;
+            profitCell.innerHTML = `${formatCLP(profit)} (${pct}%) <span class="inline-saved-badge">✓ Guardado</span>`;
+            const prevTimer = inlineSaveTimers.get(prod.id);
+            if (prevTimer) clearTimeout(prevTimer);
+            inlineSaveTimers.set(
+              prod.id,
+              setTimeout(() => {
+                const badge = profitCell.querySelector('.inline-saved-badge');
+                if (badge) badge.remove();
+                inlineSaveTimers.delete(prod.id);
+              }, 1800)
+            );
           }
           renderInvSummaryAndBadge();
         });
@@ -1868,7 +1862,7 @@
         <div class="kpi-label">Ganancia de ventas</div>
         <div class="kpi-value ${m.operatingProfit < 0 ? 'text-danger' : 'text-success'}">${formatCLP(m.operatingProfit)}</div>
         <div class="kpi-sub">
-          En mano (descontando compras y retiros): <strong>${formatCLP(m.cashFlowNet)}</strong>.
+          Lo que ganaste sobre el costo de lo vendido.
         </div>
       </div>
 
@@ -1942,7 +1936,7 @@
 
     renderChartWidget(document.getElementById('chartInvestedCard'), {
       id: `inv_${ui.invChartMode}`,
-      title: '💰 Dinero Invertido',
+      title: ui.invChartMode === 'stock' ? '📦 Estado del Stock' : '💰 Dinero Invertido',
       subtitle: invSubtitle,
       defaultType: 'donut',
       items: invItems,
@@ -2524,43 +2518,88 @@
     });
   }
 
+  function addQuickSaleToCart(description, price, cost) {
+    ui.cart.push({
+      productId: null,
+      name: description || 'Venta rápida',
+      qty: 1,
+      unitPrice: price,
+      unitCost: cost,
+      isQuickSale: true
+    });
+    playBeep('ok');
+    renderCartPanel();
+  }
+
   function openQuickSaleModal() {
     openModal({
-      title: '⚡ Venta Rápida ($)',
+      title: '⚡ Cobrar monto rápido ($)',
       bodyHtml: `
-        <p class="helper-text" style="margin:0;">Para cobrar algo rápido que todavía no tiene anotado en su lista de productos.</p>
+        <p class="helper-text" style="margin:0;">Para cobrar algo suelto o que aún no anota en su lista.</p>
         <div>
-          <label for="qsDesc" class="field-label">¿Qué vendió? (opcional)</label>
-          <input type="text" id="qsDesc" class="input-lg" placeholder="Ej: Bolsita de dulces, recarga, etc.">
+          <label for="qsPrice" class="field-label">¿Cuánto cobra? ($)</label>
+          <input type="text" id="qsPrice" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 1000">
+          <div class="quick-amount-grid" role="group" aria-label="Montos rápidos">
+            <button type="button" class="quick-amt-btn" data-qs-amt="500">$500</button>
+            <button type="button" class="quick-amt-btn" data-qs-amt="1000">$1.000</button>
+            <button type="button" class="quick-amt-btn" data-qs-amt="1500">$1.500</button>
+            <button type="button" class="quick-amt-btn" data-qs-amt="2000">$2.000</button>
+            <button type="button" class="quick-amt-btn" data-qs-amt="3000">$3.000</button>
+            <button type="button" class="quick-amt-btn" data-qs-amt="5000">$5.000</button>
+          </div>
         </div>
         <div class="form-grid-2">
           <div>
-            <label for="qsPrice" class="field-label">Precio que cobra ($)</label>
-            <input type="text" id="qsPrice" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 1000">
+            <label for="qsDesc" class="field-label">Detalle (opcional)</label>
+            <input type="text" id="qsDesc" class="input-lg" placeholder="Ej: Dulces, recarga">
           </div>
           <div>
-            <label for="qsCost" class="field-label">Costo aprox. ($ opcional)</label>
+            <label for="qsCost" class="field-label">Costo aprox. (opcional)</label>
             <input type="text" id="qsCost" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 650">
           </div>
         </div>
       `,
       footerHtml: `
         <button type="button" id="mCancel" class="btn btn-secondary">Cancelar</button>
-        <button type="button" id="mSave" class="btn btn-primary">Agregar a la venta</button>
+        <button type="button" id="mSave" class="btn btn-accent">＋ Sumar a bolsa</button>
+        <button type="button" id="mQuickCashNow" class="btn btn-primary">✅ Cobrar en Efectivo ahora</button>
       `,
       onMount: () => {
+        const priceIn = document.getElementById('qsPrice');
+        const descIn = document.getElementById('qsDesc');
+        const costIn = document.getElementById('qsCost');
+
+        function readQuickValues() {
+          const price = parseCLP(priceIn.value);
+          if (price <= 0) {
+            showToast('Escriba o toque un monto mayor a $0.', 'warning');
+            priceIn.focus();
+            return null;
+          }
+          const desc = descIn.value.trim() || 'Venta rápida';
+          const rawCost = costIn.value.trim();
+          const cost = rawCost ? parseCLP(rawCost) : Math.round(price * 0.65);
+          return { price, desc, cost };
+        }
+
+        document.querySelectorAll('[data-qs-amt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            priceIn.value = btn.dataset.qsAmt;
+          });
+        });
+
         document.getElementById('mCancel').addEventListener('click', closeModal);
         document.getElementById('mSave').addEventListener('click', () => {
-          const price = parseCLP(document.getElementById('qsPrice').value);
-          if (price <= 0) {
-            showToast('Escriba un precio mayor a $0.', 'warning');
-            return;
-          }
-          const desc = document.getElementById('qsDesc').value.trim() || 'Venta rápida';
-          const rawCost = document.getElementById('qsCost').value.trim();
-          const cost = rawCost ? parseCLP(rawCost) : Math.round(price * 0.65);
+          const v = readQuickValues();
+          if (!v) return;
           closeModal();
-          addQuickSaleToCart(desc, price, cost);
+          addQuickSaleToCart(v.desc, v.price, v.cost);
+        });
+        document.getElementById('mQuickCashNow').addEventListener('click', () => {
+          const v = readQuickValues();
+          if (!v) return;
+          closeModal();
+          recordQuickCashSale(v.desc, v.price, v.cost);
         });
       }
     });
@@ -3076,6 +3115,31 @@
   }
 
   function openSettingsModal() {
+    const isAdminView = new URLSearchParams(window.location.search).get('admin') === '1';
+    const accessSectionHtml = activeClient.requirePin || isAdminView
+      ? `
+        <hr style="border:none; border-top:2px solid var(--border); width:100%;">
+        <div class="settings-access-box">
+          ${
+            isAdminView
+              ? `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="field-label" style="margin:0;">🔗 Acceso de este Kiosco</span>
+                  <span class="pill-muted">Espacio: ${escapeHtml(activeClient.id)}</span>
+                </div>
+                <button type="button" id="btnCopyClientLink" class="btn btn-secondary">🔗 Copiar link para este kiosco</button>`
+              : ''
+          }
+          ${
+            activeClient.requirePin
+              ? '<button type="button" id="btnLockSession" class="btn btn-warning">🔒 Cerrar sesión (pedir clave de nuevo)</button>'
+              : isAdminView
+                ? '<button type="button" id="btnOpenPilotDemo" class="btn btn-accent">🔐 Probar pantalla con clave (Piloto)</button>'
+                : ''
+          }
+        </div>
+      `
+      : '';
+
     openModal({
       title: '⚙️ Ajustes del Kiosco',
       bodyHtml: `
@@ -3094,6 +3158,7 @@
               ${state.settings.soundEnabled ? '🔊 Sonido activado (tocar para silenciar)' : '🔇 Sonido silenciado (tocar para activar)'}
             </button>
           </div>
+          <p class="helper-text" style="margin:0;">Los cambios de letra y sonido se guardan al instante.</p>
         </div>
         <div>
           <label for="setStoreName" class="field-label">Nombre de su Kiosco</label>
@@ -3109,19 +3174,7 @@
             <input type="text" id="setSeller1" class="input-lg" value="${escapeHtml(state.settings.sellers[1])}">
           </div>
         </div>
-        <hr style="border:none; border-top:2px solid var(--border); width:100%;">
-        <div class="settings-access-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="field-label" style="margin:0;">🔗 Acceso de este Kiosco</span>
-            <span class="pill-muted">Espacio: ${escapeHtml(activeClient.id)}</span>
-          </div>
-          <button type="button" id="btnCopyClientLink" class="btn btn-secondary">🔗 Copiar link para este kiosco</button>
-          ${
-            activeClient.requirePin
-              ? '<button type="button" id="btnLockSession" class="btn btn-warning">🔒 Cerrar sesión (pedir clave de nuevo)</button>'
-              : '<button type="button" id="btnOpenPilotDemo" class="btn btn-accent">🔐 Probar pantalla con clave (Piloto)</button>'
-          }
-        </div>
+        ${accessSectionHtml}
         <hr style="border:none; border-top:2px solid var(--border); width:100%;">
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button type="button" id="btnLoadSamples" class="btn btn-secondary">📦 Cargar productos de ejemplo</button>
@@ -3168,11 +3221,14 @@
           renderActiveTab();
         });
 
-        document.getElementById('btnCopyClientLink').addEventListener('click', () => {
-          const url = new URL(window.location.href);
-          url.searchParams.set('cliente', activeClient.id);
-          copyText(url.toString());
-        });
+        const copyBtn = document.getElementById('btnCopyClientLink');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const url = new URL(window.location.href);
+            url.searchParams.set('cliente', activeClient.id);
+            copyText(url.toString());
+          });
+        }
 
         const lockBtn = document.getElementById('btnLockSession');
         if (lockBtn) {
@@ -3291,9 +3347,9 @@
     {
       title: '💰 1. Cómo cobrar rápido (VENTA)',
       body: 'Toque cualquier producto para sumarlo a la venta. Elija cómo paga el cliente y toque un billete ($5.000, $10.000) para ver el VUELTO al tiro.',
-      tip: '💡 Si un cliente pide algo que aún no anota, use "⚡ Venta Rápida ($)" o "＋ Nuevo" ahí mismo en la caja.',
+      tip: '💡 Si vende algo suelto que aún no anota, toque "⚡ Cobrar monto ($)" para cobrar directo en 1 toque.',
       tab: 'vender',
-      highlight: '#btnPosAddProduct'
+      highlight: '#btnQuickSale'
     },
     {
       title: '📦 2. Productos y Precios en un solo lugar (INVENTARIO)',
@@ -3444,9 +3500,12 @@
 
     // POS / Vender
     document.getElementById('btnEditOpeningCash').addEventListener('click', openOpeningCashModal);
-    document.getElementById('btnPosAddProduct').addEventListener('click', () => {
-      openProductModal(null, { addToCartAfter: true });
-    });
+    const posAddBtn = document.getElementById('btnPosAddProduct');
+    if (posAddBtn) {
+      posAddBtn.addEventListener('click', () => {
+        openProductModal(null, { addToCartAfter: true });
+      });
+    }
     document.getElementById('btnQuickSale').addEventListener('click', openQuickSaleModal);
 
     document.getElementById('btnUndoLastSale').addEventListener('click', () => {

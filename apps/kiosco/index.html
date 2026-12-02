@@ -110,12 +110,12 @@
       <!-- BANNER DE BIENVENIDA PRIMERA VISITA -->
       <div id="welcomeBanner" class="welcome-banner is-hidden" role="region" aria-label="Guía de inicio">
         <div class="welcome-banner-text">
-          <strong>👋 ¿Primera vez en Kiosco Fácil?</strong>
-          <span>Aprenda en 1 minuto a vender, agregar productos y cuadrar caja.</span>
+          <strong>👋 ¿Primera vez?</strong>
+          <span>Vea en 1 minuto cómo cobrar y anotar.</span>
         </div>
         <div class="welcome-banner-actions">
-          <button type="button" id="btnStartTutorialBanner" class="btn btn-primary btn-sm">▶ Ver tutorial paso a paso</button>
-          <button type="button" id="btnDismissWelcomeBanner" class="btn btn-secondary btn-sm">Ocultar</button>
+          <button type="button" id="btnStartTutorialBanner" class="btn btn-primary btn-sm">▶ Ver guía</button>
+          <button type="button" id="btnDismissWelcomeBanner" class="btn btn-secondary btn-sm" aria-label="Ocultar aviso">✕</button>
         </div>
       </div>
 
@@ -147,11 +147,8 @@
                 <input type="search" id="posSearch" class="input-lg" placeholder="Buscar producto..." autocomplete="off">
                 <button type="button" id="btnClearPosSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
               </div>
-              <button type="button" id="btnPosAddProduct" class="btn btn-primary">
-                ＋ Nuevo producto
-              </button>
               <button type="button" id="btnQuickSale" class="btn btn-accent">
-                ⚡ Venta rápida
+                ⚡ Cobrar monto ($)
               </button>
             </div>
 
@@ -217,7 +214,7 @@
                 </div>
                 <input type="text" id="cashReceivedInput" class="input-lg input-money" inputmode="numeric" placeholder="Otro monto (ej: 3000)">
                 <div id="cashChangeBanner" class="change-banner">
-                  <span>VUELTO A ENTREGAR:</span>
+                  <span>VUELTO:</span>
                   <strong id="cashChangeValue">$0</strong>
                 </div>
               </div>
@@ -255,7 +252,7 @@
             ＋ Nuevo Producto
           </button>
           <button type="button" id="btnTogglePriceTable" class="btn btn-accent">
-            🃏 Tarjetas
+            📋 Ver Tarjetas
           </button>
           <button type="button" id="btnManageCategories" class="btn btn-secondary">
             🏷️ Categorías
@@ -270,7 +267,7 @@
         <div class="inv-filter-bar">
           <div class="search-box">
             <span class="search-icon" aria-hidden="true">🔍</span>
-            <input type="search" id="invSearch" class="input-lg" placeholder="Buscar producto en bodega..." autocomplete="off">
+            <input type="search" id="invSearch" class="input-lg" placeholder="Buscar en inventario..." autocomplete="off">
             <button type="button" id="btnClearInvSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
           </div>
 
@@ -286,18 +283,15 @@
       </section>
 
       <!-- ================= 3. PESTAÑA GASTOS ================= -->
-      <section id="tab-gastos" class="tab-view" aria-label="Compras, cuentas y retiros">
+      <section id="tab-gastos" class="tab-view" aria-label="Gastos y compras">
         <div class="expenses-layout">
           <div class="card">
-            <h2>🧾 Anotar Compra, Cuenta o Retiro</h2>
-            <p class="helper-text">
-              Anota aquí cuando pagas mercadería, cuentas de luz/agua, cuando sacas plata para la casa o si se venció algo.
-            </p>
+            <h2>🧾 Anotar Gasto o Compra</h2>
 
             <form id="expenseForm" class="stack-form">
               <div>
-                <span class="field-label">1. ¿Qué salida es?</span>
-                <div class="expense-type-grid" role="radiogroup" aria-label="Tipo de salida">
+                <span class="field-label">1. ¿En qué salió la plata?</span>
+                <div class="expense-type-grid" role="radiogroup" aria-label="Tipo de gasto">
                   <button type="button" class="exp-type-btn is-selected" data-exptype="mercaderia">📦 Proveedor / Mercadería</button>
                   <button type="button" class="exp-type-btn" data-exptype="local">💡 Cuentas del local</button>
                   <button type="button" class="exp-type-btn" data-exptype="retiro">🏠 Retiro para la casa</button>
@@ -306,12 +300,12 @@
               </div>
 
               <div>
-                <label for="expenseAmount" class="field-label">2. ¿Cuánta plata salió? ($)</label>
+                <label for="expenseAmount" class="field-label">2. ¿Cuánto pagó? ($)</label>
                 <input type="text" id="expenseAmount" class="input-lg input-money" inputmode="numeric" placeholder="Ej: 15000" required>
               </div>
 
               <div>
-                <label for="expenseDesc" class="field-label">3. Detalle corto (ej: "Panadero", "Luz", "Vuelto casa")</label>
+                <label for="expenseDesc" class="field-label">3. Detalle corto (ej: Panadero, Luz)</label>
                 <input type="text" id="expenseDesc" class="input-lg" placeholder="Escribe un detalle corto..." required>
               </div>
 
@@ -324,14 +318,14 @@
               </div>
 
               <button type="submit" id="btnSaveExpense" class="btn btn-primary btn-lg-action">
-                💾 Anotar Salida
+                💾 Guardar Gasto
               </button>
             </form>
           </div>
 
           <div class="card">
             <div class="card-header-row">
-              <h2>📋 Historial de Salidas</h2>
+              <h2>📋 Últimos Gastos</h2>
               <div class="period-pills" id="expensePeriodPills">
                 <button type="button" class="pill-btn is-selected" data-exp-period="today">Hoy</button>
                 <button type="button" class="pill-btn" data-exp-period="7d">7 días</button>
