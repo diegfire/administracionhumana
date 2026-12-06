@@ -4120,7 +4120,7 @@
       'serviceWorker' in navigator &&
       (window.location.protocol === 'http:' || window.location.protocol === 'https:')
     ) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {
         // Ignorar si no se puede registrar en un entorno puntual
       });
     }

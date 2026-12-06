@@ -1,12 +1,12 @@
-const CACHE_NAME = 'kiosco-facil-v17';
+const CACHE_NAME = 'kiosco-facil-v18';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=18',
+  './app.js?v=18',
   './manifest.json',
   './icon.svg',
-  './vendor/zxing.min.js',
+  './vendor/zxing.min.js?v=18',
   './data/seed_productos.json',
   './data/clientes_kiosco.json'
 ];
@@ -33,8 +33,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const isSameOrigin = event.request.url.startsWith(self.location.origin);
+  const netReq = isSameOrigin ? new Request(event.request, { cache: 'no-cache' }) : event.request;
   event.respondWith(
-    fetch(event.request)
+    fetch(netReq)
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
