@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiosco-facil-v16';
+const CACHE_NAME = 'kiosco-facil-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './app.js',
   './manifest.json',
   './icon.svg',
+  './vendor/zxing.min.js',
   './data/seed_productos.json',
   './data/clientes_kiosco.json'
 ];

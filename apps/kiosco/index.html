@@ -147,6 +147,9 @@
                 <input type="search" id="posSearch" class="input-lg" placeholder="Buscar producto..." autocomplete="off">
                 <button type="button" id="btnClearPosSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
               </div>
+              <button type="button" id="btnPosScan" class="btn btn-primary">
+                📷 Escanear
+              </button>
               <button type="button" id="btnQuickSale" class="btn btn-accent">
                 ⚡ Cobrar monto ($)
               </button>
@@ -265,10 +268,15 @@
         <div id="invSummary" class="inv-summary-grid"></div>
 
         <div class="inv-filter-bar">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">🔍</span>
-            <input type="search" id="invSearch" class="input-lg" placeholder="Buscar en inventario..." autocomplete="off">
-            <button type="button" id="btnClearInvSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
+          <div class="inv-search-row">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="invSearch" class="input-lg" placeholder="Buscar en inventario..." autocomplete="off">
+              <button type="button" id="btnClearInvSearch" class="btn-clear-input is-hidden" aria-label="Limpiar búsqueda">✕</button>
+            </div>
+            <button type="button" id="btnInvScan" class="btn btn-primary">
+              📷 Escanear
+            </button>
           </div>
 
           <div class="status-pills" role="tablist" aria-label="Filtrar por estado">
@@ -439,12 +447,59 @@
     </div>
   </div>
 
+  <!-- ESCÁNER DE CÓDIGO DE BARRAS (CÁMARA TRASERA + INGRESO MANUAL) -->
+  <div id="scannerOverlay" class="scanner-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+    <div class="scanner-shell">
+      <div class="scanner-topbar">
+        <h2 id="scannerTitle" class="scanner-title">📷 Escanear producto</h2>
+        <div class="scanner-top-btns">
+          <button type="button" id="btnScannerTorch" class="btn btn-secondary btn-sm is-hidden">🔦 Linterna</button>
+          <button type="button" id="btnCloseScanner" class="btn btn-secondary btn-sm">✕ Cerrar</button>
+        </div>
+      </div>
+
+      <div class="scanner-viewport">
+        <video id="scannerVideo" class="scanner-video" playsinline autoplay muted></video>
+        <div id="scannerFrame" class="scanner-frame" aria-hidden="true">
+          <div class="scanner-laser"></div>
+        </div>
+        <div id="scannerCameraMsg" class="scanner-camera-msg is-hidden"></div>
+      </div>
+
+      <div id="scannerStatusBox" class="scanner-status-box">
+        Apunte la cámara al código de barras del envase.
+      </div>
+
+      <div id="scannerNotFoundBox" class="scanner-notfound-box is-hidden">
+        <div id="scannerNotFoundText" class="scanner-notfound-text"></div>
+        <div class="scanner-notfound-actions">
+          <button type="button" id="btnScannerCreateProd" class="btn btn-primary btn-sm">＋ Crearlo ahora</button>
+          <button type="button" id="btnScannerResume" class="btn btn-secondary btn-sm">Seguir escaneando</button>
+        </div>
+      </div>
+
+      <form id="scannerManualForm" class="scanner-manual-row" novalidate>
+        <input type="text" id="scannerManualInput" class="input-lg" inputmode="numeric" placeholder="O escriba el código aquí...">
+        <button type="submit" id="btnScannerManualOk" class="btn btn-secondary">OK</button>
+      </form>
+
+      <div id="scannerCartBar" class="scanner-cart-bar is-hidden">
+        <div class="scanner-cart-info">
+          <span id="scannerCartCount">0 productos</span>
+          <strong id="scannerCartTotal">$0</strong>
+        </div>
+        <button type="button" id="btnScannerGoCart" class="btn btn-primary">Ver y Cobrar →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- HOJA DE IMPRESIÓN LISTA DE PRECIOS -->
   <section id="printPriceSheet" class="print-price-sheet" aria-hidden="true"></section>
 
   <!-- NOTIFICACIONES TOAST -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
+  <script src="./vendor/zxing.min.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
