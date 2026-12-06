@@ -1399,6 +1399,202 @@
             .btn-back-tabs-float.visible { display: inline-flex; }
         }
 
+        /* ── PESTAÑA REFLEXIÓN TDAH & VENTANA DE MICROAPPS (MATÍAS) ── */
+        .ref-hero-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.14) 0%, rgba(15, 23, 42, 0.94) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.38);
+            border-radius: 14px;
+            padding: 1.6rem;
+            margin-bottom: 1.6rem;
+        }
+        .ref-step-card {
+            background: rgba(18, 18, 24, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .microapp-hero-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(15, 23, 42, 0.94) 100%);
+            border: 1px solid rgba(20, 184, 166, 0.4);
+            border-radius: 14px;
+            padding: 1.4rem;
+            margin-bottom: 1.3rem;
+        }
+        .subnav-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .subnav-btn {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .subnav-btn:hover {
+            background: rgba(45, 212, 191, 0.12);
+            border-color: rgba(45, 212, 191, 0.45);
+            color: #ffffff;
+        }
+        .subnav-btn.active {
+            background: rgba(20, 184, 166, 0.22);
+            border-color: #2dd4bf;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(20, 184, 166, 0.22);
+        }
+        .microapp-pane { display: none; }
+        .microapp-pane.active { display: block; animation: fadeIn 0.2s ease; }
+
+        .mapp-quick-launch {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 0.9rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .mapp-shortcut-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .mapp-shortcut-btn:hover {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #fff;
+        }
+
+        .app-guide-box {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 12px;
+            margin-bottom: 1.1rem;
+            overflow: hidden;
+        }
+        .app-guide-box.collapsed .app-guide-body { display: none; }
+        .app-guide-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 0.75rem 1rem;
+            background: rgba(56, 189, 248, 0.08);
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #7dd3fc;
+        }
+        .app-guide-body {
+            padding: 0.95rem 1rem;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1rem;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+        @media (max-width: 780px) {
+            .app-guide-body { grid-template-columns: 1fr; }
+        }
+        .app-guide-steps {
+            margin: 0;
+            padding-left: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .mapp-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .mapp-input, .mapp-select, .mapp-textarea {
+            width: 100%;
+            background: #14141a;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-family: inherit;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .mapp-input:focus, .mapp-select:focus, .mapp-textarea:focus {
+            border-color: #2dd4bf;
+        }
+        .mapp-item-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .mapp-item-card.done {
+            border-color: rgba(16, 185, 129, 0.38);
+            background: rgba(16, 185, 129, 0.06);
+        }
+        .mapp-mini-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .mapp-mini-btn:hover { background: rgba(255, 255, 255, 0.14); }
+        .mapp-mini-btn.active {
+            background: rgba(45, 212, 191, 0.2);
+            border-color: #2dd4bf;
+            color: #fff;
+        }
+        .mapp-q-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        @media (max-width: 780px) {
+            .mapp-q-grid { grid-template-columns: 1fr; }
+        }
+        .mapp-q-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
     </style>
 </head>
 <body>
@@ -1483,6 +1679,12 @@
             </button>
             <button class="tab-btn " onclick="switchTab('tab-paso-cero')" style="border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.08);">
                 <i class="fa-solid fa-bolt" style="color: #10b981;"></i> ⚡ Paso Cero & Pomodoro
+            </button>
+            <button class="tab-btn " onclick="switchTab('tab-reflexion')" style="border: 1px solid rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.12);">
+                <i class="fa-solid fa-brain" style="color: #c084fc;"></i> 🧠 Reflexión TDAH & Acción
+            </button>
+            <button class="tab-btn " onclick="switchTab('tab-microapps')" style="border: 1px solid rgba(20, 184, 166, 0.5); background: rgba(20, 184, 166, 0.12);">
+                <i class="fa-solid fa-layer-group" style="color: #2dd4bf;"></i> 🧩 Microapps (5)
             </button>
             <button class="tab-btn " onclick="switchTab('tab-voice')">
                 <i class="fa-solid fa-bullhorn"></i> Sacar la Voz & Valentía
@@ -1898,6 +2100,488 @@
                         <strong style="color:#60a5fa; display:block; margin-bottom:3px;"><i class="fa-solid fa-brain"></i> Pausa Sensorial Obligatoria (5 min):</strong>
                         Al sonar el reloj, <strong>no abras el celular</strong>. Levántate, bebe agua, haz 5 estiramientos de brazos o mira por la ventana. Dale a tu cerebro un descanso real.
                     </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =========================================================================
+             TAB CONTENT: REFLEXIÓN EN TDAH & PASAR A LA ACCIÓN (MATÍAS)
+             ========================================================================= -->
+        <div id="tab-reflexion" class="tab-content">
+            <div class="ref-hero-box">
+                <div class="hero-tea-badge" style="background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe;">
+                    <i class="fa-solid fa-brain"></i> Neurociencia del TDAH • Del Análisis a la Acción Real
+                </div>
+                <h2 style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; color: #ffffff; margin: 0.25rem 0 0.65rem 0;">
+                    🧠 Cómo Funciona la Reflexión en el TDAH (y Cómo Boostearla para Actuar)
+                </h2>
+                <p style="font-size: 0.94rem; color: #e2e8f0; line-height: 1.65; margin: 0 0 1rem 0; max-width: 960px;">
+                    Matías, algo clave que conversamos esta semana: <strong>tú no eres flojo ni dejado</strong>. Cuando te sacas una mala nota (como pasó varias veces en <strong>Estadística y Probabilidad</strong>), tú sí entiendes el problema. El freno real está en el puente de tu función ejecutiva: <strong>pasar de darte cuenta en la cabeza a cambiar el proceso en la realidad</strong>. Ese músculo tiene un nombre concreto: <strong>ENFRENTAR</strong>.
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" onclick="openMatiasMicroapp('mapp-autopsia')" style="background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-size:0.84rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Hacer Autopsia de Prueba (Microapp)
+                    </button>
+                    <button type="button" onclick="openMatiasMicroapp('mapp-paes')" style="background: rgba(56, 189, 248, 0.15); border:1px solid rgba(56, 189, 248, 0.45); color:#7dd3fc; padding:10px 16px; border-radius:10px; font-size:0.84rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
+                        <i class="fa-solid fa-graduation-cap"></i> Entrenar Modo PAES & Carreras
+                    </button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: PSEUDO-REFLEXIÓN VS REFLEXIÓN OPERATIVA -->
+            <div class="card" style="margin-bottom: 1.6rem;">
+                <h3 class="section-title"><span>1. La Trampa de las 4 Veces: ¿Por qué "No estudié lo suficiente" NO cambia nada?</span></h3>
+                <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.6; margin-bottom: 1.1rem;">
+                    En el TDAH existe la <strong>brecha entre saber y hacer</strong>. Tu cerebro analiza rápido lo que pasó, encuentra una etiqueta cómoda y la suelta para aliviar la tensión de la conversación. Pero esa frase cerrada no repara el sistema:
+                </p>
+                <div class="grid-2" style="gap: 1.2rem; margin-bottom: 0;">
+                    <div style="background: rgba(239, 68, 68, 0.07); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px; padding: 1.15rem;">
+                        <div style="font-size: 0.74rem; font-weight: 800; color: #f87171; text-transform: uppercase; margin-bottom: 0.4rem;">
+                            ❌ Pseudo-Reflexión (Frase Cerrada)
+                        </div>
+                        <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: #fff; margin: 0 0 0.5rem 0;">
+                            «Me fue mal porque no estudié lo suficiente»
+                        </h4>
+                        <ul style="margin:0; padding-left:1.1rem; font-size:0.82rem; color:#fecaca; line-height:1.55;">
+                            <li>Suena responsable en voz alta, pero <strong>es vaga y sin instrucciones</strong>.</li>
+                            <li>No dice qué materia exacta fallaste en Estadística y Probabilidad.</li>
+                            <li>Alivia la culpa 10 minutos, vuelves a la comodidad y en la siguiente prueba se repite exactamente la misma nota.</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.38); border-radius: 12px; padding: 1.15rem;">
+                        <div style="font-size: 0.74rem; font-weight: 800; color: #34d399; text-transform: uppercase; margin-bottom: 0.4rem;">
+                            ✅ Reflexión Operativa TDAH (Boost a la Acción)
+                        </div>
+                        <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: #fff; margin: 0 0 0.5rem 0;">
+                            «¿Dónde se rompió el proceso y qué hago el martes a las 17:30?»
+                        </h4>
+                        <ul style="margin:0; padding-left:1.1rem; font-size:0.82rem; color:#a7f3d0; line-height:1.55;">
+                            <li>Identifica el fallo exacto de raíz: <em>¿no entendí la fórmula?, ¿solo miré sin hacer ejercicios en papel?, ¿no pedí ayuda?</em></li>
+                            <li>Convierte el diagnóstico en <strong>1 acción mínima con día, hora y papel</strong>.</li>
+                            <li>Cierra el bucle con acción real antes de la próxima evaluación.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: LOS 4 FRENOS SILENCIOSOS -->
+            <div class="card" style="margin-bottom: 1.6rem;">
+                <h3 class="section-title"><span>2. Los 4 Frenos Ocultos que te Mantienen Estancado (y Cómo Desarmarlos)</span></h3>
+                <div class="grid-2" style="gap: 1.1rem; margin-bottom: 0;">
+                    <div class="ref-step-card" style="border-left: 3px solid #f59e0b;">
+                        <span style="font-size:0.74rem; font-weight:800; color:#fbbf24; text-transform:uppercase;">Freno #1 • La Comodidad</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.06rem; color:#fff; margin:0;">La comodidad te estanca y hace más duros los tropiezos</h4>
+                        <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.5; margin:0;">
+                            Cuando te quedas solo en lo que te sale fácil, <strong>enfrentarse al fracaso, a la incertidumbre o a la frustración se vuelve gigante</strong>. Hoy el colegio es prácticamente tu única fuente de frustración: usarlo para entrenar tolerancia a no entender a la primera te prepara para la universidad y la vida adulta sin tantos porrazos.
+                        </p>
+                    </div>
+
+                    <div class="ref-step-card" style="border-left: 3px solid #ef4444;">
+                        <span style="font-size:0.74rem; font-weight:800; color:#f87171; text-transform:uppercase;">Freno #2 • Miedo a Equivocarse</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.06rem; color:#fff; margin:0;">Mentir u ocultar viene de no saber cómo enfrentar</h4>
+                        <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.5; margin:0;">
+                            Cuando esquivas decir que te fue mal o que no estudiaste, no es maldad: es <strong>evitar el conflicto interno y el miedo a equivocarte</strong>. Recuerda la regla de oro: <em>equivocarte practicando en casa es gratis; ocultar el error multiplica la bola de nieve</em>.
+                        </p>
+                    </div>
+
+                    <div class="ref-step-card" style="border-left: 3px solid #38bdf8;">
+                        <span style="font-size:0.74rem; font-weight:800; color:#38bdf8; text-transform:uppercase;">Freno #3 • Resistencia al Consejo</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.06rem; color:#fff; margin:0;">Un buen consejo no es un ataque, es un atajo gratis</h4>
+                        <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.5; margin:0;">
+                            A veces el cerebro TDAH escucha un consejo como "me están retando" y levanta un muro. Prueba esta pausa de 5 segundos: <em>«Si esto no fuera una crítica sino un mapa para ahorrarme otro tropiezo, ¿qué parte sí puedo probar hoy?»</em>
+                        </p>
+                    </div>
+
+                    <div class="ref-step-card" style="border-left: 3px solid #10b981;">
+                        <span style="font-size:0.74rem; font-weight:800; color:#34d399; text-transform:uppercase;">Freno #4 • Oportunidades & Futuro</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.06rem; color:#fff; margin:0;">Preparar tu salto universitario desde hoy</h4>
+                        <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.5; margin:0;">
+                            Aprovechar oportunidades significa moverte antes de que te exijan: <strong>buscar más carreras seguido, leer sobre temas que te interesen de verdad y entender la PAES desde lo más básico hasta lo más complejo</strong>. En la U no hay entrevistas con apoderados: ahí mandan tus hábitos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: PROTOCOLO EN 4 PASOS PARA BOOSTER DE REFLEXIÓN -->
+            <div class="card" style="margin-bottom: 1.6rem; border-color: rgba(168, 85, 247, 0.35);">
+                <h3 class="section-title"><span>3. Cómo Boostear la Reflexión en TDAH (Protocolo en 4 Pasos)</span></h3>
+                <div class="grid-2" style="gap: 1rem;">
+                    <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:1rem;">
+                        <strong style="color:#d8b4fe; display:block; margin-bottom:4px;">Paso 1 • Externalizar (Sacarlo de la Cabeza)</strong>
+                        <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.5;">En TDAH la reflexión solo en la mente se evapora. Escríbela en tu Microapp de Autopsia: ramo, nota real y el punto exacto donde se cortó el hilo.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:1rem;">
+                        <strong style="color:#38bdf8; display:block; margin-bottom:4px;">Paso 2 • Regla del Tropiezo Barato (Papel & Error)</strong>
+                        <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.5;">En ramos duros como Estadística y Probabilidad, mirar no basta. Haz 3 ejercicios en papel sabiendo que te vas a equivocar: ese error en casa te ahorra la mala nota.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:1rem;">
+                        <strong style="color:#10b981; display:block; margin-bottom:4px;">Paso 3 • Intención de Implementación (Día + Hora)</strong>
+                        <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.5;">Nunca cierres con "voy a estudiar más". Cierra con: <em>«El martes a las 17:30 hago 15 min de ejercicios de probabilidad con el celular en otra pieza»</em> y pásalo al Kanban.</span>
+                    </div>
+                    <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:1rem;">
+                        <strong style="color:#fbbf24; display:block; margin-bottom:4px;">Paso 4 • Enfrentar en Corto (Micro-Valentía)</strong>
+                        <span style="font-size:0.82rem; color:#cbd5e1; line-height:1.5;">Si algo te frustra o te da vergüenza, enfréntalo en las primeras 24 horas: pregunta al profe, avisa a papá/mamá o abre el cuaderno 5 minutos.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHECKLIST INTERACTIVO DE REFLEXIÓN -> ACCIÓN -->
+            <div class="tool-card-rich">
+                <div class="tool-header-rich">
+                    <div class="tool-title-group">
+                        <span class="tool-meta-badge" style="background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4);">
+                            <i class="fa-solid fa-list-check"></i> Entrenamiento Semanal • Conciencia -> Acción
+                        </span>
+                        <h3>Checklist: Entrenar el Músculo de Enfrentar y Actuar</h3>
+                    </div>
+                </div>
+                <div class="tool-checklist-wrapper">
+                    <div class="tool-checklist-header">
+                        <span class="tool-checklist-title">
+                            <i class="fa-solid fa-bolt" style="color: #c084fc;"></i> Hábitos de Reflexión Operativa & Futuro
+                        </span>
+                        <div class="tool-progress-container">
+                            <div class="tool-progress-track">
+                                <div class="tool-progress-fill" id="progress-fill-reflexion" style="background: #a855f7;"></div>
+                            </div>
+                            <span class="tool-progress-text" id="progress-text-reflexion" style="color: #d8b4fe;">0/5 (0%)</span>
+                        </div>
+                    </div>
+                    <div class="tool-checklist-items">
+                        <label class="tool-check-item">
+                            <input type="checkbox" data-tool-id="reflexion" data-tool-check="reflexion_1" onchange="toggleToolCheck(this)">
+                            <span>Cambié la excusa vaga "no estudié lo suficiente" por una <strong>Autopsia real en la Microapp</strong> identificando qué tema o paso falló.</span>
+                        </label>
+                        <label class="tool-check-item">
+                            <input type="checkbox" data-tool-id="reflexion" data-tool-check="reflexion_2" onchange="toggleToolCheck(this)">
+                            <span>Enfrenté al menos un bloque de <strong>Estadística / ramo incómodo</strong> practicando ejercicios en papel (aceptando equivocarme mientras practico).</span>
+                        </label>
+                        <label class="tool-check-item">
+                            <input type="checkbox" data-tool-id="reflexion" data-tool-check="reflexion_3" onchange="toggleToolCheck(this)">
+                            <span>Escuché y probé al menos <strong>un buen consejo</strong> de papá, mamá o un profesor sin ponerme a la defensiva ni encerrarme.</span>
+                        </label>
+                        <label class="tool-check-item">
+                            <input type="checkbox" data-tool-id="reflexion" data-tool-check="reflexion_4" onchange="toggleToolCheck(this)">
+                            <span>Cuando sentí miedo a equivocarme o tentación de evadir/ocultar algo, elegí decir la verdad rápido y pedir apoyo concreto.</span>
+                        </label>
+                        <label class="tool-check-item">
+                            <input type="checkbox" data-tool-id="reflexion" data-tool-check="reflexion_5" onchange="toggleToolCheck(this)">
+                            <span>Dediqué 20 minutos esta semana a <strong>explorar carreras, leer algo que me interese o avanzar en mi Radar PAES</strong>.</span>
+                        </label>
+                    </div>
+                    <div class="tool-checklist-footer">
+                        <span style="color: #64748b;"><i class="fa-solid fa-cloud-arrow-up"></i> Guardado en este equipo</span>
+                        <button type="button" class="btn-tool-reset" onclick="resetToolChecklist('reflexion')">
+                            <i class="fa-solid fa-rotate-left"></i> Restablecer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =========================================================================
+             TAB CONTENT: VENTANA / CENTRO DE MICROAPPS (MATÍAS)
+             ========================================================================= -->
+        <div id="tab-microapps" class="tab-content">
+            <div class="microapp-hero-box">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span class="hero-tea-badge" style="background: rgba(20, 184, 166, 0.16); border-color: rgba(45, 212, 191, 0.45); color: #2dd4bf;">
+                            <i class="fa-solid fa-layer-group"></i> Consola Unificada de Gestión • Auto-guardado Local
+                        </span>
+                        <h2 style="font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: #fff; margin: 0.2rem 0 0.45rem 0;">
+                            🧩 Ventana de Microapps: Gestiona tus Cosas en un Solo Lugar
+                        </h2>
+                        <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; margin: 0; max-width: 820px;">
+                            Aquí tienes reunidas tus 5 microaplicaciones operativas para pasar de la idea a la acción sin perderte entre pestañas. Todo queda guardado automáticamente en tu dispositivo y se conecta directo con tu <strong>Kanban WIP=2</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SUB-NAVEGACIÓN DE LAS 5 MICROAPPS -->
+                <div class="subnav-pills">
+                    <button type="button" class="subnav-btn active" data-mapp="mapp-autopsia" onclick="switchMatiasMicroapp('mapp-autopsia')">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> 1. Autopsia de Prueba (Reflexión → Acción)
+                    </button>
+                    <button type="button" class="subnav-btn" data-mapp="mapp-gtd" onclick="switchMatiasMicroapp('mapp-gtd')">
+                        <i class="fa-solid fa-inbox"></i> 2. GTD Vaciado Mental
+                    </button>
+                    <button type="button" class="subnav-btn" data-mapp="mapp-eisenhower" onclick="switchMatiasMicroapp('mapp-eisenhower')">
+                        <i class="fa-solid fa-border-all"></i> 3. Matriz Eisenhower
+                    </button>
+                    <button type="button" class="subnav-btn" data-mapp="mapp-paes" onclick="switchMatiasMicroapp('mapp-paes')">
+                        <i class="fa-solid fa-graduation-cap"></i> 4. Radar PAES & Futuro
+                    </button>
+                    <button type="button" class="subnav-btn" data-mapp="mapp-valentia" onclick="switchMatiasMicroapp('mapp-valentia')">
+                        <i class="fa-solid fa-shield-halved"></i> 5. Diario "Hoy Enfrenté"
+                    </button>
+                </div>
+
+                <!-- ACCESOS RÁPIDOS A HERRAMIENTAS HERMANAS DEL PORTAL -->
+                <div class="mapp-quick-launch">
+                    <span style="font-size: 0.74rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">
+                        <i class="fa-solid fa-link"></i> Accesos Directos:
+                    </span>
+                    <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-paso-cero')">⚡ Paso Cero & Pomodoro</button>
+                    <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-kanban')">📋 Kanban WIP=2</button>
+                    <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-horario')">⏰ Mapeador 24H</button>
+                    <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-costo-oportunidad')">⚖️ Simulador Energía</button>
+                    <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-carreras')">🎓 Carreras & Mallas</button>
+                </div>
+            </div>
+
+            <!-- MICROAPP 1: AUTOPSIA DE PRUEBA & REFLEXIÓN -> ACCIÓN -->
+            <div id="mapp-autopsia" class="microapp-pane active">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <div>
+                            <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#fff; margin:0 0 4px 0;">
+                                🔍 Autopsia de Prueba & Reflexión Operativa (Cero Excusas Vagas)
+                            </h3>
+                            <p style="font-size:0.83rem; color:#94a3b8; margin:0;">
+                                Prohibido responder solo <em>"no estudié lo suficiente"</em>. Detecta el punto exacto donde falló el proceso y agenda tu acción de rescate.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mapp-mini-btn" onclick="toggleMatiasAppGuide('mguide-autopsia')" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">❓ Tutorial</button>
+                            <button type="button" class="mapp-mini-btn" onclick="resetMatiasAutopsia()">🔄 Cargar Ejemplo Estadística</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="mguide-autopsia">
+                        <div class="app-guide-head" onclick="toggleMatiasAppGuide('mguide-autopsia')">
+                            <span><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué sirve esta Microapp?</span>
+                            <span class="mapp-mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div>
+                                <p style="margin:0 0 6px 0;"><strong>En simple:</strong> Si cada vez que te sacas una mala nota dices "no estudié lo suficiente", no arreglas nada porque no sabes qué parte del método falló.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>Utilidad real:</strong> En 2 minutos transformas cualquier tropiezo (ej. <em>Estadística y Probabilidad</em>) en una acción concreta con fecha y la mandas directo a tu Kanban.</p>
+                            </div>
+                            <ol class="app-guide-steps">
+                                <li>Anota el ramo/evaluación y la causa real de raíz (no el síntoma).</li>
+                                <li>Escribe <strong>1 micro-acción concreta de 15 min</strong> (en papel o pidiendo ayuda) y cuándo la haces.</li>
+                                <li>Presiona <strong>📋 Mandar al Kanban</strong> para que no quede en el aire, y marca <strong>✅ Ejecutada</strong> cuando la cumplas.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addMatiasAutopsia(event)" style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:1rem; margin-bottom:1.1rem;">
+                        <div class="mapp-form-grid">
+                            <div>
+                                <label style="font-size:0.74rem; color:#94a3b8; font-weight:700; display:block; margin-bottom:4px;">Ramo / Desafío:</label>
+                                <input type="text" id="maut-ramo" class="mapp-input" placeholder="Ej: Estadística y Probabilidad (Prueba 4)" required>
+                            </div>
+                            <div>
+                                <label style="font-size:0.74rem; color:#94a3b8; font-weight:700; display:block; margin-bottom:4px;">¿Dónde se rompió el proceso realmente?</label>
+                                <select id="maut-causa" class="mapp-select">
+                                    <option value="No entendía la base y no pregunté a tiempo">No entendía la base y no pregunté a tiempo</option>
+                                    <option value="Solo miré/leí sin hacer ejercicios en papel">Solo miré/leí sin hacer ejercicios en papel (pseudo-estudio)</option>
+                                    <option value="Empecé el día antes (planificación de pánico)">Empecé el día antes (planificación de pánico)</option>
+                                    <option value="Me quedé en la comodidad y evité practicar lo difícil">Me quedé en la comodidad y evité practicar lo difícil</option>
+                                    <option value="Me distraje con el celular durante el estudio">Me distraje con el celular durante el estudio</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:0.74rem; color:#94a3b8; font-weight:700; display:block; margin-bottom:4px;">Cuándo lo enfrento (Día y Hora):</label>
+                                <input type="text" id="maut-cuando" class="mapp-input" placeholder="Ej: Martes 17:30 (15 min sin celu)" required>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <input type="text" id="maut-accion" class="mapp-input" style="flex:1; min-width:240px;" placeholder="Micro-acción concreta de rescate (ej: Resolver 4 ejercicios de probabilidad en papel y anotar dudas para el profe)" required>
+                            <button type="submit" style="background:#9333ea; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer;">
+                                <i class="fa-solid fa-plus"></i> Guardar Plan de Acción
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="maut-list"></div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 2: GTD VACIADO MENTAL -->
+            <div id="mapp-gtd" class="microapp-pane">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <div>
+                            <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#fff; margin:0 0 4px 0;">
+                                🧠 GTD • Vaciado Mental (Colegio, PAES & Vida)
+                            </h3>
+                            <p style="font-size:0.83rem; color:#94a3b8; margin:0;">
+                                Saca pendientes de tu cabeza en 10 segundos y ordénalos por dónde se ejecutan para no olvidar entregas ni pruebas.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mapp-mini-btn" onclick="toggleMatiasAppGuide('mguide-gtd')" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">❓ Tutorial</button>
+                            <button type="button" class="mapp-mini-btn" onclick="resetMatiasGtd()">🔄 Cargar Ejemplos</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="mguide-gtd">
+                        <div class="app-guide-head" onclick="toggleMatiasAppGuide('mguide-gtd')">
+                            <span><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Cómo usar el Vaciado Mental GTD?</span>
+                            <span class="mapp-mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div>
+                                <p style="margin:0 0 6px 0;"><strong>En simple:</strong> Tu memoria de trabajo en TDAH no sirve de disco duro. Si guardas tareas en la cabeza, te estresas o se te olvidan.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>Utilidad real:</strong> Capturas todo en el <em>Inbox</em> y luego decides si toma &lt;2 min (hacer ya), va a <em>Próxima Acción</em> o se manda al <em>Kanban</em>.</p>
+                            </div>
+                            <ol class="app-guide-steps">
+                                <li>Anota arriba cualquier pendiente (ej. guía de Estadística, leer carrera USS, duda al profe).</li>
+                                <li>Elige su etiqueta de contexto y presiona <strong>Capturar</strong>.</li>
+                                <li>Clasifícalo en 1 clic o mándalo directo a tu <strong>Kanban WIP=2</strong>.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addMatiasGtd(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1rem;">
+                        <input type="text" id="mgtd-text" class="mapp-input" style="flex:2; min-width:220px;" placeholder="Captura cualquier pendiente sin filtro..." required>
+                        <select id="mgtd-ctx" class="mapp-select" style="flex:1; min-width:160px;">
+                            <option value="@estadistica">📊 @estadistica / mate</option>
+                            <option value="@colegio">🏫 @colegio</option>
+                            <option value="@paes-carreras">🎓 @paes-carreras</option>
+                            <option value="@arte-voley">🎨🏐 @arte-voley</option>
+                            <option value="@casa-papas">🏡 @casa-papas</option>
+                        </select>
+                        <button type="submit" style="background:#14b8a6; color:#000; border:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer;">
+                            <i class="fa-solid fa-plus"></i> Capturar
+                        </button>
+                    </form>
+
+                    <div id="mgtd-tabs" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem;"></div>
+                    <div id="mgtd-list"></div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 3: MATRIZ DE EISENHOWER -->
+            <div id="mapp-eisenhower" class="microapp-pane">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <div>
+                            <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#fff; margin:0 0 4px 0;">
+                                🔥 Matriz de Eisenhower: ¿Qué Enfrento Hoy vs. Qué Es Ruido?
+                            </h3>
+                            <p style="font-size:0.83rem; color:#94a3b8; margin:0;">
+                                Separa los incendios (Q1) del trabajo que construye tu futuro sin estrés (Q2: estudiar antes, PAES, carreras) y poda la fuga (Q3/Q4).
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mapp-mini-btn" onclick="toggleMatiasAppGuide('mguide-eisen')" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">❓ Tutorial</button>
+                            <button type="button" class="mapp-mini-btn" onclick="resetMatiasEisen()">🔄 Cargar Ejemplos</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="mguide-eisen">
+                        <div class="app-guide-head" onclick="toggleMatiasAppGuide('mguide-eisen')">
+                            <span><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Cómo usar los 4 cuadrantes?</span>
+                            <span class="mapp-mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div>
+                                <p style="margin:0 0 6px 0;"><strong>En simple:</strong> Cuando todo parece igual de urgente o todo te da lata, terminas haciendo lo más cómodo (Q4) en vez de lo importante (Q2).</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>Utilidad real:</strong> Protege al menos 1 acción en <strong>Q2 (Futuro)</strong> cada semana para dejar de vivir apagando incendios.</p>
+                            </div>
+                            <ol class="app-guide-steps">
+                                <li>Anota tus tareas reales de la semana y asígnales su cuadrante (Q1 a Q4).</li>
+                                <li>Resuelve Q1 primero, y blinda tiempo para Q2 (Estadística anticipada + PAES).</li>
+                                <li>Mándalo al Kanban o márcalo listo al completarlo.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addMatiasEisen(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1.1rem;">
+                        <input type="text" id="meis-text" class="mapp-input" style="flex:2; min-width:220px;" placeholder="Ej: Repasar guía de probabilidad antes del viernes..." required>
+                        <select id="meis-quad" class="mapp-select" style="flex:1; min-width:190px;">
+                            <option value="q1">🔥 Q1: Urgente e Importante (Hoy)</option>
+                            <option value="q2">🌱 Q2: Importante / Futuro (PAES & Anticipar)</option>
+                            <option value="q3">🔔 Q3: Urgente pero No Importante (Filtrar)</option>
+                            <option value="q4">📱 Q4: Ni Urgente Ni Importante (Podar)</option>
+                        </select>
+                        <button type="submit" style="background:#3b82f6; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer;">
+                            <i class="fa-solid fa-plus"></i> Clasificar
+                        </button>
+                    </form>
+
+                    <div id="meis-grid" class="mapp-q-grid"></div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 4: RADAR PAES & EXPLORACIÓN DE FUTURO (BÁSICO A COMPLEJO) -->
+            <div id="mapp-paes" class="microapp-pane">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <div>
+                            <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#fff; margin:0 0 4px 0;">
+                                🎓 Radar PAES & Exploración Universitaria (De lo Básico a lo Complejo)
+                            </h3>
+                            <p style="font-size:0.83rem; color:#94a3b8; margin:0;">
+                                Domina paso a paso cómo funciona la PAES, busca más carreras seguido y registra lo que vas leyendo e investigando cada semana.
+                            </p>
+                        </div>
+                        <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-carreras')" style="border-color:#38bdf8; color:#7dd3fc;">
+                            <i class="fa-solid fa-sitemap"></i> Abrir Mallas Oficiales
+                        </button>
+                    </div>
+
+                    <div class="grid-3" style="gap:1rem; margin-bottom:1.3rem;" id="mpaes-levels-grid">
+                        <!-- Renderizado dinámico de los 3 niveles PAES -->
+                    </div>
+
+                    <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:1.1rem;">
+                        <h4 style="font-family:var(--font-display); font-size:1.05rem; color:#fff; margin:0 0 0.6rem 0;">
+                            📚 Bitácora Semanal: Carreras, Lecturas & Temas Investigados
+                        </h4>
+                        <form onsubmit="addMatiasPaesLog(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:0.9rem;">
+                            <input type="text" id="mpaes-note" class="mapp-input" style="flex:2; min-width:220px;" placeholder="Ej: Revisé la malla de Ingeniería Informática UdeC / Leí qué entra en PAES M1..." required>
+                            <select id="mpaes-type" class="mapp-select" style="flex:1; min-width:170px;">
+                                <option value="Carrera Explorada">🎓 Carrera Explorada</option>
+                                <option value="Lectura de Interés">📖 Lectura de Interés</option>
+                                <option value="Estudio PAES">📝 Estudio / Ensayo PAES</option>
+                            </select>
+                            <button type="submit" style="background:#0284c7; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer;">
+                                <i class="fa-solid fa-plus"></i> Registrar Avance
+                            </button>
+                        </form>
+                        <div id="mpaes-log-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 5: DIARIO DE VALENTÍA ("HOY ENFRENTÉ") -->
+            <div id="mapp-valentia" class="microapp-pane">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <div>
+                            <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#fff; margin:0 0 4px 0;">
+                                🛡️ Diario de Enfrentamiento: "Hoy No Evadí"
+                            </h3>
+                            <p style="font-size:0.83rem; color:#94a3b8; margin:0;">
+                                Cada vez que enfrentas algo incómodo en vez de esconderte, mentir o quedarte cómodo, entrenas tu madurez. Registra tus victorias reales aquí.
+                            </p>
+                        </div>
+                        <span id="mval-counter" style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; padding:6px 12px; border-radius:20px; font-size:0.8rem; font-weight:800;">
+                            0 enfrentamientos registrados
+                        </span>
+                    </div>
+
+                    <form onsubmit="addMatiasValentia(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1rem;">
+                        <input type="text" id="mval-text" class="mapp-input" style="flex:2; min-width:220px;" placeholder="¿Qué situación difícil enfrentaste hoy? (ej: Me senté 20m con Estadística aunque me costaba)" required>
+                        <select id="mval-cat" class="mapp-select" style="flex:1; min-width:185px;">
+                            <option value="Enfrenté ramo difícil">📊 Enfrenté ramo difícil</option>
+                            <option value="Dije la verdad a tiempo">🗣️ Dije la verdad a tiempo</option>
+                            <option value="Acepté un buen consejo">🧭 Acepté un buen consejo</option>
+                            <option value="Salí de mi comodidad">🚀 Salí de mi comodidad</option>
+                        </select>
+                        <button type="submit" style="background:#10b981; color:#000; border:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.84rem; cursor:pointer;">
+                            <i class="fa-solid fa-shield-halved"></i> Registrar Victoria
+                        </button>
+                    </form>
+
+                    <div id="mval-list"></div>
                 </div>
             </div>
         </div>
@@ -3766,7 +4450,7 @@
 
         function initToolsChecklists() {
             const state = getToolsChecklistState();
-            const tools = ['tb', 'eisen', 'gtd', 'johari', 'pasocero', 'oportunidad', 'oportunidad_kit', 'voley'];
+            const tools = ['tb', 'eisen', 'gtd', 'johari', 'pasocero', 'oportunidad', 'oportunidad_kit', 'voley', 'reflexion'];
 
             document.querySelectorAll('input[data-tool-check]').forEach(cb => {
                 const id = cb.getAttribute('data-tool-check');
@@ -5500,12 +6184,493 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             }
         }
 
+        // =========================================================================
+        // CENTRO DE MICROAPPS UNIFICADO (MATÍAS GONZÁLEZ)
+        // =========================================================================
+        const MAPP_KEYS = {
+            autopsia: "ah_matias_mapp_autopsia_v1",
+            gtd: "ah_matias_mapp_gtd_v1",
+            eisen: "ah_matias_mapp_eisen_v1",
+            paes: "ah_matias_mapp_paes_v1",
+            valentia: "ah_matias_mapp_valentia_v1"
+        };
+
+        const DEFAULT_MAPP_AUTOPSIA = [
+            {
+                id: "aut_1",
+                ramo: "Estadística y Probabilidad (Evaluación)",
+                causa: "Solo miré/leí sin hacer ejercicios en papel",
+                cuando: "Hoy / Mañana 17:30 (15 min sin celular)",
+                accion: "Resolver 4 ejercicios de probabilidad paso a paso en papel, marcar donde me trabo y preguntarle al profe al día siguiente.",
+                done: false
+            }
+        ];
+
+        const DEFAULT_MAPP_GTD = [
+            { id: "g1", text: "Hacer 4 ejercicios de Estadística y Probabilidad en papel (sin celu)", ctx: "@estadistica", bucket: "proxima" },
+            { id: "g2", text: "Anotar la duda exacta del ramo para preguntarle al profesor", ctx: "@colegio", bucket: "inbox" },
+            { id: "g3", text: "Leer qué pruebas PAES exige la carrera que más me atrae en Concepción", ctx: "@paes-carreras", bucket: "proxima" },
+            { id: "g4", text: "Conversar con papá sobre qué temas me interesan para investigar esta semana", ctx: "@casa-papas", bucket: "inbox" }
+        ];
+
+        const DEFAULT_MAPP_EISEN = [
+            { id: "e1", text: "Resolver guía pendiente de Estadística y Probabilidad antes del plazo", quad: "q1", done: false },
+            { id: "e2", text: "Explorar 1 malla universitaria + leer 15 min de algo que me interese", quad: "q2", done: false },
+            { id: "e3", text: "Revisar chats de grupos durante bloques libres (no mientras estudio)", quad: "q3", done: false },
+            { id: "e4", text: "Scrollear reels entre ejercicios de matemáticas", quad: "q4", done: false }
+        ];
+
+        const PAES_LEVELS_DATA = [
+            {
+                id: "lvl1",
+                badge: "Nivel 1 • Básico",
+                color: "#38bdf8",
+                title: "Entender las Reglas del Juego",
+                items: [
+                    { id: "p1", text: "Sé qué es el NEM (promedio notas de 1° a 4° Medio) y el Ranking de Notas." },
+                    { id: "p2", text: "Conozco las 2 pruebas obligatorias: Competencia Lectora y Matemática 1 (M1)." },
+                    { id: "p3", text: "Sé que existen pruebas electivas (Ciencias, Historia y Matemática 2 / M2)." }
+                ]
+            },
+            {
+                id: "lvl2",
+                badge: "Nivel 2 • Intermedio",
+                color: "#f59e0b",
+                title: "Ponderaciones & Carreras",
+                items: [
+                    { id: "p4", text: "Revisé cuánto % pesa cada prueba y el NEM en al menos 2 carreras de Concepción." },
+                    { id: "p5", text: "Sé si las carreras que me interesan piden Ciencias, Historia o M2." },
+                    { id: "p6", text: "Conozco los puntajes de corte referenciales para saber qué meta necesito." }
+                ]
+            },
+            {
+                id: "lvl3",
+                badge: "Nivel 3 • Avanzado",
+                color: "#10b981",
+                title: "Entrenamiento & Brechas",
+                items: [
+                    { id: "p7", text: "Identifiqué qué ejes de M1 (ej. Probabilidad y Estadística) tengo más débiles." },
+                    { id: "p8", text: "Hice al menos 1 mini-ensayo o bloque de ejercicios PAES cronometrado sin celular." },
+                    { id: "p9", text: "Leo e investigo semanalmente temas de carreras y futuro sin esperar que me manden." }
+                ]
+            }
+        ];
+
+        let mappGtdFilter = "inbox";
+
+        function escapeMappHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function mappLoad(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return JSON.parse(JSON.stringify(fallback));
+                return JSON.parse(raw);
+            } catch (e) {
+                return JSON.parse(JSON.stringify(fallback));
+            }
+        }
+
+        function mappSave(key, data) {
+            try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function switchMatiasMicroapp(appId) {
+            document.querySelectorAll("#tab-microapps .microapp-pane").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll("#tab-microapps .subnav-btn").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-mapp") === appId);
+            });
+            const pane = document.getElementById(appId);
+            if (pane) pane.classList.add("active");
+        }
+
+        function openMatiasMicroapp(appId) {
+            switchTab("tab-microapps");
+            switchMatiasMicroapp(appId);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleMatiasAppGuide(id) {
+            const box = document.getElementById(id);
+            if (box) box.classList.toggle("collapsed");
+        }
+
+        function sendTextToMatiasKanban(text, tag) {
+            if (typeof kanbanTaskList !== "undefined" && typeof saveKanbanTasks === "function") {
+                kanbanTaskList.unshift({
+                    id: "k_" + Date.now(),
+                    col: "todo",
+                    text: text,
+                    tag: tag || "Colegio"
+                });
+                saveKanbanTasks();
+                showToast("📋 Acción agregada a 'Por Empezar' en tu Kanban");
+            } else {
+                showToast("📋 Copia esta acción a tu pestaña Kanban WIP=2");
+            }
+        }
+
+        // --- 1. AUTOPSIA DE PRUEBA ---
+        function renderMatiasAutopsia() {
+            const listEl = document.getElementById("maut-list");
+            if (!listEl) return;
+            const items = mappLoad(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA);
+            if (!items.length) {
+                listEl.innerHTML = `<div style="text-align:center; padding:1.4rem; color:#94a3b8; font-size:0.84rem;">No hay autopsias aún. Registra arriba una evaluación o problema para transformarlo en acción concreta.</div>`;
+                return;
+            }
+            listEl.innerHTML = items.map(it => `
+                <div class="mapp-item-card ${it.done ? "done" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+                        <div>
+                            <span style="font-size:0.72rem; font-weight:800; color:#c084fc; text-transform:uppercase;">${escapeMappHtml(it.ramo)}</span>
+                            <div style="font-size:0.88rem; font-weight:700; color:#fff; margin-top:2px;">🎯 Acción: ${escapeMappHtml(it.accion)}</div>
+                        </div>
+                        <span style="font-size:0.72rem; padding:3px 9px; border-radius:20px; font-weight:800; background:${it.done ? "rgba(16,185,129,0.18)" : "rgba(245,158,11,0.16)"}; color:${it.done ? "#6ee7b7" : "#fcd34d"};">
+                            ${it.done ? "✅ Enfrentado" : "⏳ Pendiente"}
+                        </span>
+                    </div>
+                    <div style="font-size:0.78rem; color:#cbd5e1;">
+                        <strong>Causa raíz detectada:</strong> ${escapeMappHtml(it.causa)} &nbsp;|&nbsp; <strong>Cuándo:</strong> ${escapeMappHtml(it.cuando)}
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                        <button type="button" class="mapp-mini-btn" onclick="toggleAutopsiaDone('${it.id}')">${it.done ? "↩️ Reabrir" : "✅ Marcar Enfrentado"}</button>
+                        <button type="button" class="mapp-mini-btn" onclick="sendAutopsiaKanban('${it.id}')">📋 Mandar a Kanban</button>
+                        <button type="button" class="mapp-mini-btn" onclick="shareAutopsiaWhatsApp('${it.id}')" style="color:#6ee7b7;">📲 Avisar a Diego</button>
+                        <button type="button" class="mapp-mini-btn" onclick="deleteAutopsia('${it.id}')" style="color:#f87171;">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function addMatiasAutopsia(e) {
+            e.preventDefault();
+            const ramo = document.getElementById("maut-ramo").value.trim();
+            const causa = document.getElementById("maut-causa").value;
+            const cuando = document.getElementById("maut-cuando").value.trim();
+            const accion = document.getElementById("maut-accion").value.trim();
+            if (!ramo || !accion) return;
+            const items = mappLoad(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA);
+            items.unshift({ id: "aut_" + Date.now(), ramo, causa, cuando, accion, done: false });
+            mappSave(MAPP_KEYS.autopsia, items);
+            document.getElementById("maut-ramo").value = "";
+            document.getElementById("maut-cuando").value = "";
+            document.getElementById("maut-accion").value = "";
+            renderMatiasAutopsia();
+            showToast("🔍 Autopsia guardada como plan de acción");
+        }
+
+        function toggleAutopsiaDone(id) {
+            const items = mappLoad(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA);
+            const target = items.find(i => i.id === id);
+            if (target) target.done = !target.done;
+            mappSave(MAPP_KEYS.autopsia, items);
+            renderMatiasAutopsia();
+        }
+
+        function sendAutopsiaKanban(id) {
+            const items = mappLoad(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA);
+            const target = items.find(i => i.id === id);
+            if (target) sendTextToMatiasKanban(`[${target.ramo}] ${target.accion} (${target.cuando})`, "Colegio");
+        }
+
+        function shareAutopsiaWhatsApp(id) {
+            const items = mappLoad(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA);
+            const target = items.find(i => i.id === id);
+            if (!target) return;
+            const msg = `Hola Diego! Hice mi Autopsia de Prueba en el portal:\n• Ramo: ${target.ramo}\n• Causa real: ${target.causa}\n• Acción concreta: ${target.accion}\n• Cuándo lo hago: ${target.cuando}`;
+            window.open(`https://wa.me/56975590132?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function deleteAutopsia(id) {
+            const items = mappLoad(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA).filter(i => i.id !== id);
+            mappSave(MAPP_KEYS.autopsia, items);
+            renderMatiasAutopsia();
+        }
+
+        function resetMatiasAutopsia() {
+            mappSave(MAPP_KEYS.autopsia, DEFAULT_MAPP_AUTOPSIA);
+            renderMatiasAutopsia();
+            showToast("🔄 Ejemplo de Estadística restaurado");
+        }
+
+        // --- 2. GTD VACIADO MENTAL ---
+        function renderMatiasGtd() {
+            const tabsEl = document.getElementById("mgtd-tabs");
+            const listEl = document.getElementById("mgtd-list");
+            if (!tabsEl || !listEl) return;
+            const items = mappLoad(MAPP_KEYS.gtd, DEFAULT_MAPP_GTD);
+            const buckets = [
+                { id: "inbox", label: "📥 Inbox" },
+                { id: "proxima", label: "🎯 Próxima Acción" },
+                { id: "proyecto", label: "🚀 Proyecto" },
+                { id: "espera", label: "⏳ En Espera" },
+                { id: "hecho", label: "✅ Hecho (<2m)" }
+            ];
+            tabsEl.innerHTML = buckets.map(b => {
+                const count = items.filter(i => i.bucket === b.id).length;
+                return `<button type="button" class="mapp-mini-btn ${mappGtdFilter === b.id ? "active" : ""}" onclick="setMatiasGtdFilter('${b.id}')">${b.label} (${count})</button>`;
+            }).join("");
+
+            const filtered = items.filter(i => i.bucket === mappGtdFilter);
+            if (!filtered.length) {
+                listEl.innerHTML = `<div style="text-align:center; padding:1.2rem; color:#94a3b8; font-size:0.83rem;">Sin pendientes en esta bandeja.</div>`;
+                return;
+            }
+            listEl.innerHTML = filtered.map(it => `
+                <div class="mapp-item-card ${it.bucket === "hecho" ? "done" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span style="font-size:0.86rem; color:#fff; font-weight:600;">${escapeMappHtml(it.text)}</span>
+                        <span style="font-size:0.72rem; background:rgba(20,184,166,0.16); color:#5eead4; padding:2px 8px; border-radius:6px; font-weight:700;">${escapeMappHtml(it.ctx)}</span>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="mapp-mini-btn" onclick="moveMatiasGtd('${it.id}','proxima')">🎯 Próxima</button>
+                        <button type="button" class="mapp-mini-btn" onclick="moveMatiasGtd('${it.id}','proyecto')">🚀 Proyecto</button>
+                        <button type="button" class="mapp-mini-btn" onclick="moveMatiasGtd('${it.id}','espera')">⏳ Espera</button>
+                        <button type="button" class="mapp-mini-btn" onclick="moveMatiasGtd('${it.id}','hecho')">⚡ &lt;2m Hecho</button>
+                        <button type="button" class="mapp-mini-btn" onclick="sendTextToMatiasKanban('${escapeMappHtml(it.text)}','${escapeMappHtml(it.ctx)}')">📋 A Kanban</button>
+                        <button type="button" class="mapp-mini-btn" onclick="deleteMatiasGtd('${it.id}')" style="color:#f87171;">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function setMatiasGtdFilter(bucket) {
+            mappGtdFilter = bucket;
+            renderMatiasGtd();
+        }
+
+        function addMatiasGtd(e) {
+            e.preventDefault();
+            const text = document.getElementById("mgtd-text").value.trim();
+            const ctx = document.getElementById("mgtd-ctx").value;
+            if (!text) return;
+            const items = mappLoad(MAPP_KEYS.gtd, DEFAULT_MAPP_GTD);
+            items.unshift({ id: "g_" + Date.now(), text, ctx, bucket: "inbox" });
+            mappSave(MAPP_KEYS.gtd, items);
+            document.getElementById("mgtd-text").value = "";
+            mappGtdFilter = "inbox";
+            renderMatiasGtd();
+            showToast("🧠 Capturado en tu Inbox GTD");
+        }
+
+        function moveMatiasGtd(id, bucket) {
+            const items = mappLoad(MAPP_KEYS.gtd, DEFAULT_MAPP_GTD);
+            const target = items.find(i => i.id === id);
+            if (target) target.bucket = bucket;
+            mappSave(MAPP_KEYS.gtd, items);
+            renderMatiasGtd();
+        }
+
+        function deleteMatiasGtd(id) {
+            const items = mappLoad(MAPP_KEYS.gtd, DEFAULT_MAPP_GTD).filter(i => i.id !== id);
+            mappSave(MAPP_KEYS.gtd, items);
+            renderMatiasGtd();
+        }
+
+        function resetMatiasGtd() {
+            mappSave(MAPP_KEYS.gtd, DEFAULT_MAPP_GTD);
+            renderMatiasGtd();
+            showToast("🔄 Ejemplos GTD restaurados");
+        }
+
+        // --- 3. MATRIZ DE EISENHOWER ---
+        function renderMatiasEisen() {
+            const grid = document.getElementById("meis-grid");
+            if (!grid) return;
+            const items = mappLoad(MAPP_KEYS.eisen, DEFAULT_MAPP_EISEN);
+            const quads = [
+                { id: "q1", title: "🔥 Q1 • Hacer Hoy (Urgente + Importante)", color: "#ef4444" },
+                { id: "q2", title: "🌱 Q2 • Construir Futuro (Importante / PAES)", color: "#10b981" },
+                { id: "q3", title: "🔔 Q3 • Filtrar / Agrupar (Ruido Urgente)", color: "#f59e0b" },
+                { id: "q4", title: "📱 Q4 • Podar / Evitar (Fuga de Energía)", color: "#94a3b8" }
+            ];
+            grid.innerHTML = quads.map(q => {
+                const qItems = items.filter(i => i.quad === q.id);
+                return `
+                    <div class="mapp-q-box" style="border-top: 3px solid ${q.color};">
+                        <div style="font-size:0.84rem; font-weight:800; color:${q.color}; margin-bottom:0.75rem;">${q.title} (${qItems.length})</div>
+                        ${qItems.length ? qItems.map(it => `
+                            <div class="mapp-item-card ${it.done ? "done" : ""}" style="padding:0.65rem 0.8rem;">
+                                <div style="font-size:0.81rem; color:#fff; ${it.done ? "text-decoration:line-through; color:#94a3b8;" : ""}">${escapeMappHtml(it.text)}</div>
+                                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                                    <button type="button" class="mapp-mini-btn" onclick="toggleMatiasEisenDone('${it.id}')">${it.done ? "↩️" : "✅"}</button>
+                                    <button type="button" class="mapp-mini-btn" onclick="sendTextToMatiasKanban('${escapeMappHtml(it.text)}','Eisenhower')">📋 Kanban</button>
+                                    <button type="button" class="mapp-mini-btn" onclick="deleteMatiasEisen('${it.id}')" style="color:#f87171;">🗑️</button>
+                                </div>
+                            </div>
+                        `).join("") : `<div style="font-size:0.78rem; color:#64748b;">Vacío</div>`}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addMatiasEisen(e) {
+            e.preventDefault();
+            const text = document.getElementById("meis-text").value.trim();
+            const quad = document.getElementById("meis-quad").value;
+            if (!text) return;
+            const items = mappLoad(MAPP_KEYS.eisen, DEFAULT_MAPP_EISEN);
+            items.unshift({ id: "e_" + Date.now(), text, quad, done: false });
+            mappSave(MAPP_KEYS.eisen, items);
+            document.getElementById("meis-text").value = "";
+            renderMatiasEisen();
+            showToast("🔥 Tarea clasificada en Eisenhower");
+        }
+
+        function toggleMatiasEisenDone(id) {
+            const items = mappLoad(MAPP_KEYS.eisen, DEFAULT_MAPP_EISEN);
+            const target = items.find(i => i.id === id);
+            if (target) target.done = !target.done;
+            mappSave(MAPP_KEYS.eisen, items);
+            renderMatiasEisen();
+        }
+
+        function deleteMatiasEisen(id) {
+            const items = mappLoad(MAPP_KEYS.eisen, DEFAULT_MAPP_EISEN).filter(i => i.id !== id);
+            mappSave(MAPP_KEYS.eisen, items);
+            renderMatiasEisen();
+        }
+
+        function resetMatiasEisen() {
+            mappSave(MAPP_KEYS.eisen, DEFAULT_MAPP_EISEN);
+            renderMatiasEisen();
+            showToast("🔄 Ejemplos Eisenhower restaurados");
+        }
+
+        // --- 4. RADAR PAES & EXPLORACIÓN DE FUTURO ---
+        function renderMatiasPaes() {
+            const levelsGrid = document.getElementById("mpaes-levels-grid");
+            const logList = document.getElementById("mpaes-log-list");
+            const data = mappLoad(MAPP_KEYS.paes, { checks: {}, logs: [] });
+
+            if (levelsGrid) {
+                levelsGrid.innerHTML = PAES_LEVELS_DATA.map(lvl => `
+                    <div style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.09); border-top:3px solid ${lvl.color}; border-radius:12px; padding:1rem;">
+                        <span style="font-size:0.72rem; font-weight:800; color:${lvl.color}; text-transform:uppercase;">${lvl.badge}</span>
+                        <h4 style="font-family:var(--font-display); font-size:1rem; color:#fff; margin:3px 0 10px 0;">${lvl.title}</h4>
+                        <div style="display:flex; flex-direction:column; gap:7px;">
+                            ${lvl.items.map(it => {
+                                const checked = !!data.checks[it.id];
+                                return `
+                                    <label class="tool-check-item ${checked ? "completed" : ""}" style="padding:0.45rem 0.55rem;">
+                                        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleMatiasPaesCheck('${it.id}', this.checked)">
+                                        <span style="font-size:0.78rem;">${it.text}</span>
+                                    </label>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            if (logList) {
+                if (!data.logs.length) {
+                    logList.innerHTML = `<div style="font-size:0.82rem; color:#94a3b8; padding:0.7rem 0;">Aún no registras exploraciones esta semana. Anota arriba una carrera que miraste, una lectura o un tema PAES.</div>`;
+                } else {
+                    logList.innerHTML = data.logs.map(l => `
+                        <div class="mapp-item-card" style="flex-direction:row; justify-content:space-between; align-items:center;">
+                            <div>
+                                <span style="font-size:0.72rem; font-weight:800; color:#38bdf8;">${escapeMappHtml(l.type)} • ${escapeMappHtml(l.date)}</span>
+                                <div style="font-size:0.84rem; color:#fff;">${escapeMappHtml(l.note)}</div>
+                            </div>
+                            <button type="button" class="mapp-mini-btn" onclick="deleteMatiasPaesLog('${l.id}')" style="color:#f87171;">🗑️</button>
+                        </div>
+                    `).join("");
+                }
+            }
+        }
+
+        function toggleMatiasPaesCheck(id, val) {
+            const data = mappLoad(MAPP_KEYS.paes, { checks: {}, logs: [] });
+            data.checks[id] = !!val;
+            mappSave(MAPP_KEYS.paes, data);
+            renderMatiasPaes();
+        }
+
+        function addMatiasPaesLog(e) {
+            e.preventDefault();
+            const note = document.getElementById("mpaes-note").value.trim();
+            const type = document.getElementById("mpaes-type").value;
+            if (!note) return;
+            const data = mappLoad(MAPP_KEYS.paes, { checks: {}, logs: [] });
+            const today = new Date().toLocaleDateString("es-CL");
+            data.logs.unshift({ id: "pl_" + Date.now(), note, type, date: today });
+            mappSave(MAPP_KEYS.paes, data);
+            document.getElementById("mpaes-note").value = "";
+            renderMatiasPaes();
+            showToast("🎓 Avance PAES / Futuro registrado");
+        }
+
+        function deleteMatiasPaesLog(id) {
+            const data = mappLoad(MAPP_KEYS.paes, { checks: {}, logs: [] });
+            data.logs = data.logs.filter(l => l.id !== id);
+            mappSave(MAPP_KEYS.paes, data);
+            renderMatiasPaes();
+        }
+
+        // --- 5. DIARIO DE ENFRENTAMIENTO ("HOY ENFRENTÉ") ---
+        function renderMatiasValentia() {
+            const listEl = document.getElementById("mval-list");
+            const counterEl = document.getElementById("mval-counter");
+            const items = mappLoad(MAPP_KEYS.valentia, []);
+            if (counterEl) counterEl.textContent = `${items.length} enfrentamientos registrados`;
+            if (!listEl) return;
+            if (!items.length) {
+                listEl.innerHTML = `<div style="text-align:center; padding:1.2rem; color:#94a3b8; font-size:0.83rem;">Registra aquí tu primer acto de valentía: enfrentar un ramo difícil, decir la verdad a tiempo o aplicar un buen consejo.</div>`;
+                return;
+            }
+            listEl.innerHTML = items.map(v => `
+                <div class="mapp-item-card done" style="flex-direction:row; justify-content:space-between; align-items:center;">
+                    <div>
+                        <span style="font-size:0.72rem; font-weight:800; color:#34d399;">${escapeMappHtml(v.cat)} • ${escapeMappHtml(v.date)}</span>
+                        <div style="font-size:0.85rem; color:#fff;">${escapeMappHtml(v.text)}</div>
+                    </div>
+                    <button type="button" class="mapp-mini-btn" onclick="deleteMatiasValentia('${v.id}')" style="color:#f87171;">🗑️</button>
+                </div>
+            `).join("");
+        }
+
+        function addMatiasValentia(e) {
+            e.preventDefault();
+            const text = document.getElementById("mval-text").value.trim();
+            const cat = document.getElementById("mval-cat").value;
+            if (!text) return;
+            const items = mappLoad(MAPP_KEYS.valentia, []);
+            items.unshift({ id: "v_" + Date.now(), text, cat, date: new Date().toLocaleDateString("es-CL") });
+            mappSave(MAPP_KEYS.valentia, items);
+            document.getElementById("mval-text").value = "";
+            renderMatiasValentia();
+            showToast("🛡️ ¡Victoria de enfrentamiento registrada!");
+        }
+
+        function deleteMatiasValentia(id) {
+            const items = mappLoad(MAPP_KEYS.valentia, []).filter(v => v.id !== id);
+            mappSave(MAPP_KEYS.valentia, items);
+            renderMatiasValentia();
+        }
+
+        function initMatiasMicroapps() {
+            renderMatiasAutopsia();
+            renderMatiasGtd();
+            renderMatiasEisen();
+            renderMatiasPaes();
+            renderMatiasValentia();
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             initMatiasShutdown();
             initToolsChecklists();
             renderVocQuestions();
             checkSavedVocTest();
             updateOpportunitySimulator();
+            initMatiasMicroapps();
             if (window.MatiasCarrerasHub && typeof window.MatiasCarrerasHub.init === 'function') {
                 window.MatiasCarrerasHub.init();
             }
