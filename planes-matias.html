@@ -1595,6 +1595,151 @@
             padding: 1rem;
         }
 
+        /* ── MAPA INTERACTIVO DEL PLAN & BENEFICIO DIARIO DE MICROAPPS ── */
+        .plan-map-card-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.92) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            border-radius: 14px;
+            padding: 1.35rem;
+            margin-top: 1.5rem;
+        }
+        .plan-map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+        .plan-map-item {
+            background: rgba(10, 14, 22, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            padding: 0.95rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            transition: border-color 0.2s ease, transform 0.18s ease;
+        }
+        .plan-map-item:hover {
+            border-color: rgba(45, 212, 191, 0.45);
+            transform: translateY(-2px);
+        }
+        .plan-map-benefit {
+            font-size: 0.78rem;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid #10b981;
+            padding: 6px 9px;
+            border-radius: 0 7px 7px 0;
+            line-height: 1.4;
+        }
+        .mapp-benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+        }
+        .mapp-benefit-card {
+            background: rgba(10, 14, 22, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            border-radius: 11px;
+            padding: 0.85rem 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s ease;
+        }
+        .mapp-benefit-card:hover {
+            border-color: #2dd4bf;
+            background: rgba(20, 184, 166, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* ── CAPA TUTORIAL / TOUR GUIADO INTERACTIVO (MATÍAS) ── */
+        .tour-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 14, 0.74);
+            backdrop-filter: blur(2.5px);
+            -webkit-backdrop-filter: blur(2.5px);
+            z-index: 10000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        .tour-backdrop.active { display: block; opacity: 1; }
+        .tour-spotlight {
+            position: fixed;
+            z-index: 10001;
+            border-radius: 14px;
+            border: 2px solid #2dd4bf;
+            box-shadow: 0 0 0 9999px rgba(3, 6, 14, 0.74), 0 0 28px rgba(45, 212, 191, 0.55);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            display: none;
+        }
+        .tour-spotlight.active { display: block; }
+        .tour-card {
+            position: fixed;
+            z-index: 10002;
+            width: min(470px, calc(100vw - 24px));
+            background: rgba(12, 16, 23, 0.98);
+            border: 1px solid rgba(45, 212, 191, 0.52);
+            border-radius: 18px;
+            padding: 1.35rem 1.4rem;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), 0 0 32px rgba(20, 184, 166, 0.2);
+            color: #f8fafc;
+            display: none;
+            transition: top 0.25s ease, left 0.25s ease;
+        }
+        .tour-card.active { display: block; animation: fadeIn 0.22s ease; }
+        .tour-card.centered {
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+        }
+        .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+        .tour-step-pill {
+            font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px;
+            color: #2dd4bf; background: rgba(20, 184, 166, 0.16);
+            border: 1px solid rgba(45, 212, 191, 0.4); padding: 3px 10px; border-radius: 999px;
+        }
+        .tour-close-x { background: transparent; border: none; color: #94a3b8; font-size: 1.05rem; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+        .tour-close-x:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .tour-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin: 0 0 0.45rem; color: #fff; display: flex; align-items: center; gap: 9px; }
+        .tour-body { font-size: 0.85rem; color: #cbd5e1; line-height: 1.56; margin: 0 0 0.8rem; }
+        .tour-tip {
+            background: rgba(16, 185, 129, 0.13); border-left: 3px solid #10b981;
+            border-radius: 8px; padding: 9px 11px; font-size: 0.79rem; color: #a7f3d0;
+            line-height: 1.48; margin-bottom: 0.9rem;
+        }
+        .tour-dots { display: flex; gap: 5px; margin-bottom: 0.85rem; }
+        .tour-dot { height: 5px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.12); transition: background 0.2s; }
+        .tour-dot.done { background: #14b8a6; }
+        .tour-dot.current { background: #2dd4bf; }
+        .tour-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .tour-remember { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.8rem; cursor: pointer; }
+        .tour-remember input { accent-color: #14b8a6; cursor: pointer; }
+        .btn-header-tour {
+            background: rgba(20, 184, 166, 0.16);
+            border: 1px solid rgba(45, 212, 191, 0.48);
+            color: #5eead4;
+            padding: 0.45rem 0.95rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-header-tour:hover {
+            background: rgba(20, 184, 166, 0.28);
+            color: #ffffff;
+        }
+
     </style>
 </head>
 <body>
@@ -1650,6 +1795,9 @@
                     <span class="dot"></span>
                     <span>TDAH • Acompañamiento Escolar • Comunicación & Valentía</span>
                 </div>
+                <button type="button" class="btn-header-tour" onclick="startMatiasTour('plan', 0)">
+                    <i class="fa-solid fa-graduation-cap"></i> Tutorial del Plan
+                </button>
                 <button class="btn-portal-lock" onclick="lockClientPortal()">
                     <i class="fa-solid fa-lock"></i> Bloquear
                 </button>
@@ -1759,6 +1907,123 @@
                         <li><strong>🛡️ Protección WIP:</strong> Limitar estrictamente las tareas en ejecución a 2 simultáneas para evitar parálisis.</li>
                         <li><strong>📈 Medición de Avance:</strong> Avance por microacciones diarias sostenidas sin juicio moral.</li>
                     </ul>
+                </div>
+            </div>
+
+            <!-- TUTORIAL VISUAL DEL PLAN DE VUELO: QUÉ HAY EN CADA SECCIÓN Y SU BENEFICIO EN TU DÍA A DÍA -->
+            <div class="plan-map-card-box" id="matias-plan-tutorial-map">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                    <div>
+                        <span class="hero-tea-badge" style="background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; margin-bottom:0.45rem;">
+                            <i class="fa-solid fa-map-location-dot"></i> Tutorial del Plan de Vuelo • Mapa de Secciones
+                        </span>
+                        <h3 style="font-family:var(--font-display); font-size:1.35rem; color:#fff; margin:0 0 0.35rem 0;">
+                            🗺️ ¿Qué hay en cada sección y en qué te beneficia en tu día a día?
+                        </h3>
+                        <p style="font-size:0.85rem; color:#cbd5e1; margin:0; max-width:780px; line-height:1.5;">
+                            No necesitas usar todas las pestañas el mismo día. Usa este mapa para saber al tiro <strong>qué sección abrir según lo que necesites hoy</strong> y qué ganas al usarla:
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" onclick="startMatiasTour('plan', 0)" style="background:linear-gradient(135deg, #14b8a6 0%, #0284c7 100%); color:#fff; border:none; padding:9px 16px; border-radius:10px; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:7px;">
+                            <i class="fa-solid fa-play"></i> Iniciar Tour Guiado (1 min)
+                        </button>
+                        <button type="button" class="mapp-mini-btn" onclick="const g=document.getElementById('plan-map-grid-wrap'); g.style.display = g.style.display==='none' ? 'grid' : 'none';">
+                            <i class="fa-solid fa-eye"></i> Mostrar / Ocultar Mapa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="plan-map-grid" id="plan-map-grid-wrap">
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">📊 FODA & Ruta de Confianza</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-phases')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Tus fortalezas (arte, vóley, foco), tus frenos y los requisitos concretos para pasar de Fase 1 a Fase 2 y 3.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Sabes exactamente qué hitos te dan más libertad y confianza en casa sin adivinar.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">⏰ Mapeador 24H</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-horario')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Tu semana visual en colores (sueño, colegio, estudio, arte, vóley y tiempo libre) con categorías editables.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Ves tus horas reales para estudiar tranquilo y disfrutar tu tiempo libre sin culpa ni desorden.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">📋 Kanban GTD (WIP=2)</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-kanban')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Tablero de 3 columnas con tope de 2 tareas en "En Foco" a la vez (Por Empezar → En Foco → Listo).</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Evita bloquearte intentando hacer 6 cosas al mismo tiempo; cierras una y avanzas liviano.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">⚡ Paso Cero & Pomodoro</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-paso-cero')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Cronómetro de 5 minutos para romper la parálisis + Pomodoro de 15 o 25 min sin celular.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Cuando un ramo te da lata empezar, solo te comprometes a 5 minutos y vences la inercia sin sufrir.</div>
+                    </div>
+
+                    <div class="plan-map-item" style="border-color:rgba(168,85,247,0.35);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#d8b4fe; font-size:0.9rem;">🧠 Reflexión TDAH & Acción</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-reflexion')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Guía práctica para pasar de "no estudié lo suficiente" a acciones concretas y entrenar el músculo de enfrentar.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Dejas de repetir malas notas en ramos duros (como Estadística) y toleras mejor equivocarte al practicar.</div>
+                    </div>
+
+                    <div class="plan-map-item" style="border-color:rgba(45,212,191,0.4);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#2dd4bf; font-size:0.9rem;">🧩 Microapps (5)</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-microapps')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Consola diaria con 5 apps rápidas: Autopsia de Prueba, GTD, Eisenhower, Radar PAES y Diario "Hoy Enfrenté".</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> En 2 minutos ordenas pendientes, armas planes de rescate y ves tu progreso real sin perderte.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">🗣️ Sacar la Voz & Valentía</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-voice')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Guiones listos para cuando cometiste un error, te atrasaste o necesitas una pausa sin mentir ni evadir.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Te ahorra semanas de tensión en casa porque sabes exactamente cómo decir la verdad en 5 segundos.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">⚖️ Costo de Oportunidad</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-costo-oportunidad')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Simulador interactivo que calcula cuánto tiempo y energía mental te cobra mirar el celular mientras estudias.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Terminas tus deberes en la mitad del tiempo y te queda energía limpia para tus gustos y futuro.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">🧭 Vocacional & 🎓 Carreras PAES</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-carreras')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Test de 20 preguntas + mallas de carreras en Concepción explicadas ramo por ramo con ponderaciones PAES.</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Investigas tu futuro a tu ritmo y entiendes para qué te sirven hoy tus notas y la PAES.</div>
+                    </div>
+
+                    <div class="plan-map-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                            <strong style="color:#fff; font-size:0.9rem;">🏐 Vóley, 🧰 Kit & ⚡ Plan 24h</strong>
+                            <button type="button" class="mapp-mini-btn" onclick="switchTab('tab-accion')">Abrir →</button>
+                        </div>
+                        <span style="font-size:0.79rem; color:#94a3b8;">Centro táctico de vóley, 6 tutoriales con checklist y tu Ritual de Cierre Nocturno (21:30).</span>
+                        <div class="plan-map-benefit"><strong>✨ Beneficio diario:</strong> Canalizas dopamina sana en la cancha y cierras tu día en 3 minutos para despertar descansado.</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2291,9 +2556,51 @@
                         <h2 style="font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: #fff; margin: 0.2rem 0 0.45rem 0;">
                             🧩 Ventana de Microapps: Gestiona tus Cosas en un Solo Lugar
                         </h2>
-                        <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; margin: 0; max-width: 820px;">
-                            Aquí tienes reunidas tus 5 microaplicaciones operativas para pasar de la idea a la acción sin perderte entre pestañas. Todo queda guardado automáticamente en tu dispositivo y se conecta directo con tu <strong>Kanban WIP=2</strong>.
+                        <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.55; margin: 0; max-width: 780px;">
+                            Aquí tienes reunidas tus 5 microaplicaciones operativas diseñadas para <strong>ahorrarte estrés, tiempo y bloqueos en tu día a día</strong>. Todo se guarda automáticamente y se conecta directo con tu <strong>Kanban WIP=2</strong>.
                         </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" onclick="startMatiasTour('microapps', 0)" style="background:linear-gradient(135deg, #14b8a6 0%, #0284c7 100%); color:#fff; border:none; padding:9px 15px; border-radius:10px; font-size:0.8rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-play"></i> Tour de Microapps
+                        </button>
+                        <button type="button" class="mapp-mini-btn" onclick="const b=document.getElementById('mapp-daily-benefit-guide'); b.style.display = b.style.display==='none' ? 'block' : 'none';" style="color:#6ee7b7; border-color:rgba(16,185,129,0.45);">
+                            <i class="fa-solid fa-compass"></i> ¿Cuál uso hoy?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GUÍA DE BENEFICIO DIARIO: ¿CUÁL MICROAPP ABRO SEGÚN LO QUE ME PASA HOY? -->
+                <div id="mapp-daily-benefit-guide" style="margin-top:1rem; padding-top:0.95rem; border-top:1px solid rgba(45,212,191,0.22);">
+                    <div style="font-size:0.78rem; font-weight:800; color:#5eead4; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:0.2rem;">
+                        <i class="fa-solid fa-sparkles"></i> Tutorial Rápido — ¿Qué microapp abro hoy y qué gano en mi día a día?
+                    </div>
+                    <div class="mapp-benefit-grid">
+                        <button type="button" class="mapp-benefit-card" onclick="switchMatiasMicroapp('mapp-autopsia')">
+                            <span style="font-size:0.72rem; font-weight:800; color:#d8b4fe;">SI TE FUE MAL EN UNA PRUEBA</span>
+                            <strong style="color:#fff; font-size:0.85rem;">1. 🔍 Autopsia de Prueba</strong>
+                            <span style="font-size:0.76rem; color:#a7f3d0; line-height:1.4;"><strong>Beneficio hoy:</strong> Dejas de culparte en vago ("no estudié") y sales en 2 min con un plan concreto para subir la próxima nota.</span>
+                        </button>
+                        <button type="button" class="mapp-benefit-card" onclick="switchMatiasMicroapp('mapp-gtd')">
+                            <span style="font-size:0.72rem; font-weight:800; color:#5eead4;">SI TIENES MIL COSAS EN LA CABEZA</span>
+                            <strong style="color:#fff; font-size:0.85rem;">2. 🧠 GTD Vaciado Mental</strong>
+                            <span style="font-size:0.76rem; color:#a7f3d0; line-height:1.4;"><strong>Beneficio hoy:</strong> Apagas el ruido mental, no se te olvidan guías ni fechas y estudias con la mente liviana.</span>
+                        </button>
+                        <button type="button" class="mapp-benefit-card" onclick="switchMatiasMicroapp('mapp-eisenhower')">
+                            <span style="font-size:0.72rem; font-weight:800; color:#60a5fa;">SI NO SABES POR DÓNDE PARTIR</span>
+                            <strong style="color:#fff; font-size:0.85rem;">3. 🔥 Matriz Eisenhower</strong>
+                            <span style="font-size:0.76rem; color:#a7f3d0; line-height:1.4;"><strong>Beneficio hoy:</strong> Atacas primero lo que realmente importa y dejas de quemar tu tarde en notificaciones o pánico de última hora.</span>
+                        </button>
+                        <button type="button" class="mapp-benefit-card" onclick="switchMatiasMicroapp('mapp-paes')">
+                            <span style="font-size:0.72rem; font-weight:800; color:#38bdf8;">SI QUIERES AVANZAR EN TU FUTURO</span>
+                            <strong style="color:#fff; font-size:0.85rem;">4. 🎓 Radar PAES & Futuro</strong>
+                            <span style="font-size:0.76rem; color:#a7f3d0; line-height:1.4;"><strong>Beneficio hoy:</strong> Entiendes la PAES paso a paso sin estrés y descubres carreras reales que sí te motivan.</span>
+                        </button>
+                        <button type="button" class="mapp-benefit-card" onclick="switchMatiasMicroapp('mapp-valentia')">
+                            <span style="font-size:0.72rem; font-weight:800; color:#34d399;">SI ENFRENTASTE ALGO INCÓMODO</span>
+                            <strong style="color:#fff; font-size:0.85rem;">5. 🛡️ Diario "Hoy Enfrenté"</strong>
+                            <span style="font-size:0.76rem; color:#a7f3d0; line-height:1.4;"><strong>Beneficio hoy:</strong> Ves evidencia real de tu valentía y madurez, subes tu autoestima y ganas confianza en casa.</span>
+                        </button>
                     </div>
                 </div>
 
@@ -2355,12 +2662,12 @@
                         <div class="app-guide-body">
                             <div>
                                 <p style="margin:0 0 6px 0;"><strong>En simple:</strong> Si cada vez que te sacas una mala nota dices "no estudié lo suficiente", no arreglas nada porque no sabes qué parte del método falló.</p>
-                                <p style="margin:0; color:#6ee7b7;"><strong>Utilidad real:</strong> En 2 minutos transformas cualquier tropiezo (ej. <em>Estadística y Probabilidad</em>) en una acción concreta con fecha y la mandas directo a tu Kanban.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>✨ Beneficio en tu día a día:</strong> Evitas volver a tropezar con la misma piedra (como en <em>Estadística y Probabilidad</em>), bajas la tensión en casa y en 2 minutos tienes un plan claro que se manda solo a tu Kanban.</p>
                             </div>
                             <ol class="app-guide-steps">
                                 <li>Anota el ramo/evaluación y la causa real de raíz (no el síntoma).</li>
                                 <li>Escribe <strong>1 micro-acción concreta de 15 min</strong> (en papel o pidiendo ayuda) y cuándo la haces.</li>
-                                <li>Presiona <strong>📋 Mandar al Kanban</strong> para que no quede en el aire, y marca <strong>✅ Ejecutada</strong> cuando la cumplas.</li>
+                                <li>Presiona <strong>📋 Mandar al Kanban</strong> para que no quede en el aire, y marca <strong>✅ Enfrentado</strong> cuando la cumplas.</li>
                             </ol>
                         </div>
                     </div>
@@ -2424,7 +2731,7 @@
                         <div class="app-guide-body">
                             <div>
                                 <p style="margin:0 0 6px 0;"><strong>En simple:</strong> Tu memoria de trabajo en TDAH no sirve de disco duro. Si guardas tareas en la cabeza, te estresas o se te olvidan.</p>
-                                <p style="margin:0; color:#6ee7b7;"><strong>Utilidad real:</strong> Capturas todo en el <em>Inbox</em> y luego decides si toma &lt;2 min (hacer ya), va a <em>Próxima Acción</em> o se manda al <em>Kanban</em>.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>✨ Beneficio en tu día a día:</strong> Te acuestas sin angustia pensando "se me olvidó algo", liberas cabeza para concentrarte mejor y disfrutas tus ratos de dibujo y vóley sin pendientes dando vueltas.</p>
                             </div>
                             <ol class="app-guide-steps">
                                 <li>Anota arriba cualquier pendiente (ej. guía de Estadística, leer carrera USS, duda al profe).</li>
@@ -2479,7 +2786,7 @@
                         <div class="app-guide-body">
                             <div>
                                 <p style="margin:0 0 6px 0;"><strong>En simple:</strong> Cuando todo parece igual de urgente o todo te da lata, terminas haciendo lo más cómodo (Q4) en vez de lo importante (Q2).</p>
-                                <p style="margin:0; color:#6ee7b7;"><strong>Utilidad real:</strong> Protege al menos 1 acción en <strong>Q2 (Futuro)</strong> cada semana para dejar de vivir apagando incendios.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>✨ Beneficio en tu día a día:</strong> Dejas de estudiar en pánico la noche anterior, terminas tus obligaciones antes y te queda más tiempo libre de calidad sin que te reten por atrasos.</p>
                             </div>
                             <ol class="app-guide-steps">
                                 <li>Anota tus tareas reales de la semana y asígnales su cuadrante (Q1 a Q4).</li>
@@ -2518,9 +2825,30 @@
                                 Domina paso a paso cómo funciona la PAES, busca más carreras seguido y registra lo que vas leyendo e investigando cada semana.
                             </p>
                         </div>
-                        <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-carreras')" style="border-color:#38bdf8; color:#7dd3fc;">
-                            <i class="fa-solid fa-sitemap"></i> Abrir Mallas Oficiales
-                        </button>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mapp-mini-btn" onclick="toggleMatiasAppGuide('mguide-paes')" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">❓ Tutorial</button>
+                            <button type="button" class="mapp-shortcut-btn" onclick="switchTab('tab-carreras')" style="border-color:#38bdf8; color:#7dd3fc;">
+                                <i class="fa-solid fa-sitemap"></i> Abrir Mallas Oficiales
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="mguide-paes">
+                        <div class="app-guide-head" onclick="toggleMatiasAppGuide('mguide-paes')">
+                            <span><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Cómo te ayuda el Radar PAES en tu día a día?</span>
+                            <span class="mapp-mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div>
+                                <p style="margin:0 0 6px 0;"><strong>En simple:</strong> La PAES y la universidad asustan solo cuando se ven como algo lejano y confuso. Aquí lo divides en 3 niveles claros, de lo básico a lo complejo.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>✨ Beneficio en tu día a día:</strong> Estudiar en el colegio cobra sentido real (porque ves cómo suma a tu NEM y a la carrera que elijas) y llegas a 4° Medio con tranquilidad y criterio propio.</p>
+                            </div>
+                            <ol class="app-guide-steps">
+                                <li>Marca los casilleros del <strong>Nivel 1 (Básico)</strong> primero; cuando lo domines, avanza a Nivel 2 y 3.</li>
+                                <li>Dedica 15 min a la semana a explorar una carrera o leer un tema que te llame la atención.</li>
+                                <li>Registra cada hallazgo abajo en tu bitácora para comentarlo con Diego.</li>
+                            </ol>
+                        </div>
                     </div>
 
                     <div class="grid-3" style="gap:1rem; margin-bottom:1.3rem;" id="mpaes-levels-grid">
@@ -2559,9 +2887,30 @@
                                 Cada vez que enfrentas algo incómodo en vez de esconderte, mentir o quedarte cómodo, entrenas tu madurez. Registra tus victorias reales aquí.
                             </p>
                         </div>
-                        <span id="mval-counter" style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; padding:6px 12px; border-radius:20px; font-size:0.8rem; font-weight:800;">
-                            0 enfrentamientos registrados
-                        </span>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" class="mapp-mini-btn" onclick="toggleMatiasAppGuide('mguide-valentia')" style="color:#7dd3fc; border-color:rgba(56,189,248,0.4);">❓ Tutorial</button>
+                            <span id="mval-counter" style="background:rgba(16,185,129,0.16); border:1px solid rgba(16,185,129,0.4); color:#6ee7b7; padding:6px 12px; border-radius:20px; font-size:0.8rem; font-weight:800;">
+                                0 enfrentamientos registrados
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="mguide-valentia">
+                        <div class="app-guide-head" onclick="toggleMatiasAppGuide('mguide-valentia')">
+                            <span><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Para qué sirve el Diario "Hoy Enfrenté"?</span>
+                            <span class="mapp-mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div>
+                                <p style="margin:0 0 6px 0;"><strong>En simple:</strong> En TDAH el cerebro tiende a olvidar tus avances y recordar solo los errores. Aquí guardas prueba concreta de cada vez que elegiste enfrentar en vez de esconderte.</p>
+                                <p style="margin:0; color:#6ee7b7;"><strong>✨ Beneficio en tu día a día:</strong> Te sientes más seguro contigo mismo, ves crecer tu tolerancia a la frustración día a día y construyes confianza real con tus papás con hechos visibles.</p>
+                            </div>
+                            <ol class="app-guide-steps">
+                                <li>Cada vez que enfrentes algo incómodo (un ramo duro, decir la verdad o probar un consejo), escríbelo en 1 línea.</li>
+                                <li>Elige la categoría y presiona <strong>Registrar Victoria</strong>.</li>
+                                <li>Cuando te sientas estancado, revisa tu lista para recordar de lo que sí eres capaz.</li>
+                            </ol>
+                        </div>
                     </div>
 
                     <form onsubmit="addMatiasValentia(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1rem;">
@@ -6660,6 +7009,303 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             renderMatiasValentia();
         }
 
+        // =========================================================================
+        // TOUR GUIADO INTERACTIVO DEL PLAN DE VUELO & MICROAPPS (MATÍAS)
+        // =========================================================================
+        const MTOUR_SEEN_KEY = "ah_matias_tour_seen_v1";
+        let activeMatiasTourMode = "plan";
+        let currentMTourStep = 0;
+        let isMTourOpen = false;
+
+        const MATIAS_PLAN_TOUR_STEPS = [
+            {
+                tab: "tab-overview",
+                selector: null,
+                icon: "🤹",
+                title: "¡Bienvenido a tu Plan de Vuelo 2.0, Matías!",
+                body: "Este portal reúne todo tu sistema personal para el colegio, tu mente con TDAH, tu futuro universitario y tus gustos (arte y vóley). No tienes que usarlo todo el mismo día.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Menos bloqueo mental, menos peleas en casa y más tiempo libre real sin culpa porque sabes exactamente qué hacer primero."
+            },
+            {
+                tab: "tab-overview",
+                selector: "nav.tabs",
+                icon: "🧭",
+                title: "Tu Barra de Secciones (Cada una resuelve 1 cosa)",
+                body: "Aquí arriba tienes tus pestañas: <strong>Diagnóstico, FODA y Ruta de Confianza</strong> (para ver tus metas), <strong>Mapeador 24H, Kanban y Paso Cero</strong> (para ejecutar), <strong>Reflexión TDAH y Microapps</strong> (tu consola diaria), y <strong>Vocacional, Carreras PAES y Vóley</strong>.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Abres solo la pestaña que necesitas en ese momento en vez de tener 20 ideas desordenadas en la cabeza."
+            },
+            {
+                tab: "tab-overview",
+                selector: "#matias-plan-tutorial-map",
+                icon: "🗺️",
+                title: "Mapa Rápido de Secciones",
+                body: "Siempre que olvides qué había en una pestaña, vuelve a <strong>Diagnóstico & Estructura</strong> y revisa este mapa interactivo con acceso directo en 1 clic.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Encuentras la herramienta exacta en 3 segundos sin perder tiempo buscando."
+            },
+            {
+                tab: "tab-horario",
+                selector: "#tab-horario .card",
+                icon: "⏰",
+                title: "Mapeador 24H (Tus 168 Horas en Colores)",
+                body: "Te permite pintar tu semana real (sueño, colegio, estudio, arte, vóley y tiempo libre) y editar tus propias categorías con <strong>⚙️ + Categoría / Editar</strong>.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Proteges tus horas de dibujo, vóley y descanso sin que el celular o los atrasos se coman tu tarde."
+            },
+            {
+                tab: "tab-kanban",
+                selector: "#tab-kanban .kanban-grid",
+                icon: "📋",
+                title: "Kanban GTD con Límite WIP = 2",
+                body: "Mantiene máximo <strong>2 tareas en 'En Foco'</strong> al mismo tiempo. Prohibido abrir una tercera hasta cerrar una de las dos.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Dejas de abrumarte por tener 8 cosas pendientes a medias; cierras una tarea y sientes alivio inmediato."
+            },
+            {
+                tab: "tab-paso-cero",
+                selector: "#tab-paso-cero .grid-2",
+                icon: "⚡",
+                title: "Paso Cero (5 Min) & Pomodoro sin Celular",
+                body: "Cuando una guía o materia se ve gigante, activas el reloj de <strong>solo 5 minutos</strong> para romper el hielo y luego sostienes foco 15 o 25 min.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Vences la parálisis inicial sin sufrir y terminas tus deberes en la mitad del tiempo."
+            },
+            {
+                tab: "tab-reflexion",
+                selector: "#tab-reflexion .ref-hero-box",
+                icon: "🧠",
+                title: "Reflexión TDAH & Pasar a la Acción",
+                body: "Te muestra cómo pasar de excusas vagas (<em>'no estudié lo suficiente'</em>) a detectar el fallo real y entrenar el músculo de <strong>ENFRENTAR</strong> ramos duros como Estadística.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Dejas de repetir la misma mala nota 4 veces y toleras mucho mejor equivocarte mientras practicas en casa."
+            },
+            {
+                tab: "tab-microapps",
+                selector: "#tab-microapps .subnav-pills",
+                icon: "🧩",
+                title: "Ventana de Microapps (Tu Consola Diaria)",
+                body: "Aquí tienes reunidas tus <strong>5 Microapps interactivas</strong>: 1) Autopsia de Prueba, 2) GTD Vaciado Mental, 3) Matriz Eisenhower, 4) Radar PAES y 5) Diario 'Hoy Enfrenté'. Todo se conecta a tu Kanban.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> En 2 minutos al día vacías tu cabeza, armas planes concretos y ves tu avance real. Usa el botón <strong>'Tour de Microapps'</strong> para ver cada una."
+            },
+            {
+                tab: "tab-voice",
+                selector: "#tab-voice .card",
+                icon: "🗣️",
+                title: "Sacar la Voz & Costo de Oportunidad",
+                body: "Tienes guiones listos para decir la verdad en 5 segundos sin miedo (y en la pestaña ⚖️ Costo de Oportunidad ves cuánta batería mental te roba mirar el celular entremedio).",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Te ahorras semanas de culpa o tensión familiar y cuidas tu energía para lo que sí te importa."
+            },
+            {
+                tab: "tab-carreras",
+                selector: "header .btn-header-tour",
+                icon: "🎓",
+                title: "Futuro PAES, Vóley y Repetir Tutorial",
+                body: "En <strong>Orientación Vocacional</strong> y <strong>Carreras & Mallas (PAES)</strong> exploras tu futuro ramo por ramo; en <strong>Vóley</strong> entrenas tu mente táctica; y en <strong>Plan 24h</strong> cierras tu día a las 21:30. Siempre puedes repetir este recorrido desde <strong>🎓 Tutorial del Plan</strong>.",
+                tip: "🎯 <strong>Tu primer paso hoy:</strong> Entra a <strong>🧩 Microapps</strong> y prueba 2 minutos la <em>Autopsia de Prueba</em> o captura 2 pendientes en <em>GTD</em>."
+            }
+        ];
+
+        const MATIAS_MICROAPPS_TOUR_STEPS = [
+            {
+                tab: "tab-microapps",
+                microapp: "mapp-autopsia",
+                selector: "#mapp-autopsia .card",
+                icon: "🔍",
+                title: "Microapp 1: Autopsia de Prueba (Reflexión → Acción)",
+                body: "Cuando te va mal en una prueba o te trabas en un ramo (como Estadística), en vez de quedarte en <em>'no estudié lo suficiente'</em>, anotas la causa exacta y 1 acción de 15 min con día y hora.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Transformas un tropezón en un plan claro en 2 minutos y con 1 clic lo mandas a tu Kanban para mejorar de verdad la siguiente nota."
+            },
+            {
+                tab: "tab-microapps",
+                microapp: "mapp-gtd",
+                selector: "#mapp-gtd .card",
+                icon: "🧠",
+                title: "Microapp 2: GTD Vaciado Mental",
+                body: "Es tu buzón rápido para anotar todo lo que te da vueltas (guías, dudas al profe, cosas de casa, ideas de dibujo o PAES) y clasificarlo por contexto.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Dejas de usar tu cerebro como agenda, duermes más tranquilo sin olvidar entregas y liberas mente para estudiar o descansar."
+            },
+            {
+                tab: "tab-microapps",
+                microapp: "mapp-eisenhower",
+                selector: "#mapp-eisenhower .card",
+                icon: "🔥",
+                title: "Microapp 3: Matriz de Eisenhower",
+                body: "Separa en 4 cuadrantes lo urgente de hoy (Q1), lo que construye tu futuro sin estrés (Q2: estudiar antes y PAES), el ruido (Q3) y la fuga del celular (Q4).",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Sabes exactamente por dónde empezar la tarde, evitas estudiar en pánico la noche anterior y ganas más tiempo libre."
+            },
+            {
+                tab: "tab-microapps",
+                microapp: "mapp-paes",
+                selector: "#mapp-paes .card",
+                icon: "🎓",
+                title: "Microapp 4: Radar PAES & Exploración de Futuro",
+                body: "Te guía de lo básico a lo complejo (Nivel 1 NEM/M1 → Nivel 2 Ponderaciones → Nivel 3 Ensayos) y guarda tu bitácora semanal de carreras y lecturas.",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> La universidad deja de dar miedo o parecer lejana; tus notas de hoy cobran sentido real y eliges tu futuro con criterio propio."
+            },
+            {
+                tab: "tab-microapps",
+                microapp: "mapp-valentia",
+                selector: "#mapp-valentia .card",
+                icon: "🛡️",
+                title: "Microapp 5: Diario de Enfrentamiento ('Hoy No Evadí')",
+                body: "Registra cada vez que enfrentaste algo incómodo (un ramo difícil, decir la verdad a tiempo, aceptar un buen consejo o salir de tu comodidad).",
+                tip: "✨ <strong>Beneficio en tu día a día:</strong> Entrenas tu madurez, ves pruebas concretas de tu valentía y reconstruyes la confianza en casa con hechos visibles."
+            }
+        ];
+
+        function getActiveMatiasTourSteps() {
+            return activeMatiasTourMode === "microapps" ? MATIAS_MICROAPPS_TOUR_STEPS : MATIAS_PLAN_TOUR_STEPS;
+        }
+
+        function startMatiasTour(mode, idx) {
+            activeMatiasTourMode = mode === "microapps" ? "microapps" : "plan";
+            currentMTourStep = typeof idx === "number" ? idx : 0;
+            isMTourOpen = true;
+            const bd = document.getElementById("mtour-backdrop");
+            const cd = document.getElementById("mtour-card");
+            if (bd) bd.classList.add("active");
+            if (cd) cd.classList.add("active");
+            renderMatiasTourStep();
+        }
+
+        function positionMatiasTourCard(targetEl) {
+            const card = document.getElementById("mtour-card");
+            const spot = document.getElementById("mtour-spotlight");
+            const backdrop = document.getElementById("mtour-backdrop");
+            if (!card || !spot || !backdrop) return;
+            if (!targetEl) {
+                spot.classList.remove("active");
+                backdrop.style.background = "rgba(3, 6, 14, 0.76)";
+                card.classList.add("centered");
+                card.style.top = "";
+                card.style.left = "";
+                return;
+            }
+            const rect = targetEl.getBoundingClientRect();
+            const pad = 8;
+            spot.style.top = Math.max(4, rect.top - pad) + "px";
+            spot.style.left = Math.max(4, rect.left - pad) + "px";
+            spot.style.width = Math.min(window.innerWidth - 8, rect.width + pad * 2) + "px";
+            spot.style.height = Math.min(window.innerHeight - 16, rect.height + pad * 2) + "px";
+            spot.classList.add("active");
+            backdrop.style.background = "transparent";
+
+            card.classList.remove("centered");
+            const cardW = Math.min(470, window.innerWidth - 24);
+            const cardH = card.offsetHeight || 300;
+            let top = rect.bottom + 16;
+            if (top + cardH > window.innerHeight - 14) top = rect.top - cardH - 16;
+            if (top < 14) top = Math.max(14, (window.innerHeight - cardH) / 2);
+            let left = rect.left + (rect.width / 2) - (cardW / 2);
+            left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
+            card.style.top = top + "px";
+            card.style.left = left + "px";
+        }
+
+        function renderMatiasTourStep() {
+            const steps = getActiveMatiasTourSteps();
+            const step = steps[currentMTourStep];
+            if (!step) return;
+            if (step.tab && typeof switchTab === "function") switchTab(step.tab);
+            if (step.microapp) switchMatiasMicroapp(step.microapp);
+
+            const total = steps.length;
+            const labelPrefix = activeMatiasTourMode === "microapps" ? "TOUR MICROAPPS" : "TUTORIAL PLAN DE VUELO";
+            const pill = document.getElementById("mtour-step-pill");
+            const titleEl = document.getElementById("mtour-title-text");
+            const bodyEl = document.getElementById("mtour-body-text");
+            const tipEl = document.getElementById("mtour-tip-box");
+            const dotsEl = document.getElementById("mtour-dots");
+            const prevBtn = document.getElementById("mtour-prev-btn");
+            const nextBtn = document.getElementById("mtour-next-btn");
+
+            if (pill) pill.textContent = `${labelPrefix} • PASO ${currentMTourStep + 1} DE ${total}`;
+            if (titleEl) titleEl.innerHTML = `<span>${step.icon}</span><span>${step.title}</span>`;
+            if (bodyEl) bodyEl.innerHTML = step.body;
+            if (tipEl) tipEl.innerHTML = step.tip;
+            if (dotsEl) {
+                dotsEl.innerHTML = steps.map((_, i) => `<span class="tour-dot ${i < currentMTourStep ? "done" : (i === currentMTourStep ? "current" : "")}"></span>`).join("");
+            }
+            if (prevBtn) prevBtn.style.visibility = currentMTourStep === 0 ? "hidden" : "visible";
+            if (nextBtn) {
+                nextBtn.innerHTML = currentMTourStep === total - 1
+                    ? `<i class="fa-solid fa-check"></i> ¡Listo, a usar mi Plan!`
+                    : `Siguiente <i class="fa-solid fa-arrow-right"></i>`;
+            }
+
+            const targetEl = step.selector ? document.querySelector(step.selector) : null;
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                setTimeout(() => positionMatiasTourCard(targetEl), 260);
+            } else {
+                positionMatiasTourCard(null);
+            }
+        }
+
+        function nextMatiasTourStep() {
+            const steps = getActiveMatiasTourSteps();
+            if (currentMTourStep < steps.length - 1) {
+                currentMTourStep++;
+                renderMatiasTourStep();
+            } else {
+                closeMatiasTour(true);
+            }
+        }
+
+        function prevMatiasTourStep() {
+            if (currentMTourStep > 0) {
+                currentMTourStep--;
+                renderMatiasTourStep();
+            }
+        }
+
+        function closeMatiasTour(markSeen) {
+            isMTourOpen = false;
+            const remember = document.getElementById("mtour-dont-show");
+            if (markSeen || (remember && remember.checked)) {
+                try { localStorage.setItem(MTOUR_SEEN_KEY, "true"); } catch (e) {}
+            }
+            const bd = document.getElementById("mtour-backdrop");
+            const sp = document.getElementById("mtour-spotlight");
+            const cd = document.getElementById("mtour-card");
+            if (bd) bd.classList.remove("active");
+            if (sp) sp.classList.remove("active");
+            if (cd) cd.classList.remove("active");
+        }
+
+        function initMatiasFirstVisitTour() {
+            try {
+                if (localStorage.getItem(MTOUR_SEEN_KEY) === "true") return;
+            } catch (e) {}
+            const isPinBlocking = () => {
+                const ov = document.getElementById("client-auth-overlay");
+                if (!ov) return false;
+                const st = window.getComputedStyle(ov);
+                return !ov.classList.contains("unlocked") && st.display !== "none" && st.visibility !== "hidden";
+            };
+            if (!isPinBlocking()) {
+                setTimeout(() => {
+                    if (!localStorage.getItem(MTOUR_SEEN_KEY)) startMatiasTour("plan", 0);
+                }, 500);
+                return;
+            }
+            const ov = document.getElementById("client-auth-overlay");
+            if (ov && typeof MutationObserver !== "undefined") {
+                const obs = new MutationObserver(() => {
+                    if (!isPinBlocking()) {
+                        obs.disconnect();
+                        setTimeout(() => {
+                            if (!localStorage.getItem(MTOUR_SEEN_KEY)) startMatiasTour("plan", 0);
+                        }, 380);
+                    }
+                });
+                obs.observe(ov, { attributes: true, attributeFilter: ["class", "style"] });
+            }
+        }
+
+        window.addEventListener("resize", () => {
+            if (!isMTourOpen) return;
+            const steps = getActiveMatiasTourSteps();
+            const step = steps[currentMTourStep];
+            const targetEl = step && step.selector ? document.querySelector(step.selector) : null;
+            positionMatiasTourCard(targetEl);
+        });
+
         document.addEventListener("DOMContentLoaded", () => {
             initMatiasShutdown();
             initToolsChecklists();
@@ -6667,6 +7313,7 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             checkSavedVocTest();
             updateOpportunitySimulator();
             initMatiasMicroapps();
+            initMatiasFirstVisitTour();
             if (window.MatiasCarrerasHub && typeof window.MatiasCarrerasHub.init === 'function') {
                 window.MatiasCarrerasHub.init();
             }
@@ -6708,6 +7355,36 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
         });
     
     </script>
+
+    <!-- OVERLAY DE TUTORIAL / TOUR GUIADO INTERACTIVO (MATÍAS) -->
+    <div id="mtour-backdrop" class="tour-backdrop" onclick="closeMatiasTour(false)"></div>
+    <div id="mtour-spotlight" class="tour-spotlight"></div>
+    <div id="mtour-card" class="tour-card centered" role="dialog" aria-modal="true" aria-labelledby="mtour-title-text">
+        <div class="tour-head">
+            <span id="mtour-step-pill" class="tour-step-pill">TUTORIAL • PASO 1 DE 10</span>
+            <button type="button" class="tour-close-x" onclick="closeMatiasTour(false)" title="Cerrar tutorial">&times;</button>
+        </div>
+        <h3 id="mtour-title-text" class="tour-title"></h3>
+        <p id="mtour-body-text" class="tour-body"></p>
+        <div id="mtour-tip-box" class="tour-tip"></div>
+        <div id="mtour-dots" class="tour-dots"></div>
+        <label class="tour-remember">
+            <input type="checkbox" id="mtour-dont-show" checked>
+            <span>No volver a mostrar automáticamente al entrar (puedes abrirlo cuando quieras arriba)</span>
+        </label>
+        <div class="tour-footer">
+            <button type="button" id="mtour-prev-btn" class="mapp-mini-btn" onclick="prevMatiasTourStep()">
+                <i class="fa-solid fa-arrow-left"></i> Anterior
+            </button>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button type="button" class="mapp-mini-btn" onclick="closeMatiasTour(true)" style="color:#94a3b8;">Saltar</button>
+                <button type="button" id="mtour-next-btn" onclick="nextMatiasTourStep()" style="background:linear-gradient(135deg, #14b8a6 0%, #0284c7 100%); color:#fff; border:none; padding:8px 15px; border-radius:8px; font-size:0.8rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <button type="button" id="btn-back-tabs-float" class="btn-back-tabs-float" onclick="document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth', block:'start'})">
         <i class="fa-solid fa-arrow-up"></i> Pestañas
     </button>
