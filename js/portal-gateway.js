@@ -288,10 +288,8 @@ function handleClientAuth(e) {
         }
     } else {
         if (errorMsg) {
-            const hintUser = (config.clientUser || (matchedAccount && matchedAccount.usernames ? matchedAccount.usernames[0] : storageId)).replace(/^@/, '');
-            const hintPin = config.clientPIN || (matchedAccount && matchedAccount.passwords ? matchedAccount.passwords[0] : "tu PIN");
             errorMsg.style.display = "block";
-            errorMsg.innerText = `⚠️ Clave o usuario no reconocido. Puedes ingresar con tu usuario (@${hintUser}) o tu clave (${hintPin}).`;
+            errorMsg.innerText = "⚠️ Clave de acceso incorrecta. Intenta nuevamente o solicítala a tu consultor.";
         }
         pinInput.focus();
         pinInput.select();
