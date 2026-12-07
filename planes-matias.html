@@ -1656,71 +1656,96 @@
             transform: translateY(-2px);
         }
 
-        /* ── CAPA TUTORIAL / TOUR GUIADO INTERACTIVO (MATÍAS) ── */
-        .tour-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(3, 6, 14, 0.74);
-            backdrop-filter: blur(2.5px);
-            -webkit-backdrop-filter: blur(2.5px);
-            z-index: 10000;
-            display: none;
-            opacity: 0;
-            transition: opacity 0.22s ease;
+        /* ── CAPA TUTORIAL / BARRA FLOTANTE NO INTRUSIVA (SIN TAPAR NI DESENFOCAR EL FONDO) ── */
+        body.tour-active {
+            padding-bottom: 270px !important;
         }
-        .tour-backdrop.active { display: block; opacity: 1; }
+        .tour-backdrop {
+            display: none !important;
+            pointer-events: none !important;
+        }
         .tour-spotlight {
             position: fixed;
-            z-index: 10001;
+            z-index: 9990;
             border-radius: 14px;
             border: 2px solid #2dd4bf;
-            box-shadow: 0 0 0 9999px rgba(3, 6, 14, 0.74), 0 0 28px rgba(45, 212, 191, 0.55);
+            box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.2), 0 0 26px rgba(45, 212, 191, 0.38);
+            background: rgba(45, 212, 191, 0.04);
             pointer-events: none;
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: top 0.22s ease, left 0.22s ease, width 0.22s ease, height 0.22s ease;
             display: none;
         }
         .tour-spotlight.active { display: block; }
         .tour-card {
             position: fixed;
             z-index: 10002;
-            width: min(470px, calc(100vw - 24px));
-            background: rgba(12, 16, 23, 0.98);
-            border: 1px solid rgba(45, 212, 191, 0.52);
-            border-radius: 18px;
-            padding: 1.35rem 1.4rem;
-            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), 0 0 32px rgba(20, 184, 166, 0.2);
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(680px, calc(100vw - 20px));
+            background: rgba(10, 15, 24, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 212, 191, 0.58);
+            border-radius: 16px;
+            padding: 0.95rem 1.15rem;
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.72), 0 0 22px rgba(20, 184, 166, 0.22);
             color: #f8fafc;
             display: none;
-            transition: top 0.25s ease, left 0.25s ease;
         }
-        .tour-card.active { display: block; animation: fadeIn 0.22s ease; }
-        .tour-card.centered {
-            top: 50% !important;
-            left: 50% !important;
-            transform: translate(-50%, -50%) !important;
+        .tour-card.active { display: block; animation: fadeIn 0.2s ease; }
+        .tour-card.minimized {
+            padding: 0.65rem 1rem;
         }
-        .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+        .tour-card.minimized .tour-collapsible {
+            display: none !important;
+        }
+        .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 0.45rem; flex-wrap: wrap; }
+        .tour-card.minimized .tour-head { margin-bottom: 0; }
         .tour-step-pill {
-            font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px;
+            font-size: 0.7rem; font-weight: 800; letter-spacing: 0.4px;
             color: #2dd4bf; background: rgba(20, 184, 166, 0.16);
-            border: 1px solid rgba(45, 212, 191, 0.4); padding: 3px 10px; border-radius: 999px;
+            border: 1px solid rgba(45, 212, 191, 0.4); padding: 3px 9px; border-radius: 999px;
         }
+        .tour-head-actions { display: flex; align-items: center; gap: 6px; }
+        .tour-min-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tour-min-btn:hover { background: rgba(45, 212, 191, 0.16); border-color: #2dd4bf; color: #fff; }
         .tour-close-x { background: transparent; border: none; color: #94a3b8; font-size: 1.05rem; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
         .tour-close-x:hover { background: rgba(255,255,255,0.08); color: #fff; }
-        .tour-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin: 0 0 0.45rem; color: #fff; display: flex; align-items: center; gap: 9px; }
-        .tour-body { font-size: 0.85rem; color: #cbd5e1; line-height: 1.56; margin: 0 0 0.8rem; }
+        .tour-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 800; margin: 0 0 0.35rem; color: #fff; display: flex; align-items: center; gap: 8px; }
+        .tour-body { font-size: 0.82rem; color: #cbd5e1; line-height: 1.48; margin: 0 0 0.55rem; }
         .tour-tip {
             background: rgba(16, 185, 129, 0.13); border-left: 3px solid #10b981;
-            border-radius: 8px; padding: 9px 11px; font-size: 0.79rem; color: #a7f3d0;
-            line-height: 1.48; margin-bottom: 0.9rem;
+            border-radius: 8px; padding: 7px 10px; font-size: 0.77rem; color: #a7f3d0;
+            line-height: 1.42; margin-bottom: 0.6rem;
         }
-        .tour-dots { display: flex; gap: 5px; margin-bottom: 0.85rem; }
-        .tour-dot { height: 5px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.12); transition: background 0.2s; }
+        .tour-dots { display: flex; gap: 4px; margin-bottom: 0.55rem; }
+        .tour-dot { height: 4px; flex: 1; border-radius: 999px; background: rgba(255,255,255,0.12); transition: background 0.2s; }
         .tour-dot.done { background: #14b8a6; }
         .tour-dot.current { background: #2dd4bf; }
         .tour-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .tour-remember { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.8rem; cursor: pointer; }
+        .tour-remember { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #94a3b8; cursor: pointer; }
         .tour-remember input { accent-color: #14b8a6; cursor: pointer; }
+        .tour-min-summary { display: none; font-size: 0.8rem; font-weight: 700; color: #fff; }
+        .tour-card.minimized .tour-min-summary { display: inline-flex; align-items: center; gap: 6px; }
+        @media (max-width: 640px) {
+            body.tour-active { padding-bottom: 300px !important; }
+            .tour-card { bottom: 8px; padding: 0.8rem 0.9rem; border-radius: 14px; }
+            .tour-title { font-size: 0.94rem; }
+            .tour-body { font-size: 0.78rem; }
+        }
         .btn-header-tour {
             background: rgba(20, 184, 166, 0.16);
             border: 1px solid rgba(45, 212, 191, 0.48);
@@ -7156,45 +7181,53 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             activeMatiasTourMode = mode === "microapps" ? "microapps" : "plan";
             currentMTourStep = typeof idx === "number" ? idx : 0;
             isMTourOpen = true;
-            const bd = document.getElementById("mtour-backdrop");
+            document.body.classList.add("tour-active");
             const cd = document.getElementById("mtour-card");
-            if (bd) bd.classList.add("active");
-            if (cd) cd.classList.add("active");
+            if (cd) {
+                cd.classList.add("active");
+                cd.classList.remove("minimized");
+            }
+            updateMatiasTourMinBtn(false);
             renderMatiasTourStep();
         }
 
-        function positionMatiasTourCard(targetEl) {
-            const card = document.getElementById("mtour-card");
+        function updateMatiasTourMinBtn(isMin) {
+            const btn = document.getElementById("mtour-min-btn");
+            if (btn) {
+                btn.innerHTML = isMin
+                    ? `<i class="fa-solid fa-chevron-up"></i> Expandir`
+                    : `<i class="fa-solid fa-eye"></i> Ver detrás`;
+            }
+        }
+
+        function toggleMatiasTourMinimize() {
+            const cd = document.getElementById("mtour-card");
+            if (!cd) return;
+            const isMin = cd.classList.toggle("minimized");
+            updateMatiasTourMinBtn(isMin);
+        }
+
+        function positionMatiasTourHighlight(targetEl) {
             const spot = document.getElementById("mtour-spotlight");
-            const backdrop = document.getElementById("mtour-backdrop");
-            if (!card || !spot || !backdrop) return;
+            if (!spot) return;
             if (!targetEl) {
                 spot.classList.remove("active");
-                backdrop.style.background = "rgba(3, 6, 14, 0.76)";
-                card.classList.add("centered");
-                card.style.top = "";
-                card.style.left = "";
                 return;
             }
             const rect = targetEl.getBoundingClientRect();
-            const pad = 8;
-            spot.style.top = Math.max(4, rect.top - pad) + "px";
-            spot.style.left = Math.max(4, rect.left - pad) + "px";
-            spot.style.width = Math.min(window.innerWidth - 8, rect.width + pad * 2) + "px";
-            spot.style.height = Math.min(window.innerHeight - 16, rect.height + pad * 2) + "px";
+            const card = document.getElementById("mtour-card");
+            const dockTop = card && card.classList.contains("active") ? card.getBoundingClientRect().top : window.innerHeight;
+            const visibleTop = Math.max(4, rect.top - 6);
+            const visibleBottom = Math.min(dockTop - 10, rect.bottom + 6);
+            if (visibleBottom <= visibleTop + 12 || rect.bottom < 0 || rect.top > dockTop) {
+                spot.classList.remove("active");
+                return;
+            }
+            spot.style.top = visibleTop + "px";
+            spot.style.left = Math.max(4, rect.left - 6) + "px";
+            spot.style.width = Math.min(window.innerWidth - 8, rect.width + 12) + "px";
+            spot.style.height = Math.max(24, visibleBottom - visibleTop) + "px";
             spot.classList.add("active");
-            backdrop.style.background = "transparent";
-
-            card.classList.remove("centered");
-            const cardW = Math.min(470, window.innerWidth - 24);
-            const cardH = card.offsetHeight || 300;
-            let top = rect.bottom + 16;
-            if (top + cardH > window.innerHeight - 14) top = rect.top - cardH - 16;
-            if (top < 14) top = Math.max(14, (window.innerHeight - cardH) / 2);
-            let left = rect.left + (rect.width / 2) - (cardW / 2);
-            left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
-            card.style.top = top + "px";
-            card.style.left = left + "px";
         }
 
         function renderMatiasTourStep() {
@@ -7205,17 +7238,19 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             if (step.microapp) switchMatiasMicroapp(step.microapp);
 
             const total = steps.length;
-            const labelPrefix = activeMatiasTourMode === "microapps" ? "TOUR MICROAPPS" : "TUTORIAL PLAN DE VUELO";
+            const labelPrefix = activeMatiasTourMode === "microapps" ? "TOUR MICROAPPS" : "TUTORIAL";
             const pill = document.getElementById("mtour-step-pill");
             const titleEl = document.getElementById("mtour-title-text");
+            const minSummaryEl = document.getElementById("mtour-min-summary");
             const bodyEl = document.getElementById("mtour-body-text");
             const tipEl = document.getElementById("mtour-tip-box");
             const dotsEl = document.getElementById("mtour-dots");
             const prevBtn = document.getElementById("mtour-prev-btn");
             const nextBtn = document.getElementById("mtour-next-btn");
 
-            if (pill) pill.textContent = `${labelPrefix} • PASO ${currentMTourStep + 1} DE ${total}`;
+            if (pill) pill.textContent = `${labelPrefix} • ${currentMTourStep + 1} / ${total}`;
             if (titleEl) titleEl.innerHTML = `<span>${step.icon}</span><span>${step.title}</span>`;
+            if (minSummaryEl) minSummaryEl.innerHTML = `<span>${step.icon}</span><span>${step.title}</span>`;
             if (bodyEl) bodyEl.innerHTML = step.body;
             if (tipEl) tipEl.innerHTML = step.tip;
             if (dotsEl) {
@@ -7224,16 +7259,19 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
             if (prevBtn) prevBtn.style.visibility = currentMTourStep === 0 ? "hidden" : "visible";
             if (nextBtn) {
                 nextBtn.innerHTML = currentMTourStep === total - 1
-                    ? `<i class="fa-solid fa-check"></i> ¡Listo, a usar mi Plan!`
+                    ? `<i class="fa-solid fa-check"></i> ¡Listo!`
                     : `Siguiente <i class="fa-solid fa-arrow-right"></i>`;
             }
 
             const targetEl = step.selector ? document.querySelector(step.selector) : null;
             if (targetEl) {
-                targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-                setTimeout(() => positionMatiasTourCard(targetEl), 260);
+                const absTop = targetEl.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({ top: Math.max(0, absTop - 22), behavior: "smooth" });
+                setTimeout(() => positionMatiasTourHighlight(targetEl), 280);
+                setTimeout(() => positionMatiasTourHighlight(targetEl), 520);
             } else {
-                positionMatiasTourCard(null);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                positionMatiasTourHighlight(null);
             }
         }
 
@@ -7256,17 +7294,39 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
 
         function closeMatiasTour(markSeen) {
             isMTourOpen = false;
+            document.body.classList.remove("tour-active");
             const remember = document.getElementById("mtour-dont-show");
             if (markSeen || (remember && remember.checked)) {
                 try { localStorage.setItem(MTOUR_SEEN_KEY, "true"); } catch (e) {}
             }
-            const bd = document.getElementById("mtour-backdrop");
             const sp = document.getElementById("mtour-spotlight");
             const cd = document.getElementById("mtour-card");
-            if (bd) bd.classList.remove("active");
             if (sp) sp.classList.remove("active");
             if (cd) cd.classList.remove("active");
         }
+
+        let mtourRafPending = false;
+        function syncMatiasTourHighlight() {
+            if (!isMTourOpen || mtourRafPending) return;
+            mtourRafPending = true;
+            requestAnimationFrame(() => {
+                mtourRafPending = false;
+                const steps = getActiveMatiasTourSteps();
+                const step = steps[currentMTourStep];
+                const targetEl = step && step.selector ? document.querySelector(step.selector) : null;
+                positionMatiasTourHighlight(targetEl);
+            });
+        }
+        window.addEventListener("scroll", syncMatiasTourHighlight, { passive: true });
+        window.addEventListener("resize", syncMatiasTourHighlight);
+        window.addEventListener("keydown", (e) => {
+            if (!isMTourOpen) return;
+            const tag = (document.activeElement && document.activeElement.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            if (e.key === "Escape") closeMatiasTour(false);
+            else if (e.key === "ArrowRight") nextMatiasTourStep();
+            else if (e.key === "ArrowLeft") prevMatiasTourStep();
+        });
 
         function initMatiasFirstVisitTour() {
             try {
@@ -7297,14 +7357,6 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
                 obs.observe(ov, { attributes: true, attributeFilter: ["class", "style"] });
             }
         }
-
-        window.addEventListener("resize", () => {
-            if (!isMTourOpen) return;
-            const steps = getActiveMatiasTourSteps();
-            const step = steps[currentMTourStep];
-            const targetEl = step && step.selector ? document.querySelector(step.selector) : null;
-            positionMatiasTourCard(targetEl);
-        });
 
         document.addEventListener("DOMContentLoaded", () => {
             initMatiasShutdown();
@@ -7356,31 +7408,41 @@ Además estuve investigando las mallas curriculares semestre a semestre. ¡Conve
     
     </script>
 
-    <!-- OVERLAY DE TUTORIAL / TOUR GUIADO INTERACTIVO (MATÍAS) -->
-    <div id="mtour-backdrop" class="tour-backdrop" onclick="closeMatiasTour(false)"></div>
+    <!-- BARRA FLOTANTE DE TUTORIAL NO INTRUSIVA (SIN DESENFOCAR NI TAPAR EL FONDO) -->
+    <div id="mtour-backdrop" class="tour-backdrop"></div>
     <div id="mtour-spotlight" class="tour-spotlight"></div>
-    <div id="mtour-card" class="tour-card centered" role="dialog" aria-modal="true" aria-labelledby="mtour-title-text">
+    <div id="mtour-card" class="tour-card" role="dialog" aria-label="Tutorial interactivo del Plan de Vuelo">
         <div class="tour-head">
-            <span id="mtour-step-pill" class="tour-step-pill">TUTORIAL • PASO 1 DE 10</span>
-            <button type="button" class="tour-close-x" onclick="closeMatiasTour(false)" title="Cerrar tutorial">&times;</button>
-        </div>
-        <h3 id="mtour-title-text" class="tour-title"></h3>
-        <p id="mtour-body-text" class="tour-body"></p>
-        <div id="mtour-tip-box" class="tour-tip"></div>
-        <div id="mtour-dots" class="tour-dots"></div>
-        <label class="tour-remember">
-            <input type="checkbox" id="mtour-dont-show" checked>
-            <span>No volver a mostrar automáticamente al entrar (puedes abrirlo cuando quieras arriba)</span>
-        </label>
-        <div class="tour-footer">
-            <button type="button" id="mtour-prev-btn" class="mapp-mini-btn" onclick="prevMatiasTourStep()">
-                <i class="fa-solid fa-arrow-left"></i> Anterior
-            </button>
-            <div style="display:flex; gap:8px; align-items:center;">
-                <button type="button" class="mapp-mini-btn" onclick="closeMatiasTour(true)" style="color:#94a3b8;">Saltar</button>
-                <button type="button" id="mtour-next-btn" onclick="nextMatiasTourStep()" style="background:linear-gradient(135deg, #14b8a6 0%, #0284c7 100%); color:#fff; border:none; padding:8px 15px; border-radius:8px; font-size:0.8rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="mtour-step-pill" class="tour-step-pill">TUTORIAL • 1 / 10</span>
+                <span id="mtour-min-summary" class="tour-min-summary"></span>
+            </div>
+            <div class="tour-head-actions">
+                <button type="button" id="mtour-min-btn" class="tour-min-btn" onclick="toggleMatiasTourMinimize()" title="Minimizar para ver toda la pantalla">
+                    <i class="fa-solid fa-eye"></i> Ver detrás
                 </button>
+                <button type="button" class="tour-close-x" onclick="closeMatiasTour(false)" title="Cerrar tutorial">&times;</button>
+            </div>
+        </div>
+        <div class="tour-collapsible">
+            <h3 id="mtour-title-text" class="tour-title"></h3>
+            <p id="mtour-body-text" class="tour-body"></p>
+            <div id="mtour-tip-box" class="tour-tip"></div>
+            <div id="mtour-dots" class="tour-dots"></div>
+            <div class="tour-footer">
+                <label class="tour-remember">
+                    <input type="checkbox" id="mtour-dont-show" checked>
+                    <span>No abrir solo al entrar</span>
+                </label>
+                <div style="display:flex; gap:7px; align-items:center;">
+                    <button type="button" id="mtour-prev-btn" class="mapp-mini-btn" onclick="prevMatiasTourStep()">
+                        <i class="fa-solid fa-arrow-left"></i> Anterior
+                    </button>
+                    <button type="button" class="mapp-mini-btn" onclick="closeMatiasTour(true)" style="color:#94a3b8;">Cerrar</button>
+                    <button type="button" id="mtour-next-btn" onclick="nextMatiasTourStep()" style="background:linear-gradient(135deg, #14b8a6 0%, #0284c7 100%); color:#fff; border:none; padding:7px 14px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                        Siguiente <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
