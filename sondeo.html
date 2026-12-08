@@ -968,9 +968,80 @@
             position: relative;
         }
 
+        /* Gatekeeper Interno de Consultoría */
+        body.sondeo-locked header,
+        body.sondeo-locked main.app-container,
+        body.sondeo-locked footer {
+            display: none !important;
+        }
+        #internal-sondeo-gatekeeper {
+            min-height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), #050608 60%);
+        }
+        body.sondeo-locked #internal-sondeo-gatekeeper {
+            display: flex;
+        }
+        .internal-gate-card {
+            width: 100%;
+            max-width: 470px;
+            background: #0d0f14;
+            border: 1.5px solid rgba(56, 189, 248, 0.4);
+            border-radius: 20px;
+            padding: 32px 26px;
+            text-align: center;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+        }
+
     </style>
 </head>
-<body>
+<body class="sondeo-locked">
+
+    <!-- GATEKEEPER USO INTERNO (EVITA EXPONER RECETARIO COMPLETO EN PÚBLICO) -->
+    <section id="internal-sondeo-gatekeeper" aria-label="Acceso Interno Sondeo Completo">
+        <div class="internal-gate-card">
+            <div style="width:56px; height:56px; margin:0 auto 12px auto; border-radius:50%; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.45); display:flex; align-items:center; justify-content:center; font-size:1.65rem;">
+                🔒
+            </div>
+            <span style="display:inline-block; font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#38bdf8; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28); padding:3px 10px; border-radius:99px; margin-bottom:10px;">
+                Uso Interno · Consultoría 1:1
+            </span>
+            <h2 style="font-size:1.35rem; font-weight:800; color:#ffffff; margin:0 0 8px 0;">
+                Sondeo Diagnóstico Completo 360°
+            </h2>
+            <p style="font-size:0.84rem; color:#a1a1aa; line-height:1.5; margin:0 0 18px 0;">
+                Esta herramienta es de <b style="color:#fff;">trabajo interno</b> para sesiones 1:1 (contiene el recetario completo de módulos). Si buscas el diagnóstico interactivo de negocios y áreas, usa la versión de terreno en la página principal:
+            </p>
+            <a href="index.html#sondeos" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 16px; border-radius:50px; background:#ffffff; color:#000000; font-weight:800; font-size:0.88rem; text-decoration:none; margin-bottom:18px; box-sizing:border-box;">
+                <span>⚡</span> Ir al Sondeo de Terreno (Landing) →
+            </a>
+
+            <div style="border-top:1px dashed #27272a; padding-top:16px; text-align:left;">
+                <div style="font-size:0.75rem; font-weight:800; color:#cbd5e1; margin-bottom:8px; text-align:center;">
+                    Acceso Consultor (Diego)
+                </div>
+                <div id="internal-gate-error" style="display:none; background:rgba(239,68,68,0.12); border:1px solid #ef4444; color:#fca5a5; padding:8px 10px; border-radius:8px; font-size:0.78rem; margin-bottom:10px;"></div>
+                <form onsubmit="window.unlockInternalSondeo(event); return false;" style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="password" id="internal-gate-pin" placeholder="PIN Maestro Consultor" autocomplete="off" required style="flex:1; min-width:170px; padding:10px 12px; background:#141720; border:1px solid #334155; border-radius:10px; color:#fff; font-size:0.9rem; font-family:monospace; text-align:center;" />
+                    <button type="submit" style="padding:10px 18px; background:#38bdf8; color:#000000; border:none; border-radius:10px; font-weight:800; font-size:0.86rem; cursor:pointer;">
+                        Desbloquear →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('ah_consultor_auth') === 'true') {
+                    document.body.classList.remove('sondeo-locked');
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <header>
         <div class="logo-container">
@@ -995,6 +1066,9 @@
             <a href="https://wa.me/56975590132?text=Hola%20Diego,%20me%20gustaria%20coordinar%20mi%20Sesion%201a1%20del%20Sondeo%20Maestro" target="_blank" style="display:flex; align-items:center; gap:6px; background: rgba(255, 255, 255, 0.08); border: 1px solid #333333; color: #ffffff; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-decoration:none; transition:all 0.2s ease;">
                 <span>📅</span> Contacto
             </a>
+            <button type="button" onclick="window.lockInternalSondeo()" title="Bloquear acceso interno de consultor" style="display:flex; align-items:center; gap:5px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; padding:6px 12px; border-radius:20px; font-size:0.78rem; font-weight:700; cursor:pointer;">
+                <span>🔒</span> Bloquear
+            </button>
         </div>
     </header>
 
@@ -4390,6 +4464,45 @@ Me gustaría coordinar una sesión 1a1 contigo para revisar mi caso y armar mi P
             updateUserHeaderUI();
         }, 300);
     });
+
+    // ================= GATEKEEPER INTERNO CONSULTOR =================
+    window.unlockInternalSondeo = function(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const inp = document.getElementById('internal-gate-pin');
+        const errBox = document.getElementById('internal-gate-error');
+        if (!inp) return;
+        const pin = inp.value.trim().toLowerCase();
+        const cleanPin = pin.replace(/[\s\-_]/g, '');
+        const validMasterPins = [
+            "2026", "admin2026", "diego2026", "master2026",
+            "ah-master9132", "ah-master-9132", "ahmaster9132",
+            "ah-diego9132", "ah-diego-9132", "ahdiego9132",
+            "diego9132", "diego_ah_master", "diegoahmaster",
+            "diegop1990", "diego1990", "diego", "admin"
+        ];
+        if (validMasterPins.includes(pin) || validMasterPins.includes(cleanPin)) {
+            try {
+                localStorage.setItem("ah_consultor_auth", "true");
+                localStorage.setItem("ah_client_auth_session", "authenticated_ok");
+            } catch (err) {}
+            document.body.classList.remove('sondeo-locked');
+            if (errBox) errBox.style.display = 'none';
+        } else {
+            if (errBox) {
+                errBox.innerText = "⚠️ PIN de consultor no válido. Acceso restringido a trabajo interno.";
+                errBox.style.display = 'block';
+            }
+            inp.focus();
+            inp.select();
+        }
+    };
+
+    window.lockInternalSondeo = function() {
+        try { localStorage.removeItem("ah_consultor_auth"); } catch (err) {}
+        document.body.classList.add('sondeo-locked');
+        const inp = document.getElementById('internal-gate-pin');
+        if (inp) inp.value = '';
+    };
 
     </script>
     </body>
