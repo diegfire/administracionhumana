@@ -1,0 +1,617 @@
+/* ============================================================================
+   AICC SGP EXPERIENCE CORE — ESTANDARIZACIÓN, MICROAPPS CENTRALIZADAS,
+   TUTORIAL INTERACTIVO Y PERSONALIZACIÓN DE COLOR
+   ============================================================================ */
+
+:root {
+    --sgp-accent: #10b981;
+    --sgp-accent-rgb: 16, 185, 129;
+    --sgp-accent-contrast: #032219;
+    --sgp-accent-soft: rgba(16, 185, 129, 0.14);
+    --sgp-accent-border: rgba(16, 185, 129, 0.42);
+}
+
+/* Header Action Pills (Tour & Color Picker) */
+.sgp-header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 50px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--sgp-accent-border);
+    color: #f8fafc;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.sgp-header-pill:hover {
+    background: var(--sgp-accent-soft);
+    border-color: var(--sgp-accent);
+    transform: translateY(-1px);
+}
+
+.sgp-header-pill-tour {
+    background: var(--sgp-accent-soft);
+    border-color: var(--sgp-accent-border);
+    color: #f8fafc;
+}
+
+.sgp-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--sgp-accent);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 8px rgba(var(--sgp-accent-rgb), 0.7);
+    flex-shrink: 0;
+}
+
+/* Color Picker Popover */
+.sgp-color-popover {
+    position: fixed;
+    top: 74px;
+    right: 22px;
+    width: min(330px, calc(100vw - 24px));
+    background: #0c121e;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 3px solid var(--sgp-accent);
+    border-radius: 16px;
+    padding: 1rem 1.05rem;
+    z-index: 999990;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75);
+    display: none;
+    color: #f8fafc;
+}
+
+.sgp-color-popover.open {
+    display: block;
+    animation: sgpFadeIn 0.18s ease;
+}
+
+@keyframes sgpFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sgp-color-pop-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.55rem;
+}
+
+.sgp-color-pop-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sgp-color-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.15rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.sgp-color-close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.sgp-swatches-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 0.7rem 0 0.85rem;
+}
+
+.sgp-swatch-btn {
+    height: 32px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    position: relative;
+}
+
+.sgp-swatch-btn:hover {
+    transform: scale(1.07);
+    border-color: #ffffff;
+}
+
+.sgp-swatch-btn.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.sgp-custom-color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-bottom: 0.75rem;
+}
+
+.sgp-custom-color-row input[type="color"] {
+    width: 38px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.sgp-color-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.sgp-btn-mini {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+
+.sgp-btn-mini:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.sgp-btn-accent {
+    background: var(--sgp-accent);
+    border: 1px solid var(--sgp-accent);
+    color: var(--sgp-accent-contrast);
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 0.77rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ============================================================================
+   CAJA CENTRALIZADA DE MICROAPLICACIONES (#tab-microapps)
+   ============================================================================ */
+.sgp-central-box {
+    background: linear-gradient(135deg, rgba(var(--sgp-accent-rgb), 0.08) 0%, rgba(12, 16, 24, 0.94) 100%);
+    border: 1px solid var(--sgp-accent-border);
+    border-radius: 18px;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1.25rem;
+}
+
+.sgp-central-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 0.9rem;
+}
+
+.sgp-central-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.sgp-central-sub {
+    margin: 4px 0 0;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    max-width: 880px;
+    line-height: 1.48;
+}
+
+.sgp-module-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 0.95rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    align-items: center;
+}
+
+.sgp-module-map-label {
+    font-size: 0.71rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    margin-right: 4px;
+}
+
+.sgp-module-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+
+.sgp-module-chip:hover {
+    border-color: var(--sgp-accent);
+    color: #ffffff;
+}
+
+.sgp-module-chip.active {
+    background: var(--sgp-accent-soft);
+    border-color: var(--sgp-accent);
+    color: #ffffff;
+}
+
+.sgp-module-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(var(--sgp-accent-rgb), 0.22);
+    color: var(--sgp-accent);
+}
+
+.sgp-subnav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.sgp-subnav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-family: inherit;
+    transition: all 0.18s ease;
+}
+
+.sgp-subnav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.sgp-subnav-btn.active {
+    background: var(--sgp-accent);
+    border-color: var(--sgp-accent);
+    color: var(--sgp-accent-contrast);
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(var(--sgp-accent-rgb), 0.35);
+}
+
+.sgp-microapp-pane {
+    display: none;
+}
+
+.sgp-microapp-pane.active {
+    display: block;
+    animation: sgpFadeIn 0.2s ease;
+}
+
+/* Session Addons Slot inside Centralized Microapps Box */
+.sgp-session-addons-box {
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.sgp-session-addons-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #cbd5e1;
+    margin-bottom: 0.45rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sgp-session-addons-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sgp-addon-pill {
+    font-size: 0.74rem;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 8px;
+    padding: 4px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Universal Embedded Microapps (for lightweight clients like Alvaro/Carlos/Karina/Emi) */
+.sgp-um-card {
+    background: #0b0f17;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.sgp-um-guide {
+    background: rgba(var(--sgp-accent-rgb), 0.08);
+    border: 1px solid var(--sgp-accent-border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    margin: 0.8rem 0 1rem;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.sgp-um-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+}
+
+.sgp-um-input, .sgp-um-select {
+    background: #141925;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    padding: 8px 11px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-family: inherit;
+}
+
+.sgp-um-input {
+    flex: 1;
+    min-width: 210px;
+}
+
+.sgp-um-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.sgp-um-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.sgp-um-col {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 0.85rem;
+    min-height: 140px;
+}
+
+.sgp-um-item {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9px;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: #f1f5f9;
+}
+
+/* ============================================================================
+   TOUR GUIADO UNIVERSAL (NON-INTRUSIVE SPOTLIGHT + DOCK CARD)
+   ============================================================================ */
+body.sgp-tour-active {
+    padding-bottom: 280px !important;
+}
+
+.sgp-tour-spotlight {
+    position: fixed;
+    border-radius: 14px;
+    border: 2px solid var(--sgp-accent);
+    box-shadow: 0 0 0 9999px rgba(2, 6, 14, 0.52), 0 0 24px rgba(var(--sgp-accent-rgb), 0.55);
+    z-index: 999970;
+    pointer-events: none;
+    display: none;
+    transition: all 0.25s ease;
+}
+
+.sgp-tour-spotlight.active {
+    display: block;
+}
+
+.sgp-tour-card {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: min(740px, calc(100vw - 20px));
+    background: rgba(11, 16, 27, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--sgp-accent-border);
+    border-top: 3px solid var(--sgp-accent);
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    z-index: 999980;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78);
+    display: none;
+    color: #f8fafc;
+}
+
+.sgp-tour-card.active {
+    display: block;
+    animation: sgpFadeIn 0.2s ease;
+}
+
+.sgp-tour-card.minimized .sgp-tour-collapsible {
+    display: none;
+}
+
+.sgp-tour-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 0.45rem;
+}
+
+.sgp-tour-card.minimized .sgp-tour-head {
+    margin-bottom: 0;
+}
+
+.sgp-tour-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--sgp-accent-soft);
+    border: 1px solid var(--sgp-accent-border);
+    color: var(--sgp-accent);
+}
+
+.sgp-tour-min-summary {
+    display: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.sgp-tour-card.minimized .sgp-tour-min-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sgp-tour-title {
+    margin: 0.2rem 0 0.35rem;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sgp-tour-body {
+    margin: 0 0 0.55rem;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.sgp-tour-tip {
+    background: rgba(var(--sgp-accent-rgb), 0.09);
+    border-left: 3px solid var(--sgp-accent);
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.79rem;
+    color: #e2e8f0;
+    margin-bottom: 0.65rem;
+    line-height: 1.45;
+}
+
+.sgp-tour-dots {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 0.65rem;
+}
+
+.sgp-tour-dot {
+    height: 4px;
+    flex: 1;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.sgp-tour-dot.done {
+    background: rgba(var(--sgp-accent-rgb), 0.55);
+}
+
+.sgp-tour-dot.current {
+    background: var(--sgp-accent);
+}
+
+.sgp-tour-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sgp-tour-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.sgp-tour-remember input {
+    accent-color: var(--sgp-accent);
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .sgp-color-popover {
+        right: 12px;
+        top: 66px;
+    }
+    .sgp-tour-card {
+        bottom: 8px;
+        padding: 0.85rem 0.95rem;
+    }
+}

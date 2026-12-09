@@ -491,6 +491,126 @@
         .btn-tool-reset:hover {
             color: #f87171;
         }
+
+        /* ── MÓDULO SEGUIMIENTO TOMÁS, PANTALLAS, PUNTOS E INVENTARIO MAMÁ ── */
+        .tomas-subgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.15rem;
+            margin-bottom: 1.35rem;
+        }
+        .tomas-intransables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.35rem;
+        }
+        .intransable-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #3b82f6;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.65rem;
+            transition: all 0.2s ease;
+        }
+        .intransable-card.done-today {
+            background: rgba(16, 185, 129, 0.09);
+            border-color: rgba(16, 185, 129, 0.45);
+            border-left-color: #10b981;
+        }
+        .edu-pill-box {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 12px;
+            padding: 1.05rem;
+        }
+        .tomas-points-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 14px;
+            padding: 1.15rem 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .tomas-chore-row {
+            background: #10141f;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 0.55rem;
+        }
+        .tomas-chore-row.constant-priority {
+            border-left: 3px solid #f59e0b;
+            background: rgba(245, 158, 11, 0.05);
+        }
+        .tomas-badge-cat {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+        }
+        .tomas-btn-pts {
+            background: #10b981;
+            color: #022c22;
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .tomas-btn-pts:hover { filter: brightness(1.1); }
+        .tomas-btn-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .tomas-btn-ghost:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+        .tomas-input {
+            background: #141824;
+            border: 1px solid #334155;
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-family: inherit;
+        }
+        .tomas-chip-quick {
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #ddd6fe;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .tomas-chip-quick:hover { background: rgba(139, 92, 246, 0.28); }
+
     </style>
 </head>
 <body>
@@ -623,8 +743,6 @@
             <button class="tab-btn" onclick="switchTab('tab-batching')" style="border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.06);">
                 <i class="fa-solid fa-layer-group" style="color: #f59e0b;"></i> Batching por Lotes
             </button>
-                <i class="fa-solid fa-list-check"></i> Kanban GTD (Límite WIP=2)
-            </button>
             <button class="tab-btn" onclick="switchTab('tab-eisenhower')">
                 <i class="fa-solid fa-table-cells-large"></i> Matriz Eisenhower Quirúrgica
             </button>
@@ -637,8 +755,8 @@
             <button class="tab-btn" onclick="switchTab('tab-ritma')" style="border: 1px solid rgba(236, 72, 153, 0.5); background: rgba(236, 72, 153, 0.1);">
                 <i class="fa-solid fa-seedling" style="color: #f472b6;"></i> 🌿 Ritma × AH (Laboratorio)
             </button>
-            <button class="tab-btn" onclick="switchTab('tab-tomas')">
-                <i class="fa-solid fa-child-reaching"></i> Logística Familiar & Tomás (13 años)
+            <button class="tab-btn" onclick="switchTab('tab-tomas')" style="border: 1px solid rgba(59, 130, 246, 0.45); background: rgba(59, 130, 246, 0.08);">
+                <i class="fa-solid fa-child-reaching" style="color: #60a5fa;"></i> 👶 Tomás: Acuerdos, Puntos & Hogar
             </button>
             <button class="tab-btn" onclick="switchTab('tab-finanzas')">
                 <i class="fa-solid fa-wallet"></i> GPS Financiero 50/30/20
@@ -1920,18 +2038,234 @@ A partir de la web de Administración Humana y de mi contexto específico:
              TAB 8: LOGÍSTICA FAMILIAR & TOMÁS
              ========================================================================= -->
         <div id="tab-tomas" class="tab-content">
+            <!-- BANNER PRINCIPAL -->
             <div class="diagnostic-box" style="border-left-color:#3b82f6;">
-                <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin-bottom:0.4rem;">
-                    👶 Logística Familiar & Acompañamiento a Tomás (13 Años)
-                </h3>
-                <p style="color:#cbd5e1; font-size:0.88rem; line-height:1.5; margin:0;">
-                    Estructura clara de actividades extraprogramáticas, alimentación y el espacio protegido para el vínculo madre-hijo.
-                </p>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                    <div style="flex:1; min-width:260px;">
+                        <span class="hero-tea-badge" style="background:rgba(59,130,246,0.14); border-color:rgba(59,130,246,0.4); color:#60a5fa;">
+                            <i class="fa-solid fa-house-user"></i> Espacio Compartido Madre–Hijo • Tomás (13 años) & Alejandra
+                        </span>
+                        <h3 style="font-family:var(--font-display); font-size:1.38rem; font-weight:800; margin:0.25rem 0 0.45rem 0;">
+                            👶 Seguimiento de Tomás, Acuerdos del Hogar, Puntos & Crianza Consciente
+                        </h3>
+                        <p style="color:#cbd5e1; font-size:0.88rem; line-height:1.55; margin:0;">
+                            Esta pestaña está pensada para que <strong>Alejandra pueda hacer seguimiento diario</strong> y también para que <strong>Tomás pueda leerla acompañado</strong>: combina acuerdos intransables, educación sobre pantallas y tiempo, deberes constantes con sistema de puntos/premios, imprimible a la vista y un inventario de todo lo que Alejandra hace bien como mamá.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" onclick="printTomasSheet()" style="background:#ffffff; color:#0f172a; border:none; padding:9px 15px; border-radius:9px; font-weight:800; font-size:0.82rem; cursor:pointer; display:inline-flex; align-items:center; gap:7px; box-shadow:0 4px 14px rgba(255,255,255,0.18);">
+                            <i class="fa-solid fa-print"></i> Imprimir Hoja de Deberes para Tomás
+                        </button>
+                        <a href="04_Imprimibles_Fisicos/Hub_Imprimibles_Alejandra.html#sheet-6" target="_blank" style="background:rgba(59,130,246,0.18); color:#93c5fd; border:1px solid rgba(59,130,246,0.45); padding:9px 14px; border-radius:9px; font-weight:700; font-size:0.82rem; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-file-pdf"></i> Ver en Hub Imprimibles
+                        </a>
+                    </div>
+                </div>
             </div>
 
+            <!-- TUTORIAL RÁPIDO DE LA PESTAÑA -->
+            <div class="tutorial-box" style="border:1px solid rgba(56,189,248,0.35); border-left:4px solid #38bdf8; background:linear-gradient(135deg, rgba(56,189,248,0.08) 0%, rgba(15,23,42,0.82) 100%); border-radius:14px; padding:1.15rem 1.35rem; margin-bottom:1.4rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.65rem;">
+                    <h4 style="margin:0; font-family:var(--font-display); font-size:1.05rem; color:#7dd3fc;">
+                        <i class="fa-solid fa-graduation-cap"></i> Tutorial Rápido: ¿Cómo usar esta pestaña en 4 pasos?
+                    </h4>
+                    <span style="font-size:0.74rem; color:#94a3b8; font-weight:700;">⏱️ Lectura & uso diario: 3 min</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.85rem; font-size:0.81rem; color:#cbd5e1; line-height:1.48;">
+                    <div style="background:rgba(0,0,0,0.28); padding:0.75rem; border-radius:10px; border-left:3px solid #38bdf8;">
+                        <strong style="color:#7dd3fc;">1. Leer juntos la guía de pantallas</strong><br>
+                        Conversen el bloque educativo de abajo sobre usar el teléfono como herramienta y proteger el talento y el tiempo.
+                    </div>
+                    <div style="background:rgba(0,0,0,0.28); padding:0.75rem; border-radius:10px; border-left:3px solid #10b981;">
+                        <strong style="color:#34d399;">2. Chequear los 4 Intransables</strong><br>
+                        Orden común, reponer pantalla con descanso, comida juntos e higiene personal. Son la base no negociable.
+                    </div>
+                    <div style="background:rgba(0,0,0,0.28); padding:0.75rem; border-radius:10px; border-left:3px solid #f59e0b;">
+                        <strong style="color:#fbbf24;">3. Sumar puntos & imprimir</strong><br>
+                        Marca lavavajillas, loza, basura y los ítems que personalices para sumar puntos y canjear premios. Imprime la hoja para la pared o refrigerador.
+                    </div>
+                    <div style="background:rgba(0,0,0,0.28); padding:0.75rem; border-radius:10px; border-left:3px solid #a78bfa;">
+                        <strong style="color:#c4b5fd;">4. Inventario Mamá</strong><br>
+                        Al cerrar el día, anota qué SÍ hiciste bien con Tomás para apagar la autoexigencia con evidencia real.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: EDUCACIÓN PARA LEER JUNTOS (PANTALLAS, TALENTO Y VALOR DEL TIEMPO) -->
+            <div class="card-custom" style="border-color:rgba(56,189,248,0.35); background:linear-gradient(135deg, rgba(14,116,144,0.08) 0%, rgba(10,12,20,0.96) 100%);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.9rem;">
+                    <div>
+                        <span class="tomas-badge-cat" style="background:rgba(56,189,248,0.18); color:#38bdf8;">📖 Sección de Lectura Compartida (Tomás + Mamá)</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.18rem; color:#fff; margin:0.35rem 0 0;">
+                            📱 El Teléfono como Herramienta, Cuidar la Mente & Valorar tu Tiempo
+                        </h4>
+                    </div>
+                    <button type="button" id="btn-tomas-edu-read" onclick="markTomasEduRead()" class="tomas-btn-pts" style="background:#38bdf8; color:#082f49;">
+                        <i class="fa-solid fa-book-open-reader"></i> Conversado Juntos Hoy
+                    </button>
+                </div>
+                <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.55; margin-bottom:1rem;">
+                    <em>Para leer juntos sin sermones:</em> La tecnología y el teléfono son excelentes <strong>herramientas</strong> cuando tú decides para qué los usas (aprender una partitura en piano, revisar técnica de karate, organizar tus horarios, hablar con amigos). El problema aparece cuando la pantalla decide por ti y te quita tiempo de vida real.
+                </p>
+
+                <div class="tomas-subgrid" style="margin-bottom:0.8rem;">
+                    <div class="edu-pill-box">
+                        <h5 style="color:#f87171; font-size:0.92rem; margin:0 0 0.5rem 0;"><i class="fa-solid fa-triangle-exclamation"></i> ¿Qué pasa cuando sobran horas de pantalla?</h5>
+                        <ul style="font-size:0.81rem; color:#cbd5e1; line-height:1.55; padding-left:1.1rem; margin:0;">
+                            <li><strong>Fatiga de atención ("resaca digital"):</strong> El cerebro recibe demasiados estímulos rápidos; luego leer, estudiar o concentrarte en clase cuesta el doble.</li>
+                            <li><strong>Trampa de la dopamina fácil:</strong> Después de horas de videos cortos o juegos, todo lo que construye talento real (practicar piano, entrenar karate o esgrima) parece "lento".</li>
+                            <li><strong>Peor descanso y memoria:</strong> La luz y la activación nocturna quitan sueño profundo, justo cuando el cuerpo fija lo que aprendiste en el día.</li>
+                        </ul>
+                    </div>
+
+                    <div class="edu-pill-box" style="border-color:rgba(16,185,129,0.32);">
+                        <h5 style="color:#34d399; font-size:0.92rem; margin:0 0 0.5rem 0;"><i class="fa-solid fa-hourglass-half"></i> Valoración del Tiempo & Talento en Construcción</h5>
+                        <ul style="font-size:0.81rem; color:#cbd5e1; line-height:1.55; padding-left:1.1rem; margin:0;">
+                            <li><strong>El tiempo no se rebobina:</strong> A los 13 años tus horas valen oro porque estás entrenando tu cuerpo (karate, esgrima), tu oído creativo (piano) y tu criterio propio.</li>
+                            <li><strong>Teléfono como aliado, no como jefe:</strong> Úsalo con propósito claro (ej. buscar un acorde, cronometrar una rutina, coordinar algo útil) y suéltalo al terminar.</li>
+                            <li><strong>Regla de equilibrio:</strong> Cada hora de pantalla se paga cuidando tu descanso real para que tu mente vuelva fresca al día siguiente.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="tomas-edu-status" style="font-size:0.78rem; color:#7dd3fc; font-weight:700;"></div>
+            </div>
+
+            <!-- SECCIÓN 2: LOS 4 INTRANSABLES DEL HOGAR -->
+            <div class="card-custom" style="border-color:rgba(245,158,11,0.35);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.85rem;">
+                    <div>
+                        <span class="tomas-badge-cat" style="background:rgba(245,158,11,0.16); color:#fbbf24;">🛡️ Base No Negociable del Hogar</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.15rem; color:#fff; margin:0.3rem 0 0;">
+                            Los 4 Intransables de Convivencia (Seguimiento Diario)
+                        </h4>
+                    </div>
+                    <span id="tomas-intransables-badge" style="font-size:0.78rem; font-weight:800; color:#fbbf24;">0 / 4 cumplidos hoy</span>
+                </div>
+                <p style="font-size:0.82rem; color:#94a3b8; margin:0 0 1rem 0;">
+                    No dependen del ánimo ni de negociación diaria: son el piso mínimo para vivir en respeto, salud y paz en casa. Toca cada tarjeta para marcar su cumplimiento hoy.
+                </p>
+                <div class="tomas-intransables-grid" id="tomas-intransables-container"></div>
+            </div>
+
+            <!-- SECCIÓN 3: DEBERES CONSTANTES, SISTEMA DE PUNTOS & PREMIOS -->
+            <div class="card-custom" style="border-color:rgba(16,185,129,0.35);">
+                <div class="tomas-points-banner">
+                    <div>
+                        <span class="tomas-badge-cat" style="background:rgba(16,185,129,0.2); color:#34d399;">🏆 Sistema de Puntos & Premios Madre–Hijo</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.25rem; color:#fff; margin:0.3rem 0 0.2rem 0;">
+                            Banco de Puntos de Tomás: <span id="tomas-points-total" style="color:#34d399;">0</span> pts
+                        </h4>
+                        <div style="font-size:0.78rem; color:#cbd5e1;" id="tomas-points-summary">
+                            Ganados acumulados: 0 pts • Canjeados: 0 pts
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" onclick="adjustTomasPoints(5, 'Bono rápido de actitud / ayuda')" class="tomas-btn-pts">+5 pts</button>
+                        <button type="button" onclick="adjustTomasPoints(-5, 'Ajuste manual')" class="tomas-btn-ghost">-5 pts</button>
+                        <button type="button" onclick="printTomasSheet()" class="tomas-btn-ghost" style="border-color:rgba(255,255,255,0.3); color:#fff;">
+                            <i class="fa-solid fa-print"></i> Imprimir Tablero
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tomas-subgrid">
+                    <!-- Columna A: Deberes y Revisión Constante -->
+                    <div>
+                        <h5 style="font-family:var(--font-display); font-size:1rem; color:#fff; margin:0 0 0.4rem 0;">
+                            📋 Deberes & Revisión Constante (Personalizable)
+                        </h5>
+                        <p style="font-size:0.78rem; color:#94a3b8; margin:0 0 0.75rem 0;">
+                            Destacados en ámbar los ítems de <strong>revisión constante</strong> (lavavajillas, loza, basura). Puedes sumar puntos con 1 clic o agregar nuevos ítems abajo.
+                        </p>
+                        <div id="tomas-chores-list"></div>
+
+                        <!-- Agregar ítem personalizado -->
+                        <form onsubmit="addTomasChore(event)" style="background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.16); border-radius:10px; padding:0.8rem; margin-top:0.75rem;">
+                            <div style="font-size:0.74rem; font-weight:800; color:#cbd5e1; margin-bottom:0.45rem; text-transform:uppercase;">+ Agregar nuevo deber / ítem para Tomás</div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <input type="text" id="new-chore-label" class="tomas-input" style="flex:2; min-width:160px;" placeholder="Ej: Ordenar mochila karate / Regar plantas..." required>
+                                <select id="new-chore-cat" class="tomas-input">
+                                    <option value="Revisión Constante">🔄 Revisión Constante</option>
+                                    <option value="Intransable Hogar">🛡️ Intransable</option>
+                                    <option value="Talento & Mente">🎹 Talento / Estudio</option>
+                                    <option value="Extra Hogar">✨ Extra</option>
+                                </select>
+                                <input type="number" id="new-chore-pts" class="tomas-input" style="width:78px;" value="10" min="1" max="200" title="Puntos">
+                                <button type="submit" class="tomas-btn-pts">+ Agregar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Columna B: Catálogo de Premios & Historial -->
+                    <div>
+                        <h5 style="font-family:var(--font-display); font-size:1rem; color:#fff; margin:0 0 0.4rem 0;">
+                            🎁 Premios por Puntos (Adaptables a su sistema)
+                        </h5>
+                        <p style="font-size:0.78rem; color:#94a3b8; margin:0 0 0.75rem 0;">
+                            Ajusta o reemplaza estos premios y puntajes para calzarlos exactamente con los acuerdos que ya usan en casa.
+                        </p>
+                        <div id="tomas-rewards-list"></div>
+
+                        <form onsubmit="addTomasReward(event)" style="background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.16); border-radius:10px; padding:0.8rem; margin-top:0.75rem; margin-bottom:1rem;">
+                            <div style="font-size:0.74rem; font-weight:800; color:#cbd5e1; margin-bottom:0.45rem; text-transform:uppercase;">+ Agregar premio personalizado</div>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <input type="text" id="new-reward-label" class="tomas-input" style="flex:2; min-width:160px;" placeholder="Ej: Elegir película / Salida especial..." required>
+                                <input type="number" id="new-reward-cost" class="tomas-input" style="width:86px;" value="50" min="5" max="2000" title="Costo en puntos">
+                                <button type="submit" class="tomas-btn-pts" style="background:#8b5cf6; color:#fff;">+ Premio</button>
+                            </div>
+                        </form>
+
+                        <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.75rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                                <span style="font-size:0.74rem; font-weight:800; color:#94a3b8; text-transform:uppercase;">📜 Últimos Movimientos de Puntos</span>
+                                <button type="button" onclick="clearTomasHistory()" class="tomas-btn-ghost" style="padding:3px 8px; font-size:0.7rem;">Limpiar historial</button>
+                            </div>
+                            <div id="tomas-points-log" style="max-height:150px; overflow-y:auto; font-size:0.78rem; color:#cbd5e1;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: INVENTARIO DE RESULTADOS PARA ALEJANDRA (LO QUE SÍ HACE BIEN COMO MAMÁ) -->
+            <div class="card-custom" style="border-color:rgba(139,92,246,0.4); background:linear-gradient(135deg, rgba(139,92,246,0.09) 0%, rgba(12,12,18,0.96) 100%);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.7rem;">
+                    <div>
+                        <span class="tomas-badge-cat" style="background:rgba(139,92,246,0.2); color:#c4b5fd;">🌟 Antídoto contra la Autoexigencia Materna</span>
+                        <h4 style="font-family:var(--font-display); font-size:1.18rem; color:#fff; margin:0.3rem 0 0;">
+                            Inventario de Resultados de Alejandra: Lo que SÍ Hago Bien
+                        </h4>
+                    </div>
+                    <span id="ale-mom-inv-counter" style="font-size:0.78rem; font-weight:800; color:#34d399;">0 logros registrados</span>
+                </div>
+                <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.5; margin-bottom:0.85rem;">
+                    Cuando sostienes sola la rutina cotidiana con un hijo de 13 años, la mente tiende a recordar solo lo que faltó corregir. Registra aquí <strong>evidencia concreta de lo que sí lograste y sostuviste bien hoy</strong> (un límite puesto con calma, una cena compartida, una conversación honesta o un descanso protegido).
+                </p>
+
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:0.8rem;">
+                    <button type="button" class="tomas-chip-quick" onclick="quickFillMomInv('Cenamos juntos sin pantallas y conversamos tranquilos', '🤝 Vínculo & Presencia')">+ Cena juntos sin pantallas</button>
+                    <button type="button" class="tomas-chip-quick" onclick="quickFillMomInv('Recordé los intransables con firmeza y sin culpa', '🛡️ Límites con Amor')">+ Límite con calma</button>
+                    <button type="button" class="tomas-chip-quick" onclick="quickFillMomInv('Sostuve la rutina del hogar (lavavajillas/loza/basura) con Tomás', '🏠 Hogar & Rutina')">+ Rutina hogar cumplida</button>
+                    <button type="button" class="tomas-chip-quick" onclick="quickFillMomInv('Protegí mi descanso y solté la exigencia al cerrar el día', '🌸 Autocuidado Mamá')">+ Descanso sin culpa</button>
+                </div>
+
+                <form onsubmit="addMomInventoryEntry(event)" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:0.9rem;">
+                    <select id="mom-inv-cat" class="tomas-input">
+                        <option value="🤝 Vínculo & Presencia">🤝 Vínculo & Presencia</option>
+                        <option value="🛡️ Límites con Amor">🛡️ Límites con Amor</option>
+                        <option value="🏠 Hogar & Rutina">🏠 Hogar & Rutina</option>
+                        <option value="🌸 Autocuidado Mamá">🌸 Autocuidado Mamá</option>
+                    </select>
+                    <input type="text" id="mom-inv-text" class="tomas-input" style="flex:1; min-width:220px;" placeholder="Escribe algo concreto que sí hiciste bien hoy con Tomás o en casa..." required>
+                    <button type="submit" class="tomas-btn-pts" style="background:#8b5cf6; color:#fff;"><i class="fa-solid fa-sparkles"></i> Guardar Logro</button>
+                </form>
+
+                <div id="mom-inv-list" style="max-height:230px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- SECCIÓN 5: CRONOGRAMA SEMANAL, RITUAL DEL JUEVES Y MATRIZ RACI -->
             <div class="grid-2">
                 <!-- Horario de Actividades de Tomás -->
-                <div class="card-custom">
+                <div class="card-custom" style="margin-bottom:0;">
                     <h4 style="font-family:var(--font-display); font-size:1.1rem; font-weight:800; margin-bottom:1rem; color:#60a5fa;">
                         🥋 Cronograma Semanal de Tomás
                     </h4>
@@ -1984,21 +2318,22 @@ A partir de la web de Administración Humana y de mi contexto específico:
                 </div>
 
                 <!-- El Ritual del Jueves -->
-                <div class="card-custom" style="border-left:4px solid #f59e0b;">
+                <div class="card-custom" style="border-left:4px solid #f59e0b; margin-bottom:0;">
                     <h4 style="font-family:var(--font-display); font-size:1.1rem; font-weight:800; margin-bottom:0.8rem; color:#fbbf24;">
                         🌟 El Ritual Sagrado del Jueves de Balance
                     </h4>
                     <p style="font-size:0.86rem; color:#cbd5e1; line-height:1.55; margin-bottom:1rem;">
-                        Como Tomás tiene la tarde libre los jueves, este día se consagra al encuentro consciente. Es el espacio donde ambos se escuchan sin el apuro de las tareas o extraprogramáticas:
+                        Como Tomás tiene la tarde libre los jueves, este día se consagra al encuentro consciente y al cierre semanal de puntos:
                     </p>
                     <ul style="color:#cbd5e1; font-size:0.84rem; line-height:1.6; padding-left:1.2rem; margin:0;">
                         <li><strong>Escucha Activa:</strong> Saber cómo se sintió Tomás en la semana escolar.</li>
-                        <li><strong>Corresponsabilidad:</strong> Repasar juntos acuerdos del hogar y mochilas.</li>
+                        <li><strong>Balance de Intransables & Puntos:</strong> Revisar lavavajillas, loza, basura, pantallas y canjear premios si corresponde.</li>
                         <li><strong>Celebración:</strong> Merienda especial o paseo corto por Oviedo.</li>
-                        <li><strong>Presencia Pura:</strong> Computador cerrado y modo descanso activado.</li>
+                        <li><strong>Presencia Pura:</strong> Computador y teléfonos guardados.</li>
                     </ul>
                 </div>
-            
+            </div>
+
             <!-- P2-10: MATRIZ RACI / ACUERDOS DE CORRESPONSABILIDAD EN CRIANZA (TOMÁS) -->
             <div class="card-custom" style="border-color:rgba(16,185,129,0.35); background:linear-gradient(135deg, rgba(16,185,129,0.04) 0%, rgba(10,10,10,0.95) 100%); margin-top:1.5rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
@@ -2058,8 +2393,6 @@ A partir de la web de Administración Humana y de mi contexto específico:
                     <label style="display:block; font-size:0.75rem; color:#aaa; font-weight:700; margin-bottom:0.3rem;">BITÁCORA DE ACUERDOS DE CRIANZA (GUARDADO LOCAL):</label>
                     <textarea id="ale-raci-notes" placeholder="Registrar acuerdos específicos de la semana con el padre de Tomás..." style="width:100%; height:70px; background:#090909; border:1px solid #333; color:#fff; padding:8px 10px; border-radius:6px; font-size:0.82rem; outline:none;" oninput="saveAleRaciNotes()"></textarea>
                 </div>
-            </div>
-
             </div>
         </div>
 
@@ -3088,7 +3421,429 @@ A partir de la web de Administración Humana y de mi contexto específico:
             }
         }
 
+
+        // =========================================================================
+        // SEGUIMIENTO TOMÁS, 4 INTRANSABLES, PUNTOS, PREMIOS, IMPRIMIBLE & INVENTARIO MAMÁ
+        // =========================================================================
+        const TOMAS_INTRANSABLES = [
+            { id: "int_orden", icon: "🏠", title: "1. Orden y limpieza de lo común", desc: "Cocina, baño y pieza en orden compartido para convivir tranquilos." },
+            { id: "int_descanso", icon: "😴", title: "2. Pantalla se repone con descanso", desc: "Las horas de TV o teléfono se equilibran con sueño, lectura o pausa sin pantalla." },
+            { id: "int_cena", icon: "🍽️", title: "3. Cenar / 1 comida al día juntos", desc: "Mesa sin celulares: al menos una comida diaria compartida y presentes." },
+            { id: "int_higiene", icon: "🚿", title: "4. Limpieza y autocuidado", desc: "Ducha diaria (post-karate/esgrima), higiene dental y ropa limpia." }
+        ];
+
+        const DEFAULT_TOMAS_CHORES = [
+            { id: "tc_1", label: "Vaciar / cargar lavavajillas", cat: "Revisión Constante", pts: 10, constant: true },
+            { id: "tc_2", label: "Lavar y ordenar la loza", cat: "Revisión Constante", pts: 10, constant: true },
+            { id: "tc_3", label: "Sacar basura y reciclaje", cat: "Revisión Constante", pts: 10, constant: true },
+            { id: "tc_4", label: "Ordenar pieza, cocina y baño común", cat: "Intransable Hogar", pts: 10, constant: false },
+            { id: "tc_5", label: "Limpieza y autocuidado diario", cat: "Intransable Hogar", pts: 5, constant: false },
+            { id: "tc_6", label: "Comida juntos sin teléfono en la mesa", cat: "Intransable Hogar", pts: 10, constant: false },
+            { id: "tc_7", label: "Reponer pantalla con descanso / respetar límite", cat: "Intransable Hogar", pts: 10, constant: false },
+            { id: "tc_8", label: "Práctica consciente de Karate / Piano / Esgrima", cat: "Talento & Mente", pts: 15, constant: false }
+        ];
+
+        const DEFAULT_TOMAS_REWARDS = [
+            { id: "tr_1", label: "30 min extra de juego / pantalla pactada", cost: 40 },
+            { id: "tr_2", label: "Elegir película + cena especial del Jueves", cost: 60 },
+            { id: "tr_3", label: "Merienda o paseo especial en Oviedo", cost: 90 },
+            { id: "tr_4", label: "Libro, accesorio de piano o equipo karate/esgrima", cost: 150 }
+        ];
+
+        function escAle(s) {
+            return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function getTodayIsoKey() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getTomasStore(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function setTomasStore(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        function renderTomasIntransables() {
+            const box = document.getElementById("tomas-intransables-container");
+            const badge = document.getElementById("tomas-intransables-badge");
+            if (!box) return;
+            const today = getTodayIsoKey();
+            const map = getTomasStore("ale_tomas_intransables_v1", {});
+            const dayState = map[today] || {};
+            let doneCount = 0;
+
+            box.innerHTML = TOMAS_INTRANSABLES.map(item => {
+                const isDone = !!dayState[item.id];
+                if (isDone) doneCount++;
+                return `
+                    <div class="intransable-card ${isDone ? "done-today" : ""}">
+                        <div>
+                            <div style="font-size:1.1rem; font-weight:800; color:#fff; margin-bottom:4px;">${item.icon} ${escAle(item.title)}</div>
+                            <p style="font-size:0.79rem; color:#cbd5e1; margin:0; line-height:1.45;">${escAle(item.desc)}</p>
+                        </div>
+                        <button type="button" onclick="toggleTomasIntransable('${item.id}')" class="tomas-btn-pts" style="width:100%; justify-content:center; background:${isDone ? "#10b981" : "rgba(255,255,255,0.08)"}; color:${isDone ? "#022c22" : "#e2e8f0"};">
+                            ${isDone ? "✅ Cumplido Hoy" : "Marcar Cumplido Hoy"}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            if (badge) {
+                badge.textContent = `${doneCount} / 4 cumplidos hoy`;
+                badge.style.color = doneCount === 4 ? "#34d399" : "#fbbf24";
+            }
+        }
+
+        function toggleTomasIntransable(id) {
+            const today = getTodayIsoKey();
+            const map = getTomasStore("ale_tomas_intransables_v1", {});
+            map[today] = map[today] || {};
+            map[today][id] = !map[today][id];
+            setTomasStore("ale_tomas_intransables_v1", map);
+            renderTomasIntransables();
+            showToast(map[today][id] ? "🛡️ Intransable cumplido hoy" : "Estado actualizado");
+        }
+
+        function markTomasEduRead() {
+            const today = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+            localStorage.setItem("ale_tomas_edu_last_read", today);
+            renderTomasEduStatus();
+            showToast("📖 ¡Lectura compartida registrada!");
+        }
+
+        function renderTomasEduStatus() {
+            const el = document.getElementById("tomas-edu-status");
+            if (!el) return;
+            const last = localStorage.getItem("ale_tomas_edu_last_read");
+            el.textContent = last ? `✅ Última lectura compartida registrada: ${last}` : "💡 Tip: Léanlo juntos este jueves o al iniciar la semana.";
+        }
+
+        function getTomasPointsData() {
+            return getTomasStore("ale_tomas_points_v1", { balance: 0, earned: 0, spent: 0, log: [] });
+        }
+
+        function adjustTomasPoints(delta, reason) {
+            const data = getTomasPointsData();
+            data.balance = Math.max(0, (Number(data.balance) || 0) + delta);
+            if (delta > 0) data.earned = (Number(data.earned) || 0) + delta;
+            if (delta < 0) data.spent = (Number(data.spent) || 0) + Math.abs(delta);
+            data.log = data.log || [];
+            data.log.unshift({
+                delta,
+                reason,
+                date: new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "short" }) + " " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
+            });
+            data.log = data.log.slice(0, 40);
+            setTomasStore("ale_tomas_points_v1", data);
+            renderTomasPointsUI();
+            renderTomasRewards();
+            showToast(delta >= 0 ? `⭐ +${delta} pts: ${reason}` : `🎁 Canjeado (${delta} pts): ${reason}`);
+        }
+
+        function renderTomasPointsUI() {
+            const data = getTomasPointsData();
+            const totEl = document.getElementById("tomas-points-total");
+            const sumEl = document.getElementById("tomas-points-summary");
+            const logEl = document.getElementById("tomas-points-log");
+            if (totEl) totEl.textContent = data.balance;
+            if (sumEl) sumEl.textContent = `Ganados acumulados: ${data.earned} pts • Canjeados: ${data.spent} pts`;
+            if (logEl) {
+                if (!data.log || !data.log.length) {
+                    logEl.innerHTML = `<div style="color:#64748b;">Aún no hay movimientos registrados.</div>`;
+                } else {
+                    logEl.innerHTML = data.log.map(l => `
+                        <div style="display:flex; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+                            <span><strong style="color:${l.delta >= 0 ? "#34d399" : "#c084fc"};">${l.delta >= 0 ? "+" + l.delta : l.delta} pts</strong> · ${escAle(l.reason)}</span>
+                            <span style="color:#64748b; white-space:nowrap;">${escAle(l.date)}</span>
+                        </div>
+                    `).join("");
+                }
+            }
+        }
+
+        function clearTomasHistory() {
+            if (!confirm("¿Limpiar el historial de movimientos (manteniendo o reiniciando puntos)? Pulsa Aceptar para limpiar solo el historial.")) return;
+            const data = getTomasPointsData();
+            data.log = [];
+            setTomasStore("ale_tomas_points_v1", data);
+            renderTomasPointsUI();
+        }
+
+        function getTomasChores() {
+            return getTomasStore("ale_tomas_chores_v1", JSON.parse(JSON.stringify(DEFAULT_TOMAS_CHORES)));
+        }
+
+        function renderTomasChores() {
+            const box = document.getElementById("tomas-chores-list");
+            if (!box) return;
+            const chores = getTomasChores();
+            box.innerHTML = chores.map(c => `
+                <div class="tomas-chore-row ${c.constant ? "constant-priority" : ""}">
+                    <div style="flex:1; min-width:170px;">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
+                            <span class="tomas-badge-cat" style="${c.constant ? "background:rgba(245,158,11,0.2); color:#fbbf24;" : ""}">${escAle(c.cat)}</span>
+                            <strong style="font-size:0.86rem; color:#fff;">${escAle(c.label)}</strong>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <button type="button" onclick="adjustTomasPoints(${Number(c.pts) || 10}, '${escAle(c.label).replace(/'/g, "\'")}')" class="tomas-btn-pts">+${Number(c.pts) || 10} pts</button>
+                        <button type="button" onclick="editTomasChorePts('${c.id}')" class="tomas-btn-ghost" title="Editar puntaje">✎</button>
+                        <button type="button" onclick="deleteTomasChore('${c.id}')" class="tomas-btn-ghost" style="color:#f87171;" title="Eliminar ítem">&times;</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function addTomasChore(e) {
+            e.preventDefault();
+            const lbl = (document.getElementById("new-chore-label")?.value || "").trim();
+            const cat = document.getElementById("new-chore-cat")?.value || "Revisión Constante";
+            const pts = Math.max(1, Number(document.getElementById("new-chore-pts")?.value || 10));
+            if (!lbl) return;
+            const chores = getTomasChores();
+            chores.push({ id: "tc_" + Date.now(), label: lbl, cat, pts, constant: cat === "Revisión Constante" });
+            setTomasStore("ale_tomas_chores_v1", chores);
+            document.getElementById("new-chore-label").value = "";
+            renderTomasChores();
+            showToast("✅ Nuevo deber agregado para Tomás");
+        }
+
+        function editTomasChorePts(id) {
+            const chores = getTomasChores();
+            const item = chores.find(c => c.id === id);
+            if (!item) return;
+            const nuevo = prompt(`Nuevo puntaje para "${item.label}":`, item.pts);
+            if (nuevo === null) return;
+            const val = parseInt(nuevo, 10);
+            if (!isNaN(val) && val > 0) {
+                item.pts = val;
+                setTomasStore("ale_tomas_chores_v1", chores);
+                renderTomasChores();
+                showToast("Puntaje actualizado");
+            }
+        }
+
+        function deleteTomasChore(id) {
+            const chores = getTomasChores().filter(c => c.id !== id);
+            setTomasStore("ale_tomas_chores_v1", chores);
+            renderTomasChores();
+        }
+
+        function getTomasRewards() {
+            return getTomasStore("ale_tomas_rewards_v1", JSON.parse(JSON.stringify(DEFAULT_TOMAS_REWARDS)));
+        }
+
+        function renderTomasRewards() {
+            const box = document.getElementById("tomas-rewards-list");
+            if (!box) return;
+            const rewards = getTomasRewards();
+            const pts = getTomasPointsData().balance;
+            box.innerHTML = rewards.map(r => {
+                const canRedeem = pts >= r.cost;
+                return `
+                    <div class="tomas-chore-row">
+                        <div style="flex:1; min-width:160px;">
+                            <div style="font-size:0.85rem; font-weight:700; color:#fff;">🎁 ${escAle(r.label)}</div>
+                            <div style="font-size:0.74rem; color:${canRedeem ? "#34d399" : "#94a3b8"}; font-weight:700;">Meta: ${r.cost} pts ${canRedeem ? "• ¡Disponible para canje!" : `• Faltan ${r.cost - pts} pts`}</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <button type="button" onclick="redeemTomasReward('${r.id}')" class="tomas-btn-pts" style="background:${canRedeem ? "#8b5cf6" : "rgba(255,255,255,0.08)"}; color:${canRedeem ? "#fff" : "#94a3b8"};">Canjear</button>
+                            <button type="button" onclick="editTomasRewardCost('${r.id}')" class="tomas-btn-ghost" title="Editar puntos">✎</button>
+                            <button type="button" onclick="deleteTomasReward('${r.id}')" class="tomas-btn-ghost" style="color:#f87171;" title="Eliminar premio">&times;</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addTomasReward(e) {
+            e.preventDefault();
+            const lbl = (document.getElementById("new-reward-label")?.value || "").trim();
+            const cost = Math.max(5, Number(document.getElementById("new-reward-cost")?.value || 50));
+            if (!lbl) return;
+            const rewards = getTomasRewards();
+            rewards.push({ id: "tr_" + Date.now(), label: lbl, cost });
+            setTomasStore("ale_tomas_rewards_v1", rewards);
+            document.getElementById("new-reward-label").value = "";
+            renderTomasRewards();
+            showToast("🎁 Premio agregado al catálogo");
+        }
+
+        function redeemTomasReward(id) {
+            const rewards = getTomasRewards();
+            const rw = rewards.find(r => r.id === id);
+            if (!rw) return;
+            const data = getTomasPointsData();
+            if (data.balance < rw.cost) {
+                alert(`Todavía faltan ${rw.cost - data.balance} pts para canjear "${rw.label}".`);
+                return;
+            }
+            adjustTomasPoints(-rw.cost, `Premio: ${rw.label}`);
+            renderTomasRewards();
+        }
+
+        function editTomasRewardCost(id) {
+            const rewards = getTomasRewards();
+            const rw = rewards.find(r => r.id === id);
+            if (!rw) return;
+            const nuevo = prompt(`Nuevo costo en puntos para "${rw.label}":`, rw.cost);
+            if (nuevo === null) return;
+            const val = parseInt(nuevo, 10);
+            if (!isNaN(val) && val > 0) {
+                rw.cost = val;
+                setTomasStore("ale_tomas_rewards_v1", rewards);
+                renderTomasRewards();
+            }
+        }
+
+        function deleteTomasReward(id) {
+            const rewards = getTomasRewards().filter(r => r.id !== id);
+            setTomasStore("ale_tomas_rewards_v1", rewards);
+            renderTomasRewards();
+        }
+
+        // INVENTARIO DE RESULTADOS PARA ALEJANDRA (LO QUE SÍ HACE BIEN COMO MAMÁ)
+        function quickFillMomInv(text, cat) {
+            const inp = document.getElementById("mom-inv-text");
+            const sel = document.getElementById("mom-inv-cat");
+            if (sel) sel.value = cat;
+            if (inp) { inp.value = text; inp.focus(); }
+        }
+
+        function addMomInventoryEntry(e) {
+            e.preventDefault();
+            const txt = (document.getElementById("mom-inv-text")?.value || "").trim();
+            const cat = document.getElementById("mom-inv-cat")?.value || "🤝 Vínculo & Presencia";
+            if (!txt) return;
+            const list = getTomasStore("ale_tomas_mom_inventory_v1", []);
+            list.unshift({
+                id: "mi_" + Date.now(),
+                cat,
+                text: txt,
+                date: new Date().toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" })
+            });
+            setTomasStore("ale_tomas_mom_inventory_v1", list);
+            document.getElementById("mom-inv-text").value = "";
+            renderMomInventory();
+            showToast("🌟 ¡Logro materno guardado! Mira todo lo que sostienes.");
+        }
+
+        function deleteMomInventoryEntry(id) {
+            const list = getTomasStore("ale_tomas_mom_inventory_v1", []).filter(x => x.id !== id);
+            setTomasStore("ale_tomas_mom_inventory_v1", list);
+            renderMomInventory();
+        }
+
+        function renderMomInventory() {
+            const box = document.getElementById("mom-inv-list");
+            const cnt = document.getElementById("ale-mom-inv-counter");
+            if (!box) return;
+            const list = getTomasStore("ale_tomas_mom_inventory_v1", [
+                { id: "seed1", cat: "🤝 Vínculo & Presencia", text: "Sostener la crianza, las actividades y el ritual de escucha con amor y presencia", date: "Base" }
+            ]);
+            if (cnt) cnt.textContent = `${list.length} logros registrados`;
+            box.innerHTML = list.map(i => `
+                <div class="tomas-chore-row" style="border-left:3px solid #8b5cf6;">
+                    <div style="flex:1;">
+                        <span class="tomas-badge-cat" style="background:rgba(139,92,246,0.2); color:#ddd6fe;">${escAle(i.cat)}</span>
+                        <span style="font-size:0.72rem; color:#94a3b8; margin-left:6px;">${escAle(i.date)}</span>
+                        <div style="font-size:0.84rem; color:#f8fafc; margin-top:4px;">${escAle(i.text)}</div>
+                    </div>
+                    <button type="button" onclick="deleteMomInventoryEntry('${i.id}')" class="tomas-btn-ghost" style="color:#f87171;">&times;</button>
+                </div>
+            `).join("");
+        }
+
+        // GENERADOR DE IMPRIMIBLE EN VIVO PARA TOMÁS (EN HOJA LIMPIA CARTA/A4)
+        function printTomasSheet() {
+            const chores = getTomasChores();
+            const rewards = getTomasRewards();
+            const pts = getTomasPointsData().balance;
+
+            const choreRows = chores.map(c => `
+                <tr>
+                    <td><strong>${escAle(c.label)}</strong><br><span style="font-size:8pt; color:#475569;">${escAle(c.cat)}</span></td>
+                    <td style="text-align:center; font-weight:700;">+${c.pts}</td>
+                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                </tr>
+            `).join("");
+
+            const rewardRows = rewards.map(r => `
+                <tr><td>🎁 ${escAle(r.label)}</td><td style="text-align:center; font-weight:700;">${r.cost} pts</td><td>[ ] Canjeado</td></tr>
+            `).join("");
+
+            const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+            <title>Tablero de Deberes y Puntos — Tomás</title>
+            <style>
+                @page { size: letter portrait; margin: 1cm; }
+                body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; font-size: 9.5pt; line-height: 1.35; margin: 0; padding: 14px; }
+                h1 { font-size: 14pt; margin: 0 0 2px; color: #0f172a; }
+                .sub { font-size: 8.5pt; color: #475569; margin-bottom: 10px; }
+                .box { border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; background: #f8fafc; }
+                .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+                .int-item { background: #fff; border: 1px solid #cbd5e1; border-left: 3px solid #2563eb; padding: 5px 8px; border-radius: 5px; font-size: 8.5pt; }
+                table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 8.5pt; }
+                th, td { border: 1px solid #cbd5e1; padding: 5px 6px; }
+                th { background: #e2e8f0; text-align: left; }
+                .noprint { margin-bottom: 10px; }
+                @media print { .noprint { display: none; } body { padding: 0; } }
+            </style></head><body>
+            <div class="noprint"><button onclick="window.print()" style="padding:8px 16px; background:#0f172a; color:#fff; border:none; border-radius:6px; font-weight:700; cursor:pointer;">🖨️ Imprimir / Guardar PDF</button></div>
+            <h1>📋 Tablero Semanal de Tomás — Deberes, Intransables & Puntos</h1>
+            <div class="sub">Hogar de Alejandra & Tomás • Puntos iniciales registrados en portal: <strong>${pts} pts</strong> • Semana del: ____/____ al ____/____</div>
+            <div class="box">
+                <strong>🛡️ Los 4 Intransables del Hogar (No Negociables):</strong>
+                <div class="grid4">
+                    <div class="int-item"><strong>1. Orden común:</strong> Cocina, baño y pieza ordenados.</div>
+                    <div class="int-item"><strong>2. Pantalla ↔ Descanso:</strong> Horas de TV/teléfono se reponen con descanso.</div>
+                    <div class="int-item"><strong>3. Comida juntos:</strong> Cenar o 1 comida diaria juntos sin pantallas.</div>
+                    <div class="int-item"><strong>4. Higiene y cuidado:</strong> Ducha, dientes y autocuidado diario.</div>
+                </div>
+            </div>
+            <div class="box" style="background:#fff;">
+                <strong>📋 Deberes Constantes & Registro Semanal (Marca ✓ o anota tus puntos del día):</strong>
+                <table>
+                    <thead><tr><th>Deber / Hábito</th><th style="width:45px; text-align:center;">Pts</th><th style="width:32px; text-align:center;">L</th><th style="width:32px; text-align:center;">M</th><th style="width:32px; text-align:center;">X</th><th style="width:32px; text-align:center;">J</th><th style="width:32px; text-align:center;">V</th><th style="width:32px; text-align:center;">S</th><th style="width:32px; text-align:center;">D</th></tr></thead>
+                    <tbody>${choreRows}</tbody>
+                </table>
+            </div>
+            <div class="box">
+                <strong>🎁 Catálogo de Premios & Balance del Jueves:</strong>
+                <table><thead><tr><th>Premio acordado</th><th style="width:80px; text-align:center;">Puntos</th><th style="width:95px;">Estado</th></tr></thead><tbody>${rewardRows}</tbody></table>
+                <div style="margin-top:8px; font-size:8.5pt;">Total semana: _________ pts &nbsp;|&nbsp; Balance Jueves (Alejandra + Tomás): ___________________________</div>
+            </div>
+            </body></html>`;
+
+            const win = window.open("", "_blank", "width=900,height=780");
+            if (win) {
+                win.document.open();
+                win.document.write(html);
+                win.document.close();
+                setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 350);
+            } else {
+                showToast("Habilita ventanas emergentes o usa 'Ver en Hub Imprimibles'.");
+            }
+        }
+
+        function initTomasDashboard() {
+            renderTomasIntransables();
+            renderTomasEduStatus();
+            renderTomasChores();
+            renderTomasPointsUI();
+            renderTomasRewards();
+            renderMomInventory();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            initTomasDashboard();
             renderAleBatchTasks();
             loadAleRaciNotes();
             initAleShutdown();

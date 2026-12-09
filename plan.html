@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/portal-core.css?v=3.5">
     <link rel="stylesheet" href="css/schedule-mapper.css?v=3.5">
     <link rel="stylesheet" href="css/kanban-gtd.css?v=3.5">
+    <link rel="stylesheet" href="css/sgp-experience.css?v=1.0">
     
     <!-- Catálogo Canónico de 40 Herramientas AICC -->
     <script src="js/catalogo_40_herramientas.js"></script>
@@ -1304,31 +1305,13 @@
             <button class="tab-btn" onclick="switchDynamicTab('tab-horario')">
                 <i class="fa-solid fa-calendar-week" style="color: #38bdf8;"></i> Mapeador 24H & Time Blocking
             </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-kanban')" id="tab-btn-kanban">
-                <i class="fa-solid fa-bolt" style="color: #38bdf8;"></i> GTD Pro (WIP=2)
-            </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-eisenhower')" id="tab-btn-eisenhower">
-                <i class="fa-solid fa-table-cells-large" style="color: #c084fc;"></i> Matriz Eisenhower
-            </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-inventario')" id="tab-btn-inventario">
-                <i class="fa-solid fa-award" style="color: #10b981;"></i> Inventario de Resultados
-            </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-finanzas')" id="tab-btn-finanzas">
-                <i class="fa-solid fa-wallet" style="color: #34d399;"></i> GPS Financiero 50/30/20
-            </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-carta-espacio')" id="tab-btn-carta-espacio" style="display:none;">
-                <i class="fa-solid fa-gamepad" style="color: #ec4899;"></i> Carta Espacio & Misión Foco 30M
+            <button class="tab-btn" onclick="switchDynamicTab('tab-microapps')" id="tab-btn-microapps">
+                <i class="fa-solid fa-layer-group" style="color: #10b981;"></i> 🧩 Caja de Microapps
             </button>
             <button class="tab-btn" onclick="switchDynamicTab('tab-herramientas')" id="tab-btn-herramientas" style="display:none;">
                 <i class="fa-solid fa-toolbox" style="color: #60a5fa;"></i> Herramientas & Checklists
             </button>
-                        <button class="tab-btn" onclick="switchDynamicTab('tab-voley')" id="tab-btn-voley" style="display:none; border: 1px solid rgba(234, 88, 12, 0.45); background: rgba(234, 88, 12, 0.1);">
-                <i class="fa-solid fa-volleyball" style="color: #ea580c;"></i> 🏐 Volei
-            </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-carreras')" id="tab-btn-carreras" style="display:none; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1);">
-                <i class="fa-solid fa-graduation-cap" style="color: #38bdf8;"></i> 🧭 Carreras & Mallas (PAES)
-            </button>
-<button class="tab-btn" onclick="switchDynamicTab('tab-acuerdos')" id="tab-btn-acuerdos">
+            <button class="tab-btn" onclick="switchDynamicTab('tab-acuerdos')" id="tab-btn-acuerdos">
                 <i class="fa-solid fa-handshake" style="color: #f59e0b;"></i> Acuerdos de Sesión
             </button>
         </nav>
@@ -1434,9 +1417,64 @@
         </div>
 
         <!-- =========================================================================
+             TAB 3 CENTRALIZADO: CAJA ÚNICA DE MICROAPLICACIONES
+             ========================================================================= -->
+        <div id="tab-microapps" class="tab-content">
+            <div class="sgp-central-box">
+                <div class="sgp-central-head">
+                    <div>
+                        <h2 class="sgp-central-title">
+                            <i class="fa-solid fa-layer-group" style="color:var(--sgp-accent, #10b981);"></i>
+                            Caja Centralizada de Microaplicaciones
+                        </h2>
+                        <p class="sgp-central-sub">
+                            Todas tus herramientas interactivas diarias viven reunidas en esta única caja para evitar pestañas repetidas. Aquí ves en qué módulo AICC está centralizado cada espacio.
+                        </p>
+                    </div>
+                </div>
+                <div class="sgp-module-map">
+                    <span class="sgp-module-map-label"><i class="fa-solid fa-diagram-project"></i> Módulos en esta caja:</span>
+                    <button type="button" class="sgp-module-chip active" data-sgp-pane="tab-kanban" onclick="sgpSwitchMicroapp('tab-kanban')"><span class="sgp-module-code">P1-05</span><span>Kanban WIP=2</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-eisenhower" onclick="sgpSwitchMicroapp('tab-eisenhower')"><span class="sgp-module-code">P1-06</span><span>Eisenhower</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-paso-cero" onclick="sgpSwitchMicroapp('tab-paso-cero')"><span class="sgp-module-code">P1-10</span><span>Paso Cero 5m</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-inventario" onclick="sgpSwitchMicroapp('tab-inventario')"><span class="sgp-module-code">P1-12</span><span>Cero Culpa</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-finanzas" onclick="sgpSwitchMicroapp('tab-finanzas')"><span class="sgp-module-code">P1-08</span><span>Finanzas 50/30/20</span></button>
+                    <button type="button" class="sgp-module-chip" id="map-chip-carta-espacio" data-sgp-pane="tab-carta-espacio" onclick="sgpSwitchMicroapp('tab-carta-espacio')" style="display:none;"><span class="sgp-module-code">CRIANZA</span><span>Carta Espacio 30M</span></button>
+                    <button type="button" class="sgp-module-chip" id="map-chip-voley" data-sgp-pane="tab-voley" onclick="sgpSwitchMicroapp('tab-voley')" style="display:none;"><span class="sgp-module-code">VÓLEY</span><span>Volei Táctico</span></button>
+                    <button type="button" class="sgp-module-chip" id="map-chip-carreras" data-sgp-pane="tab-carreras" onclick="sgpSwitchMicroapp('tab-carreras')" style="display:none;"><span class="sgp-module-code">PAES</span><span>Carreras & Mallas</span></button>
+                </div>
+                <div class="sgp-subnav-pills">
+                    <button type="button" class="sgp-subnav-btn active" data-sgp-pane="tab-kanban" onclick="sgpSwitchMicroapp('tab-kanban')">
+                        <i class="fa-solid fa-bolt"></i> GTD Pro (WIP=2)
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-eisenhower" onclick="sgpSwitchMicroapp('tab-eisenhower')">
+                        <i class="fa-solid fa-table-cells-large"></i> Matriz Eisenhower
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-paso-cero" onclick="sgpSwitchMicroapp('tab-paso-cero')">
+                        <i class="fa-solid fa-rocket"></i> Paso Cero (5 Min)
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-inventario" onclick="sgpSwitchMicroapp('tab-inventario')">
+                        <i class="fa-solid fa-award"></i> Inventario de Resultados
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-finanzas" onclick="sgpSwitchMicroapp('tab-finanzas')">
+                        <i class="fa-solid fa-wallet"></i> GPS Financiero 50/30/20
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-carta-espacio" data-sgp-pane="tab-carta-espacio" onclick="sgpSwitchMicroapp('tab-carta-espacio')" style="display:none;">
+                        <i class="fa-solid fa-gamepad"></i> Carta Espacio & Misión 30M
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-voley" data-sgp-pane="tab-voley" onclick="sgpSwitchMicroapp('tab-voley')" style="display:none;">
+                        <i class="fa-solid fa-volleyball"></i> 🏐 Volei
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-carreras" data-sgp-pane="tab-carreras" onclick="sgpSwitchMicroapp('tab-carreras')" style="display:none;">
+                        <i class="fa-solid fa-graduation-cap"></i> 🧭 Carreras & Mallas (PAES)
+                    </button>
+                </div>
+                <div id="sgp-session-addons-slot" class="sgp-session-addons-box" style="display:none;"></div>
+            </div>
+        <!-- =========================================================================
              TAB 3: KANBAN GTD (WIP = 2 ESTRICTO) (CON TUTORIAL)
              ========================================================================= -->
-        <div id="tab-kanban" class="tab-content">
+        <div id="tab-kanban" class="sgp-microapp-pane active">
             <!-- TUTORIAL BOX KANBAN -->
             <div class="tutorial-box" style="border-color: rgba(245, 158, 11, 0.35); background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(25, 18, 10, 0.85) 100%);">
                 <div class="tutorial-header">
@@ -1543,7 +1581,7 @@
         <!-- =========================================================================
              TAB 4: MATRIZ DE EISENHOWER (CON TUTORIAL)
              ========================================================================= -->
-        <div id="tab-eisenhower" class="tab-content">
+        <div id="tab-eisenhower" class="sgp-microapp-pane">
             <!-- TUTORIAL BOX EISENHOWER -->
             <div class="tutorial-box" style="border-color: rgba(168, 85, 247, 0.35); background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(20, 12, 30, 0.85) 100%);">
                 <div class="tutorial-header">
@@ -1649,7 +1687,7 @@
         <!-- =========================================================================
              TAB 5: INVENTARIO DE RESULTADOS (CON TUTORIAL)
              ========================================================================= -->
-        <div id="tab-inventario" class="tab-content">
+        <div id="tab-inventario" class="sgp-microapp-pane">
             <!-- TUTORIAL BOX INVENTARIO -->
             <div class="tutorial-box" style="border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(10, 24, 18, 0.85) 100%);">
                 <div class="tutorial-header">
@@ -1727,7 +1765,7 @@
         <!-- =========================================================================
              TAB 6: GPS FINANCIERO 50/30/20 (CON TUTORIAL)
              ========================================================================= -->
-        <div id="tab-finanzas" class="tab-content">
+        <div id="tab-finanzas" class="sgp-microapp-pane">
             <!-- TUTORIAL BOX FINANZAS -->
             <div class="tutorial-box" style="border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(10, 24, 20, 0.85) 100%);">
                 <div class="tutorial-header">
@@ -1802,7 +1840,7 @@
         <!-- =========================================================================
              TAB 7: CARTA ESPACIO & MISIÓN FOCO 30 MINUTOS (CHINITO & MELISSA)
              ========================================================================= -->
-        <div id="tab-carta-espacio" class="tab-content">
+        <div id="tab-carta-espacio" class="sgp-microapp-pane">
             <!-- TUTORIAL BOX CARTA ESPACIO -->
             <div class="tutorial-box" style="border-color: rgba(236, 72, 153, 0.35); background: linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(25, 10, 20, 0.85) 100%);">
                 <div class="tutorial-header">
@@ -1991,79 +2029,58 @@
             </div>
         </div>
 
-        <!-- =========================================================================
-             TAB 7: HERRAMIENTAS ACTIVAS & CHECKLISTS
-             ========================================================================= -->
-        <div id="tab-herramientas" class="tab-content">
-            <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:1.2rem;">
+
+        <div id="tab-paso-cero" class="sgp-microapp-pane">
+            <div class="tutorial-box" style="border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(10, 20, 16, 0.85) 100%);">
+                <div class="tutorial-header">
                     <div>
-                        <div class="hero-tea-badge" style="display:inline-flex; align-items:center; gap:6px; color:#60a5fa; background:rgba(96,165,250,0.1); border:1px solid rgba(96,165,250,0.25); padding:4px 10px; border-radius:50px; font-size:0.75rem; font-weight:700; margin-bottom:0.5rem;">
-                            <i class="fa-solid fa-toolbox"></i> Suite Prescrita de Herramientas Canónicas AICC
-                        </div>
-                        <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; margin:0 0 0.4rem 0; color:#fff;">
-                            🛠️ Kit de Herramientas Maestras, Checklists & Tutoriales
-                        </h3>
-                        <p style="color:var(--secondary); font-size:0.85rem; margin:0; max-width:820px; line-height:1.5;">
-                            Módulos y protocolos activados para este expediente. Cada herramienta incluye su tutorial contextualizado a tu realidad cotidiana, diagrama didáctico y checklist interactivo con guardado automático.
-                        </p>
+                        <span class="tutorial-tag"><i class="fa-solid fa-graduation-cap"></i> Guía Rápida • Desbloqueo Inmediato</span>
+                        <h3 class="tutorial-title"><i class="fa-solid fa-rocket" style="color: var(--sgp-accent, #10b981);"></i> Protocolo Paso Cero (5 Minutos): ¿Cómo vencer la parálisis?</h3>
+                    </div>
+                    <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 600;">⏱️ Solo 5 minutos</span>
+                </div>
+                <div class="tutorial-grid">
+                    <div class="tutorial-pillar" style="border-left: 3px solid #ef4444;">
+                        <h5 style="color: #f87171;"><i class="fa-solid fa-brain"></i> 1. Por qué postergas</h5>
+                        <p>No postergas por flojera: el cerebro se paraliza cuando ve una tarea gigante sin borde. 5 minutos desactivan esa alarma.</p>
+                    </div>
+                    <div class="tutorial-pillar" style="border-left: 3px solid #10b981;">
+                        <h5 style="color: #10b981;"><i class="fa-solid fa-bolt"></i> 2. Permiso sin culpa</h5>
+                        <p>Si a los 5 minutos quieres parar, paras sin culpa. Casi siempre, al romper la inercia seguir cuesta mucho menos.</p>
+                    </div>
+                    <div class="tutorial-pillar" style="border-left: 3px solid #38bdf8;">
+                        <h5 style="color: #38bdf8;"><i class="fa-solid fa-list-ol"></i> 3. Cómo aplicarlo</h5>
+                        <ol class="tutorial-steps-list">
+                            <li><strong>Define 1 micro-acción:</strong> Ridículamente pequeña (ej. abrir el archivo o revisar 3 líneas).</li>
+                            <li><strong>Pulsa Iniciar 5:00:</strong> Trabaja solo en eso hasta que termine el conteo.</li>
+                            <li><strong>Registra tu arranque:</strong> Marca <em>¡Lo logré!</em> para acumular evidencia de avance.</li>
+                        </ol>
                     </div>
                 </div>
-
-                <!-- MASTER CHECKLIST CONTEXTUALIZADO -->
-                <div id="checklist-master-box" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(16, 185, 129, 0.03) 100%); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 1.3rem 1.5rem; margin-bottom: 2rem;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:0.8rem;">
-                        <div>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <span style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:50px; text-transform:uppercase;">
-                                    <i class="fa-solid fa-clipboard-check"></i> Checklist Clínico-Operativo Semanal
-                                </span>
-                                <span id="checklist-progress-badge" style="font-family:var(--font-mono); font-size:0.78rem; color:#10b981; font-weight:800;">
-                                    0 / 0 completados (0%)
-                                </span>
-                            </div>
-                            <h4 id="checklist-title-client" style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#fff; margin:0.35rem 0 0 0;">
-                                Micro-compromisos Paso Cero & Acuerdos Semanales
-                            </h4>
-                        </div>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <button onclick="resetMasterChecklist()" class="btn-schedule-action" style="color:#f87171; font-size:0.75rem; padding:6px 12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:6px; cursor:pointer;">
-                                <i class="fa-solid fa-rotate-left"></i> Reiniciar Semana
-                            </button>
+            </div>
+            <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.2rem;">
+                    <div style="background:#111; border:1px solid #262626; border-radius:12px; padding:1.25rem; text-align:center;">
+                        <div style="font-size:0.75rem; font-weight:800; color:var(--sgp-accent, #10b981); text-transform:uppercase; letter-spacing:1px;">MICRO-COMPROMISO DE 5 MINUTOS</div>
+                        <input type="text" id="plan-p0-task" placeholder="Ej: Escribir solo el primer párrafo o revisar 1 pendiente..." style="width:100%; box-sizing:border-box; margin:10px 0 12px; background:#181818; border:1px solid #333; color:#fff; padding:9px 11px; border-radius:8px; font-size:0.84rem; text-align:center;">
+                        <div id="plan-p0-display" style="font-family:'JetBrains Mono', monospace; font-size:3rem; font-weight:800; color:#fff; margin:6px 0 14px;">05:00</div>
+                        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                            <button type="button" id="plan-p0-start-btn" onclick="togglePlanPasoCero()" style="background:var(--sgp-accent, #10b981); color:var(--sgp-accent-contrast, #000); border:none; padding:9px 16px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;"><i class="fa-solid fa-play"></i> Iniciar 5:00</button>
+                            <button type="button" onclick="resetPlanPasoCero()" class="btn-schedule-action">Reiniciar</button>
+                            <button type="button" onclick="completePlanPasoCero()" style="background:#25D366; color:#000; border:none; padding:9px 14px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer;"><i class="fa-solid fa-check"></i> ¡Lo logré!</button>
                         </div>
                     </div>
-
-                    <!-- Barra de progreso -->
-                    <div style="width:100%; height:7px; background:rgba(255,255,255,0.08); border-radius:10px; overflow:hidden; margin-bottom:1.2rem;">
-                        <div id="checklist-progress-bar" style="height:100%; width:0%; background:linear-gradient(90deg, #38bdf8 0%, #10b981 100%); transition:width 0.3s ease;"></div>
-                    </div>
-
-                    <!-- Contenedor dinámico de checklist en 2 columnas -->
-                    <div id="master-checklist-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:1.2rem;">
-                        <!-- Inyectado por renderMasterChecklist() -->
+                    <div style="background:#111; border:1px solid #262626; border-radius:12px; padding:1.25rem;">
+                        <h4 style="margin:0 0 10px 0; font-family:var(--font-display); color:#fff;">🏆 Historial de Inercias Rotas</h4>
+                        <div id="plan-p0-log" style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;"></div>
                     </div>
                 </div>
-
-                <div style="display:flex; align-items:center; gap:8px; margin-bottom:1rem; border-top:1px solid rgba(255,255,255,0.06); padding-top:1.2rem;">
-                    <span style="font-family:var(--font-display); font-size:1.1rem; font-weight:800; color:#fff;">
-                        🏛️ Arsenal Canónico de Herramientas Prescritas
-                    </span>
-                    <span id="badge-tools-count" style="background:rgba(96,165,250,0.15); color:#60a5fa; border:1px solid rgba(96,165,250,0.3); font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:50px;">0 Módulos</span>
-                </div>
-
-                <!-- CONTENEDOR DINÁMICO DE TARJETAS DE HERRAMIENTAS -->
-                <div id="herramientas-cards-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:1.25rem;"></div>
             </div>
         </div>
-
-        <!-- =========================================================================
-             TAB 8: ACUERDOS CLÍNICOS OPERATIVOS
-             ========================================================================= -->
-        
         <!-- =========================================================================
              TAB: VÓLEY & RENDIMIENTO DEPORTIVO (MATÍAS)
              ========================================================================= -->
-        <div id="tab-voley" class="tab-content">
+        <div id="tab-voley" class="sgp-microapp-pane">
             <!-- HERO HEADER VOLEY -->
             <div class="voley-hero-box">
                 <div class="hero-tea-badge" style="background:rgba(234, 88, 12, 0.12); border-color:rgba(234, 88, 12, 0.4); color:#fb923c;">
@@ -2543,10 +2560,82 @@
             </div>
         </div>
 
-        <div id="tab-carreras" class="tab-content">
+        <div id="tab-carreras" class="sgp-microapp-pane">
             <div id="matias-carreras-root"></div>
         </div>
 
+
+        </div>
+
+        <!-- =========================================================================
+             TAB 7: HERRAMIENTAS ACTIVAS & CHECKLISTS
+             ========================================================================= -->
+        <div id="tab-herramientas" class="tab-content">
+            <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:1.2rem;">
+                    <div>
+                        <div class="hero-tea-badge" style="display:inline-flex; align-items:center; gap:6px; color:#60a5fa; background:rgba(96,165,250,0.1); border:1px solid rgba(96,165,250,0.25); padding:4px 10px; border-radius:50px; font-size:0.75rem; font-weight:700; margin-bottom:0.5rem;">
+                            <i class="fa-solid fa-toolbox"></i> Suite Prescrita de Herramientas Canónicas AICC
+                        </div>
+                        <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; margin:0 0 0.4rem 0; color:#fff;">
+                            🛠️ Kit de Herramientas Maestras, Checklists & Tutoriales
+                        </h3>
+                        <p style="color:var(--secondary); font-size:0.85rem; margin:0; max-width:820px; line-height:1.5;">
+                            Módulos y protocolos activados para este expediente. Cada herramienta incluye su tutorial contextualizado a tu realidad cotidiana, diagrama didáctico y checklist interactivo con guardado automático.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MASTER CHECKLIST CONTEXTUALIZADO -->
+                <div id="checklist-master-box" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(16, 185, 129, 0.03) 100%); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 1.3rem 1.5rem; margin-bottom: 2rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:0.8rem;">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <span style="background:rgba(56,189,248,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:50px; text-transform:uppercase;">
+                                    <i class="fa-solid fa-clipboard-check"></i> Checklist Clínico-Operativo Semanal
+                                </span>
+                                <span id="checklist-progress-badge" style="font-family:var(--font-mono); font-size:0.78rem; color:#10b981; font-weight:800;">
+                                    0 / 0 completados (0%)
+                                </span>
+                            </div>
+                            <h4 id="checklist-title-client" style="font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#fff; margin:0.35rem 0 0 0;">
+                                Micro-compromisos Paso Cero & Acuerdos Semanales
+                            </h4>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <button onclick="resetMasterChecklist()" class="btn-schedule-action" style="color:#f87171; font-size:0.75rem; padding:6px 12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:6px; cursor:pointer;">
+                                <i class="fa-solid fa-rotate-left"></i> Reiniciar Semana
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Barra de progreso -->
+                    <div style="width:100%; height:7px; background:rgba(255,255,255,0.08); border-radius:10px; overflow:hidden; margin-bottom:1.2rem;">
+                        <div id="checklist-progress-bar" style="height:100%; width:0%; background:linear-gradient(90deg, #38bdf8 0%, #10b981 100%); transition:width 0.3s ease;"></div>
+                    </div>
+
+                    <!-- Contenedor dinámico de checklist en 2 columnas -->
+                    <div id="master-checklist-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:1.2rem;">
+                        <!-- Inyectado por renderMasterChecklist() -->
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:1rem; border-top:1px solid rgba(255,255,255,0.06); padding-top:1.2rem;">
+                    <span style="font-family:var(--font-display); font-size:1.1rem; font-weight:800; color:#fff;">
+                        🏛️ Arsenal Canónico de Herramientas Prescritas
+                    </span>
+                    <span id="badge-tools-count" style="background:rgba(96,165,250,0.15); color:#60a5fa; border:1px solid rgba(96,165,250,0.3); font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:50px;">0 Módulos</span>
+                </div>
+
+                <!-- CONTENEDOR DINÁMICO DE TARJETAS DE HERRAMIENTAS -->
+                <div id="herramientas-cards-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:1.25rem;"></div>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             TAB 8: ACUERDOS CLÍNICOS OPERATIVOS
+             ========================================================================= -->
+        
 <div id="tab-acuerdos" class="tab-content">
             <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
                 <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin:0 0 0.4rem 0;">
@@ -2854,8 +2943,8 @@
             // Inicializar Eisenhower
             initDynamicEisenhower(c.id);
 
-            // Inicializar Inventario
-            initDynamicInventory(c.id);
+            // Inicializar Inventario (sembrando hitos desde Ficha_Maestra.json si existen)
+            initDynamicInventory(c.id, data.inventario_resultados);
 
             // Inicializar Finanzas 50/30/20
             calculateDynamic503020();
@@ -2870,28 +2959,44 @@
                 btnGtdStandalone.href = `apps/gtd/index.html?cliente=${c.id}`;
             }
 
+            // Inicializar Paso Cero 5 Min
+            if (typeof initDynamicPasoCero === "function") initDynamicPasoCero(c.id);
+
             // Renderizar Carta Espacio & Misión Foco 30M si aplica (Melissa o data.carta_espacio)
-            const btnCartaEspacio = document.getElementById("tab-btn-carta-espacio");
+            const subCarta = document.getElementById("subnav-btn-carta-espacio");
+            const mapCarta = document.getElementById("map-chip-carta-espacio");
             if (data.carta_espacio || c.id === "melissa") {
-                if (btnCartaEspacio) btnCartaEspacio.style.display = "flex";
+                if (subCarta) subCarta.style.display = "inline-flex";
+                if (mapCarta) mapCarta.style.display = "inline-flex";
                 initCartaEspacio(data, c.id);
             } else {
-                if (btnCartaEspacio) btnCartaEspacio.style.display = "none";
+                if (subCarta) subCarta.style.display = "none";
+                if (mapCarta) mapCarta.style.display = "none";
             }
 
-            // Renderizar pestaña Volei y Carreras & Mallas (PAES) para Matías
-            const btnVoley = document.getElementById("tab-btn-voley");
-            const btnCarreras = document.getElementById("tab-btn-carreras");
+            // Renderizar Volei y Carreras & Mallas (PAES) dentro de Microapps para Matías
+            const subVoley = document.getElementById("subnav-btn-voley");
+            const mapVoley = document.getElementById("map-chip-voley");
+            const subCarreras = document.getElementById("subnav-btn-carreras");
+            const mapCarreras = document.getElementById("map-chip-carreras");
             if (c.id === "matias") {
-                if (btnVoley) btnVoley.style.display = "flex";
-                if (btnCarreras) btnCarreras.style.display = "flex";
+                if (subVoley) subVoley.style.display = "inline-flex";
+                if (mapVoley) mapVoley.style.display = "inline-flex";
+                if (subCarreras) subCarreras.style.display = "inline-flex";
+                if (mapCarreras) mapCarreras.style.display = "inline-flex";
                 if (typeof updateToolProgress === 'function') updateToolProgress('voley');
                 if (window.MatiasCarrerasHub && typeof window.MatiasCarrerasHub.init === 'function') {
                     window.MatiasCarrerasHub.init();
                 }
             } else {
-                if (btnVoley) btnVoley.style.display = "none";
-                if (btnCarreras) btnCarreras.style.display = "none";
+                if (subVoley) subVoley.style.display = "none";
+                if (mapVoley) mapVoley.style.display = "none";
+                if (subCarreras) subCarreras.style.display = "none";
+                if (mapCarreras) mapCarreras.style.display = "none";
+            }
+
+            if (window.SgpExperience && typeof window.SgpExperience.refreshAddons === "function") {
+                window.SgpExperience.refreshAddons();
             }
         }
 
@@ -2951,21 +3056,106 @@
             container.innerHTML = activeHtml + `<span style="color:#444; font-size:0.8rem; margin:0 4px; user-select:none;">|</span>` + archivedHtml;
         }
 
-        // 4. CONMUTADOR DE PESTAÑAS
+        // 4. CONMUTADOR DE PESTAÑAS (CON REDIRECCIÓN A CAJA CENTRALIZADA DE MICROAPPS)
+        const CENTRALIZED_PLAN_PANES = new Set([
+            "tab-kanban", "tab-eisenhower", "tab-paso-cero",
+            "tab-inventario", "tab-finanzas", "tab-carta-espacio",
+            "tab-voley", "tab-carreras"
+        ]);
+
         function switchDynamicTab(tabId) {
+            let mainTab = tabId;
+            let microPane = null;
+            if (CENTRALIZED_PLAN_PANES.has(tabId)) {
+                mainTab = "tab-microapps";
+                microPane = tabId;
+            }
             document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-            const target = document.getElementById(tabId);
+            const target = document.getElementById(mainTab);
             if (target) target.classList.add("active");
 
             document.querySelectorAll(".tab-btn").forEach(btn => {
                 const clickAttr = btn.getAttribute("onclick") || "";
-                if (clickAttr.includes(tabId)) {
+                if (clickAttr.includes(mainTab)) {
                     btn.classList.add("active");
                 } else {
                     btn.classList.remove("active");
                 }
             });
+            if (microPane && typeof window.sgpSwitchMicroapp === "function") {
+                window.sgpSwitchMicroapp(microPane);
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 4B. PASO CERO (5 MINUTOS) DINÁMICO
+        let planP0Sec = 300;
+        let planP0Timer = null;
+        function initDynamicPasoCero(cid) {
+            resetPlanPasoCero();
+            renderPlanPasoCeroLog(cid);
+        }
+        function updatePlanP0Display() {
+            const el = document.getElementById("plan-p0-display");
+            if (!el) return;
+            el.textContent = `${String(Math.floor(planP0Sec / 60)).padStart(2, "0")}:${String(planP0Sec % 60).padStart(2, "0")}`;
+        }
+        function togglePlanPasoCero() {
+            const btn = document.getElementById("plan-p0-start-btn");
+            if (planP0Timer) {
+                clearInterval(planP0Timer);
+                planP0Timer = null;
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Continuar`;
+                return;
+            }
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-pause"></i> Pausar`;
+            planP0Timer = setInterval(() => {
+                if (planP0Sec > 0) {
+                    planP0Sec--;
+                    updatePlanP0Display();
+                } else {
+                    clearInterval(planP0Timer);
+                    planP0Timer = null;
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar 5:00`;
+                    showToast("🎉 ¡5 minutos cumplidos! Ya rompiste la inercia.");
+                }
+            }, 1000);
+        }
+        function resetPlanPasoCero() {
+            if (planP0Timer) { clearInterval(planP0Timer); planP0Timer = null; }
+            planP0Sec = 300;
+            updatePlanP0Display();
+            const btn = document.getElementById("plan-p0-start-btn");
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar 5:00`;
+        }
+        function completePlanPasoCero() {
+            const inp = document.getElementById("plan-p0-task");
+            const txt = (inp && inp.value.trim()) || "Micro-arranque de 5 minutos completado";
+            const key = `ah_p0_${currentClientId}`;
+            let log = [];
+            try { log = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+            log.unshift({ text: txt, date: new Date().toLocaleDateString("es-CL") });
+            localStorage.setItem(key, JSON.stringify(log.slice(0, 20)));
+            if (inp) inp.value = "";
+            resetPlanPasoCero();
+            renderPlanPasoCeroLog(currentClientId);
+            showToast("🚀 ¡Inercia rota registrada!");
+        }
+        function renderPlanPasoCeroLog(cid) {
+            const box = document.getElementById("plan-p0-log");
+            if (!box) return;
+            let log = [];
+            try { log = JSON.parse(localStorage.getItem(`ah_p0_${cid}`) || "[]"); } catch (e) {}
+            if (!log.length) {
+                box.innerHTML = `<div style="font-size:0.8rem; color:#888;">Aún no registras arranques de 5 minutos. ¡Prueba el primero hoy!</div>`;
+                return;
+            }
+            box.innerHTML = log.map(l => `
+                <div style="background:#181818; border:1px solid #2a2a2a; border-radius:8px; padding:7px 10px; display:flex; justify-content:space-between; font-size:0.8rem;">
+                    <span>✅ ${escapeHtml(l.text)}</span>
+                    <span style="color:#888; font-size:0.72rem;">${escapeHtml(l.date)}</span>
+                </div>
+            `).join("");
         }
 
         // 5. GATEWAY AUTH DE SEGURIDAD
@@ -3133,9 +3323,26 @@
         }
 
         // 7. INVENTARIO DE RESULTADOS DINÁMICO
-        function initDynamicInventory(cid) {
+        function initDynamicInventory(cid, seedEntries) {
             const dateSpan = document.getElementById("inv-current-date");
             if (dateSpan) dateSpan.innerText = new Date().toLocaleDateString("es-CL", { weekday: 'long', day: 'numeric', month: 'long' });
+
+            if (Array.isArray(seedEntries) && seedEntries.length > 0) {
+                const key = `ah_inv_${cid}_history`;
+                let history = [];
+                try { history = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { history = []; }
+                const existingIds = new Set(history.map(item => item.id));
+                let changed = false;
+                seedEntries.forEach(entry => {
+                    if (entry && entry.id && !existingIds.has(entry.id)) {
+                        history.push(entry);
+                        existingIds.add(entry.id);
+                        changed = true;
+                    }
+                });
+                if (changed) localStorage.setItem(key, JSON.stringify(history));
+            }
+
             renderInventoryHistory(cid);
         }
 
@@ -3851,16 +4058,16 @@
                     fin_p2: `<strong>50% Sustento y Paternidad:</strong> Pensión, arriendo y sustento de tu hija.<br><strong>30% Estilo de Vida:</strong> Deporte, alimentación sana y bienestar.<br><strong>20% Fondo de Escala:</strong> Inversión en La Marca 33 y recambio vehicular.`
                 },
                 diego: {
-                    horario_p1: `Diego, sostener la consultoría clínica de múltiples clientes mientras desarrollas la arquitectura de software AICC y operas Don Diego requiere blindar tu energía ejecutiva.`,
-                    horario_p2: `Para proteger tus mañanas de desarrollo y diseño profundo, dejando las sesiones de consultoría y operaciones agrupadas por las tardes, con tiempo sagrado para Roma.`,
-                    kanban_p1: `La tentación de refactorizar todo el ecosistema al mismo tiempo induce sobrecarga cognitiva y frentes inconclusos.`,
-                    kanban_p2: `<strong>WIP=2</strong> estricto: 1 sprint de consultoría clínica y 1 sprint de código/producto a la vez, garantizando entregables limpios.`,
-                    eisenhower_p1: `Responder consultas menores de soporte te aleja de la expansión estratégica de Administración Humana y Don Diego.`,
-                    eisenhower_p2: `Tu <strong>Q2</strong> es la consolidación del motor v4.0, la automatización agéntica y tu propia calidad de vida y salud con Roma.`,
-                    inventario_p1: `La autoexigencia interna de perfeccionismo técnico que minimiza los grandes avances logrados en la jornada.`,
-                    inventario_p2: `Para registrar <strong>3 victorias de impacto real</strong>: contratos emitidos, clientes acompañados y pausas respetadas.`,
-                    fin_p1: `Mantener el presupuesto maestro mensual (~$813k - $863k CLP) con liquidez óptima y reinversión controlada.`,
-                    fin_p2: `<strong>50% Gastos Esenciales:</strong> Presupuesto base y compromisos fijos.<br><strong>30% Calidad de Vida:</strong> Bienestar personal y familia con Roma.<br><strong>20% Reinversión:</strong> Equipamiento tecnológico y crecimiento.`
+                    horario_p1: `Diego, sostener frentes tan claros y concretos (terreno/emprendedores, licitaciones Mercado Público, videos seriales, clientes SGP, Don Diego/Risalfajores y crianza en verano) sin bloques definidos genera superposición y desgaste.`,
+                    horario_p2: `Para probar bloques piloto de <strong>1 hora por frente clave</strong>, observar sin culpa qué te pasa con cada bloque y proteger presencia real con Roma y Matías.`,
+                    kanban_p1: `La tentación de abrir o pulir todos los frentes al mismo tiempo genera fricción y retrasa la venta real y la constancia.`,
+                    kanban_p2: `<strong>WIP=2</strong> estricto: máximo 2 frentes activos en simultáneo, cerrando hitos concretos antes de abrir nuevos frentes.`,
+                    eisenhower_p1: `El perfeccionismo silencioso y responder urgencias menores te alejan de las acciones que traen caja semanal y estabilidad.`,
+                    eisenhower_p2: `Tu <strong>Q2</strong> es sostener la constancia del horario piloto (1h B2G, 1h Terreno, 1h Videos, 1h Clientes) y la crianza presente con Roma y Matías.`,
+                    inventario_p1: `La autoexigencia interna de perfeccionismo que minimiza las pruebas reales de avance ya logradas (terreno, B2G, tutoriales, 3ª cuota de Rocío, SGP de Fernanda).`,
+                    inventario_p2: `Para registrar <strong>3 victorias empíricas</strong> cada cierre (Comercial/Sistema, Crianza Roma & Matías, Validación Personal) y construir piso de certeza.`,
+                    fin_p1: `Sostener tu piso basal (~$895k - $945k CLP) y la meta operativa semanal de <strong>$322.000 CLP</strong> (arriendo, cuentas, colegio/gira, alimentación y abono semanal).`,
+                    fin_p2: `<strong>50% Gastos Esenciales:</strong> Piso basal y compromisos fijos cubiertos semana a semana.<br><strong>30% Calidad de Vida:</strong> Bienestar personal y tiempo con Roma y Matías.<br><strong>20% Reinversión & Deuda:</strong> Regularización semanal, B2G y crecimiento.`
                 }
             };
 
@@ -4195,6 +4402,7 @@
     <script src="js/matias-carreras-engine.js?v=2.0"></script>
     <!-- Widget Universal de Voz & Soporte WhatsApp v4.0 -->
     <script src="js/whatsapp-widget.js?v=4.0"></script>
+    <script src="js/sgp-experience.js?v=1.0"></script>
     <script>
         // Auto-switch to voley or carreras tab if hash or query is set
         window.addEventListener('DOMContentLoaded', () => {

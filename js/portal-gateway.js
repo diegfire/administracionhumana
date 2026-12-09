@@ -347,6 +347,26 @@ function resolveAssetLinks() {
     }
 }
 
+function loadSgpExperienceAssets() {
+    const path = (window.location.pathname || "").toLowerCase();
+    const isSgpPage = /plan\.html$|\/planes\/[^/]+\/|planes-[a-z0-9_-]+\.html$/i.test(path)
+        || !!document.querySelector("nav.tabs, #main-nav-tabs, #tabs-navigation, #main-tabs-nav");
+    if (!isSgpPage) return;
+
+    if (!document.querySelector('link[href*="sgp-experience.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "css/sgp-experience.css?v=1.0";
+        document.head.appendChild(link);
+    }
+    if (!window.__SGP_EXPERIENCE_LOADED__ && !document.querySelector('script[src*="sgp-experience.js"]')) {
+        const script = document.createElement("script");
+        script.src = "js/sgp-experience.js?v=1.0";
+        script.defer = true;
+        document.head.appendChild(script);
+    }
+}
+
 function autoInitGateway() {
     if (window.CLIENT_CONFIG) {
         const cfg = window.CLIENT_CONFIG;
@@ -369,9 +389,11 @@ function autoInitGateway() {
         checkClientAuth();
     }
     resolveAssetLinks();
+    loadSgpExperienceAssets();
 }
 
 if (document.readyState === 'loading') {
+    loadSgpExperienceAssets();
     document.addEventListener('DOMContentLoaded', autoInitGateway);
 } else {
     autoInitGateway();
