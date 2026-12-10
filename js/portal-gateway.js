@@ -24,7 +24,7 @@ const CLIENT_ACCOUNTS = [
         subtitle: "Ingeniería & Voleibol",
         usernames: ["matias.gonzalez", "matias", "matiasg", "matigonzalez", "matiasgonzalez", "mati", "mati@email.com", "matias@administracionhumana.com"],
         passwords: ["ah-matias7315", "ah-matias-7315", "matias7315", "matigonzalez2009", "matias2009", "mati2009", "matigonzalez2008", "matias2026", "2026", "2009", "2008"],
-        url: "plan.html?cliente=matias",
+        url: "planes/matias/index.html",
         storageKey: "ah_auth_matias"
     },
     {

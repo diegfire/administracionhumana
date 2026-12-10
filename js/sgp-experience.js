@@ -96,20 +96,6 @@
                 { id: "tab-finanzas", label: "GPS Finanzas 50/30/20", icon: "fa-solid fa-wallet", code: "P1-08" }
             ]
         },
-        matias: {
-            mergeIntoExisting: true,
-            panes: [
-                { id: "tab-kanban", label: "Kanban WIP=2", icon: "fa-solid fa-table-columns", code: "P1-05" },
-                { id: "tab-paso-cero", label: "Paso Cero & Pomodoro", icon: "fa-solid fa-bolt", code: "P1-10" },
-                { id: "tab-reflexion", label: "Reflexión TDAH", icon: "fa-solid fa-brain", code: "TDAH" },
-                { id: "tab-foda", label: "FODA & CAME", icon: "fa-solid fa-chart-pie", code: "P2-01" },
-                { id: "tab-costo-oportunidad", label: "Costo Oportunidad", icon: "fa-solid fa-scale-balanced", code: "ENERGÍA" },
-                { id: "tab-voice", label: "Guiones Sacar la Voz", icon: "fa-solid fa-bullhorn", code: "P3-02" },
-                { id: "tab-vocacional", label: "Test Vocacional", icon: "fa-solid fa-compass-drafting", code: "VOC" },
-                { id: "tab-carreras", label: "Carreras & Mallas PAES", icon: "fa-solid fa-graduation-cap", code: "PAES" },
-                { id: "tab-voley", label: "Vóley Táctico", icon: "fa-solid fa-volleyball", code: "VÓLEY" }
-            ]
-        },
         demo: {
             panes: [
                 { id: "tab-kanban", label: "Kanban WIP=2", icon: "fa-solid fa-table-columns", code: "P1-05" },
