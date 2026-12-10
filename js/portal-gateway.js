@@ -22,7 +22,7 @@ const CLIENT_ACCOUNTS = [
         id: "matias",
         name: "Matías González",
         subtitle: "Ingeniería & Voleibol",
-        usernames: ["matias.gonzalez", "matias", "matiasg", "matigonzalez", "matiasgonzalez", "mati", "mati@email.com", "matias@administracionhumana.com"],
+        usernames: ["matias.gonzalez", "matias", "matiasg", "matigonzalez", "matiasgonzalez", "matias gonzalez", "mati", "mati@email.com", "matias@email.com", "matigonzalez@email.com", "matias@administracionhumana.com"],
         passwords: ["ah-matias7315", "ah-matias-7315", "matias7315", "matigonzalez2009", "matias2009", "mati2009", "matigonzalez2008", "matias2026", "2026", "2009", "2008"],
         url: "planes/matias/index.html",
         storageKey: "ah_auth_matias"
@@ -205,8 +205,10 @@ function handleClientAuth(e) {
     const pinInput = document.getElementById("auth-client-pin") || document.getElementById("auth-pin") || document.getElementById("client-pin");
     const errorMsg = document.getElementById("auth-error-msg") || document.getElementById("auth-error");
     if (!pinInput) return;
-    const rawVal = pinInput.value.trim().toLowerCase();
+    const stripAccents = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const rawVal = stripAccents(pinInput.value).trim().toLowerCase();
     const enteredPin = rawVal.replace(/[@\s]/g, '');
+    const enteredPinCompact = enteredPin.replace(/[-_.]/g, '');
 
     const config = window.CLIENT_CONFIG || {};
     const storageId = (config.clientId || 'matias').toLowerCase();
@@ -267,7 +269,16 @@ function handleClientAuth(e) {
         allowed.push('diego.gonzalez', 'diegop', 'diego', 'admin', 'diego.consultor', 'ah-diego9132', 'diego9132', 'diegop1990', 'diego1990', '1990');
     }
 
-    if (allowed.includes(enteredPin) || allowed.includes(rawVal)) {
+    const normalizedAllowed = new Set();
+    allowed.forEach(item => {
+        const cleanItem = stripAccents(item).trim().toLowerCase();
+        if (!cleanItem) return;
+        normalizedAllowed.add(cleanItem);
+        normalizedAllowed.add(cleanItem.replace(/[@\s]/g, ''));
+        normalizedAllowed.add(cleanItem.replace(/[@\s\-_.]/g, ''));
+    });
+
+    if (normalizedAllowed.has(enteredPinCompact) || normalizedAllowed.has(enteredPin) || normalizedAllowed.has(rawVal)) {
         // Unlock all storage targets
         if (currentClientConfig && currentClientConfig.storageKey) {
             localStorage.setItem(currentClientConfig.storageKey, "authenticated_ok");
@@ -298,10 +309,25 @@ function handleClientAuth(e) {
 
 function logoutClientAuth() {
     if (confirm("¿Deseas bloquear el portal y cerrar sesión en este dispositivo?")) {
-        localStorage.removeItem(currentClientConfig.storageKey);
+        const config = window.CLIENT_CONFIG || {};
+        const storageId = (config.clientId || '').toLowerCase();
+        if (currentClientConfig && currentClientConfig.storageKey) {
+            localStorage.removeItem(currentClientConfig.storageKey);
+        }
+        if (storageId) {
+            localStorage.removeItem('ah_auth_' + storageId);
+            localStorage.removeItem('ah_client_auth_' + storageId);
+            localStorage.removeItem('ah_auth_token_' + storageId);
+            localStorage.removeItem('client_authenticated_' + storageId);
+            sessionStorage.removeItem('client_authenticated_' + storageId);
+            sessionStorage.removeItem('ah_auth_' + storageId);
+        }
+        localStorage.removeItem('ah_client_auth_session');
+        localStorage.removeItem('ah_auth_session');
         const overlay = document.getElementById("client-auth-overlay");
         if (overlay) {
             overlay.classList.remove("unlocked");
+            overlay.style.display = "flex";
             const pinInput = document.getElementById("auth-client-pin");
             if (pinInput) {
                 pinInput.value = "";
@@ -361,7 +387,7 @@ function loadSgpExperienceAssets() {
     }
     if (!window.__SGP_EXPERIENCE_LOADED__ && !document.querySelector('script[src*="sgp-experience.js"]')) {
         const script = document.createElement("script");
-        script.src = "js/sgp-experience.js?v=2.1";
+        script.src = "js/sgp-experience.js?v=2.2";
         script.defer = true;
         document.head.appendChild(script);
     }
@@ -475,7 +501,7 @@ window.resolveClientPortalByCredentials = function(rawUser, rawPass) {
     const stripAccents = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const user = stripAccents(rawUser).trim().toLowerCase().replace(/^@/, '');
     const pass = stripAccents(rawPass).trim().toLowerCase();
-    const cleanUser = user.replace(/[\s\-_]/g, '');
+    const cleanUser = user.replace(/[\s\-_.]/g, '');
     const cleanPass = pass.replace(/[\s\-_]/g, '');
 
     if (!pass && !user) {
@@ -494,17 +520,24 @@ window.resolveClientPortalByCredentials = function(rawUser, rawPass) {
         "diegop1990", "diego1990"
     ];
 
+    const matchesPassword = (acc, raw, compact) => Array.isArray(acc.passwords) && acc.passwords.some(pw => {
+        const np = stripAccents(pw).trim().toLowerCase();
+        return np === raw || np.replace(/[\s\-_]/g, '') === compact;
+    });
+
     // 1. Si se proporciona usuario:
     if (user) {
-        const account = accounts.find(acc => acc.usernames && (acc.usernames.includes(user) || acc.usernames.includes(`@${user}`) || acc.id === user));
+        const account = accounts.find(acc => acc.usernames && (
+            acc.usernames.some(u => {
+                const nu = stripAccents(u).trim().toLowerCase().replace(/^@/, '');
+                return nu === user || nu.replace(/[\s\-_.]/g, '') === cleanUser;
+            }) || acc.id === user || acc.id === cleanUser
+        ));
         if (account) {
-            const matchPass = account.passwords && (
-                account.passwords.includes(pass) || 
-                account.passwords.includes(cleanPass) ||
+            const matchPass = matchesPassword(account, pass, cleanPass) ||
                 masterPins.includes(pass) ||
                 masterPins.includes(cleanPass) ||
-                pass === "2026"
-            );
+                pass === "2026";
             if (matchPass) {
                 return grantAccessSession(account);
             }
@@ -517,7 +550,7 @@ window.resolveClientPortalByCredentials = function(rawUser, rawPass) {
         if (masterPins.includes(user) || masterPins.includes(cleanUser) || user === "2026") {
             return grantAccessSession(adminAcc);
         }
-        const accountByPass = accounts.find(acc => acc.passwords && (acc.passwords.includes(user) || acc.passwords.includes(cleanUser)));
+        const accountByPass = accounts.find(acc => matchesPassword(acc, user, cleanUser));
         if (accountByPass) {
             return grantAccessSession(accountByPass);
         }
@@ -534,7 +567,7 @@ window.resolveClientPortalByCredentials = function(rawUser, rawPass) {
             return grantAccessSession(adminAcc);
         }
         // Clave de cliente directa
-        const account = accounts.find(acc => acc.passwords && (acc.passwords.includes(pass) || acc.passwords.includes(cleanPass)));
+        const account = accounts.find(acc => matchesPassword(acc, pass, cleanPass));
         if (account) {
             return grantAccessSession(account);
         }

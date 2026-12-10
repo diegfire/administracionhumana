@@ -731,7 +731,8 @@
                     try { sessionStorage.setItem(`ah_sgp_last_tab_${sgpState.clientId}`, tabId); } catch (e) {}
                     try {
                         if (window.location.hash !== `#${tabId}`) {
-                            history.replaceState(null, "", `#${tabId}`);
+                            const nextUrl = `${window.location.pathname}${window.location.search}#${tabId}`;
+                            history.replaceState(null, "", nextUrl);
                         }
                     } catch (e) {}
                 }
