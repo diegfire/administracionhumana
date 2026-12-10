@@ -225,8 +225,8 @@ window.CLIENTS_MASTER_DATA = {
       "avatar": "🖋️🦉",
       "usuario": "alejandra.mattei",
       "pin": "AH-Mattei6251",
-      "subtitulo": "De la Falsa Insuficiencia a la Soberanía Real (Ciclo Dic 2026 – Jun 2027)",
-      "tagline": "Beca de Formación 9–17h • Maternidad Presente • Doctorado & Poemario",
+      "subtitulo": "Soberanía Vital, Creación & Presencia Real (Ciclo Dic 2026 – Jun 2027)",
+      "tagline": "Beca de Formación 9–17h • Crianza Presente • Poemario & Valoración Diaria",
       "edad": 34,
       "ciudad": "Oviedo, Principado de Asturias, España",
       "rol_principal": "Becaria de Formación, Investigadora Doctoral, Psicopedagoga & Escritora",
@@ -258,7 +258,7 @@ window.CLIENTS_MASTER_DATA = {
       "04_Imprimibles_Fisicos"
     ],
     "diagnostico": {
-      "resumen_humano": "Alejandra (34 años, madre de Tomás de 13 años, investigadora doctoral en Filosofía de la Ciencia en la U. de Oviedo, psicopedagoga y escritora bajo el nombre Juana Mattei) inicia el Ciclo 2 (Dic 2026 – Jun 2027) tras adjudicarse una beca de formación remunerada hasta junio de 2027. Su realidad horaria cambió respecto a septiembre: hoy trabaja de lunes a viernes de 09:00 a 17:00 h (con carga intensa jueves y viernes), lo que reduce el margen para el doctorado y las tareas del hogar. Lejos de estancarse, activó una delegación clave: una persona de apoyo doméstico 2 horas a la semana desde el 9 de diciembre, busca retomar el deporte con sus nuevos ingresos, avanza en un poemario (dejando la segunda novela en pausa consciente) y suma a su sombrero de Gestora Inmigrante la coordinación del próximo taller de su grupo mensual además de la huerta comunitaria. El foco de AH en esta etapa es adaptar el Mapeador 24H, Kanban y Eisenhower a su jornada real 9–17h, mover la cocina adelantada fuera de las 23:00 y proteger el apagado realista de pantallas a las 22:45 con sus 3 victorias diarias.",
+      "resumen_humano": "Alejandra (34 años, madre de Tomás de 13 años, investigadora doctoral en Filosofía de la Ciencia en la U. de Oviedo, psicopedagoga y escritora bajo el nombre Juana Mattei) inicia el Ciclo 2 (Dic 2026 – Jun 2027) sosteniendo logros concretos de enorme valor: se adjudicó una beca de formación remunerada hasta junio de 2027 (Lun–Vie 09:00 a 17:00 h), activó el 9 de diciembre un apoyo doméstico de limpieza (2h/sem) para cuidar su energía, avanza orgánicamente en un poemario (con 3 libros y 1 novela ya publicados), cría con presencia a Tomás y coordina el próximo taller de su grupo mensual además de participar en la huerta comunitaria. El foco de AH en esta etapa es fortalecer su autopercepción positiva y visibilizar todo lo que ya hace bien a través del Inventario Diario de Resultados, ajustando su Mapeador 24H, Kanban y Eisenhower a su horario real de 9–17h y protegiendo su cierre realista a las 22:45.",
       "stats": [
         {
           "valor": "Junio 2027",
@@ -441,7 +441,7 @@ window.CLIENTS_MASTER_DATA = {
       "rol_contexto": "Beca de Formación 9–17h, Doctorado, Poemario & Maternidad Presente",
       "area_critica": "Adaptación horaria post-beca (9–17h), cocina temprana y cierre 22:45",
       "saturacion_operativa": 74,
-      "frase_raiz_culpa": "Termino cocinando a las 23:00 y siento que no me alcanza el tiempo para el doctorado ni la casa.",
+      "frase_raiz_culpa": "Ya sostengo muchísimo cada día; necesito visibilizar y celebrar mis logros reales al cerrar la jornada.",
       "hora_de_oro": "Micro-bloques protegidos (tarde/finde) + Cierre realista 22:45",
       "valvula_descompresion": "Apagado de pantallas a las 22:45, poemario, deporte y limpieza delegada 2h/sem",
       "numero_paz_financiera": "Presupuesto 50/30/20 con ingresos Beca de Formación (hasta junio 2027)",
@@ -465,10 +465,26 @@ window.CLIENTS_MASTER_DATA = {
     "rol_contexto": "Beca de Formación 9–17h, Doctorado, Poemario & Maternidad Presente",
     "area_critica": "Adaptación horaria post-beca (9–17h), cocina temprana y cierre 22:45",
     "saturacion_operativa": 74,
-    "frase_raiz_culpa": "Termino cocinando a las 23:00 y siento que no me alcanza el tiempo para el doctorado ni la casa.",
+    "frase_raiz_culpa": "Ya sostengo muchísimo cada día; necesito visibilizar y celebrar mis logros reales al cerrar la jornada.",
     "hora_de_oro": "Micro-bloques protegidos (tarde/finde) + Cierre realista 22:45",
     "valvula_descompresion": "Apagado de pantallas a las 22:45, poemario, deporte y limpieza delegada 2h/sem",
     "numero_paz_financiera": "Presupuesto 50/30/20 con ingresos Beca de Formación (hasta junio 2027)",
+    "inventario_resultados": [
+      {
+        "id": "ale_seed_1",
+        "date": "09 Dic 2026",
+        "v1": "Adjudicación de Beca de Formación hasta Junio 2027 (Lun–Vie 09:00 a 17:00) sosteniendo ingresos estables.",
+        "v2": "Activé delegación doméstica concreta: 2 horas semanales de ayuda en limpieza desde el 09 de diciembre.",
+        "v3": "Avance real en mi Poemario (Juana Mattei) y preparación de próximo taller en grupo mensual."
+      },
+      {
+        "id": "ale_seed_2",
+        "date": "Base Ciclo 2",
+        "v1": "Admisión formal en Doctorado de Investigaciones Humanísticas (U. de Oviedo) y 3 libros + 1 novela publicados.",
+        "v2": "Crianza presente y amorosa con Tomás (13 años): karate, piano, esgrima y Jueves Sagrado de Balance.",
+        "v3": "Decisión consciente de cuidar mi descanso (cierre 22:45) y proyectar retomar deporte con los nuevos ingresos."
+      }
+    ],
     "hub_filename": "Hub_Imprimibles_Alejandra.html"
   },
   "alvaro": {
