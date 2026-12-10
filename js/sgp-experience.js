@@ -1475,6 +1475,12 @@
     }
 
     function buildTourSteps() {
+        if (typeof window.getClientCustomTourSteps === "function") {
+            const customSteps = window.getClientCustomTourSteps();
+            if (Array.isArray(customSteps) && customSteps.length) {
+                return customSteps;
+            }
+        }
         const name = detectClientName();
         const steps = [
             {
@@ -1581,7 +1587,7 @@
     function renderTourStep() {
         const step = sgpState.tourSteps[sgpState.tourIndex];
         if (!step) return;
-        if (step.tab) callTabSwitch(step.tab);
+        if (step.tab) callTabSwitch(step.tab, true);
 
         const total = sgpState.tourSteps.length;
         document.getElementById("sgp-tour-pill").textContent = `TUTORIAL • ${sgpState.tourIndex + 1} DE ${total}`;

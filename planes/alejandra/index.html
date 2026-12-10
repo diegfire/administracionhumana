@@ -695,6 +695,9 @@
                 </p>
             </div>
             <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(0)" style="background:linear-gradient(135deg, #8b5cf6, #ec4899); color:#ffffff; border:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.85rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 16px rgba(139,92,246,0.35);">
+                    <i class="fa-solid fa-graduation-cap"></i> Ver Tour Completo del SGP (12 Pasos)
+                </button>
                 <a href="04_Imprimibles_Fisicos/Hub_Imprimibles_Alejandra.html" target="_blank" style="background:#ffffff; color:#000000; text-decoration:none; padding:10px 18px; border-radius:8px; font-weight:800; font-size:0.85rem; display:inline-flex; align-items:center; gap:8px; box-shadow:0 0 20px rgba(255,255,255,0.2);">
                     <i class="fa-solid fa-print"></i> Abrir Hub Imprimibles (6 Hojas)
                 </a>
@@ -778,8 +781,53 @@
                 </p>
             </div>
 
+            <!-- GUÍA RÁPIDA INTERACTIVA: QUÉ ES EL SGP Y CÓMO USARLO DÍA A DÍA -->
+            <div id="ale-sgp-quickstart" class="card-custom" style="border-color:rgba(139,92,246,0.45); background:linear-gradient(135deg, rgba(139,92,246,0.08) 0%, rgba(16,185,129,0.04) 100%); margin-bottom:1.2rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:0.85rem;">
+                    <div>
+                        <div style="font-size:0.74rem; font-weight:800; color:#a78bfa; text-transform:uppercase; letter-spacing:0.06em;">
+                            🎓 Tu Manual Práctico en 1 Minuto
+                        </div>
+                        <h3 style="font-family:var(--font-display); font-size:1.18rem; font-weight:800; color:#fff; margin:0.2rem 0 0 0;">
+                            ¿Qué es tu SGP y cómo se usa en el día a día?
+                        </h3>
+                    </div>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(0)" style="background:rgba(139,92,246,0.22); border:1px solid #a78bfa; color:#f5f3ff; padding:7px 14px; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-play"></i> Iniciar Recorrido Guiado (12 pasos)
+                    </button>
+                </div>
+                <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.5; margin:0 0 1rem 0;">
+                    Tu <strong>SGP (Sistema de Gestión Personal)</strong> no es un examen ni un juego: es tu panel vivo para sostener tus 5 roles sin llevar todo en la memoria. Todo queda guardado automáticamente en este dispositivo y puedes cambiarle el color arriba con <strong>🎨 Color</strong> o repetir el recorrido con <strong>🎓 Tour Guiado</strong>.
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; margin-bottom:0.9rem;">
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(56,189,248,0.25); border-radius:10px; padding:0.9rem;">
+                        <div style="font-weight:800; font-size:0.85rem; color:#38bdf8; margin-bottom:4px;">☀️ 1. Mañana & Jornada (09–17h)</div>
+                        <p style="font-size:0.79rem; color:#cbd5e1; line-height:1.45; margin:0 0 6px 0;">Si algo te da inercia, usa <strong>Paso Cero (5 min)</strong>. Si llegan tareas nuevas a la cabeza, vacíalas en <a href="javascript:void(0)" onclick="switchTab('tab-kanban')" style="color:#a78bfa; font-weight:700;">Kanban WIP=2</a> (máx. 2 cosas en foco) o agrúpalas en <a href="javascript:void(0)" onclick="switchTab('tab-batching')" style="color:#fbbf24; font-weight:700;">Lotes</a>.</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(245,158,11,0.25); border-radius:10px; padding:0.9rem;">
+                        <div style="font-weight:800; font-size:0.85rem; color:#fbbf24; margin-bottom:4px;">🌆 2. Tarde, Cocina & Tomás</div>
+                        <p style="font-size:0.79rem; color:#cbd5e1; line-height:1.45; margin:0 0 6px 0;">Al terminar la Beca, cambia de sombrero: <a href="javascript:void(0)" onclick="switchTab('tab-horario')" style="color:#38bdf8; font-weight:700;">Horario 24H</a> protege tu deporte, cocina temprana (~20:00 o finde), tu poemario y <a href="javascript:void(0)" onclick="switchTab('tab-tomas')" style="color:#60a5fa; font-weight:700;">Espacio Tomás</a>.</p>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(16,185,129,0.3); border-radius:10px; padding:0.9rem;">
+                        <div style="font-weight:800; font-size:0.85rem; color:#34d399; margin-bottom:4px;">🌙 3. Cierre 22:45 (3 Victorias)</div>
+                        <p style="font-size:0.79rem; color:#cbd5e1; line-height:1.45; margin:0 0 6px 0;">Antes de dormir, abre <a href="javascript:void(0)" onclick="switchTab('tab-inventario')" style="color:#34d399; font-weight:700;">🏆 Inventario Diario</a> (puedes pasar notas rápidas de tu <strong>Google Keep</strong>) y registra 3 logros reales del día antes de apagar pantallas.</p>
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center; font-size:0.76rem; color:#94a3b8;">
+                    <span style="font-weight:700; color:#e2e8f0;">Explorar en el Tour paso a paso:</span>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(2)" class="sgp-btn-mini" style="cursor:pointer;">🕒 Horario 24H</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(4)" class="sgp-btn-mini" style="cursor:pointer;">📋 Kanban WIP=2</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(5)" class="sgp-btn-mini" style="cursor:pointer;">📦 Lotes</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(6)" class="sgp-btn-mini" style="cursor:pointer;">⚖️ Eisenhower</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(7)" class="sgp-btn-mini" style="cursor:pointer;">🏆 Inventario Diario</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(8)" class="sgp-btn-mini" style="cursor:pointer;">💰 Finanzas</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(9)" class="sgp-btn-mini" style="cursor:pointer;">🛠️ Checklists vs PDF</button>
+                    <button type="button" onclick="window.startSgpUniversalTour && window.startSgpUniversalTour(11)" class="sgp-btn-mini" style="cursor:pointer;">👶 Espacio Tomás</button>
+                </div>
+            </div>
+
             <!-- Los 5 Sombreros Vitales -->
-            <div class="card-custom">
+            <div id="ale-sombreros-card" class="card-custom">
                 <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin-bottom:0.6rem; display:flex; align-items:center; gap:8px;">
                     <i class="fa-solid fa-masks-theater" style="color:var(--accent-purple);"></i> Los 5 Sombreros Vitales de Alejandra
                 </h3>
@@ -3758,6 +3806,110 @@ A partir de la web de Administración Humana y de mi contexto actual (Dic 2026 �
                 });
             }
         });
+    </script>
+
+    <!-- TUTORIAL COMPLETO PERSONALIZADO PARA ALEJANDRA (12 PASOS) -->
+    <script>
+        window.getClientCustomTourSteps = function () {
+            return [
+                {
+                    tab: "tab-diagnostico",
+                    selector: "#ale-sgp-quickstart",
+                    icon: "🧭",
+                    title: "¡Bienvenida a tu SGP, Alejandra!",
+                    body: "Tu <strong>Sistema de Gestión Personal (SGP)</strong> reúne en un solo lugar tu mapa real, tu semana, tus microapps diarias y el espacio de Tomás. Todo lo que marcas se guarda en tu navegador, arriba a la derecha puedes cambiar el color con <strong>🎨 Color</strong>, y repetir este recorrido cuando quieras con <strong>🎓 Tour Guiado</strong>.",
+                    tip: "💡 <strong>Tip de uso:</strong> Si quieres tocar o probar lo que ves detrás de esta tarjeta, pulsa <strong>Ver detrás</strong> arriba para minimizarla temporalmente."
+                },
+                {
+                    tab: "tab-diagnostico",
+                    selector: "#ale-sombreros-card",
+                    icon: "🎭",
+                    title: "Pestaña 1: Mapa, 5 Sombreros & Acuerdos",
+                    body: "Aquí ves tus <strong>5 Sombreros Vitales</strong> (Corporal, Mamá Presente, Beca & Doctorado, Escritora Juana Mattei y Gestora Inmigrante), tus <strong>5 Compromisos reales (Dic 2026 – Jun 2027)</strong> y tu <strong>Matriz RACI</strong> privada. Cada sombrero tiene su territorio: cuando estás en un rol, no tienes que exigirte los otros cuatro.",
+                    tip: "💜 <strong>Autopercepción positiva:</strong> Hoy ya sostienes una Beca, crianza, obra literaria y comunidad. Los límites cuidan tu energía, no miden defectos."
+                },
+                {
+                    tab: "tab-horario",
+                    selector: "#tab-horario .schedule-grid-table, #tab-horario",
+                    icon: "🕒",
+                    title: "Pestaña 2: Horario 24H (Time Blocking)",
+                    body: "El <strong>Time Blocking</strong> es una técnica visual estratégica (no un examen) para ver tus 168 horas reales sin saturarte. Ya viene cargada con tu <strong>Beca Lun–Vie 09:00–17:00</strong>, cocina temprana antes de las 21:00 y cierre a las <strong>22:45</strong>. Puedes hacer clic en cualquier categoría de arriba y pintar bloques, o crear/editar categorías en <strong>⚙️ + Categoría</strong>.",
+                    tip: "🍽️ <strong>Protege tu noche:</strong> Úsalo para blindar tus bloques de descanso, deporte y cocina temprana (nunca más cocinando a las 23:00)."
+                },
+                {
+                    tab: "tab-microapps",
+                    selector: "#tab-microapps .sgp-central-box, #tab-microapps",
+                    icon: "🧩",
+                    title: "Pestaña 3: Caja de Microapps (Uso Día a Día)",
+                    body: "Para que no tengas pestañas regadas, reunimos tus <strong>5 herramientas prácticas del día a día</strong> aquí adentro. Desde estas píldoras cambias en un clic entre tareas pendientes, lotes, prioridades, tu inventario diario de logros y tus finanzas.",
+                    tip: "🚀 <strong>En los próximos 5 pasos</strong> vamos a recorrer una por una cómo usar cada microapp en tu rutina real."
+                },
+                {
+                    tab: "tab-kanban",
+                    selector: "#tab-kanban .card-custom, #tab-kanban",
+                    icon: "📋",
+                    title: "Microapp 1 de 5: Kanban GTD (Máximo 2 En Foco)",
+                    body: "Funciona en 3 columnas simples: <strong>1) Bandeja de Entrada</strong> (usa <em>+ Capturar Tarea</em> para vaciar pendientes mentales rápido), <strong>2) En Foco (WIP = 2)</strong> — toca <strong>→</strong> para mover como máximo <strong>2 cosas activas</strong> a la vez y evitar parálisis—, y <strong>3) Terminado</strong> con <strong>✓</strong> para ver lo completado.",
+                    tip: "🧠 <strong>Regla de oro:</strong> Nunca metas más de 2 tareas en Foco al mismo tiempo. Si termina una, recién entra la siguiente."
+                },
+                {
+                    tab: "tab-batching",
+                    selector: "#tab-batching",
+                    icon: "📦",
+                    title: "Microapp 2 de 5: Batching por Lotes",
+                    body: "En lugar de hacer 10 trámites o tareas dispersas todo el día, <strong>agrupas tareas del mismo tipo</strong> en un solo bloque: lote de trámites/emails, lote de beca 09–17h, <strong>lote de cocina adelantada temprano</strong> o domingo, y micro-lotes de tu <strong>taller mensual</strong> como Gestora Inmigrante.",
+                    tip: "⚡ <strong>Ahorro mental:</strong> Cambiar menos de contexto reduce muchísimo el cansancio cognitivo al final de la tarde."
+                },
+                {
+                    tab: "tab-eisenhower",
+                    selector: "#tab-eisenhower",
+                    icon: "⚖️",
+                    title: "Microapp 3 de 5: Matriz Eisenhower (Dic–Jun)",
+                    body: "Te ayuda a decidir rápido sin culpa usando 4 cuadrantes adaptados a tu ciclo actual: <strong>Q1 (Urgente + Real)</strong> como entregas de Beca o Tomás, <strong>Q2 (Estratégico)</strong> como deporte, poemario y Jueves con Tomás, <strong>Q3 (Delegado)</strong> como tus <strong>2h/sem de limpieza</strong>, y <strong>Q4 (En pausa)</strong> como tu segunda novela hasta julio.",
+                    tip: "🛡️ <strong>Anti-culpa:</strong> Si una exigencia vieja aparece en tu mente, mírala en Q4: está pausada a propósito, no olvidada."
+                },
+                {
+                    tab: "tab-inventario",
+                    selector: "#tab-inventario",
+                    icon: "🏆",
+                    title: "Microapp 4 de 5: Inventario Diario (Cierre 22:45)",
+                    body: "Es tu microapp clave para fortalecer tu autopercepción positiva. A las <strong>22:45</strong> anota (o toca con un clic) <strong>3 Victorias del Día</strong>: 1 de hogar/Tomás, 1 de beca/poemario/taller y 1 de autocuidado. ¿Usas <strong>Google Keep</strong> durante el día? Perfecto: anota chispazos ahí y a las 22:45 los pasas aquí para cerrar el día celebrando.",
+                    tip: "🌟 <strong>Valoración real:</strong> No reemplaza tu libreta de poemas ni Keep; convierte tus acciones invisibles en evidencia visible de lo bien que lo haces."
+                },
+                {
+                    tab: "tab-finanzas",
+                    selector: "#tab-finanzas",
+                    icon: "💰",
+                    title: "Microapp 5 de 5: GPS Financiero 50/30/20",
+                    body: "Organiza el ingreso mensual de tu <strong>Beca de Formación (hasta junio 2027)</strong> con calma y claridad: cubrir lo esencial con tranquilidad, financiar tu <strong>limpieza delegada y deporte</strong> como inversión en tiempo/salud, y reservar ahorro para tu licencia de conducir y transición post-junio.",
+                    tip: "💸 <strong>Comprar tiempo es estrategia:</strong> Pagar 2 horas de limpieza semanal protege horas de descanso y presencia."
+                },
+                {
+                    tab: "tab-herramientas",
+                    selector: "#tab-herramientas .tutorial-box, #tab-herramientas",
+                    icon: "🛠️",
+                    title: "Pestaña 4: Protocolos, Checklists & Imprimibles",
+                    body: "Aquí tienes tus <strong>4 Protocolos Anti-Fricción</strong> (<em>Paso Cero 5 min, Cocina Temprana, Micro-Ventana de Oro y Cierre 22:45</em>) con sus <strong>checklists digitales interactivos</strong> que se guardan aquí mismo. Y si prefieres papel, el botón blanco arriba abre tu <strong>Hub Imprimibles (6 Hojas)</strong> listo para PDF.",
+                    tip: "✍️ <strong>Digital vs Papel:</strong> Usa los checklists de esta pestaña para el día a día y el Hub Imprimibles solo para tener tus hojas físicas en escritorio/refri."
+                },
+                {
+                    tab: "tab-doctorado",
+                    selector: "#tab-doctorado .card-custom, #tab-doctorado",
+                    icon: "🎓",
+                    title: "Pestaña 5: Obra, Doctorado & Ritma",
+                    body: "Reúne tu seguimiento realista de tu <strong>Poemario en curso</strong>, las micro-dosis de tu <strong>Doctorado en Oviedo</strong>, la gestión de tu grupo mensual/huerta como <strong>Gestora Inmigrante</strong> y el método <strong>Ritma</strong> (5 estados de energía + un prompt listo para conversar con tu IA sin exigirte de más).",
+                    tip: "🌱 <strong>Paso a paso sostenible:</strong> El poemario avanza por goce en micro-ventanas; tu segunda novela espera tranquila a que termine la Beca."
+                },
+                {
+                    tab: "tab-tomas",
+                    selector: "#tab-tomas",
+                    icon: "👶",
+                    title: "Pestaña 6: Espacio Tomás (Seguro para Ver Juntos)",
+                    body: "Esta última pestaña está diseñada para que puedas abrirla <strong>junto a Tomás (13 años)</strong> sin exponer tus acuerdos de adulto ni tus finanzas: tiene su guía de lectura/pantallas, <strong>4 Intransables</strong>, <strong>Puntos & Premios</strong>, su horario, el Ritual del Jueves y su hoja imprimible del refrigerador.",
+                    tip: "💚 <strong>¿Dudas o ajustes?</strong> Usa el botón verde <strong>Chat Directo con Diego</strong> arriba o el botón flotante de WhatsApp abajo a la derecha cuando quieras."
+                }
+            ];
+        };
     </script>
 
     <!-- MOTORES MODULARES DEL SISTEMA AH -->
