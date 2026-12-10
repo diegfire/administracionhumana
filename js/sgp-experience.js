@@ -228,7 +228,8 @@
                     radial-gradient(circle at 88% 85%, rgba(${r}, ${g}, ${b}, 0.07) 0%, transparent 46%) !important;
             }
             .tab-btn.active,
-            #main-tabs-nav .tab-btn.active {
+            #main-tabs-nav .tab-btn.active,
+            .sgp-sidebar-rail .tab-btn.active {
                 background: ${hex} !important;
                 border-color: ${hex} !important;
                 color: ${contrast} !important;
@@ -237,7 +238,14 @@
             .tab-btn.active i,
             .tab-btn.active span,
             #main-tabs-nav .tab-btn.active i,
-            #main-tabs-nav .tab-btn.active span {
+            #main-tabs-nav .tab-btn.active span,
+            .sgp-sidebar-rail .tab-btn.active i,
+            .sgp-sidebar-rail .tab-btn.active span {
+                color: ${contrast} !important;
+            }
+            .sgp-sidebar-rail .tab-btn.active .sgp-nav-badge {
+                background: rgba(0, 0, 0, 0.22) !important;
+                border-color: rgba(0, 0, 0, 0.15) !important;
                 color: ${contrast} !important;
             }
             .subnav-btn.active,
@@ -415,26 +423,352 @@
     }
     window.sgpSwitchMicroapp = activateMicroappPane;
 
+    function hideTabButton(btn) {
+        if (!btn) return;
+        btn.classList.add("sgp-tab-hidden");
+        btn.style.setProperty("display", "none", "important");
+        btn.setAttribute("aria-hidden", "true");
+    }
+
+    function getTabTargetId(btn) {
+        if (!btn) return "";
+        const dt = btn.getAttribute("data-tab");
+        if (dt) return dt.trim();
+        const oc = btn.getAttribute("onclick") || "";
+        const m = oc.match(/switch(?:Dynamic)?Tab\(\s*['"]([^'"]+)['"]/i);
+        return m ? m[1].trim() : "";
+    }
+
+    function getVisibleTabButtons(navTabs) {
+        const root = navTabs || document.querySelector("nav.tabs, #main-nav-tabs, #tabs-navigation, #main-tabs-nav");
+        if (!root) return [];
+        return Array.from(root.querySelectorAll(".tab-btn")).filter(btn => {
+            if (btn.classList.contains("sgp-tab-hidden")) return false;
+            if (btn.getAttribute("aria-hidden") === "true") return false;
+            if (btn.style.display === "none") return false;
+            try {
+                if (window.getComputedStyle(btn).display === "none") return false;
+            } catch (e) {}
+            return true;
+        });
+    }
+
+    function normalizeTabButtonVisuals(navTabs) {
+        const root = navTabs || document.querySelector("nav.tabs, #main-nav-tabs, #tabs-navigation, #main-tabs-nav");
+        if (!root) return;
+        root.querySelectorAll(".tab-btn").forEach(btn => {
+            if (btn.dataset.sgpNormalized === "1") return;
+            const hasFaIcon = !!btn.querySelector("i");
+
+            // Extraer texto limpio respetando el ícono <i>
+            let rawText = "";
+            btn.childNodes.forEach(node => {
+                if (node.nodeType === 3) {
+                    rawText += node.textContent;
+                } else if (node.nodeType === 1 && node.tagName !== "I" && !node.classList.contains("sgp-nav-badge")) {
+                    rawText += node.textContent;
+                }
+            });
+            rawText = rawText.replace(/\s+/g, " ").trim();
+
+            if (hasFaIcon) {
+                // Evitar doble ícono (FA + emoji al inicio del texto)
+                rawText = rawText.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\s]+/u, "").trim();
+            }
+
+            // Extraer contador final "(N)" como badge estructurado
+            let badgeCount = null;
+            const countMatch = rawText.match(/^(.*?)\s*\((\d+)\)$/);
+            if (countMatch && countMatch[1]) {
+                rawText = countMatch[1].trim();
+                badgeCount = countMatch[2];
+            }
+
+            if (rawText) {
+                const iconEl = btn.querySelector("i");
+                btn.innerHTML = "";
+                if (iconEl) btn.appendChild(iconEl);
+                const lblSpan = document.createElement("span");
+                lblSpan.className = "sgp-tab-label";
+                lblSpan.textContent = rawText;
+                btn.appendChild(lblSpan);
+                if (badgeCount !== null) {
+                    const badge = document.createElement("span");
+                    badge.className = "sgp-nav-badge";
+                    badge.textContent = badgeCount;
+                    btn.appendChild(badge);
+                }
+            }
+            btn.dataset.sgpNormalized = "1";
+        });
+    }
+
+    function navigateRelativeTab(delta) {
+        const visible = getVisibleTabButtons();
+        if (!visible.length) return;
+        let idx = visible.findIndex(b => b.classList.contains("active"));
+        if (idx < 0) idx = 0;
+        const nextIdx = Math.max(0, Math.min(visible.length - 1, idx + delta));
+        if (nextIdx === idx) return;
+        const targetBtn = visible[nextIdx];
+        const targetId = getTabTargetId(targetBtn);
+        if (targetId) {
+            callTabSwitch(targetId);
+        } else {
+            targetBtn.click();
+        }
+    }
+
+    function syncNavigationUI() {
+        const navTabs = document.querySelector("nav.tabs, #main-nav-tabs, #tabs-navigation, #main-tabs-nav");
+        if (!navTabs) return;
+        normalizeTabButtonVisuals(navTabs);
+
+        const visible = getVisibleTabButtons(navTabs);
+        const total = visible.length;
+        let activeIdx = visible.findIndex(b => b.classList.contains("active"));
+        if (activeIdx < 0 && total > 0) activeIdx = 0;
+
+        const kicker = document.getElementById("sgp-nav-kicker-text");
+        if (kicker) kicker.textContent = `Módulos (${total})`;
+
+        const activeBtn = visible[activeIdx];
+        const activeLabelEl = activeBtn ? activeBtn.querySelector(".sgp-tab-label") : null;
+        const activeLabel = activeLabelEl ? activeLabelEl.textContent.trim() : (activeBtn ? activeBtn.textContent.trim() : "Módulo");
+        const activeIcon = activeBtn ? activeBtn.querySelector("i") : null;
+
+        const stageTitle = document.getElementById("sgp-stage-active-title");
+        if (stageTitle) {
+            stageTitle.innerHTML = `${activeIcon ? `<i class="${escapeHtml(activeIcon.className)}" style="color:var(--sgp-accent); margin-right:6px;"></i>` : ""}${escapeHtml(activeLabel)}`;
+        }
+
+        const counterText = total > 0 ? `${activeIdx + 1} / ${total}` : "0 / 0";
+        const sideCounter = document.getElementById("sgp-sidebar-counter");
+        if (sideCounter) sideCounter.textContent = counterText;
+        const topCounter = document.getElementById("sgp-stage-counter");
+        if (topCounter) topCounter.textContent = counterText;
+
+        const prevDisabled = activeIdx <= 0;
+        const nextDisabled = activeIdx >= total - 1;
+        ["sgp-side-prev", "sgp-top-prev", "sgp-bottom-prev"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.disabled = prevDisabled;
+        });
+        ["sgp-side-next", "sgp-top-next", "sgp-bottom-next"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.disabled = nextDisabled;
+        });
+
+        const prevBtn = visible[activeIdx - 1];
+        const nextBtn = visible[activeIdx + 1];
+        const prevLbl = document.getElementById("sgp-bottom-prev-lbl");
+        const nextLbl = document.getElementById("sgp-bottom-next-lbl");
+        if (prevLbl) {
+            const txt = prevBtn ? (prevBtn.querySelector(".sgp-tab-label")?.textContent || prevBtn.textContent).trim() : "Inicio";
+            prevLbl.textContent = prevBtn ? `Anterior: ${txt}` : "Inicio";
+        }
+        if (nextLbl) {
+            const txt = nextBtn ? (nextBtn.querySelector(".sgp-tab-label")?.textContent || nextBtn.textContent).trim() : "Fin del plan";
+            nextLbl.textContent = nextBtn ? `Siguiente: ${txt}` : "Fin del plan";
+        }
+    }
+
+    function updateLayoutToggleUI() {
+        const isTop = document.body.classList.contains("sgp-nav-mode-top");
+        const btn = document.getElementById("sgp-layout-toggle-btn");
+        if (!btn) return;
+        btn.innerHTML = isTop
+            ? `<i class="fa-solid fa-table-columns"></i> <span>Lateral</span>`
+            : `<i class="fa-solid fa-grip-horizontal"></i> <span>Arriba</span>`;
+        btn.title = isTop ? "Cambiar a menú lateral fijo" : "Cambiar a barra superior compacta";
+    }
+
+    function buildWorkspaceShell() {
+        const navTabs = document.querySelector("nav.tabs, #main-nav-tabs, #tabs-navigation, #main-tabs-nav");
+        if (!navTabs || document.querySelector(".sgp-workspace-shell")) return;
+
+        const host = navTabs.parentElement;
+        if (!host) return;
+        host.classList.add("sgp-shell-host");
+
+        try {
+            if (localStorage.getItem("ah_sgp_nav_mode") === "top") {
+                document.body.classList.add("sgp-nav-mode-top");
+            }
+        } catch (e) {}
+
+        const shell = document.createElement("div");
+        shell.className = "sgp-workspace-shell";
+
+        const rail = document.createElement("aside");
+        rail.className = "sgp-sidebar-rail";
+        rail.setAttribute("aria-label", "Navegación de módulos");
+        rail.innerHTML = `
+            <div class="sgp-nav-header">
+                <span class="sgp-nav-kicker">
+                    <i class="fa-solid fa-compass"></i>
+                    <span id="sgp-nav-kicker-text">Módulos</span>
+                </span>
+                <button type="button" id="sgp-layout-toggle-btn" class="sgp-layout-toggle-btn"></button>
+            </div>
+        `;
+
+        const sideFooter = document.createElement("div");
+        sideFooter.className = "sgp-sidebar-footer";
+        sideFooter.innerHTML = `
+            <span class="sgp-step-counter" id="sgp-sidebar-counter">1 / 1</span>
+            <div class="sgp-pager-btn-group">
+                <button type="button" id="sgp-side-prev" class="sgp-pager-icon-btn" title="Módulo anterior (Alt + ←)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" id="sgp-side-next" class="sgp-pager-icon-btn" title="Módulo siguiente (Alt + →)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        `;
+
+        const stage = document.createElement("div");
+        stage.className = "sgp-main-stage";
+        stage.innerHTML = `
+            <div class="sgp-stage-bar">
+                <div class="sgp-stage-active-info">
+                    <span class="sgp-stage-active-dot"></span>
+                    <span class="sgp-stage-active-title" id="sgp-stage-active-title">Módulo activo</span>
+                </div>
+                <div class="sgp-stage-controls">
+                    <span class="sgp-step-counter" id="sgp-stage-counter">1 / 1</span>
+                    <button type="button" id="sgp-top-prev" class="sgp-pager-icon-btn" title="Módulo anterior">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button type="button" id="sgp-top-next" class="sgp-pager-icon-btn" title="Módulo siguiente">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        const bottomPager = document.createElement("div");
+        bottomPager.className = "sgp-stage-pager";
+        bottomPager.innerHTML = `
+            <button type="button" id="sgp-bottom-prev" class="sgp-stage-pager-btn prev">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span id="sgp-bottom-prev-lbl">Anterior</span>
+            </button>
+            <button type="button" id="sgp-bottom-next" class="sgp-stage-pager-btn next">
+                <span id="sgp-bottom-next-lbl">Siguiente</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        `;
+
+        // Insertar shell donde estaba navTabs
+        host.insertBefore(shell, navTabs);
+        rail.appendChild(navTabs);
+        rail.appendChild(sideFooter);
+        shell.appendChild(rail);
+
+        // Recolectar los paneles .tab-content y tour banner de demo dentro de stage
+        const stageNodes = [];
+        Array.from(host.children).forEach(ch => {
+            if (ch === shell) return;
+            if (ch.classList.contains("tab-content") || ch.id === "sgp-tour-banner") {
+                stageNodes.push(ch);
+            }
+        });
+        stageNodes.forEach(node => stage.appendChild(node));
+        stage.appendChild(bottomPager);
+        shell.appendChild(stage);
+
+        updateLayoutToggleUI();
+        document.getElementById("sgp-layout-toggle-btn")?.addEventListener("click", () => {
+            const isTop = document.body.classList.toggle("sgp-nav-mode-top");
+            try { localStorage.setItem("ah_sgp_nav_mode", isTop ? "top" : "sidebar"); } catch (e) {}
+            updateLayoutToggleUI();
+            setTimeout(() => {
+                try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+            }, 60);
+        });
+
+        ["sgp-side-prev", "sgp-top-prev", "sgp-bottom-prev"].forEach(id => {
+            document.getElementById(id)?.addEventListener("click", () => navigateRelativeTab(-1));
+        });
+        ["sgp-side-next", "sgp-top-next", "sgp-bottom-next"].forEach(id => {
+            document.getElementById(id)?.addEventListener("click", () => navigateRelativeTab(1));
+        });
+
+        window.addEventListener("keydown", (e) => {
+            if (!e.altKey || sgpState.tourOpen) return;
+            const tag = (document.activeElement && document.activeElement.tagName) || "";
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                navigateRelativeTab(-1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                navigateRelativeTab(1);
+            }
+        });
+
+        syncNavigationUI();
+    }
+
     function wrapSwitchFunctions() {
         const wrapFn = (fnName) => {
             const orig = window[fnName];
             if (typeof orig !== "function" || orig.__sgpWrapped) return;
             const wrapped = function (tabId, skipScroll) {
-                if (sgpState.movedPaneMap[tabId]) {
-                    orig.call(this, "tab-microapps", skipScroll);
-                    activateMicroappPane(sgpState.movedPaneMap[tabId]);
-                    if (typeof window.updateTourBanner === "function") {
-                        try { window.updateTourBanner(tabId); } catch (e) {}
+                const origScrollTo = window.scrollTo;
+                let result;
+                // Suprimir scrollTo({ top: 0 }) heredado para evitar saltos por encima del Hero/Stats
+                window.scrollTo = function () {};
+                try {
+                    if (sgpState.movedPaneMap[tabId]) {
+                        result = orig.call(this, "tab-microapps", true);
+                        activateMicroappPane(sgpState.movedPaneMap[tabId]);
+                        if (typeof window.updateTourBanner === "function") {
+                            try { window.updateTourBanner(tabId); } catch (e) {}
+                        }
+                    } else {
+                        result = orig.apply(this, arguments);
+                        if (tabId === "tab-microapps") {
+                            const firstPane = document.querySelector("#tab-microapps .sgp-microapp-pane.active, #tab-microapps .microapp-pane.active")
+                                || document.querySelector("#tab-microapps .sgp-microapp-pane, #tab-microapps .microapp-pane");
+                            if (firstPane && firstPane.id) activateMicroappPane(firstPane.id);
+                        }
                     }
-                    return;
+                } finally {
+                    window.scrollTo = origScrollTo;
                 }
-                const res = orig.apply(this, arguments);
-                if (tabId === "tab-microapps") {
-                    const firstPane = document.querySelector("#tab-microapps .sgp-microapp-pane.active, #tab-microapps .microapp-pane.active")
-                        || document.querySelector("#tab-microapps .sgp-microapp-pane, #tab-microapps .microapp-pane");
-                    if (firstPane && firstPane.id) activateMicroappPane(firstPane.id);
+
+                // Persistir última pestaña visitada y actualizar hash sin saltar
+                const resolvedTab = sgpState.movedPaneMap[tabId] ? "tab-microapps" : tabId;
+                if (resolvedTab) {
+                    try { sessionStorage.setItem(`ah_sgp_last_tab_${sgpState.clientId}`, tabId); } catch (e) {}
+                    try {
+                        if (window.location.hash !== `#${tabId}`) {
+                            history.replaceState(null, "", `#${tabId}`);
+                        }
+                    } catch (e) {}
                 }
-                return res;
+
+                syncNavigationUI();
+
+                // Scroll inteligente: solo ajustar si el inicio del escenario queda fuera de pantalla
+                if (!skipScroll) {
+                    const stage = document.querySelector(".sgp-main-stage");
+                    if (stage) {
+                        const rect = stage.getBoundingClientRect();
+                        if (rect.top < 0 || rect.top > window.innerHeight * 0.65) {
+                            const targetY = Math.max(0, rect.top + window.scrollY - 14);
+                            origScrollTo.call(window, { top: targetY, behavior: "smooth" });
+                        }
+                    }
+                }
+
+                setTimeout(() => {
+                    try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+                }, 80);
+
+                return result;
             };
             wrapped.__sgpWrapped = true;
             window[fnName] = wrapped;
@@ -554,7 +888,7 @@
                     navTabs.querySelectorAll(".tab-btn").forEach(btn => {
                         const oc = btn.getAttribute("onclick") || "";
                         if (oc.includes(`'${pSpec.id}'`) || oc.includes(`"${pSpec.id}"`)) {
-                            btn.style.display = "none";
+                            hideTabButton(btn);
                         }
                     });
                 });
@@ -705,7 +1039,7 @@
                             btn.parentNode.insertBefore(microBtn, btn);
                             insertedBtn = true;
                         }
-                        btn.style.display = "none";
+                        hideTabButton(btn);
                     }
                 });
                 if (!insertedBtn) navTabs.appendChild(microBtn);
@@ -1208,12 +1542,12 @@
         return steps;
     }
 
-    function callTabSwitch(tabId) {
+    function callTabSwitch(tabId, skipScroll) {
         if (!tabId) return;
         if (typeof window.switchDynamicTab === "function") {
-            window.switchDynamicTab(tabId);
+            window.switchDynamicTab(tabId, skipScroll);
         } else if (typeof window.switchTab === "function") {
-            window.switchTab(tabId);
+            window.switchTab(tabId, skipScroll);
         }
     }
 
@@ -1448,16 +1782,32 @@
         sgpState.clientName = detectClientName();
 
         centralizeExistingCustomSgp();
+        buildWorkspaceShell();
         injectColorPickerUI();
         injectUniversalTourUI();
 
-        // Respetar hash inicial si apunta a un panel movido
+        // Observar cambios dinámicos en nav.tabs (p. ej. plan.html o demo al mostrar módulos)
+        if (typeof MutationObserver !== "undefined") {
+            let navSyncTimer = null;
+            const navObs = new MutationObserver(() => {
+                if (navSyncTimer) clearTimeout(navSyncTimer);
+                navSyncTimer = setTimeout(syncNavigationUI, 50);
+            });
+            navObs.observe(hasTabs, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+        }
+
+        // Respetar hash inicial o última pestaña visitada en esta sesión
         try {
             const hash = window.location.hash.replace("#", "").toLowerCase();
             if (hash) {
                 const targetId = hash.startsWith("tab-") ? hash : "tab-" + hash;
-                if (sgpState.movedPaneMap[targetId]) {
-                    callTabSwitch(targetId);
+                if (sgpState.movedPaneMap[targetId] || document.getElementById(targetId)) {
+                    callTabSwitch(targetId, true);
+                }
+            } else {
+                const lastTab = sessionStorage.getItem(`ah_sgp_last_tab_${sgpState.clientId}`);
+                if (lastTab && (sgpState.movedPaneMap[lastTab] || document.getElementById(lastTab))) {
+                    callTabSwitch(lastTab, true);
                 }
             }
         } catch (e) {}
@@ -1467,8 +1817,10 @@
         init: initSgpExperience,
         applyColor: applySgpThemeColor,
         switchMicroapp: activateMicroappPane,
+        syncNav: syncNavigationUI,
         refreshAddons: () => {
             sgpState.clientName = detectClientName();
+            syncNavigationUI();
             return hydrateSessionAddons();
         }
     };

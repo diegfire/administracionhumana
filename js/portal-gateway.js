@@ -356,12 +356,12 @@ function loadSgpExperienceAssets() {
     if (!document.querySelector('link[href*="sgp-experience.css"]')) {
         const link = document.createElement("link");
         link.rel = "stylesheet";
-        link.href = "css/sgp-experience.css?v=1.0";
+        link.href = "css/sgp-experience.css?v=2.1";
         document.head.appendChild(link);
     }
     if (!window.__SGP_EXPERIENCE_LOADED__ && !document.querySelector('script[src*="sgp-experience.js"]')) {
         const script = document.createElement("script");
-        script.src = "js/sgp-experience.js?v=1.0";
+        script.src = "js/sgp-experience.js?v=2.1";
         script.defer = true;
         document.head.appendChild(script);
     }
