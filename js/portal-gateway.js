@@ -39,10 +39,10 @@ const CLIENT_ACCOUNTS = [
     {
         id: "alejandra",
         name: "Alejandra Mattei",
-        subtitle: "Acompañamiento Integral & Filosofía",
+        subtitle: "Beca de Formación, Filosofía & Crianza",
         usernames: ["alejandra.mattei", "alejandra", "juanamattei", "mattei", "@alejandra.mattei", "alejandra@administracionhumana.com"],
         passwords: ["ah-mattei6251", "ah-mattei-6251", "mattei6251", "juanamattei", "alejandra2026", "2026"],
-        url: "plan.html?cliente=alejandra",
+        url: "planes/alejandra/index.html",
         storageKey: "ah_auth_alejandra"
     },
     {
