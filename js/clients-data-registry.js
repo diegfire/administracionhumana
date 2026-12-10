@@ -225,12 +225,12 @@ window.CLIENTS_MASTER_DATA = {
       "avatar": "🖋️🦉",
       "usuario": "alejandra.mattei",
       "pin": "AH-Mattei6251",
-      "subtitulo": "De la Falsa Insuficiencia a la Soberanía Intelectual y Familiar",
-      "tagline": "Investigación Doctoral • Maternidad Presente • Creación Literaria",
-      "edad": 33,
+      "subtitulo": "De la Falsa Insuficiencia a la Soberanía Real (Ciclo Dic 2026 – Jun 2027)",
+      "tagline": "Beca de Formación 9–17h • Maternidad Presente • Doctorado & Poemario",
+      "edad": 34,
       "ciudad": "Oviedo, Principado de Asturias, España",
-      "rol_principal": "Investigadora en Filosofía de la Ciencia, Psicopedagoga & Escritora",
-      "ultima_actualizacion": "2026-09-15"
+      "rol_principal": "Becaria de Formación, Investigadora Doctoral, Psicopedagoga & Escritora",
+      "ultima_actualizacion": "2026-12-10"
     },
     "modulos_activos": [
       "diagnostico_estructura",
@@ -258,25 +258,25 @@ window.CLIENTS_MASTER_DATA = {
       "04_Imprimibles_Fisicos"
     ],
     "diagnostico": {
-      "resumen_humano": "Alejandra es una mujer brillante, interdisciplinaria y comprometida: madre de Tomás (12-13 años), investigadora admitida en el doctorado de Filosofía de la Ciencia en la Universidad de Oviedo, psicopedagoga y novelista/poeta. Se encuentra frente a un sprint crítico al 12 de octubre de 2026 donde vencen las postulaciones a una beca doctoral de 4 años y un trabajo de 1 año (8 a 16h). Su principal fricción no es la falta de disciplina, sino la 'falsa insuficiencia': hiperocuparse porque siente que nunca hace lo suficiente, a pesar de sostener un volumen gigantesco de compromisos vitales, académicos y creativos. La intervención de AH se enfoca en Time Blocking quirúrgico, GTD con límite de tareas en curso, Matriz de Eisenhower y un Inventario de Resultados diario para que su mente descanse sin culpa.",
+      "resumen_humano": "Alejandra (34 años, madre de Tomás de 13 años, investigadora doctoral en Filosofía de la Ciencia en la U. de Oviedo, psicopedagoga y escritora bajo el nombre Juana Mattei) inicia el Ciclo 2 (Dic 2026 – Jun 2027) tras adjudicarse una beca de formación remunerada hasta junio de 2027. Su realidad horaria cambió respecto a septiembre: hoy trabaja de lunes a viernes de 09:00 a 17:00 h (con carga intensa jueves y viernes), lo que reduce el margen para el doctorado y las tareas del hogar. Lejos de estancarse, activó una delegación clave: una persona de apoyo doméstico 2 horas a la semana desde el 9 de diciembre, busca retomar el deporte con sus nuevos ingresos, avanza en un poemario (dejando la segunda novela en pausa consciente) y suma a su sombrero de Gestora Inmigrante la coordinación del próximo taller de su grupo mensual además de la huerta comunitaria. El foco de AH en esta etapa es adaptar el Mapeador 24H, Kanban y Eisenhower a su jornada real 9–17h, mover la cocina adelantada fuera de las 23:00 y proteger el apagado realista de pantallas a las 22:45 con sus 3 victorias diarias.",
       "stats": [
         {
-          "valor": "12 Octubre",
-          "etiqueta": "Sprint Crítico (27 Días)",
-          "color": "#ef4444",
-          "sub": "Cierre Beca Doctorado (4 años) + Trabajo (1 año)"
-        },
-        {
-          "valor": "30 h/sem",
-          "etiqueta": "Ventana Matutina de Foco",
+          "valor": "Junio 2027",
+          "etiqueta": "Beca de Formación Activa",
           "color": "#10b981",
-          "sub": "08:00 a 14:00 (Lunes a Viernes)"
+          "sub": "Jornada Lun–Vie 09:00 a 17:00 (Jue/Vie extendido)"
         },
         {
-          "valor": "3 Libros + 1 Novela",
-          "etiqueta": "Obra Prolífica Publicada",
-          "color": "#f59e0b",
-          "sub": "Poesía, dramaturgia y novela FpN"
+          "valor": "2h / sem",
+          "etiqueta": "Limpieza Delegada",
+          "color": "#38bdf8",
+          "sub": "Alivio doméstico activo desde 09 Dic + meta deporte"
+        },
+        {
+          "valor": "22:45 hrs",
+          "etiqueta": "Cierre Realista Cero Culpa",
+          "color": "#ef4444",
+          "sub": "3 victorias diarias + apagar pantallas sin trasnoche"
         },
         {
           "valor": "Jueves Tarde",
@@ -286,42 +286,43 @@ window.CLIENTS_MASTER_DATA = {
         }
       ],
       "mapeador_24h_actual": {
-        "nombre": "Semana Base Alejandra (Foco Matutino + Logística Tomás + Balance Jueves)",
+        "nombre": "Semana Real Alejandra (Beca 9-17h + Hogar + Micro-Doctorado + Poemario)",
         "total_horas": 168,
         "distribucion": {
           "sueno_recarga": 52.5,
-          "investigacion_doctorado": 30.0,
-          "crianza_logistica_tomas": 28.0,
-          "logistica_hogar_cocina": 14.0,
-          "creacion_literaria_obra": 10.0,
-          "huerta_naturaleza_salud": 14.0,
-          "friccion_insuficiencia": 19.5
+          "beca_formacion_trabajo": 42.0,
+          "crianza_logistica_tomas": 26.0,
+          "logistica_hogar_cocina": 10.5,
+          "investigacion_doctorado_micro": 6.0,
+          "creacion_literaria_poemario": 4.0,
+          "huerta_taller_deporte": 9.0,
+          "reserva_nadear": 18.0
         },
         "cinco_ejes": [
           {
             "id": 1,
             "nombre": "Alejandra Corporal",
-            "enfoque": "Descanso biológico, sueño reparador, alimentación consciente, caminatas y deporte (esgrima/gimnasio)"
+            "enfoque": "Descanso biológico (apagado 22:45), cocina adelantada en bloque temprano (no 23:00), limpieza delegada 2h/sem y retomar deporte con nuevos ingresos"
           },
           {
             "id": 2,
             "nombre": "Mamá Presente",
-            "enfoque": "Crianza de Tomás, logística escolar, acompañamiento a karate/piano y jueves de balance afectivo mutuo"
+            "enfoque": "Crianza de Tomás (13 años), karate/piano/esgrima, comida lista sin estrés y jueves de balance afectivo mutuo"
           },
           {
             "id": 3,
-            "nombre": "Investigadora Doctoral",
-            "enfoque": "Universidad de Oviedo, propuesta metodológica de tesis, filosofía de la ciencia y cultura científica"
+            "nombre": "Beca de Formación & Doctorado",
+            "enfoque": "Jornada laboral 09:00–17:00 hasta junio 2027 + micro-bloques estratégicos de tesis doctoral compatibles sin culpa"
           },
           {
             "id": 4,
             "nombre": "Escritora (Juana Mattei)",
-            "enfoque": "Segunda novela en gestación, estructuración de poemarios y filosofía para niños"
+            "enfoque": "Avance activo en poemario en curso; segunda novela en libreta de captura / pausa consciente hasta junio 2027"
           },
           {
             "id": 5,
             "nombre": "Gestora Inmigrante",
-            "enfoque": "Trámites en España, huerta comunitaria quincenal, ahorro para licencia de conducir y arraigo"
+            "enfoque": "Huerta comunitaria + grupo de reuniones mensuales (gestión del próximo taller), trámites en España y ahorro licencia de conducir"
           }
         ]
       }
@@ -358,12 +359,12 @@ window.CLIENTS_MASTER_DATA = {
         {
           "dia": "Sábado",
           "hora": "Mañana",
-          "actividad": "Esgrima (Alejandra proyecta sumarse)"
+          "actividad": "Esgrima / Deporte compartido"
         },
         {
-          "dia": "Fines de Semana Quincenal",
+          "dia": "Mensual / Quincenal",
           "hora": "Variable",
-          "actividad": "Huerta Comunitaria Familiar"
+          "actividad": "Huerta Comunitaria Familiar & Taller Grupo Mensual"
         }
       ]
     },
@@ -371,78 +372,79 @@ window.CLIENTS_MASTER_DATA = {
       "todo": [
         {
           "id": "a1",
-          "text": "Recopilar firmas y avales burocráticos para la postulación a la Beca Doctoral",
-          "tag": "Doctorado"
+          "text": "Preparar y gestionar el próximo taller del grupo mensual (Gestora Inmigrante)",
+          "tag": "Gestora Inmigrante"
         },
         {
           "id": "a2",
-          "text": "Formalizar carpeta de antecedentes para convocatoria de trabajo de 1 año (8 a 16h)",
-          "tag": "Trabajo"
+          "text": "Definir y agendar deporte semanal financiado con los ingresos de la beca",
+          "tag": "Autocuidado"
         },
         {
           "id": "a3",
-          "text": "Preparar el ritual de evaluación del jueves con Tomás (preguntas guía)",
-          "tag": "Familia"
+          "text": "Mover lote de cocina adelantada de las 23:00 a bloque temprano (20:00–21:00 o finde)",
+          "tag": "Hogar"
         },
         {
           "id": "a4",
-          "text": "Estructurar índice y sinopsis para postulación de la segunda novela",
-          "tag": "Literatura"
+          "text": "Bloquear 2 micro-ventanas semanales (45–90 min) de tesis compatibles con jornada 9–17h",
+          "tag": "Doctorado"
         }
       ],
       "in_progress": [
         {
           "id": "a5",
-          "text": "Redactar la propuesta de investigación y programa de trabajo para el 12 de Octubre",
-          "tag": "Doctorado"
+          "text": "Avanzar orden y edición del poemario en curso (Juana Mattei)",
+          "tag": "Literatura"
         },
         {
           "id": "a6",
-          "text": "Registrar en el Inventario de Resultados los logros de cada jornada (3 min nocturnos)",
+          "text": "Registrar 3 victorias diarias (académica, maternidad, cuidado) y apagar pantallas a las 22:45",
           "tag": "Hábitos"
         }
       ],
       "done": [
         {
           "id": "a7",
-          "text": "Admisión formal en el Doctorado en Investigaciones Humanísticas (Univ. de Oviedo)",
-          "tag": "Doctorado"
+          "text": "Adjudicación de Beca de Formación hasta Junio 2027 (jornada 9 a 17h e ingresos estables)",
+          "tag": "Trabajo"
         },
         {
           "id": "a8",
-          "text": "Publicación de primera novela y ponencia en Congreso de Filosofía para Niños",
-          "tag": "Literatura"
+          "text": "Delegación doméstica activada: chica de limpieza 2h/semana desde 09 Dic",
+          "tag": "Hogar"
         },
         {
           "id": "a9",
-          "text": "Envío de audios de contexto y arranque del Plan de Vuelo 2.0 con Diego",
-          "tag": "AH"
+          "text": "Admisión formal en Doctorado (Univ. de Oviedo) y cierre ciclo octubre",
+          "tag": "Doctorado"
         }
       ]
     },
     "finanzas": {
-      "modelo": "Regla 50/30/20 & Dos Escenarios",
-      "estado": "En transición activa",
+      "modelo": "Regla 50/30/20 & Beca de Formación Activa",
+      "estado": "Beca de Formación hasta Junio 2027 (Ingresos Activos)",
       "metas_ahorro": [
+        "Sostener delegación doméstica (2h/semana) y sumar actividad física/deporte",
         "Obtención de Licencia de Conducir en España",
-        "Fondo de resguardo para búsqueda de vivienda definitiva"
+        "Fondo de resguardo para continuidad post-junio 2027 y vivienda definitiva"
       ],
-      "escenario_a": "Beca Doctoral 4 años (dedicación 100% a investigación, ingresos estables de investigación)",
-      "escenario_b": "Trabajo 1 año (08:00 a 16:00) + Avance de tesis doctoral en bloque nocturno de 2 horas"
+      "escenario_a": "Continuidad / Renovación tras Junio 2027 o adjudicación beca doctoral de largo plazo",
+      "escenario_b": "Beca de Formación Actual (Lun–Vie 09:00–17:00 hasta junio 2027) + micro-bloques doctorales y poemario sin quemar descanso"
     },
     "contrato": {
       "schema_version": "4.0.0",
       "client_slug": "alejandra",
-      "updated_at": "2026-10-26",
+      "updated_at": "2026-12-10",
       "nombre": "Alejandra Mattei",
       "hub_filename": "Hub_Imprimibles_Alejandra.html",
-      "rol_contexto": "Gestión Profesional & Equilibrio Vital",
-      "area_critica": "Fronteras entre Trabajo y Vida Personal",
-      "saturacion_operativa": 72,
-      "frase_raiz_culpa": "Termino el día agotada sintiendo que aún quedaron pendientes.",
-      "hora_de_oro": "Mañanas 09:00 a 11:00",
-      "valvula_descompresion": "Ritual de cierre de tarde y lectura",
-      "numero_paz_financiera": "Presupuesto consciente 50/30/20",
+      "rol_contexto": "Beca de Formación 9–17h, Doctorado, Poemario & Maternidad Presente",
+      "area_critica": "Adaptación horaria post-beca (9–17h), cocina temprana y cierre 22:45",
+      "saturacion_operativa": 74,
+      "frase_raiz_culpa": "Termino cocinando a las 23:00 y siento que no me alcanza el tiempo para el doctorado ni la casa.",
+      "hora_de_oro": "Micro-bloques protegidos (tarde/finde) + Cierre realista 22:45",
+      "valvula_descompresion": "Apagado de pantallas a las 22:45, poemario, deporte y limpieza delegada 2h/sem",
+      "numero_paz_financiera": "Presupuesto 50/30/20 con ingresos Beca de Formación (hasta junio 2027)",
       "herramientas_prescritas": [
         "diagnostico_estructura",
         "mapeador_24h",
@@ -460,13 +462,13 @@ window.CLIENTS_MASTER_DATA = {
       "matriz_eisenhower",
       "inventario_cero_culpa"
     ],
-    "rol_contexto": "Gestión Profesional & Equilibrio Vital",
-    "area_critica": "Fronteras entre Trabajo y Vida Personal",
-    "saturacion_operativa": 72,
-    "frase_raiz_culpa": "Termino el día agotada sintiendo que aún quedaron pendientes.",
-    "hora_de_oro": "Mañanas 09:00 a 11:00",
-    "valvula_descompresion": "Ritual de cierre de tarde y lectura",
-    "numero_paz_financiera": "Presupuesto consciente 50/30/20",
+    "rol_contexto": "Beca de Formación 9–17h, Doctorado, Poemario & Maternidad Presente",
+    "area_critica": "Adaptación horaria post-beca (9–17h), cocina temprana y cierre 22:45",
+    "saturacion_operativa": 74,
+    "frase_raiz_culpa": "Termino cocinando a las 23:00 y siento que no me alcanza el tiempo para el doctorado ni la casa.",
+    "hora_de_oro": "Micro-bloques protegidos (tarde/finde) + Cierre realista 22:45",
+    "valvula_descompresion": "Apagado de pantallas a las 22:45, poemario, deporte y limpieza delegada 2h/sem",
+    "numero_paz_financiera": "Presupuesto 50/30/20 con ingresos Beca de Formación (hasta junio 2027)",
     "hub_filename": "Hub_Imprimibles_Alejandra.html"
   },
   "alvaro": {
@@ -2443,6 +2445,7 @@ window.CLIENTS_MASTER_DATA = {
     },
     "modulos_activos": [
       "caja_herramientas",
+      "cinco_porques_raiz",
       "diagnostico_estructura",
       "diagnostico_general",
       "fases_confianza",
@@ -2453,15 +2456,17 @@ window.CLIENTS_MASTER_DATA = {
       "kanban_gtd_wip2",
       "mapeador_24h",
       "matriz_eisenhower",
+      "microapps_hub",
       "orientacion_vocacional",
       "plan_24h_antipatrones",
       "protocolo_paso_cero",
+      "reflexion_tdah_accion",
       "sacar_la_voz_valentia",
       "seguridad_pin",
       "time_blocking_flexible"
     ],
     "diagnostico": {
-      "resumen_humano": "Matías presenta una gran creatividad y talento visual/corporal (dibujo, pintura y vóley). Sin embargo, el uso desregulado de pantallas generó resaca digital, evasión de tareas escolares y tendencia a mentir u ocultar problemas por vergüenza. El acompañamiento de Diego (papá) y Ángela (mamá) busca reconstruir la confianza mediante hitos medibles, reglas claras y el aprendizaje de sacar la voz sin miedo.",
+      "resumen_humano": "Matías presenta una gran creatividad y talento visual/corporal (dibujo, pintura y vóley). Aunque analiza y detecta problemas (como en Estadística y Probabilidad), su función ejecutiva TDAH frena el paso de la conciencia a la acción: suele quedar en reflexiones superficiales ('no estudié lo suficiente') y estancarse en la comodidad, evitando frustración, errores o consejos. El acompañamiento de Diego (papá) y Ángela (mamá) busca entrenar el músculo de enfrentar, potenciar la reflexión operativa hacia la acción y consolidar hábitos reales rumbo a la PAES y la universidad.",
       "stats": [
         {
           "valor": "Fase 1",
