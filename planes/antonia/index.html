@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/schedule-mapper.css?v=3.3">
     <link rel="stylesheet" href="css/kanban-gtd.css?v=3.3">
     <link rel="stylesheet" href="css/zumba-library.css?v=3.3">
+    <link rel="stylesheet" href="css/sgp-experience.css?v=2.2">
 
     <!-- Inmersión Visual & Reglas Móviles de Alta Prioridad -->
     <style>
@@ -575,11 +576,11 @@
             <button class="tab-btn" onclick="switchTab('tab-habitarte')" style="border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.08);">
                 <i class="fa-solid fa-spa" style="color: #10b981;"></i> 🌿 Habitarte • Estudio Somático
             </button>
-            <button class="tab-btn" onclick="switchTab('tab-zumba-coreo')" style="border: 1px solid rgba(236,72,153,0.35); background: rgba(236,72,153,0.06);">
-                <i class="fa-solid fa-music" style="color: #ec4899;"></i> 🎶 Biblioteca Zumba & Coreos
-            </button>
             <button class="tab-btn" onclick="switchTab('tab-horario')">
                 <i class="fa-regular fa-clock"></i> Mapeador 24H
+            </button>
+            <button class="tab-btn" onclick="switchTab('tab-zumba-coreo')" style="border: 1px solid rgba(236,72,153,0.35); background: rgba(236,72,153,0.06);">
+                <i class="fa-solid fa-music" style="color: #ec4899;"></i> 🎶 Biblioteca Zumba & Coreos
             </button>
             <button class="tab-btn" onclick="switchTab('tab-kanban')">
                 <i class="fa-solid fa-table-columns"></i> Kanban GTD (WIP=2 • En Foco)
@@ -3232,6 +3233,13 @@ Ajusta mi Mapeador 24 Horas para proteger mis horas fijadas de Habitarte (ejerce
                     </div>
                 </div>
             </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn-schedule-action" onclick="closeRangeFillModal()">Cancelar</button>
+                <button class="btn-gateway-login" onclick="applyRangeFill()" style="width:auto; padding:6px 16px; margin:0; font-size:0.85rem;">Aplicar Relleno</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL 3: AGREGAR / EDITAR CANCIÓN DE ZUMBA -->
     <div id="modal-zumba-song-editor" class="modal-overlay">
         <div class="modal-box" style="max-width: 540px;">
@@ -4275,11 +4283,114 @@ Total Recaudado: $__________ | Destino Pasajes Santiago: [ ] Separado 100%
     </script>
 
     <!-- MOTORES MODULARES -->
+    <script>
+        window.getClientCustomTourSteps = function () {
+            return [
+                {
+                    tab: null,
+                    selector: null,
+                    icon: "🧘‍♀️",
+                    title: "¡Bienvenida a tu Plan de Vuelo 2.0, Antonia!",
+                    body: "Este es tu <strong>Sistema de Gestión Personal (SGP)</strong>. Reúne en un solo lugar tu diagnóstico, tus proyectos (<strong>Habitarte</strong>, clases y <strong>Zumba</strong>), tu semana de 168 horas y todas tus herramientas diarias. Todo lo que marcas se guarda automáticamente en este dispositivo.",
+                    tip: "💡 <strong>Cómo usar este tutorial:</strong> Pulsa <strong>Siguiente</strong> para recorrer cada sección. Si quieres probar lo que ves detrás sin cerrarlo, pulsa <strong>Ver detrás</strong> arriba."
+                },
+                {
+                    tab: null,
+                    selector: "#sgp-color-picker-btn",
+                    icon: "🎨",
+                    title: "Tu Color y tu Botón de Ayuda Siempre a Mano",
+                    body: "Arriba a la derecha tienes <strong>🎨 Color</strong> para elegir el tono que más te acomode en todo el portal, y <strong>🎓 Tour Guiado</strong> para repetir este recorrido cada vez que necesites orientarte o mostrarle algo a Diego.",
+                    tip: "✨ <strong>Navegación limpia:</strong> A la izquierda (o arriba en celular) ves las pestañas principales, y todas tus microapps quedaron reunidas en <strong>una sola caja</strong>."
+                },
+                {
+                    tab: "tab-overview",
+                    selector: "#tab-overview .diagnostic-box, #tab-overview",
+                    icon: "🧭",
+                    title: "Pestaña 1: Diagnóstico, Living & Alivio de Viajes",
+                    body: "Aquí ves el resumen real de tu momento actual: la carga de cuidados de Mateo y Roma, las ~21h de fricción detectadas y la actualización clave de <strong>Personalizadas en Living</strong> (2 cupos para tu círculo cercano como colchón de tranquilidad personal, ya sin el desgaste de viajar a Santiago).",
+                    tip: "🌿 <strong>Enfoque:</strong> Este panel no es para exigirte más, sino para proteger tu energía con límites claros."
+                },
+                {
+                    tab: "tab-identidades",
+                    selector: "#tab-identidades",
+                    icon: "🎭",
+                    title: "Pestaña 2: Tus 4 Arquetipos de Energía",
+                    body: "Separa tus sombreros para que no choquen entre sí: <strong>La Estratega</strong> (diseña y ordena finanzas), <strong>La Ejecutora</strong> (da clases en vivo), <strong>La Nutricia</strong> (cuida a Mateo, Roma y tu hogar) y <strong>La Saboteadora</strong> (la culpa nocturna que aquí aprendemos a desactivar).",
+                    tip: "🛡️ <strong>Regla de oro:</strong> Cuando estás cuidando en casa, no estás en deuda laboral; cada rol tiene su bloque."
+                },
+                {
+                    tab: "tab-habitarte",
+                    selector: "#tab-habitarte",
+                    icon: "🌸",
+                    title: "Pestaña 3: Habitarte • Estudio Somático & Living",
+                    body: "Tu espacio de desarrollo de <strong>Habitarte</strong>: los 2 cupos presenciales en tu living ($50k / $90k prepago), el enlace a tu <strong>Afiche Living</strong>, mensaje listo para copiar y enviar por WhatsApp, los 5 pilares somáticos y tu <strong>Pizarra de Notas en vivo</strong> que se guarda sola.",
+                    tip: "📲 <strong>Listo para usar:</strong> Puedes copiar el mensaje de invitación con 1 clic o anotar ideas de secuencias directo en la pizarra."
+                },
+                {
+                    tab: "tab-horario",
+                    selector: "#tab-horario .schedule-grid-table, #tab-horario",
+                    icon: "🕒",
+                    title: "Pestaña 4: Mapeador 24H (Tus 168 Horas)",
+                    body: "Tu calendario visual por bloques horarios. Ya viene con tus presets cargados (sueño protegido, Muni 7,5h y bloques separados para <strong>Ejercer</strong> y <strong>Desarrollar</strong> Habitarte). Puedes pintar bloques con un clic, usar <strong>⚡ Rellenar por Rango</strong> o editar categorías en <strong>⚙️ + Categoría</strong>.",
+                    tip: "📸 <strong>Tip práctico:</strong> También puedes exportar tu semana como imagen PNG para tenerla a mano o pegarla en el refri."
+                },
+                {
+                    tab: "tab-microapps",
+                    selector: "#tab-microapps .sgp-central-box, #tab-microapps",
+                    icon: "🧩",
+                    title: "Pestaña 5: Caja de Microapps (Todo en Una Sola Pestaña)",
+                    body: "Para que no tengas pestañas regadas, reunimos tus <strong>5 microaplicaciones interactivas</strong> en esta única pestaña. Con las píldoras superiores cambias en 1 clic entre <strong>Kanban WIP=2</strong>, <strong>Batching por Lotes</strong>, <strong>Zumba & Coreos</strong>, <strong>Activador IA</strong> y <strong>Tips Antigravity</strong>.",
+                    tip: "🚀 <strong>En los próximos pasos</strong> veremos rápidamente qué hace cada una de estas 5 microapps."
+                },
+                {
+                    tab: "tab-kanban",
+                    selector: "#tab-kanban .card, #tab-kanban",
+                    icon: "📋",
+                    title: "Microapp 1 de 5: Kanban GTD (WIP = 2) & Meta Financiera",
+                    body: "Tu tablero de 3 columnas (<em>Por Empezar, En Foco, Hito Cumplido</em>) con <strong>límite estricto de máximo 2 tareas en Foco</strong> al mismo tiempo para cortar la parálisis, más el monitor visual de avance de pases mensuales arriba.",
+                    tip: "⚡ <strong>Regla WIP=2:</strong> Si ya tienes 2 tareas activas, termina o devuelve una antes de abrir una tercera."
+                },
+                {
+                    tab: "tab-batching",
+                    selector: "#tab-batching .card, #tab-batching",
+                    icon: "📦",
+                    title: "Microapp 2 de 5: Batching por Lotes (La Lavadora de Ropa)",
+                    body: "En vez de contestar mensajes de alumnas, ver finanzas y planificar todo el día a cuentagotas, agrupas las tareas iguales en un solo bloque con el <strong>temporizador incluido</strong> (ej. responder WhatsApp de alumnas en 30 min después de almuerzo).",
+                    tip: "⏱️ <strong>Temporizador integrado:</strong> Elige la duración del lote, pulsa Iniciar y al sonar la pausa sueltas el tema."
+                },
+                {
+                    tab: "tab-zumba-coreo",
+                    selector: "#tab-zumba-coreo .zumba-header-box, #tab-zumba-coreo",
+                    icon: "🎶",
+                    title: "Microapp 3 de 5: Biblioteca Zumba & Armador de Clases",
+                    body: "Tu repertorio coreográfico con ritmos, BPM, notas de pasos, fuentes de audio y el <strong>Armador Visual de Clase (Class Flow)</strong> para ordenar tu sesión de ~50 min y copiar el setlist a WhatsApp o imprimirlo en 1 clic.",
+                    tip: "➕ <strong>Personalizable:</strong> Usa <em>+ Agregar Canción</em> para ir sumando tus propios temas y notas."
+                },
+                {
+                    tab: "tab-ia-chatgpt",
+                    selector: "#tab-ia-chatgpt .ai-hub-header, #tab-ia-chatgpt",
+                    icon: "✨",
+                    title: "Microapps 4 y 5: Activador IA & Tips Antigravity",
+                    body: "Aquí dentro también tienes <strong>Activador IA</strong> (prompts listos para copiar y pegar en ChatGPT para redactar mensajes, secuencias o resúmenes) y <strong>Tips Antigravity</strong> (cómo pedirle cambios al asistente sobre tu carpeta compartida).",
+                    tip: "📋 <strong>Un clic:</strong> Cada prompt tiene su botón <em>Copiar</em> para llevarlo directo a tu chat."
+                },
+                {
+                    tab: "tab-imprimibles",
+                    selector: "#tab-imprimibles",
+                    icon: "📄",
+                    title: "Pestañas Finales: Imprimibles, Herramientas & Plan 24H",
+                    body: "En las últimas 3 pestañas tienes: <strong>Hub Imprimibles Físicos</strong> (tus 5 hojas tamaño Carta listas para imprimir + bitácora), <strong>Kit de Herramientas</strong> (checklists interactivos de apoyo) y <strong>Plan 24h & Límites</strong> (pasos inmediatos, antipatrones y tu <em>Ritual de Cierre Nocturno</em>).",
+                    tip: "💚 <strong>¡Lista para revisar!</strong> Explora con calma y anota lo que quieras actualizar o agregar para verlo junto a Diego."
+                }
+            ];
+        };
+    </script>
     <script src="js/portal-gateway.js?v=3.3"></script>
     <script src="js/schedule-engine.js?v=3.3"></script>
     <script src="js/kanban-engine.js?v=3.3"></script>
     <script src="js/zumba-library-engine.js?v=3.3"></script>
     <script src="js/whatsapp-widget.js?v=3.3"></script>
+    <script src="js/sgp-experience.js?v=2.2"></script>
     <script>
     function copiarMensajeLivingOnline() {
         const text = `¡Hola querida! Te escribo con una noticia muy linda y especial 🌿✨\n\nPor fin logré desocupar y preparar mi living para abrir un espacio súper cuidado de clases personalizadas presenciales acá en mi casa 🧘‍♀️.\n\nComo es mi hogar, no lo abriré a público masivo: solo quiero trabajar con personas de mi confianza que ya conocen mi forma de enseñar. Voy a abrir únicamente 2 cupos para partir, enfocados en movimiento somático, movilidad articular, fuerza sin impacto y descompresión de dolores posturales.\n\nLa idea es armar un plan mensual (1 o 2 veces por semana) hecho 100% a la medida de tu cuerpo:\n• Plan 1 vez por semana (4 sesiones al mes): $50.000 prepago.\n• Plan 2 veces por semana (8 sesiones al mes): $90.000 prepago.\n\nTe escribo primero a ti por el cariño de siempre. ¿Te gustaría que te reserve uno de los 2 cupos para partir este mes? Te mando un abrazo gigante ✨`;

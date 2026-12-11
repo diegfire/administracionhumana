@@ -33,7 +33,7 @@ const CLIENT_ACCOUNTS = [
         subtitle: "Habitarte & Movimiento",
         usernames: ["antonia.jofre", "antonia", "antojofre", "antoniajofre", "@antonia.jofre", "antonia@administracionhumana.com"],
         passwords: ["ah-antonia5924", "ah-antonia-5924", "antonia5924", "antojofre23091995", "antojofre1995", "antojofre2309", "antonia2026", "2026", "1995"],
-        url: "plan.html?cliente=antonia",
+        url: "planes/antonia/index.html",
         storageKey: "ah_auth_antonia"
     },
     {
