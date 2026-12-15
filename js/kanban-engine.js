@@ -169,8 +169,20 @@ function renderKanbanTaskCard(task) {
         tagBg = "rgba(124,58,237,0.15)"; tagColor = "#c4b5fd"; tagBorder = "rgba(124,58,237,0.3)";
     } else if (tagUpper.includes("TEA") || tagUpper.includes("STIMM")) {
         tagBg = "rgba(217,119,6,0.15)"; tagColor = "#fcd34d"; tagBorder = "rgba(217,119,6,0.3)";
-    } else if (tagUpper.includes("HOGAR")) {
+    } else if (tagUpper.includes("TRAFM")) {
+        tagBg = "rgba(245,158,11,0.16)"; tagColor = "#fbbf24"; tagBorder = "rgba(245,158,11,0.35)";
+    } else if (tagUpper.includes("DIPLO") || tagUpper.includes("ESTUD")) {
+        tagBg = "rgba(139,92,246,0.16)"; tagColor = "#c4b5fd"; tagBorder = "rgba(139,92,246,0.35)";
+    } else if (tagUpper.includes("ALIANZ")) {
+        tagBg = "rgba(56,189,248,0.16)"; tagColor = "#7dd3fc"; tagBorder = "rgba(56,189,248,0.35)";
+    } else if (tagUpper.includes("CHINIT") || tagUpper.includes("CRIANZA")) {
+        tagBg = "rgba(236,72,153,0.16)"; tagColor = "#f472b6"; tagBorder = "rgba(236,72,153,0.35)";
+    } else if (tagUpper.includes("COLEG")) {
+        tagBg = "rgba(59,130,246,0.16)"; tagColor = "#93c5fd"; tagBorder = "rgba(59,130,246,0.35)";
+    } else if (tagUpper.includes("HOGAR") || tagUpper.includes("HÁBIT") || tagUpper.includes("HABIT")) {
         tagBg = "rgba(5,150,105,0.15)"; tagColor = "#6ee7b7"; tagBorder = "rgba(5,150,105,0.3)";
+    } else if (tagUpper.includes("FINANZ")) {
+        tagBg = "rgba(16,185,129,0.16)"; tagColor = "#34d399"; tagBorder = "rgba(16,185,129,0.35)";
     }
 
     return `
@@ -278,14 +290,26 @@ function addKanbanTask(column) {
         }
     }
 
-    // Auto-detectar tag por prefijo
-    let tag = column === "doing" ? "En Foco" : (column === "done" ? "Victoria" : "Pendiente");
-    const upperText = text.toUpperCase();
-    if (upperText.startsWith("UST:") || upperText.includes("UST")) tag = "UST";
-    else if (upperText.startsWith("PUYA:") || upperText.includes("PUYA") || upperText.includes("MASAJE")) tag = "Puya";
-    else if (upperText.startsWith("CANTO:") || upperText.includes("CANTO") || upperText.includes("VOZ")) tag = "Canto";
-    else if (upperText.includes("TEA") || upperText.includes("STIMMING")) tag = "TEA";
-    else if (upperText.includes("HOGAR") || upperText.includes("NIEVE")) tag = "Hogar";
+    // Selector manual de etiqueta o autodetección por palabra clave
+    const tagSelect = document.getElementById(`input-kanban-tag-${column}`) || document.getElementById("input-kanban-tag");
+    let tag = (tagSelect && tagSelect.value && tagSelect.value !== "AUTO")
+        ? tagSelect.value
+        : (column === "doing" ? "En Foco" : (column === "done" ? "Victoria" : "Pendiente"));
+
+    if (!tagSelect || !tagSelect.value || tagSelect.value === "AUTO") {
+        const upperText = text.toUpperCase();
+        if (upperText.startsWith("UST:") || upperText.includes("UST")) tag = "UST";
+        else if (upperText.startsWith("PUYA:") || upperText.includes("PUYA") || upperText.includes("MASAJE")) tag = "Puya";
+        else if (upperText.startsWith("CANTO:") || upperText.includes("CANTO") || upperText.includes("VOZ")) tag = "Canto";
+        else if (upperText.includes("TEA") || upperText.includes("STIMMING")) tag = "TEA";
+        else if (upperText.includes("TRAFMEN") || upperText.includes("JUGUETE") || upperText.includes("MADERA") || upperText.includes("TALLER")) tag = "Trafmen";
+        else if (upperText.includes("DIPLOMADO") || upperText.includes("MODULO") || upperText.includes("MÓDULO") || upperText.includes("ESTUDIO")) tag = "Diplomado";
+        else if (upperText.includes("ALIANZA") || upperText.includes("CESFAM") || upperText.includes("FONO") || upperText.includes("NUTRI")) tag = "Alianzas";
+        else if (upperText.includes("CHINITO") || upperText.includes("KARATE") || upperText.includes("COMPARSA")) tag = "Chinito";
+        else if (upperText.includes("COLEGIO") || upperText.includes("INFORME") || upperText.includes("ESCUELA")) tag = "Colegio";
+        else if (upperText.includes("FINANZ") || upperText.includes("50/30/20")) tag = "Finanzas";
+        else if (upperText.includes("HOGAR") || upperText.includes("NIEVE") || upperText.includes("LAVAD")) tag = "Hogar";
+    }
 
     const newTask = {
         id: "k_" + Date.now(),
@@ -321,7 +345,7 @@ function deleteKanbanTaskItem(taskId) {
 }
 
 function resetKanbanDefault() {
-    if (confirm("¿Restablecer el tablero Kanban al estado inicial sugerido de Rocío?")) {
+    if (confirm("¿Restablecer el tablero Kanban al estado inicial sugerido?")) {
         kanbanTaskList = JSON.parse(JSON.stringify(defaultKanbanTaskList));
         saveKanbanTasks();
     }

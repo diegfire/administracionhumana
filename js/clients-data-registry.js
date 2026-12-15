@@ -2997,6 +2997,58 @@ window.CLIENTS_MASTER_DATA = {
         ]
       }
     },
+    "horario_24h": {
+      "categorias": [
+        {
+          "id": "sueno",
+          "name": "😴 Sueño & Cierre 23:00",
+          "color": "#6366f1",
+          "tag": "SUEÑO"
+        },
+        {
+          "id": "colegio",
+          "name": "🏫 Colegio (40.5h)",
+          "color": "#3b82f6",
+          "tag": "COLEG"
+        },
+        {
+          "id": "chinito",
+          "name": "🧸 Crianza & Chinito",
+          "color": "#ec4899",
+          "tag": "CHINO"
+        },
+        {
+          "id": "trafmen",
+          "name": "🪵 Träfmen (Juguetes/Talleres)",
+          "color": "#f59e0b",
+          "tag": "TRAFM"
+        },
+        {
+          "id": "diplomado",
+          "name": "🎓 Diplomado Online",
+          "color": "#8b5cf6",
+          "tag": "DIPLO"
+        },
+        {
+          "id": "autocuidado",
+          "name": "🥋 Melissa Mujer / Karate / Comparsa",
+          "color": "#10b981",
+          "tag": "MUJER"
+        },
+        {
+          "id": "hogar",
+          "name": "🏡 Hogar & Lavado Diurno",
+          "color": "#14b8a6",
+          "tag": "HOGAR"
+        },
+        {
+          "id": "libre",
+          "name": "⚪ Libre / Respiro",
+          "color": "#334155",
+          "tag": "LIBRE"
+        }
+      ]
+    },
     "identidades": [
       {
         "nombre": "La Kinesióloga Escolar",

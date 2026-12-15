@@ -1302,9 +1302,6 @@
             <button class="tab-btn active" onclick="switchDynamicTab('tab-diagnostico')">
                 <i class="fa-regular fa-compass"></i> Diagnóstico & Estructura
             </button>
-            <button class="tab-btn" onclick="switchDynamicTab('tab-horario')">
-                <i class="fa-solid fa-calendar-week" style="color: #38bdf8;"></i> Mapeador 24H & Time Blocking
-            </button>
             <button class="tab-btn" onclick="switchDynamicTab('tab-microapps')" id="tab-btn-microapps">
                 <i class="fa-solid fa-layer-group" style="color: #10b981;"></i> 🧩 Caja de Microapps
             </button>
@@ -1339,9 +1336,69 @@
         </div>
 
         <!-- =========================================================================
-             TAB 2: MAPEADOR 24H & TIME BLOCKING (CON TUTORIAL)
+             TAB 2 CENTRALIZADO: CAJA ÚNICA DE MICROAPLICACIONES (CON MAPEADOR 24H)
              ========================================================================= -->
-        <div id="tab-horario" class="tab-content">
+        <div id="tab-microapps" class="tab-content">
+            <div class="sgp-central-box">
+                <div class="sgp-central-head">
+                    <div>
+                        <h2 class="sgp-central-title">
+                            <i class="fa-solid fa-layer-group" style="color:var(--sgp-accent, #10b981);"></i>
+                            Caja Centralizada de Microaplicaciones
+                        </h2>
+                        <p class="sgp-central-sub">
+                            Todas tus herramientas interactivas diarias (incluido el Mapeador Semanal 24H y tu Kanban WIP=2) viven reunidas en esta única caja para evitar pestañas repetidas.
+                        </p>
+                    </div>
+                </div>
+                <div class="sgp-module-map">
+                    <span class="sgp-module-map-label"><i class="fa-solid fa-diagram-project"></i> Módulos en esta caja:</span>
+                    <button type="button" class="sgp-module-chip active" data-sgp-pane="tab-kanban" onclick="sgpSwitchMicroapp('tab-kanban')"><span class="sgp-module-code">P1-05</span><span>Kanban WIP=2</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-horario" onclick="sgpSwitchMicroapp('tab-horario')"><span class="sgp-module-code">P1-02</span><span>Mapeador 24H</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-eisenhower" onclick="sgpSwitchMicroapp('tab-eisenhower')"><span class="sgp-module-code">P1-06</span><span>Eisenhower</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-paso-cero" onclick="sgpSwitchMicroapp('tab-paso-cero')"><span class="sgp-module-code">P1-10</span><span>Paso Cero 5m</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-inventario" onclick="sgpSwitchMicroapp('tab-inventario')"><span class="sgp-module-code">P1-12</span><span>Inventario Diario</span></button>
+                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-finanzas" onclick="sgpSwitchMicroapp('tab-finanzas')"><span class="sgp-module-code">P1-08</span><span>Finanzas 50/30/20</span></button>
+                    <button type="button" class="sgp-module-chip" id="map-chip-carta-espacio" data-sgp-pane="tab-carta-espacio" onclick="sgpSwitchMicroapp('tab-carta-espacio')" style="display:none;"><span class="sgp-module-code">CRIANZA</span><span>Carta Espacio 30M</span></button>
+                    <button type="button" class="sgp-module-chip" id="map-chip-voley" data-sgp-pane="tab-voley" onclick="sgpSwitchMicroapp('tab-voley')" style="display:none;"><span class="sgp-module-code">VÓLEY</span><span>Volei Táctico</span></button>
+                    <button type="button" class="sgp-module-chip" id="map-chip-carreras" data-sgp-pane="tab-carreras" onclick="sgpSwitchMicroapp('tab-carreras')" style="display:none;"><span class="sgp-module-code">PAES</span><span>Carreras & Mallas</span></button>
+                </div>
+                <div class="sgp-subnav-pills">
+                    <button type="button" class="sgp-subnav-btn active" data-sgp-pane="tab-kanban" onclick="sgpSwitchMicroapp('tab-kanban')">
+                        <i class="fa-solid fa-table-columns"></i> Kanban WIP=2
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-horario" onclick="sgpSwitchMicroapp('tab-horario')">
+                        <i class="fa-solid fa-calendar-week"></i> Mapeador 24H
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-eisenhower" onclick="sgpSwitchMicroapp('tab-eisenhower')">
+                        <i class="fa-solid fa-table-cells-large"></i> Matriz Eisenhower
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-paso-cero" onclick="sgpSwitchMicroapp('tab-paso-cero')">
+                        <i class="fa-solid fa-rocket"></i> Paso Cero (5 Min)
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-inventario" onclick="sgpSwitchMicroapp('tab-inventario')">
+                        <i class="fa-solid fa-award"></i> Inventario de Resultados
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-finanzas" onclick="sgpSwitchMicroapp('tab-finanzas')">
+                        <i class="fa-solid fa-wallet"></i> GPS Financiero 50/30/20
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-carta-espacio" data-sgp-pane="tab-carta-espacio" onclick="sgpSwitchMicroapp('tab-carta-espacio')" style="display:none;">
+                        <i class="fa-solid fa-gamepad"></i> Carta Espacio & Misión 30M
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-voley" data-sgp-pane="tab-voley" onclick="sgpSwitchMicroapp('tab-voley')" style="display:none;">
+                        <i class="fa-solid fa-volleyball"></i> 🏐 Volei
+                    </button>
+                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-carreras" data-sgp-pane="tab-carreras" onclick="sgpSwitchMicroapp('tab-carreras')" style="display:none;">
+                        <i class="fa-solid fa-graduation-cap"></i> 🧭 Carreras & Mallas (PAES)
+                    </button>
+                </div>
+                <div id="sgp-session-addons-slot" class="sgp-session-addons-box" style="display:none;"></div>
+            </div>
+
+        <!-- =========================================================================
+             PANE: MAPEADOR 24H & TIME BLOCKING (CENTRALIZADO EN CAJA DE MICROAPPS)
+             ========================================================================= -->
+        <div id="tab-horario" class="sgp-microapp-pane">
             <!-- TUTORIAL BOX HORARIO -->
             <div class="tutorial-box" style="border-color: rgba(56, 189, 248, 0.35); background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(10, 18, 30, 0.85) 100%);">
                 <div class="tutorial-header">
@@ -1415,62 +1472,6 @@
                 <div class="schedule-stats-bar" id="schedule-stats-container" style="margin-top:1rem;"></div>
             </div>
         </div>
-
-        <!-- =========================================================================
-             TAB 3 CENTRALIZADO: CAJA ÚNICA DE MICROAPLICACIONES
-             ========================================================================= -->
-        <div id="tab-microapps" class="tab-content">
-            <div class="sgp-central-box">
-                <div class="sgp-central-head">
-                    <div>
-                        <h2 class="sgp-central-title">
-                            <i class="fa-solid fa-layer-group" style="color:var(--sgp-accent, #10b981);"></i>
-                            Caja Centralizada de Microaplicaciones
-                        </h2>
-                        <p class="sgp-central-sub">
-                            Todas tus herramientas interactivas diarias viven reunidas en esta única caja para evitar pestañas repetidas. Aquí ves en qué módulo AICC está centralizado cada espacio.
-                        </p>
-                    </div>
-                </div>
-                <div class="sgp-module-map">
-                    <span class="sgp-module-map-label"><i class="fa-solid fa-diagram-project"></i> Módulos en esta caja:</span>
-                    <button type="button" class="sgp-module-chip active" data-sgp-pane="tab-kanban" onclick="sgpSwitchMicroapp('tab-kanban')"><span class="sgp-module-code">P1-05</span><span>Kanban WIP=2</span></button>
-                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-eisenhower" onclick="sgpSwitchMicroapp('tab-eisenhower')"><span class="sgp-module-code">P1-06</span><span>Eisenhower</span></button>
-                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-paso-cero" onclick="sgpSwitchMicroapp('tab-paso-cero')"><span class="sgp-module-code">P1-10</span><span>Paso Cero 5m</span></button>
-                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-inventario" onclick="sgpSwitchMicroapp('tab-inventario')"><span class="sgp-module-code">P1-12</span><span>Inventario Diario</span></button>
-                    <button type="button" class="sgp-module-chip" data-sgp-pane="tab-finanzas" onclick="sgpSwitchMicroapp('tab-finanzas')"><span class="sgp-module-code">P1-08</span><span>Finanzas 50/30/20</span></button>
-                    <button type="button" class="sgp-module-chip" id="map-chip-carta-espacio" data-sgp-pane="tab-carta-espacio" onclick="sgpSwitchMicroapp('tab-carta-espacio')" style="display:none;"><span class="sgp-module-code">CRIANZA</span><span>Carta Espacio 30M</span></button>
-                    <button type="button" class="sgp-module-chip" id="map-chip-voley" data-sgp-pane="tab-voley" onclick="sgpSwitchMicroapp('tab-voley')" style="display:none;"><span class="sgp-module-code">VÓLEY</span><span>Volei Táctico</span></button>
-                    <button type="button" class="sgp-module-chip" id="map-chip-carreras" data-sgp-pane="tab-carreras" onclick="sgpSwitchMicroapp('tab-carreras')" style="display:none;"><span class="sgp-module-code">PAES</span><span>Carreras & Mallas</span></button>
-                </div>
-                <div class="sgp-subnav-pills">
-                    <button type="button" class="sgp-subnav-btn active" data-sgp-pane="tab-kanban" onclick="sgpSwitchMicroapp('tab-kanban')">
-                        <i class="fa-solid fa-bolt"></i> GTD Pro (WIP=2)
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-eisenhower" onclick="sgpSwitchMicroapp('tab-eisenhower')">
-                        <i class="fa-solid fa-table-cells-large"></i> Matriz Eisenhower
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-paso-cero" onclick="sgpSwitchMicroapp('tab-paso-cero')">
-                        <i class="fa-solid fa-rocket"></i> Paso Cero (5 Min)
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-inventario" onclick="sgpSwitchMicroapp('tab-inventario')">
-                        <i class="fa-solid fa-award"></i> Inventario de Resultados
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" data-sgp-pane="tab-finanzas" onclick="sgpSwitchMicroapp('tab-finanzas')">
-                        <i class="fa-solid fa-wallet"></i> GPS Financiero 50/30/20
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-carta-espacio" data-sgp-pane="tab-carta-espacio" onclick="sgpSwitchMicroapp('tab-carta-espacio')" style="display:none;">
-                        <i class="fa-solid fa-gamepad"></i> Carta Espacio & Misión 30M
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-voley" data-sgp-pane="tab-voley" onclick="sgpSwitchMicroapp('tab-voley')" style="display:none;">
-                        <i class="fa-solid fa-volleyball"></i> 🏐 Volei
-                    </button>
-                    <button type="button" class="sgp-subnav-btn" id="subnav-btn-carreras" data-sgp-pane="tab-carreras" onclick="sgpSwitchMicroapp('tab-carreras')" style="display:none;">
-                        <i class="fa-solid fa-graduation-cap"></i> 🧭 Carreras & Mallas (PAES)
-                    </button>
-                </div>
-                <div id="sgp-session-addons-slot" class="sgp-session-addons-box" style="display:none;"></div>
-            </div>
         <!-- =========================================================================
              TAB 3: KANBAN GTD (WIP = 2 ESTRICTO) (CON TUTORIAL)
              ========================================================================= -->
@@ -1483,7 +1484,7 @@
                             <i class="fa-solid fa-graduation-cap"></i> Guía Rápida • Paso a Paso
                         </span>
                         <h3 class="tutorial-title">
-                            <i class="fa-solid fa-bolt" style="color: #38bdf8;"></i> GTD Pro Humanizado con Límite WIP = 2: ¿Para qué sirve y cómo aplicarlo?
+                            <i class="fa-solid fa-table-columns" style="color: #f59e0b;"></i> Tablero Kanban (Límite WIP = 2): ¿Para qué sirve y cómo aplicarlo?
                         </h3>
                     </div>
                     <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 600;">⏱️ Tiempo estimado: 1 min</span>
@@ -1509,8 +1510,8 @@
                 </div>
             </div>
 
-            <!-- BANNER DE ACCESO A APLICACIÓN GTD PRO STANDALONE -->
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1rem; padding:1rem 1.25rem; background:linear-gradient(135deg, rgba(2,132,199,0.12) 0%, rgba(56,189,248,0.04) 100%); border:1px solid rgba(56,189,248,0.3); border-radius:var(--radius-lg);">
+            <!-- BANNER DE ACCESO A APLICACIÓN GTD PRO STANDALONE (SOLO SI TIENE GTD SEPARADO PRESCRITO) -->
+            <div id="gtd-standalone-banner" style="display:none; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1rem; padding:1rem 1.25rem; background:linear-gradient(135deg, rgba(2,132,199,0.12) 0%, rgba(56,189,248,0.04) 100%); border:1px solid rgba(56,189,248,0.3); border-radius:var(--radius-lg);">
                 <div style="flex:1; min-width:260px;">
                     <div style="font-size:0.75rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:6px;">
                         <i class="fa-solid fa-bolt"></i> Aplicación GTD Pro Humanizado Integrada
@@ -1526,17 +1527,33 @@
 
             <!-- TABLERO KANBAN CONECTADO AL MOTOR -->
             <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.8rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.8rem;">
                     <div>
                         <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin:0;">
-                            📋 Tablero Kanban GTD • Enfoque Quirúrgico
+                            📋 Tablero Kanban • Enfoque Quirúrgico (WIP = 2)
                         </h3>
                         <p style="color:var(--secondary); font-size:0.82rem; margin:4px 0 0 0;">
-                            Límite estricto de Trabajo en Proceso: <strong>Máximo 2 tareas simultáneas</strong> en "En Foco".
+                            Arrastra tarjetas o usa las flechas. Límite estricto: <strong>Máximo 2 tareas simultáneas</strong> en "En Foco".
                         </p>
                     </div>
-                    <button class="btn-schedule-action" onclick="resetKanbanDefault()"><i class="fa-solid fa-rotate-left"></i> Restablecer Tablero</button>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                        <select id="input-kanban-tag" title="Etiqueta para nuevas tarjetas" style="background:#141414; border:1px solid #333; color:#e2e8f0; padding:6px 10px; border-radius:8px; font-size:0.78rem; outline:none;">
+                            <option value="AUTO">🏷️ Etiqueta: Auto</option>
+                            <option value="Trafmen">🪵 Trafmen</option>
+                            <option value="Diplomado">🎓 Diplomado</option>
+                            <option value="Alianzas">🤝 Alianzas</option>
+                            <option value="Chinito">🧸 Chinito</option>
+                            <option value="Colegio">🏫 Colegio</option>
+                            <option value="Hogar">🏡 Hogar</option>
+                            <option value="Hábitos">✨ Hábitos</option>
+                            <option value="Finanzas">💰 Finanzas</option>
+                        </select>
+                        <button class="btn-schedule-action" onclick="resetKanbanDefault()"><i class="fa-solid fa-rotate-left"></i> Restablecer Tablero</button>
+                    </div>
                 </div>
+
+                <!-- BARRA DE FILTROS POR ETIQUETA -->
+                <div id="kanban-filter-bar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1rem;"></div>
 
                 <div class="kanban-grid">
                     <div class="kanban-col">
@@ -2914,10 +2931,25 @@
             // Contextualización clínica y humana de tutoriales para todos los clientes
             contextualizeAllTutorials(data, c, d);
 
-            // Inicializar Mapeador 24H
-            let scheduleCats = (data.horario_24h && data.horario_24h.categorias) 
-                ? data.horario_24h.categorias 
-                : (d.mapeador_24h_actual && d.mapeador_24h_actual.cinco_ejes ? d.mapeador_24h_actual.cinco_ejes.map(e => ({ id: `eje_${e.id}`, name: e.nombre, color: '#3b82f6', tag: 'EJE' })) : null);
+            // Inicializar Mapeador 24H con paleta multicolor si viene de cinco_ejes
+            const EJE_PALETTE = [
+                { color: '#10b981', tag: 'MUJER' },
+                { color: '#ec4899', tag: 'CHINO' },
+                { color: '#3b82f6', tag: 'COLEG' },
+                { color: '#8b5cf6', tag: 'DIPLO' },
+                { color: '#f59e0b', tag: 'TRAFM' },
+                { color: '#14b8a6', tag: 'HOGAR' }
+            ];
+            let scheduleCats = (data.horario_24h && data.horario_24h.categorias)
+                ? data.horario_24h.categorias
+                : (d.mapeador_24h_actual && d.mapeador_24h_actual.cinco_ejes
+                    ? d.mapeador_24h_actual.cinco_ejes.map((e, idx) => ({
+                        id: `eje_${e.id}`,
+                        name: e.nombre,
+                        color: (EJE_PALETTE[idx % EJE_PALETTE.length]).color,
+                        tag: (EJE_PALETTE[idx % EJE_PALETTE.length]).tag
+                    }))
+                    : null);
             
             if (typeof initScheduleEngine === "function") {
                 initScheduleEngine({
@@ -2953,10 +2985,19 @@
             renderDynamicHerramientas(data);
             renderDynamicAcuerdos(data);
 
-            // Standalone GTD launcher link
+            // Standalone GTD launcher link: solo mostrar si tiene gtd_vaciado_mental prescrito
+            const gtdBanner = document.getElementById("gtd-standalone-banner");
             const btnGtdStandalone = document.getElementById("btn-open-gtd-standalone");
+            const allPrescribedMods = new Set([
+                ...(data.modulos_activos || []),
+                ...(data.herramientas_prescritas || []),
+                ...((data.contrato && data.contrato.herramientas_prescritas) || [])
+            ]);
             if (btnGtdStandalone) {
                 btnGtdStandalone.href = `apps/gtd/index.html?cliente=${c.id}`;
+            }
+            if (gtdBanner) {
+                gtdBanner.style.display = allPrescribedMods.has("gtd_vaciado_mental") ? "flex" : "none";
             }
 
             // Inicializar Paso Cero 5 Min
@@ -3058,7 +3099,7 @@
 
         // 4. CONMUTADOR DE PESTAÑAS (CON REDIRECCIÓN A CAJA CENTRALIZADA DE MICROAPPS)
         const CENTRALIZED_PLAN_PANES = new Set([
-            "tab-kanban", "tab-eisenhower", "tab-paso-cero",
+            "tab-horario", "tab-kanban", "tab-eisenhower", "tab-paso-cero",
             "tab-inventario", "tab-finanzas", "tab-carta-espacio",
             "tab-voley", "tab-carreras"
         ]);
@@ -3529,12 +3570,43 @@
             const seenCodes = new Set();
             const clientId = currentClientId || "cliente";
 
+            const MICROAPP_PANE_MAP = {
+                mapeador_24h: 'tab-horario',
+                time_blocking_flexible: 'tab-horario',
+                kanban_gtd_wip2: 'tab-kanban',
+                matriz_eisenhower: 'tab-eisenhower',
+                protocolo_paso_cero: 'tab-paso-cero',
+                tecnica_pomodoro_foco: 'tab-paso-cero',
+                inventario_cero_culpa: 'tab-inventario',
+                finanzas_503020: 'tab-finanzas',
+                carta_espacio_foco30m: 'tab-carta-espacio'
+            };
+            const GUIDE_KEY_MAP = {
+                mapeador_24h: 'time_blocking',
+                time_blocking_flexible: 'time_blocking',
+                gtd_vaciado_mental: 'gtd',
+                kanban_gtd_wip2: 'kanban',
+                matriz_eisenhower: 'eisenhower',
+                finanzas_503020: '503020',
+                protocolo_paso_cero: 'pomodoro',
+                tecnica_pomodoro_foco: 'pomodoro',
+                principio_pareto_80_20: 'pareto',
+                kaizen_mejora_continua: 'kaizen',
+                plan_estrategico_hitos: 'plan_estrategico',
+                ventana_johari_puntos_ciegos: 'johari',
+                feedback_sbi_conversaciones: 'feedback_sbi'
+            };
+            const clientHubImprimibles = CLIENT_IMPRIMIBLES_PATHS[clientId] || `planes/${clientId}/04_Imprimibles_Fisicos/Hub_Imprimibles_${clientId}.html`;
+
             // 1. Herramientas explícitas preconfiguradas
             if (Array.isArray(data.herramientas_activas) && data.herramientas_activas.length > 0) {
                 data.herramientas_activas.forEach(h => {
                     const canonicalKey = CANONICAL_ALIASES[h.id] || h.id;
                     const matched = catalogMap[canonicalKey] || catalogMap[h.id] || catalogMap[(h.codigo || '').toLowerCase()];
                     const imgObj = resolveToolAssetImage(canonicalKey || h.id, h.img_url || (matched ? matched.img_url : ''));
+                    const rawImp = h.imprimible_url || h.print_url || (matched ? matched.print_url : '');
+                    const rawGuia = h.guia_url || h.guide_url || (matched ? matched.guide_url : '');
+                    const autoGuideKey = h.guia_key || GUIDE_KEY_MAP[canonicalKey] || '';
                     resolvedTools.push({
                         id: h.id || (matched ? matched.id : 'tool_' + Math.random()),
                         numero: h.numero,
@@ -3548,11 +3620,12 @@
                         img_fallback: imgObj.fallback,
                         tutorial_html: h.tutorial_html || (matched ? `<strong style="color:#10b981; font-size:0.8rem; text-transform:uppercase; display:flex; align-items:center; gap:6px; margin-bottom:0.5rem;"><i class="fa-solid fa-graduation-cap"></i> ¿Qué cura en tu día a día?:</strong><p style="font-size:0.8rem; color:#cbd5e1; margin:0; line-height:1.45;">${(matched.intencion_clinica && matched.intencion_clinica.que_cura) || matched.pregunta_diagnostica || ''}</p>` : ''),
                         checklist: h.checklist || (matched && matched.protocolo_paso_cero ? [matched.protocolo_paso_cero] : []),
+                        microapp_pane: MICROAPP_PANE_MAP[canonicalKey] || '',
                         app_url: h.app_url || (matched ? matched.app_url : ''),
-                        imprimible_url: h.imprimible_url || h.print_url || (matched ? matched.print_url : ''),
+                        imprimible_url: (rawImp && !rawImp.includes('02_METODOLOGIA_Y_HERRAMIENTAS')) ? rawImp : clientHubImprimibles,
                         imprimible_label: h.imprimible_label || 'Ver Imprimible →',
-                        guia_url: h.guia_url || h.guide_url || (matched ? matched.guide_url : ''),
-                        guia_key: h.guia_key || '',
+                        guia_url: (rawGuia && !rawGuia.includes('02_METODOLOGIA_Y_HERRAMIENTAS')) ? rawGuia : '',
+                        guia_key: autoGuideKey,
                         guia_label: h.guia_label || 'Ver Guía Completa →'
                     });
                     if (h.codigo) seenCodes.add(h.codigo);
@@ -3604,10 +3677,12 @@
                         img_fallback: imgObj.fallback,
                         tutorial_html: `<strong style="color:#10b981; font-size:0.8rem; text-transform:uppercase; display:flex; align-items:center; gap:6px; margin-bottom:0.4rem;"><i class="fa-solid fa-graduation-cap"></i> ¿Qué cura en tu día a día?:</strong><p style="font-size:0.8rem; color:#cbd5e1; margin:0; line-height:1.45;">${escapeHtml(queCura)}</p>${extraTutorial}`,
                         checklist: toolChecklist,
+                        microapp_pane: MICROAPP_PANE_MAP[canonicalKey] || '',
                         app_url: tool.app_url,
-                        imprimible_url: tool.print_url,
+                        imprimible_url: clientHubImprimibles,
                         imprimible_label: 'Ver Imprimible →',
-                        guia_url: tool.guide_url,
+                        guia_key: GUIDE_KEY_MAP[canonicalKey] || '',
+                        guia_url: '',
                         guia_label: 'Ver Guía Completa →'
                     });
                 }
@@ -3735,7 +3810,13 @@
                         </a>
                     `);
                 }
-                if (h.app_url) {
+                if (h.microapp_pane) {
+                    actions.push(`
+                        <button type="button" onclick="switchDynamicTab('${h.microapp_pane}')" style="display:inline-flex; align-items:center; gap:5px; background:#10b981; color:#052e16; font-size:0.75rem; font-weight:800; padding:7px 12px; border-radius:6px; border:none; cursor:pointer;">
+                            <i class="fa-solid fa-mobile-screen-button"></i> Abrir en Caja de Microapps
+                        </button>
+                    `);
+                } else if (h.app_url && !h.app_url.includes('02_METODOLOGIA_Y_HERRAMIENTAS')) {
                     actions.push(`
                         <a href="${h.app_url}" target="_blank" style="display:inline-flex; align-items:center; gap:5px; background:#10b981; color:#052e16; font-size:0.75rem; font-weight:800; padding:7px 12px; border-radius:6px; text-decoration:none;">
                             <i class="fa-solid fa-mobile-screen-button"></i> Abrir Microapp
@@ -3962,7 +4043,7 @@
 
             const CLIENT_TUTORIALS = {
                 melissa: {
-                    horario_p1: `Melissa, entre tus jornadas de kinesiología escolar en San Bernardo, la crianza de Chinito (6 años), el taller de carpintería Träfmen y tu diplomado, tu energía se fragmenta. Sin un mapa visual 24H, la rumiación de <em>"debería estar produciendo juguetes"</em> te roba la presencia con tu hijo y te deja en deuda permanente.`,
+                    horario_p1: `Melissa, entre tus jornadas de kinesiología escolar en Pueblo Seco (San Ignacio, Ñuble), la crianza de Chinito (6 años), el taller de carpintería Träfmen y tu diplomado, tu energía se fragmenta. Sin un mapa visual 24H, la rumiación de <em>"debería estar produciendo juguetes"</em> te roba la presencia con tu hijo y te deja en deuda permanente.`,
                     horario_p2: `Para blindar tus Ventanas de Oro de 30 minutos (Misión Foco Chinito) y tu descanso de fin de semana. Al ver en bloques de color tu semana escolar vs. taller Träfmen vs. maternidad, tu mente descansa sabiendo que cada rol tiene su momento legítimo.`,
                     kanban_p1: `En Träfmen la tentación constante es diseñar 5 juguetes nuevos a la vez (torres, encajes, pizarras) mientras redactas fichas kinésicas escolares. La dispersión agota tu foco y te deja con decenas de prototipos incompletos en el taller.`,
                     kanban_p2: `<strong>WIP=2</strong> es tu salvavidas de artesana y terapeuta: máximo 2 entregables en <strong>"En Proceso"</strong> (ej. 1 lote de corte de madera y 1 informe escolar). Te obliga a terminar y pulir antes de abrir cualquier nueva idea.`,

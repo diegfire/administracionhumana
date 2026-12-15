@@ -266,12 +266,13 @@
         </div>
         <div class="hub-controls">
             <select class="select-sheet" id="sheet-selector" onchange="filterSheet(this.value)">
-                <option value="all">📂 Ver Cuadernillo Completo (5 Hojas)</option>
+                <option value="all">📂 Ver Cuadernillo Completo (6 Hojas)</option>
                 <option value="sheet-1">📄 Hoja 1: Planificador Semanal Time Blocking 24H</option>
                 <option value="sheet-2">📄 Hoja 2: Inventario Diario de Resultados & Autoestima</option>
                 <option value="sheet-3">📄 Hoja 3: Matriz de Priorización Quirúrgica Eisenhower</option>
                 <option value="sheet-4">📄 Hoja 4: Ficha Clínica y Taller Psicomotriz Trafmen</option>
                 <option value="sheet-5">📄 Hoja 5: GPS Financiero 50/30/20 & Fondo Madera</option>
+                <option value="sheet-6">📄 Hoja 6: Carta Espacio & Misión Foco 30M</option>
             </select>
             <button class="btn-hub" onclick="window.print()">
                 <i class="fa-solid fa-print"></i> Imprimir Vista Actual
@@ -792,41 +793,14 @@
         <div class="sheet-footer">
             <span>Administración Humana • www.administracionhumana.com</span>
             <span>WhatsApp Diego: +56975590132</span>
-            <span>Hoja 5 de 5 • Módulo: Finanzas 50/30/20</span>
+            <span>Hoja 5 de 6 • Módulo: Finanzas 50/30/20</span>
         </div>
     </section>
-
-    <!-- SCRIPT DE FILTRADO Y MODO HOJA AISLADA -->
-    <script>
-        function filterSheet(sheetId) {
-            const sheets = document.querySelectorAll('.sheet-page');
-            const body = document.body;
-
-            if (sheetId === 'all') {
-                body.classList.remove('solo-sheet-mode');
-                sheets.forEach(s => {
-                    s.style.display = 'flex';
-                    s.classList.remove('active-print');
-                });
-            } else {
-                body.classList.add('solo-sheet-mode');
-                sheets.forEach(s => {
-                    if (s.id === sheetId) {
-                        s.style.display = 'flex';
-                        s.classList.add('active-print');
-                    } else {
-                        s.style.display = 'none';
-                        s.classList.remove('active-print');
-                    }
-                });
-            }
-        }
-    </script>
 
     <!-- =========================================================================
          HOJA 6: CARTA ESPACIO & MISIÓN FOCO 30M (CHINITO & MELISSA)
          ========================================================================= -->
-    <section class="sheet" id="sheet-6">
+    <section class="sheet-page" id="sheet-6">
         <div>
             <div class="sheet-header">
                 <div>
@@ -939,5 +913,40 @@
         </div>
     </section>
 
+    <!-- SCRIPT DE FILTRADO Y MODO HOJA AISLADA -->
+    <script>
+        function filterSheet(sheetId) {
+            const sheets = document.querySelectorAll('.sheet-page');
+            const body = document.body;
+
+            if (sheetId === 'all') {
+                body.classList.remove('solo-sheet-mode');
+                sheets.forEach(s => {
+                    s.style.display = 'flex';
+                    s.classList.remove('active-print');
+                });
+            } else {
+                body.classList.add('solo-sheet-mode');
+                sheets.forEach(s => {
+                    if (s.id === sheetId) {
+                        s.style.display = 'flex';
+                        s.classList.add('active-print');
+                    } else {
+                        s.style.display = 'none';
+                        s.classList.remove('active-print');
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const hash = (window.location.hash || '').replace('#', '');
+            if (hash && document.getElementById(hash)) {
+                const sel = document.getElementById('sheet-selector');
+                if (sel) sel.value = hash;
+                filterSheet(hash);
+            }
+        });
+    </script>
 </body>
 </html>
