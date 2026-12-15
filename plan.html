@@ -2012,7 +2012,7 @@
                             <div style="font-size:0.78rem; font-weight:800; color:#fff;">¿Prefieres tenerla pegada en el refrigerador?</div>
                             <div style="font-size:0.72rem; color:#888;">Disponible en la Hoja 6 del Cuadernillo Maestro de Imprimibles de Melissa.</div>
                         </div>
-                        <a id="btn-print-carta-espacio" href="04_Imprimibles_Fisicos/Hub_Imprimibles_Melissa.html#sheet-6" target="_blank" style="background:#fff; color:#000; font-weight:800; font-size:0.78rem; padding:7px 12px; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                        <a id="btn-print-carta-espacio" href="planes/melissa/04_Imprimibles_Fisicos/Hub_Imprimibles_Melissa.html#sheet-6" target="_blank" style="background:#fff; color:#000; font-weight:800; font-size:0.78rem; padding:7px 12px; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
                             <i class="fa-solid fa-print"></i> Abrir Hoja 6 Física
                         </a>
                     </div>
@@ -2757,6 +2757,37 @@
                         <i class="fa-solid fa-book-open"></i> Abrir Cuadernillo Maestro Completo
                     </a>
                 </div>
+
+                <!-- PUENTE EXCEL MAESTRO EDITABLE <-> SGP -->
+                <div id="excel-sgp-bridge-box" style="display:none; background:linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(56,189,248,0.06) 100%); border:1px solid rgba(16,185,129,0.35); border-radius:14px; padding:1.25rem; margin-bottom:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                        <div style="flex:1; min-width:260px;">
+                            <div style="font-size:0.74rem; font-weight:800; color:#10b981; text-transform:uppercase; letter-spacing:0.05em; display:flex; align-items:center; gap:6px;">
+                                <i class="fa-solid fa-file-excel"></i> Tu Sistema Completo en Excel Editable (8 Hojas Listas para Imprimir)
+                            </div>
+                            <h4 style="margin:4px 0 6px 0; font-size:1.08rem; color:#fff; font-weight:800;">
+                                📊 Descarga, edita tus datos en Excel / Google Sheets y sincroniza tu SGP
+                            </h4>
+                            <p style="margin:0; font-size:0.8rem; color:#cbd5e1; line-height:1.45;">
+                                Incluye en un solo archivo tu <strong>Mapeador 24H</strong>, <strong>Plan Mensual Verano</strong>, <strong>Kanban WIP=2 + GROW</strong>, <strong>Eisenhower</strong>, <strong>Inventario</strong>, <strong>Finanzas 50/30/20 + Presupuesto Träfmen</strong>, <strong>Deberes de Chinito + Pasos Baño</strong> y <strong>Carta Espacio 30M</strong>. Al editarlo y guardarlo, súbelo aquí para actualizar tu portal al instante (o envíaselo a Diego).
+                            </p>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:8px; min-width:240px;">
+                            <a id="btn-download-excel-master" href="planes/melissa/04_Imprimibles_Fisicos/Sistema_Editable_Melissa_Trafmen.xlsx" download="Sistema_Editable_Melissa_Trafmen.xlsx" style="background:#10b981; color:#000; font-weight:800; font-size:0.82rem; padding:9px 14px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:7px;">
+                                <i class="fa-solid fa-download"></i> Descargar Excel Editable (.xlsx)
+                            </a>
+                            <label for="melissa-excel-import-input" style="background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; font-weight:800; font-size:0.8rem; padding:8px 14px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px; text-align:center;">
+                                <i class="fa-solid fa-rotate"></i> Cargar Excel Editado al SGP
+                            </label>
+                            <input type="file" id="melissa-excel-import-input" accept=".xlsx,.xls" style="display:none;" onchange="handleMelissaExcelUpload(this)">
+                            <button type="button" onclick="exportMelissaSgpJsonFromLocal()" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); color:#e2e8f0; font-weight:700; font-size:0.76rem; padding:7px 12px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+                                <i class="fa-solid fa-file-code"></i> Exportar Respaldo JSON para Diego
+                            </button>
+                        </div>
+                    </div>
+                    <div id="excel-sync-status" style="display:none; margin-top:10px; padding:8px 12px; background:rgba(0,0,0,0.4); border-radius:8px; font-size:0.78rem; color:#6ee7b7; border:1px solid rgba(16,185,129,0.35);"></div>
+                </div>
+
                 <div id="imprimibles-hub-cards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;"></div>
             </div>
         </div>
@@ -2839,7 +2870,7 @@
 
         const CLIENT_IMPRIMIBLES_PATHS = {
             rocio: "04_Imprimibles_Fisicos/Hub_Imprimibles_Rocio.html",
-            melissa: "04_Imprimibles_Fisicos/Hub_Imprimibles_Melissa.html",
+            melissa: "planes/melissa/04_Imprimibles_Fisicos/Hub_Imprimibles_Melissa.html",
             matias: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Matias Gonzalez/04_Imprimibles_Fisicos/Hub_Imprimibles_Matias.html",
             antonia: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Antonia Jofre/04_Imprimibles_Fisicos/Hub_Imprimibles_Antonia.html",
             alejandra: "../../05_CLIENTES_Y_OPERACIONES/02_CLIENTES_ACTIVOS/Alejandra/04_Imprimibles_Fisicos/Hub_Imprimibles_Alejandra.html",
@@ -2959,6 +2990,8 @@
             const impUrl = CLIENT_IMPRIMIBLES_PATHS[c.id] || `planes/${c.id}/04_Imprimibles_Fisicos/Hub_Imprimibles_${c.id}.html`;
             document.getElementById("link-imprimibles-top").href = impUrl;
             document.getElementById("btn-open-imprimibles").href = impUrl;
+            const btnPrintCarta = document.getElementById("btn-print-carta-espacio");
+            if (btnPrintCarta) btnPrintCarta.href = `${impUrl}#sheet-6`;
 
             // Expediente Extendido Especializado (ej: Rocío cuenta con software integral de 16 herramientas)
             const btnCustomDossier = document.getElementById("btn-open-custom-dossier");
@@ -4637,6 +4670,11 @@
 
             if (fullBtn) fullBtn.href = impUrl;
 
+            const excelBox = document.getElementById("excel-sgp-bridge-box");
+            if (excelBox) {
+                excelBox.style.display = cid === "melissa" ? "block" : "none";
+            }
+
             if (cid !== "melissa") {
                 // Para otros clientes mostrar acceso directo al Hub completo
                 btnTab.style.display = "flex";
@@ -4676,6 +4714,216 @@
                     </a>
                 </div>
             `).join("");
+        }
+
+        function loadSheetJsLib() {
+            return new Promise((resolve, reject) => {
+                if (window.XLSX) { resolve(window.XLSX); return; }
+                const s = document.createElement("script");
+                s.src = "js/xlsx.full.min.js";
+                s.onload = () => resolve(window.XLSX);
+                s.onerror = () => {
+                    const cdn = document.createElement("script");
+                    cdn.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+                    cdn.onload = () => resolve(window.XLSX);
+                    cdn.onerror = () => reject(new Error("No se pudo cargar el lector Excel (SheetJS)."));
+                    document.head.appendChild(cdn);
+                };
+                document.head.appendChild(s);
+            });
+        }
+
+        async function handleMelissaExcelUpload(inputEl) {
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById("excel-sync-status");
+            const showStatus = (msg, isErr) => {
+                if (!statusEl) return;
+                statusEl.style.display = "block";
+                statusEl.style.color = isErr ? "#fca5a5" : "#6ee7b7";
+                statusEl.style.borderColor = isErr ? "rgba(239,68,68,0.4)" : "rgba(16,185,129,0.35)";
+                statusEl.innerHTML = msg;
+            };
+            showStatus('<i class="fa-solid fa-spinner fa-spin"></i> Leyendo tu archivo Excel y sincronizando tu SGP...', false);
+
+            try {
+                const XLSX = await loadSheetJsLib();
+                const buf = await file.arrayBuffer();
+                const wb = XLSX.read(buf, { type: "array" });
+                const cid = currentClientId || "melissa";
+                const updatedModules = [];
+
+                const cats = (activeClientData?.horario_24h?.categorias) || [];
+                const idByTag = {};
+                cats.forEach(c => { if (c.tag) idByTag[c.tag.toUpperCase()] = c.id; });
+
+                // 1. Config (Ingreso + Nombre Taller B)
+                if (wb.Sheets["00_Inicio_y_Config"]) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets["00_Inicio_y_Config"], { header: 1 });
+                    rows.forEach(r => {
+                        if (!r || !r[0]) return;
+                        const k = String(r[0]).trim();
+                        if (k === "ingreso_mensual" && Number(r[2]) > 0) {
+                            const incEl = document.getElementById("fin-income-input");
+                            if (incEl) { incEl.value = Number(r[2]); calculateDynamic503020(); }
+                        }
+                        if (k === "taller_b_nombre" && r[2] && !String(r[2]).includes("Por definir")) {
+                            localStorage.setItem(`ah_taller_b_name_${cid}`, String(r[2]).trim());
+                        }
+                    });
+                    updatedModules.push("Config & Finanzas");
+                }
+
+                // 2. Mapeador 24H Semanal (B6:H29 -> r idx 5..28, c idx 1..7)
+                if (wb.Sheets["01_Mapeador_24H_Semanal"]) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets["01_Mapeador_24H_Semanal"], { header: 1 });
+                    const sched = {};
+                    for (let h = 0; h < 24; h++) {
+                        const row = rows[5 + h] || [];
+                        for (let d = 0; d < 7; d++) {
+                            const tag = String(row[1 + d] || "LIBRE").trim().toUpperCase();
+                            sched[`${d}-${h}`] = idByTag[tag] || "libre";
+                        }
+                    }
+                    const calKey = `ah_schedule_${cid}_saved_calendars_v3`;
+                    let cals = [];
+                    try { cals = JSON.parse(localStorage.getItem(calKey) || "[]"); } catch (e) {}
+                    const actId = localStorage.getItem(`ah_schedule_${cid}_active_calendar_id_v3`) || (cals[0] && cals[0].id);
+                    const targetCal = cals.find(c => c.id === actId) || cals[0];
+                    if (targetCal) {
+                        targetCal.data = sched;
+                        targetCal.updatedAt = new Date().toISOString();
+                        localStorage.setItem(calKey, JSON.stringify(cals));
+                    }
+                    localStorage.setItem(`ah_schedule_${cid}_data_v2`, JSON.stringify(sched));
+                    updatedModules.push("Mapeador 24H Semanal");
+                }
+
+                // 3. Plan Mensual Verano
+                if (wb.Sheets["02_Plan_Mensual_Verano"]) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets["02_Plan_Mensual_Verano"], { header: 1 });
+                    const monthly = {};
+                    for (let i = 4; i < rows.length; i++) {
+                        const r = rows[i];
+                        if (!r || !r[0]) continue;
+                        const dStr = String(r[0]).trim();
+                        if (!/^\d{4}-\d{2}-\d{2}$/.test(dStr)) continue;
+                        const tag = String(r[3] || "LIBRE").trim().toUpperCase();
+                        const catId = idByTag[tag] || "libre";
+                        const note = String(r[4] || "").trim();
+                        if (catId !== "libre" || note) {
+                            monthly[dStr] = { catId, note };
+                        }
+                    }
+                    localStorage.setItem(`ah_schedule_${cid}_monthly_v1`, JSON.stringify(monthly));
+                    updatedModules.push("Vista Mensual");
+                }
+
+                // 4. Kanban + GROW
+                if (wb.Sheets["03_Kanban_WIP2_y_GROW"]) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets["03_Kanban_WIP2_y_GROW"], { header: 1 });
+                    const tasks = [];
+                    for (let i = 5; i < 25; i++) {
+                        const r = rows[i];
+                        if (!r || !r[3]) continue;
+                        const colTxt = String(r[1] || "");
+                        const col = colTxt.includes("Foco") ? "doing" : (colTxt.includes("Cumplido") ? "done" : "todo");
+                        tasks.push({
+                            id: String(r[0] || `xls_${i}`),
+                            col,
+                            tag: String(r[2] || "General").trim(),
+                            text: String(r[3]).trim()
+                        });
+                    }
+                    if (tasks.length) {
+                        localStorage.setItem(`ah_kanban_${cid}_tasks_v2`, JSON.stringify(tasks));
+                        updatedModules.push(`Kanban (${tasks.length} tareas)`);
+                    }
+                    for (let g = 0; g < 5; g++) {
+                        const gr = rows[28 + g];
+                        if (gr && gr[3] !== undefined) {
+                            const done = String(gr[3]).toLowerCase().includes("hecho");
+                            localStorage.setItem(`ah_chk_${cid}_modelo_grow_coaching_${g}`, done ? "true" : "false");
+                        }
+                    }
+                }
+
+                // 5. Eisenhower
+                if (wb.Sheets["04_Matriz_Eisenhower"]) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets["04_Matriz_Eisenhower"], { header: 1 });
+                    const qs = { q1: [], q2: [], q3: [], q4: [] };
+                    for (let i = 4; i < rows.length; i++) {
+                        const r = rows[i];
+                        if (!r || !r[1]) continue;
+                        const qLabel = String(r[0] || "").toUpperCase();
+                        const qKey = qLabel.includes("Q1") ? "q1" : (qLabel.includes("Q3") ? "q3" : (qLabel.includes("Q4") ? "q4" : "q2"));
+                        qs[qKey].push({ id: `ei_${i}`, text: String(r[1]).trim() });
+                    }
+                    ["q1", "q2", "q3", "q4"].forEach(q => {
+                        if (qs[q].length) localStorage.setItem(`ah_eisen_${cid}_${q}`, JSON.stringify(qs[q]));
+                    });
+                    updatedModules.push("Eisenhower");
+                }
+
+                // 6. Carta Espacio
+                if (wb.Sheets["08_Carta_Espacio_30M"]) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets["08_Carta_Espacio_30M"], { header: 1 });
+                    const week = [];
+                    for (let i = 4; i < 11; i++) {
+                        const r = rows[i];
+                        if (!r || !r[0]) continue;
+                        const mins = Number(r[1]) || 20;
+                        const est = String(r[4] || "").trim().toLowerCase();
+                        week.push({
+                            dia: String(r[0]).trim(),
+                            nivel: mins >= 30 ? "Misión Oro (30m)" : (mins >= 20 ? "Nivel 2 (20m)" : "Nivel 1 (15m)"),
+                            chinito: String(r[2] || ""),
+                            melissa: String(r[3] || ""),
+                            done: ["sí", "si", "true", "x", "logrado"].includes(est)
+                        });
+                    }
+                    if (week.length) {
+                        localStorage.setItem(`ah_carta_espacio_${cid}`, JSON.stringify(week));
+                        updatedModules.push("Carta Espacio 30M");
+                    }
+                }
+
+                if (activeClientData) renderFlightPlan(activeClientData);
+                showStatus(`✅ ¡SGP actualizado desde <strong>${escapeHtml(file.name)}</strong>! Módulos sincronizados: ${updatedModules.join(" • ")}.`, false);
+                showToast("🎉 Excel sincronizado con tu SGP en vivo.");
+            } catch (err) {
+                console.error(err);
+                showStatus(`❌ Error al leer Excel: ${escapeHtml(err.message)}`, true);
+            } finally {
+                inputEl.value = "";
+            }
+        }
+
+        function exportMelissaSgpJsonFromLocal() {
+            const cid = currentClientId || "melissa";
+            const clone = JSON.parse(JSON.stringify(activeClientData || {}));
+            try {
+                const kb = JSON.parse(localStorage.getItem(`ah_kanban_${cid}_tasks_v2`) || "null");
+                if (Array.isArray(kb)) {
+                    clone.kanban_gtd = {
+                        todo: kb.filter(t => t.col === "todo").map(({ id, text, tag }) => ({ id, text, tag })),
+                        in_progress: kb.filter(t => t.col === "doing").map(({ id, text, tag }) => ({ id, text, tag })),
+                        done: kb.filter(t => t.col === "done").map(({ id, text, tag }) => ({ id, text, tag }))
+                    };
+                }
+                const monthly = JSON.parse(localStorage.getItem(`ah_schedule_${cid}_monthly_v1`) || "null");
+                if (monthly && clone.horario_24h) clone.horario_24h.mensual_default = monthly;
+                const tallerB = localStorage.getItem(`ah_taller_b_name_${cid}`);
+                if (tallerB && clone.verano_trafmen?.espacio_crecer?.taller_b) {
+                    clone.verano_trafmen.espacio_crecer.taller_b.nombre_estado = tallerB;
+                }
+            } catch (e) {}
+            const blob = new Blob([JSON.stringify(clone, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `Ficha_Maestra_${cid}_actualizada.json`;
+            a.click();
+            showToast("📤 Respaldo JSON descargado para enviar a Diego.");
         }
 
         // =========================================================================
