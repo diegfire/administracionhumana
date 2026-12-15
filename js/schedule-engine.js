@@ -19,6 +19,14 @@
     let activeScheduleDayFilter = "all"; // 'all' or 0..6 (Lun=0 ... Dom=6)
     let isTouchPainting = false;
     const DAY_NAMES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const MONTH_NAMES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    // Weekly / Monthly View State
+    let scheduleViewMode = "weekly"; // 'weekly' | 'monthly'
+    let monthlyCursorYear = new Date().getFullYear();
+    let monthlyCursorMonth = new Date().getMonth();
+    let monthlyData = {}; // { "YYYY-MM-DD": { catId, note } }
+    let monthlyDefaultData = {};
 
     function normalizeCategory(cat) {
         if (!cat) return null;
@@ -54,6 +62,7 @@
 
         // 2. Cargar o Inicializar Multi-Calendarios
         initSavedCalendars(config);
+        initMonthlyData(config);
 
         // 3. Configurar pincel activo
         if (!scheduleCategories.find(c => c.id === activeScheduleBrushId)) {
@@ -62,9 +71,12 @@
 
         // 4. Renderizar UI completa
         renderCalendarDropdown();
+        renderViewModeSwitcher();
         renderScheduleBrushChips();
         renderDayTabs();
         renderScheduleGrid();
+        renderMonthlyGrid();
+        applyScheduleViewVisibility();
         renderScheduleStatistics();
         populateScheduleRangeModal();
 
@@ -599,8 +611,321 @@
         saveAllCalendarsToStorage(false);
         renderScheduleBrushChips();
         renderScheduleGrid();
+        renderMonthlyGrid();
         renderScheduleStatistics();
         populateScheduleRangeModal();
+    }
+
+    // =========================================================================
+    // VISTA SEMANAL / MENSUAL EDITABLE
+    // =========================================================================
+    function initMonthlyData(config) {
+        monthlyDefaultData = (config && config.monthlyDefault && typeof config.monthlyDefault === "object")
+            ? JSON.parse(JSON.stringify(config.monthlyDefault))
+            : {};
+
+        const now = new Date();
+        monthlyCursorYear = now.getFullYear();
+        monthlyCursorMonth = now.getMonth();
+
+        const storageKey = `${scheduleStoragePrefix}_monthly_v1`;
+        let saved = null;
+        try {
+            const raw = localStorage.getItem(storageKey);
+            if (raw) saved = JSON.parse(raw);
+        } catch (e) {}
+
+        monthlyData = (saved && typeof saved === "object") ? saved : {};
+        // Sembrar fechas predeterminadas si aún no existen en el registro del cliente
+        let seeded = false;
+        Object.keys(monthlyDefaultData).forEach(dateKey => {
+            if (!monthlyData[dateKey]) {
+                monthlyData[dateKey] = JSON.parse(JSON.stringify(monthlyDefaultData[dateKey]));
+                seeded = true;
+            }
+        });
+        if (seeded || !saved) {
+            try { localStorage.setItem(storageKey, JSON.stringify(monthlyData)); } catch (e) {}
+        }
+    }
+
+    function saveMonthlyData() {
+        try {
+            localStorage.setItem(`${scheduleStoragePrefix}_monthly_v1`, JSON.stringify(monthlyData));
+        } catch (e) {}
+        renderMonthlyGrid();
+        renderScheduleStatistics();
+    }
+
+    function renderViewModeSwitcher() {
+        let bar = document.getElementById("schedule-view-mode-bar");
+        if (!bar) {
+            const calBar = document.getElementById("schedule-calendar-bar-container");
+            const controls = document.querySelector(".schedule-controls");
+            const anchor = calBar || controls;
+            if (anchor && anchor.parentElement) {
+                bar = document.createElement("div");
+                bar.id = "schedule-view-mode-bar";
+                bar.className = "no-print";
+                bar.style.cssText = "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem; padding:8px 12px; background:rgba(255,255,255,0.03); border:1px solid #262626; border-radius:10px;";
+                anchor.parentElement.insertBefore(bar, anchor);
+            }
+        }
+        if (!bar) return;
+
+        bar.innerHTML = `
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:0.75rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-right:4px;">Modo de Vista:</span>
+                <button type="button" onclick="setScheduleViewMode('weekly')" style="padding:6px 12px; border-radius:7px; font-size:0.78rem; font-weight:800; cursor:pointer; border:1px solid ${scheduleViewMode === 'weekly' ? '#38bdf8' : '#333'}; background:${scheduleViewMode === 'weekly' ? 'rgba(56,189,248,0.18)' : '#141414'}; color:${scheduleViewMode === 'weekly' ? '#38bdf8' : '#cbd5e1'}; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-calendar-week"></i> Vista Semanal (24H)
+                </button>
+                <button type="button" onclick="setScheduleViewMode('monthly')" style="padding:6px 12px; border-radius:7px; font-size:0.78rem; font-weight:800; cursor:pointer; border:1px solid ${scheduleViewMode === 'monthly' ? '#10b981' : '#333'}; background:${scheduleViewMode === 'monthly' ? 'rgba(16,185,129,0.18)' : '#141414'}; color:${scheduleViewMode === 'monthly' ? '#10b981' : '#cbd5e1'}; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-calendar-days"></i> Vista Mensual (Calendario)
+                </button>
+            </div>
+            <span style="font-size:0.74rem; color:#64748b;">
+                ${scheduleViewMode === 'monthly' ? 'Haz clic en cualquier día para editar foco, deporte, cocina o notas' : 'Pinta bloques de 24 horas o cambia entre tus semanas guardadas'}
+            </span>
+        `;
+    }
+
+    function setScheduleViewMode(mode) {
+        scheduleViewMode = mode === "monthly" ? "monthly" : "weekly";
+        renderViewModeSwitcher();
+        applyScheduleViewVisibility();
+        if (scheduleViewMode === "monthly") {
+            renderMonthlyGrid();
+        } else {
+            renderScheduleGrid();
+        }
+        renderScheduleStatistics();
+    }
+
+    function applyScheduleViewVisibility() {
+        const weeklyIds = ["schedule-calendar-bar-container", "schedule-day-tabs-container", "schedule-export-container"];
+        weeklyIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = scheduleViewMode === "weekly" ? "" : "none";
+        });
+        const controls = document.querySelector(".schedule-controls");
+        if (controls) controls.style.display = scheduleViewMode === "weekly" ? "" : "none";
+
+        const monthlyBox = document.getElementById("schedule-monthly-container");
+        if (monthlyBox) monthlyBox.style.display = scheduleViewMode === "monthly" ? "block" : "none";
+    }
+
+    function changeScheduleMonth(delta) {
+        monthlyCursorMonth += delta;
+        if (monthlyCursorMonth < 0) {
+            monthlyCursorMonth = 11;
+            monthlyCursorYear--;
+        } else if (monthlyCursorMonth > 11) {
+            monthlyCursorMonth = 0;
+            monthlyCursorYear++;
+        }
+        renderMonthlyGrid();
+        renderScheduleStatistics();
+    }
+
+    function jumpToScheduleMonth(year, monthIdx) {
+        monthlyCursorYear = year;
+        monthlyCursorMonth = monthIdx;
+        renderMonthlyGrid();
+        renderScheduleStatistics();
+    }
+
+    function renderMonthlyGrid() {
+        let container = document.getElementById("schedule-monthly-container");
+        if (!container) {
+            const weeklyWrap = document.getElementById("schedule-export-container");
+            if (weeklyWrap && weeklyWrap.parentElement) {
+                container = document.createElement("div");
+                container.id = "schedule-monthly-container";
+                container.style.display = scheduleViewMode === "monthly" ? "block" : "none";
+                weeklyWrap.parentElement.insertBefore(container, weeklyWrap.nextSibling);
+            }
+        }
+        if (!container) return;
+
+        const year = monthlyCursorYear;
+        const month = monthlyCursorMonth;
+        const firstDay = new Date(year, month, 1);
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        // Lunes = 0 ... Domingo = 6
+        const startOffset = (firstDay.getDay() + 6) % 7;
+
+        const today = new Date();
+        const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+        let cellsHtml = "";
+        for (let i = 0; i < startOffset; i++) {
+            cellsHtml += `<div style="background:rgba(255,255,255,0.015); border:1px solid #1b1b1b; border-radius:8px; min-height:92px; opacity:0.35;"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const entry = monthlyData[dateKey];
+            const cat = entry && entry.catId ? scheduleCategories.find(c => c.id === entry.catId) : null;
+            const color = cat ? cat.color : "#334155";
+            const isToday = dateKey === todayKey;
+
+            cellsHtml += `
+                <div onclick="openMonthlyDayModal('${dateKey}')" style="
+                    background:${cat ? `${color}16` : '#0f0f12'};
+                    border:1px solid ${isToday ? '#38bdf8' : (cat ? `${color}66` : '#262626')};
+                    border-top:3px solid ${cat ? color : '#262626'};
+                    border-radius:8px;
+                    min-height:94px;
+                    padding:7px 8px;
+                    cursor:pointer;
+                    display:flex;
+                    flex-direction:column;
+                    justify-content:space-between;
+                    gap:4px;
+                    transition:transform 0.12s ease, border-color 0.15s ease;
+                " onmouseover="this.style.borderColor='#fff'" onmouseout="this.style.borderColor='${isToday ? '#38bdf8' : (cat ? `${color}66` : '#262626')}'">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:800; font-size:0.82rem; color:${isToday ? '#38bdf8' : '#fff'};">${day}</span>
+                        ${cat ? `<span style="font-size:0.62rem; font-weight:800; padding:1px 5px; border-radius:4px; background:${color}33; color:#fff; border:1px solid ${color}88;">${cat.tag || 'OK'}</span>` : `<span style="font-size:0.65rem; color:#475569;">+</span>`}
+                    </div>
+                    <div style="font-size:0.72rem; line-height:1.3; color:${entry && entry.note ? '#e2e8f0' : '#64748b'}; word-break:break-word;">
+                        ${entry && entry.note ? entry.note.replace(/</g, '&lt;') : (cat ? cat.name : '')}
+                    </div>
+                </div>
+            `;
+        }
+
+        container.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.9rem;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="btn-schedule-action" onclick="changeScheduleMonth(-1)" title="Mes anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <h4 style="margin:0; font-family:var(--font-display); font-size:1.15rem; font-weight:800; color:#fff; min-width:155px; text-align:center;">
+                        ${MONTH_NAMES[month]} ${year}
+                    </h4>
+                    <button type="button" class="btn-schedule-action" onclick="changeScheduleMonth(1)" title="Mes siguiente">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn-schedule-action" onclick="jumpToScheduleMonth(2026, 11)" style="font-size:0.74rem; ${year === 2026 && month === 11 ? 'border-color:#38bdf8; color:#38bdf8;' : ''}">Dic 2026</button>
+                    <button type="button" class="btn-schedule-action" onclick="jumpToScheduleMonth(2027, 0)" style="font-size:0.74rem; ${year === 2027 && month === 0 ? 'border-color:#f59e0b; color:#f59e0b;' : ''}">Ene 2027 (Activo)</button>
+                    <button type="button" class="btn-schedule-action" onclick="jumpToScheduleMonth(2027, 1)" style="font-size:0.74rem; ${year === 2027 && month === 1 ? 'border-color:#8b5cf6; color:#c4b5fd;' : ''}">Feb 2027 (Descanso)</button>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <div style="min-width:680px;">
+                    <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; margin-bottom:6px; text-align:center;">
+                        ${DAY_NAMES.map(d => `<div style="font-size:0.74rem; font-weight:800; color:#94a3b8; text-transform:uppercase; padding:4px 0;">${d.substring(0,3)}</div>`).join("")}
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:6px;">
+                        ${cellsHtml}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    let editingMonthlyDateKey = null;
+
+    function openMonthlyDayModal(dateKey) {
+        editingMonthlyDateKey = dateKey;
+        let modal = document.getElementById("modal-monthly-day-editor");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "modal-monthly-day-editor";
+            modal.className = "modal-overlay";
+            modal.innerHTML = `
+                <div class="modal-box" style="max-width:460px; width:100%; background:#0d0d0d; border:1px solid var(--border, #262626); border-radius:14px; padding:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+                        <span style="font-weight:800; font-size:1.05rem; color:#fff; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-calendar-day" style="color:#10b981;"></i>
+                            <span id="monthly-modal-date-title">Editar Día</span>
+                        </span>
+                        <button type="button" onclick="closeMonthlyDayModal()" style="background:none; border:none; color:#888; font-size:1.4rem; cursor:pointer;">&times;</button>
+                    </div>
+                    <div style="margin-bottom:0.9rem;">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; color:#cbd5e1; margin-bottom:5px;">Categoría / Foco Principal:</label>
+                        <select id="monthly-day-cat" class="schedule-calendar-select" style="width:100%; box-sizing:border-box;"></select>
+                    </div>
+                    <div style="margin-bottom:0.9rem;">
+                        <label style="display:block; font-size:0.75rem; font-weight:700; color:#cbd5e1; margin-bottom:5px;">Actividad / Nota del Día:</label>
+                        <input type="text" id="monthly-day-note" placeholder="Ej: 🏃‍♂️ Deporte + 🪵 Träfmen + 🍳 Cocina juntos" style="width:100%; box-sizing:border-box; background:#18181b; border:1px solid #333; color:#fff; padding:9px 11px; border-radius:8px; font-size:0.84rem; outline:none;">
+                        <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;">
+                            <button type="button" class="btn-schedule-action" style="font-size:0.7rem; padding:3px 8px;" onclick="appendMonthlyQuickTag('🏃‍♂️ Deporte')">+ Deporte</button>
+                            <button type="button" class="btn-schedule-action" style="font-size:0.7rem; padding:3px 8px;" onclick="appendMonthlyQuickTag('🍳 Cocinar juntos')">+ Cocina</button>
+                            <button type="button" class="btn-schedule-action" style="font-size:0.7rem; padding:3px 8px;" onclick="appendMonthlyQuickTag('🪵 Träfmen')">+ Träfmen</button>
+                            <button type="button" class="btn-schedule-action" style="font-size:0.7rem; padding:3px 8px;" onclick="appendMonthlyQuickTag('🎨 Taller Chillán')">+ Taller</button>
+                            <button type="button" class="btn-schedule-action" style="font-size:0.7rem; padding:3px 8px;" onclick="appendMonthlyQuickTag('🎮 Switch / Cero Celular')">+ Switch</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:1.2rem;">
+                        <button type="button" class="btn-schedule-action" onclick="clearMonthlyDayEntry()" style="color:#f87171; border-color:rgba(239,68,68,0.3);">🗑️ Limpiar Día</button>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn-schedule-action" onclick="closeMonthlyDayModal()">Cancelar</button>
+                            <button type="button" class="btn-schedule-action" onclick="saveMonthlyDayEntry()" style="background:#10b981; color:#000; border-color:#10b981; font-weight:800;">Guardar Día</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        const titleEl = document.getElementById("monthly-modal-date-title");
+        if (titleEl) titleEl.textContent = `Planificar: ${dateKey}`;
+
+        const catSelect = document.getElementById("monthly-day-cat");
+        if (catSelect) {
+            catSelect.innerHTML = `<option value="">⚪ Sin categoría</option>` + scheduleCategories
+                .filter(c => c.id !== "libre")
+                .map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+            const existing = monthlyData[dateKey];
+            catSelect.value = (existing && existing.catId) ? existing.catId : "";
+        }
+
+        const noteInp = document.getElementById("monthly-day-note");
+        if (noteInp) {
+            const existing = monthlyData[dateKey];
+            noteInp.value = (existing && existing.note) ? existing.note : "";
+        }
+
+        modal.style.display = "flex";
+    }
+
+    function appendMonthlyQuickTag(tagText) {
+        const inp = document.getElementById("monthly-day-note");
+        if (!inp) return;
+        inp.value = inp.value.trim() ? `${inp.value.trim()} + ${tagText}` : tagText;
+    }
+
+    function closeMonthlyDayModal() {
+        const modal = document.getElementById("modal-monthly-day-editor");
+        if (modal) modal.style.display = "none";
+        editingMonthlyDateKey = null;
+    }
+
+    function saveMonthlyDayEntry() {
+        if (!editingMonthlyDateKey) return;
+        const catId = document.getElementById("monthly-day-cat")?.value || "";
+        const note = document.getElementById("monthly-day-note")?.value.trim() || "";
+        if (!catId && !note) {
+            delete monthlyData[editingMonthlyDateKey];
+        } else {
+            monthlyData[editingMonthlyDateKey] = { catId: catId || "libre", note };
+        }
+        saveMonthlyData();
+        closeMonthlyDayModal();
+        showScheduleToast("📅 Día mensual actualizado.");
+    }
+
+    function clearMonthlyDayEntry() {
+        if (!editingMonthlyDateKey) return;
+        delete monthlyData[editingMonthlyDateKey];
+        saveMonthlyData();
+        closeMonthlyDayModal();
+        showScheduleToast("🧹 Día limpiado.");
     }
 
     function renderScheduleBrushChips() {
@@ -789,6 +1114,45 @@
     function renderScheduleStatistics() {
         const container = document.getElementById("schedule-stats-container");
         if (!container) return;
+
+        if (scheduleViewMode === "monthly") {
+            const monthPrefix = `${monthlyCursorYear}-${String(monthlyCursorMonth + 1).padStart(2, '0')}-`;
+            const daysInMonth = new Date(monthlyCursorYear, monthlyCursorMonth + 1, 0).getDate();
+            const counts = {};
+            scheduleCategories.forEach(c => counts[c.id] = 0);
+            let plannedDays = 0;
+
+            Object.keys(monthlyData).forEach(dk => {
+                if (!dk.startsWith(monthPrefix)) return;
+                const entry = monthlyData[dk];
+                const catId = entry && entry.catId;
+                if (catId && catId !== "libre" && counts[catId] !== undefined) {
+                    counts[catId]++;
+                    plannedDays++;
+                } else if (entry && entry.note) {
+                    plannedDays++;
+                }
+            });
+
+            const unscheduled = Math.max(0, daysInMonth - plannedDays);
+            let cardsHtml = `
+                <div class="stat-cat-card" style="border-top: 3px solid #52525b;">
+                    <div class="cat-title">⚪ Días Sin Asignar (${MONTH_NAMES[monthlyCursorMonth]})</div>
+                    <div class="cat-hours">${unscheduled}d <span style="font-size:0.7rem; color:#888; font-weight:normal;">de ${daysInMonth}d</span></div>
+                </div>
+            `;
+            cardsHtml += scheduleCategories.filter(c => c.id !== "libre").map(cat => {
+                const dCount = counts[cat.id] || 0;
+                return `
+                    <div class="stat-cat-card" style="border-top: 3px solid ${cat.color};">
+                        <div class="cat-title">${cat.name}</div>
+                        <div class="cat-hours">${dCount} ${dCount === 1 ? 'día' : 'días'}</div>
+                    </div>
+                `;
+            }).join("");
+            container.innerHTML = cardsHtml;
+            return;
+        }
 
         const counts = {};
         scheduleCategories.forEach(c => counts[c.id] = 0);
@@ -1116,7 +1480,9 @@
     }
 
     function exportSchedulePNG(clientName) {
-        const target = document.getElementById("schedule-export-container") || document.getElementById("schedule-table");
+        const target = scheduleViewMode === "monthly"
+            ? document.getElementById("schedule-monthly-container")
+            : (document.getElementById("schedule-export-container") || document.getElementById("schedule-table"));
         if (!target) return;
         if (typeof html2canvas === 'undefined') {
             alert("html2canvas no está disponible.");
@@ -1275,6 +1641,15 @@
     window.applyRangeFill = applyRangeFill;
     window.applySchedulePreset = applySchedulePreset;
     window.copyScheduleWhatsApp = copyScheduleWhatsApp;
+    window.setScheduleViewMode = setScheduleViewMode;
+    window.changeScheduleMonth = changeScheduleMonth;
+    window.jumpToScheduleMonth = jumpToScheduleMonth;
+    window.openMonthlyDayModal = openMonthlyDayModal;
+    window.closeMonthlyDayModal = closeMonthlyDayModal;
+    window.appendMonthlyQuickTag = appendMonthlyQuickTag;
+    window.saveMonthlyDayEntry = saveMonthlyDayEntry;
+    window.clearMonthlyDayEntry = clearMonthlyDayEntry;
+    window.renderMonthlyGrid = renderMonthlyGrid;
     window.exportSchedulePNG = exportSchedulePNG;
     window.showScheduleToast = showScheduleToast;
 

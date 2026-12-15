@@ -1305,6 +1305,12 @@
             <button class="tab-btn" onclick="switchDynamicTab('tab-microapps')" id="tab-btn-microapps">
                 <i class="fa-solid fa-layer-group" style="color: #10b981;"></i> 🧩 Caja de Microapps
             </button>
+            <button class="tab-btn" onclick="switchDynamicTab('tab-maternidad')" id="tab-btn-maternidad" style="display:none;">
+                <i class="fa-solid fa-heart" style="color: #ec4899;"></i> Maternidad & Crianza
+            </button>
+            <button class="tab-btn" onclick="switchDynamicTab('tab-imprimibles')" id="tab-btn-imprimibles" style="display:none;">
+                <i class="fa-solid fa-print" style="color: #38bdf8;"></i> Imprimibles & Apoyos
+            </button>
             <button class="tab-btn" onclick="switchDynamicTab('tab-herramientas')" id="tab-btn-herramientas" style="display:none;">
                 <i class="fa-solid fa-toolbox" style="color: #60a5fa;"></i> Herramientas & Checklists
             </button>
@@ -1333,6 +1339,9 @@
                     <!-- Inyectado dinámicamente -->
                 </div>
             </div>
+
+            <!-- ESTRATEGIA VERANO, TALLERES & COTIZACIONES (SI APLICA) -->
+            <div id="diag-verano-trafmen-container" style="display:none; margin-bottom:1.5rem;"></div>
         </div>
 
         <!-- =========================================================================
@@ -2650,6 +2659,109 @@
         </div>
 
         <!-- =========================================================================
+             TAB: MATERNIDAD & CRIANZA (GESTIÓN VERANO, PANTALLAS Y DEBERES)
+             ========================================================================= -->
+        <div id="tab-maternidad" class="tab-content">
+            <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:1.2rem;">
+                    <div>
+                        <div class="hero-tea-badge" style="display:inline-flex; align-items:center; gap:6px; color:#ec4899; background:rgba(236,72,153,0.12); border:1px solid rgba(236,72,153,0.35); padding:4px 10px; border-radius:50px; font-size:0.75rem; font-weight:700; margin-bottom:0.5rem;">
+                            <i class="fa-solid fa-heart"></i> Maternidad Presente & Autonomía de Chinito
+                        </div>
+                        <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin:0 0 0.4rem 0; color:#fff;">
+                            🏡 Gestión de Maternidad, Verano & Deberes en Casa
+                        </h3>
+                        <p style="color:var(--secondary); font-size:0.85rem; margin:0; max-width:780px; line-height:1.5;">
+                            Centraliza las metas compartidas de verano (deporte, cocina, regulación de pantallas con Nintendo Switch) y el seguimiento diario de los deberes de Chinito sin fricción ni peleas.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" onclick="switchDynamicTab('tab-imprimibles')" style="background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.4); color:#38bdf8; font-weight:800; font-size:0.78rem; padding:8px 12px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-print"></i> Ver Apoyos Visuales
+                        </button>
+                        <button type="button" onclick="switchDynamicTab('tab-carta-espacio')" style="background:rgba(236,72,153,0.15); border:1px solid rgba(236,72,153,0.4); color:#f472b6; font-weight:800; font-size:0.78rem; padding:8px 12px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-gamepad"></i> Ir a Carta Espacio 30M
+                        </button>
+                    </div>
+                </div>
+
+                <!-- METAS DE VERANO CON CHINITO -->
+                <div id="maternidad-metas-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:1.5rem;"></div>
+
+                <!-- CHECKLIST INTERACTIVO DE DEBERES DE CHINITO -->
+                <div style="background:#111; border:1px solid #262626; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.9rem;">
+                        <div>
+                            <h4 style="margin:0; font-family:var(--font-display); font-size:1.08rem; font-weight:800; color:#fff;">
+                                🌟 Deberes Diarios de Chinito (Orden Pieza + Perro + Baño)
+                            </h4>
+                            <p style="margin:3px 0 0 0; font-size:0.78rem; color:#94a3b8;">
+                                Marca cada logro del día con Chinito o imprime su Tabla Única para pegar en su pieza.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span id="maternidad-deberes-badge" style="font-family:var(--font-mono); font-size:0.76rem; color:#10b981; font-weight:800;">0 / 5</span>
+                            <button type="button" onclick="resetMaternidadDeberes()" class="btn-schedule-action" style="color:#f87171; font-size:0.75rem;">
+                                <i class="fa-solid fa-rotate-left"></i> Nuevo Día
+                            </button>
+                            <a id="btn-mat-print-deberes" href="#" target="_blank" style="background:#fff; color:#000; font-weight:800; font-size:0.76rem; padding:6px 11px; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+                                <i class="fa-solid fa-print"></i> Imprimir Tabla (1 Hoja)
+                            </a>
+                        </div>
+                    </div>
+                    <div id="maternidad-deberes-list" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.75rem;"></div>
+                </div>
+
+                <!-- ACCESOS DIRECTOS A APOYOS VISUALES DEL HOGAR -->
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
+                    <div style="background:#0f172a; border:1px solid #1e3a8a; border-radius:10px; padding:1rem; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800; color:#7dd3fc;">🦷 Apoyo Visual Baño: Cepillado</div>
+                            <div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">6 pasos ilustrados para pegar en el espejo del baño.</div>
+                        </div>
+                        <a id="btn-mat-print-dientes" href="#" target="_blank" style="background:#38bdf8; color:#000; font-weight:800; font-size:0.75rem; padding:7px 10px; border-radius:6px; text-decoration:none; white-space:nowrap;">
+                            <i class="fa-solid fa-print"></i> Hoja 7
+                        </a>
+                    </div>
+                    <div style="background:#1c1221; border:1px solid #831843; border-radius:10px; padding:1rem; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:800; color:#f472b6;">🎯 Carta Espacio & Misión Foco</div>
+                            <div style="font-size:0.74rem; color:#cbd5e1; margin-top:2px;">15–30 min de autonomía para Chinito + respiro sin culpa.</div>
+                        </div>
+                        <a id="btn-mat-print-carta" href="#" target="_blank" style="background:#ec4899; color:#fff; font-weight:800; font-size:0.75rem; padding:7px 10px; border-radius:6px; text-decoration:none; white-space:nowrap;">
+                            <i class="fa-solid fa-print"></i> Hoja 6
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             TAB: IMPRIMIBLES & APOYOS VISUALES CENTRALIZADOS
+             ========================================================================= -->
+        <div id="tab-imprimibles" class="tab-content">
+            <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:1.25rem;">
+                    <div>
+                        <div class="hero-tea-badge" style="display:inline-flex; align-items:center; gap:6px; color:#38bdf8; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:4px 10px; border-radius:50px; font-size:0.75rem; font-weight:700; margin-bottom:0.5rem;">
+                            <i class="fa-solid fa-print"></i> Centro de Impresión Física & Apoyos Visuales
+                        </div>
+                        <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin:0 0 0.4rem 0; color:#fff;">
+                            🖨️ Hub Centralizado de Imprimibles & Checklists Visuales
+                        </h3>
+                        <p style="color:var(--secondary); font-size:0.85rem; margin:0; max-width:800px; line-height:1.5;">
+                            Abre e imprime cada apoyo visual en hoja Carta/A4 individual o descarga el cuadernillo completo listo para tus agendas, espejo del baño y pieza de Chinito.
+                        </p>
+                    </div>
+                    <a id="btn-imp-open-full-hub" href="#" target="_blank" style="background:#ffffff; color:#000000; font-weight:800; font-size:0.82rem; padding:9px 15px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+                        <i class="fa-solid fa-book-open"></i> Abrir Cuadernillo Maestro Completo
+                    </a>
+                </div>
+                <div id="imprimibles-hub-cards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;"></div>
+            </div>
+        </div>
+
+        <!-- =========================================================================
              TAB 8: ACUERDOS CLÍNICOS OPERATIVOS
              ========================================================================= -->
         
@@ -2951,10 +3063,49 @@
                     }))
                     : null);
             
+            let schedulePresets = null;
+            if (c.id === "melissa") {
+                const buildWeek = (mode) => {
+                    const w = {};
+                    for (let dIdx = 0; dIdx < 7; dIdx++) {
+                        for (let h = 0; h < 24; h++) {
+                            if (h >= 23 || h <= 6) { w[`${dIdx}-${h}`] = "sueno"; continue; }
+                            if (mode === "febrero") {
+                                if ((dIdx === 0 || dIdx === 2 || dIdx === 4) && h >= 10 && h <= 11) w[`${dIdx}-${h}`] = "deporte";
+                                else if (dIdx === 5 && h === 11) w[`${dIdx}-${h}`] = "deporte";
+                                else w[`${dIdx}-${h}`] = "descanso";
+                            } else if (mode === "enero") {
+                                if ((dIdx === 0 || dIdx === 2 || dIdx === 4) && h >= 9 && h <= 10) w[`${dIdx}-${h}`] = "deporte";
+                                else if ((dIdx === 1 || dIdx === 3) && h >= 10 && h <= 12) w[`${dIdx}-${h}`] = "talleres";
+                                else if (dIdx <= 4 && h >= 15 && h <= 17) w[`${dIdx}-${h}`] = "trafmen";
+                                else if ((dIdx === 2 || dIdx === 5) && h === 19) w[`${dIdx}-${h}`] = "cocina";
+                                else if ((dIdx === 1 && h === 8) || (dIdx === 5 && h === 12)) w[`${dIdx}-${h}`] = "hogar";
+                                else if (h >= 18 && h <= 21) w[`${dIdx}-${h}`] = "chinito";
+                                else w[`${dIdx}-${h}`] = "libre";
+                            } else {
+                                if (dIdx === 0 && h >= 8 && h <= 17) w[`${dIdx}-${h}`] = "colegio";
+                                else if (dIdx === 1 && h >= 8 && h <= 15) w[`${dIdx}-${h}`] = "colegio";
+                                else if ((dIdx === 2 || dIdx === 3) && h >= 8 && h <= 17) w[`${dIdx}-${h}`] = "colegio";
+                                else if (dIdx === 4 && h >= 9 && h <= 13) w[`${dIdx}-${h}`] = "colegio";
+                                else w[`${dIdx}-${h}`] = "libre";
+                            }
+                        }
+                    }
+                    return w;
+                };
+                schedulePresets = [
+                    { id: "enero_2027", name: "☀️ Enero 2027 (Träfmen + Talleres Chillán + Verano)", data: buildWeek("enero"), categories: scheduleCats },
+                    { id: "febrero_2027", name: "🏖️ Febrero 2027 (Descanso Total + Chinito)", data: buildWeek("febrero"), categories: scheduleCats },
+                    { id: "escolar_base", name: "🏫 Año Escolar Base (Colegio 40.5h)", data: buildWeek("escolar"), categories: scheduleCats }
+                ];
+            }
+
             if (typeof initScheduleEngine === "function") {
                 initScheduleEngine({
                     storageKey: `ah_schedule_${c.id}`,
-                    defaultCategories: scheduleCats
+                    defaultCategories: scheduleCats,
+                    presets: schedulePresets,
+                    monthlyDefault: (data.horario_24h && data.horario_24h.mensual_default) ? data.horario_24h.mensual_default : null
                 });
             }
 
@@ -2981,9 +3132,12 @@
             // Inicializar Finanzas 50/30/20
             calculateDynamic503020();
 
-            // Renderizar Herramientas y Acuerdos
+            // Renderizar Herramientas, Acuerdos, Verano/Trafmen, Maternidad e Imprimibles
             renderDynamicHerramientas(data);
             renderDynamicAcuerdos(data);
+            renderVeranoTrafmen(data);
+            renderMaternidadTab(data, c.id, impUrl);
+            renderImprimiblesTab(data, c.id, impUrl);
 
             // Standalone GTD launcher link: solo mostrar si tiene gtd_vaciado_mental prescrito
             const gtdBanner = document.getElementById("gtd-standalone-banner");
@@ -4255,6 +4409,270 @@
                     `;
                 }).join("");
             }
+        }
+
+        // =========================================================================
+        // 9A-BIS. ESTRATEGIA VERANO, TALLERES CHILLÁN, COTIZACIONES, MATERNIDAD & IMPRIMIBLES
+        // =========================================================================
+        function renderVeranoTrafmen(data) {
+            const box = document.getElementById("diag-verano-trafmen-container");
+            if (!box) return;
+            const vt = data.verano_trafmen;
+            if (!vt) {
+                box.style.display = "none";
+                box.innerHTML = "";
+                return;
+            }
+            box.style.display = "block";
+            const ec = vt.espacio_crecer || {};
+            const ta = ec.taller_a || {};
+            const tb = ec.taller_b || {};
+            const lb = vt.linea_bebes_1_ano || {};
+            const cot = lb.cotizaciones_chile || {};
+            const savedName = localStorage.getItem(`ah_taller_b_name_${currentClientId}`) || "";
+
+            box.innerHTML = `
+                <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                        <div>
+                            <div class="hero-tea-badge" style="display:inline-flex; align-items:center; gap:6px; color:#f59e0b; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); padding:4px 10px; border-radius:50px; font-size:0.74rem; font-weight:700; margin-bottom:0.4rem;">
+                                <i class="fa-solid fa-sun"></i> Plan Verano 2027 • Enero Activo / Febrero Descanso
+                            </div>
+                            <h3 style="font-family:var(--font-display); font-size:1.28rem; font-weight:800; color:#fff; margin:0;">
+                                🪵 Träfmen en Casa + Talleres Espacio Crecer (Chillán)
+                            </h3>
+                        </div>
+                        <span style="background:rgba(59,130,246,0.15); border:1px solid rgba(59,130,246,0.4); color:#93c5fd; font-size:0.76rem; font-weight:800; padding:6px 12px; border-radius:8px;">
+                            📞 ${escapeHtml(ec.cita_llamada || 'Llamar a Biasly')}
+                        </span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:1.25rem;">
+                        <div style="background:#111; border:1px solid #262626; border-left:3px solid #f59e0b; border-radius:10px; padding:1rem;">
+                            <div style="font-size:0.74rem; font-weight:800; color:#fbbf24; text-transform:uppercase;">☀️ Enero 2027 (Ejecución)</div>
+                            <p style="font-size:0.82rem; color:#cbd5e1; margin:6px 0 0 0; line-height:1.45;">${escapeHtml(vt.plan_bimestral?.enero || '')}</p>
+                        </div>
+                        <div style="background:#111; border:1px solid #262626; border-left:3px solid #8b5cf6; border-radius:10px; padding:1rem;">
+                            <div style="font-size:0.74rem; font-weight:800; color:#c4b5fd; text-transform:uppercase;">🏖️ Febrero 2027 (Descanso)</div>
+                            <p style="font-size:0.82rem; color:#cbd5e1; margin:6px 0 0 0; line-height:1.45;">${escapeHtml(vt.plan_bimestral?.febrero || '')}</p>
+                        </div>
+                    </div>
+
+                    <!-- TALLERES ESPACIO CRECER CHILLÁN -->
+                    <div style="background:#111; border:1px solid #222; border-radius:12px; padding:1.2rem; margin-bottom:1.2rem;">
+                        <div style="font-size:0.88rem; font-weight:800; color:#38bdf8; margin-bottom:0.6rem;">
+                            🎨 Talleres en ${escapeHtml(ec.lugar || 'Espacio Crecer')} • Cupo: ${escapeHtml(ec.capacidad_max || 'Máx 4')}
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:1rem;">
+                            <div style="background:#0b111e; border:1px solid #1e3a8a; border-radius:10px; padding:1rem;">
+                                <div style="font-weight:800; color:#fff; font-size:0.92rem; margin-bottom:4px;">${escapeHtml(ta.nombre || 'Taller A')}</div>
+                                <div style="font-size:0.76rem; color:#93c5fd; margin-bottom:6px;">${escapeHtml(ta.modalidad || '')} • ${escapeHtml(ta.insight_padres || '')}</div>
+                                <ul style="margin:0; padding-left:1.1rem; font-size:0.78rem; color:#cbd5e1; line-height:1.45;">
+                                    ${(ta.objetivos || []).map(o => `<li>${escapeHtml(o)}</li>`).join("")}
+                                </ul>
+                            </div>
+                            <div style="background:#141021; border:1px solid #4c1d95; border-radius:10px; padding:1rem;">
+                                <div style="font-weight:800; color:#fff; font-size:0.92rem; margin-bottom:4px;">
+                                    Taller B: <span id="taller-b-selected-label" style="color:#c4b5fd;">${escapeHtml(savedName || 'Grupos de Juego Bebés ~1 Año (Por nombrar)')}</span>
+                                </div>
+                                <p style="font-size:0.78rem; color:#cbd5e1; margin:0 0 8px 0;">${escapeHtml(tb.enfoque || '')}</p>
+                                <div style="font-size:0.72rem; color:#a78bfa; font-weight:700; margin-bottom:5px;">Elige una propuesta de nombre:</div>
+                                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                                    ${(tb.nombres_propuestos || []).map(nm => `
+                                        <button type="button" onclick="selectTallerBName('${escapeHtml(nm)}')" style="font-size:0.72rem; padding:4px 8px; border-radius:6px; cursor:pointer; border:1px solid ${savedName === nm ? '#10b981' : '#4c1d95'}; background:${savedName === nm ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.04)'}; color:${savedName === nm ? '#6ee7b7' : '#e2e8f0'};">
+                                            ${escapeHtml(nm)}
+                                        </button>
+                                    `).join("")}
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size:0.76rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-bottom:6px;">📊 Referencia Precios & Competencia (Chillán / Chile):</div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.7rem;">
+                            ${(ec.benchmark_chillan || []).map(b => `
+                                <div style="background:#0a0a0a; border:1px solid #262626; border-radius:8px; padding:0.75rem;">
+                                    <div style="font-weight:800; color:#fff; font-size:0.78rem; margin-bottom:3px;">${escapeHtml(b.formato)}</div>
+                                    <div style="font-size:0.73rem; color:#94a3b8; margin-bottom:4px;">${escapeHtml(b.referencia_mercado)}</div>
+                                    <div style="font-size:0.74rem; color:#10b981; font-weight:700;">💡 ${escapeHtml(b.sugerencia_trafmen)}</div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <!-- COTIZACIONES REALES & LÍNEA BEBÉS 1 AÑO -->
+                    <div style="background:#111; border:1px solid #222; border-radius:12px; padding:1.2rem;">
+                        <div style="font-size:0.88rem; font-weight:800; color:#10b981; margin-bottom:0.4rem;">
+                            🧸 Línea Bebés ~1 Año & Cotizaciones Reales en Chile (Crédito de Inversión)
+                        </div>
+                        <p style="font-size:0.78rem; color:#cbd5e1; margin:0 0 0.8rem 0;">
+                            <strong>Secuencia:</strong> ${(lb.secuencia_evolutiva || []).map(s => escapeHtml(s)).join(" • ")}<br>
+                            <strong>Alianza Mamá (Amigurumi):</strong> ${escapeHtml(lb.alianza_familiar || '')} • <strong>Herramienta propia:</strong> ${escapeHtml(lb.herramienta_propia || '')}
+                        </p>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:0.8rem;">
+                            <div style="background:#0a0a0a; border:1px solid #262626; border-radius:8px; padding:0.85rem;">
+                                <div style="font-weight:800; color:#fbbf24; font-size:0.78rem; margin-bottom:6px;">🧵 3 Alternativas Overlock (Chile)</div>
+                                ${(cot.overlock || []).map(o => `
+                                    <div style="margin-bottom:6px; font-size:0.74rem; border-bottom:1px solid #1e1e1e; padding-bottom:5px;">
+                                        <strong style="color:#fff;">${escapeHtml(o.modelo)}</strong> — <span style="color:#10b981; font-weight:700;">${escapeHtml(o.precio_clp)}</span><br>
+                                        <span style="color:#94a3b8;">${escapeHtml(o.nota)}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                            <div style="background:#0a0a0a; border:1px solid #262626; border-radius:8px; padding:0.85rem;">
+                                <div style="font-weight:800; color:#38bdf8; font-size:0.78rem; margin-bottom:6px;">🪵 Argollas y Cuentas de Madera Natural</div>
+                                ${(cot.madera_insumos || []).map(m => `
+                                    <div style="margin-bottom:7px; font-size:0.74rem; border-bottom:1px solid #1e1e1e; padding-bottom:5px;">
+                                        <strong style="color:#fff;">${escapeHtml(m.item)}</strong><br>
+                                        <span style="color:#10b981; font-weight:700;">${escapeHtml(m.precio_clp)}</span><br>
+                                        <span style="color:#94a3b8;">Dónde: ${escapeHtml(m.tiendas)}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                            <div style="background:#0a0a0a; border:1px solid #262626; border-radius:8px; padding:0.85rem;">
+                                <div style="font-weight:800; color:#a78bfa; font-size:0.78rem; margin-bottom:6px;">🛡️ Sellante Madera Osmo (Grado Infantil)</div>
+                                <div style="font-size:0.75rem; color:#fff; font-weight:700; margin-bottom:4px;">${escapeHtml(cot.sellante_osmo?.producto || '')}</div>
+                                <div style="font-size:0.75rem; color:#10b981; font-weight:800; margin-bottom:4px;">${escapeHtml(cot.sellante_osmo?.precio_clp || '')}</div>
+                                <div style="font-size:0.73rem; color:#cbd5e1; line-height:1.4;">
+                                    • ${escapeHtml(cot.sellante_osmo?.certificacion || '')}<br>
+                                    • Rendimiento: ${escapeHtml(cot.sellante_osmo?.rendimiento || '')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectTallerBName(name) {
+            localStorage.setItem(`ah_taller_b_name_${currentClientId}`, name);
+            const lbl = document.getElementById("taller-b-selected-label");
+            if (lbl) lbl.textContent = name;
+            renderVeranoTrafmen(activeClientData);
+            showToast(`✨ Nombre Taller B seleccionado: "${name}"`);
+        }
+
+        function renderMaternidadTab(data, cid, impUrl) {
+            const btnTab = document.getElementById("tab-btn-maternidad");
+            const mat = data.maternidad;
+            if (!mat && cid !== "melissa") {
+                if (btnTab) btnTab.style.display = "none";
+                return;
+            }
+            if (btnTab) btnTab.style.display = "flex";
+
+            const metasBox = document.getElementById("maternidad-metas-container");
+            if (metasBox && mat && Array.isArray(mat.metas_verano)) {
+                const colors = ["#10b981", "#fb923c", "#ec4899"];
+                metasBox.innerHTML = mat.metas_verano.map((m, i) => `
+                    <div style="background:#111; border:1px solid #262626; border-top:3px solid ${colors[i % colors.length]}; border-radius:10px; padding:1rem;">
+                        <div style="font-size:0.88rem; font-weight:800; color:#fff; margin-bottom:4px;">${escapeHtml(m.titulo)}</div>
+                        <div style="font-size:0.78rem; color:#94a3b8; line-height:1.45;">${escapeHtml(m.detalle)}</div>
+                    </div>
+                `).join("");
+            }
+
+            const linkDeberes = document.getElementById("btn-mat-print-deberes");
+            const linkDientes = document.getElementById("btn-mat-print-dientes");
+            const linkCarta = document.getElementById("btn-mat-print-carta");
+            if (linkDeberes) linkDeberes.href = `${impUrl}#sheet-8`;
+            if (linkDientes) linkDientes.href = `${impUrl}#sheet-7`;
+            if (linkCarta) linkCarta.href = `${impUrl}#sheet-6`;
+
+            renderMaternidadDeberesList(mat?.deberes_chinito || [], cid);
+        }
+
+        function renderMaternidadDeberesList(deberes, cid) {
+            const listBox = document.getElementById("maternidad-deberes-list");
+            const badge = document.getElementById("maternidad-deberes-badge");
+            if (!listBox) return;
+
+            const storageKey = `ah_mat_deberes_${cid}`;
+            let state = {};
+            try { state = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (e) {}
+
+            let doneCount = 0;
+            listBox.innerHTML = deberes.map(d => {
+                const checked = !!state[d.id];
+                if (checked) doneCount++;
+                return `
+                    <label style="display:flex; align-items:flex-start; gap:10px; background:${checked ? 'rgba(16,185,129,0.08)' : '#16161a'}; border:1px solid ${checked ? 'rgba(16,185,129,0.4)' : '#2a2a2e'}; border-radius:9px; padding:0.8rem; cursor:pointer;">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMaternidadDeber('${cid}', '${d.id}', this.checked)" style="margin-top:3px; width:17px; height:17px; accent-color:#10b981; cursor:pointer;">
+                        <div>
+                            <span style="font-size:0.68rem; font-weight:800; color:#f472b6; text-transform:uppercase; display:block;">${escapeHtml(d.area)}</span>
+                            <span style="font-size:0.83rem; font-weight:600; color:${checked ? '#64748b' : '#f1f5f9'}; ${checked ? 'text-decoration:line-through;' : ''}">${escapeHtml(d.texto)}</span>
+                        </div>
+                    </label>
+                `;
+            }).join("");
+
+            if (badge) {
+                badge.textContent = `${doneCount} / ${deberes.length} hoy`;
+                badge.style.color = doneCount === deberes.length && deberes.length > 0 ? "#10b981" : "#f472b6";
+            }
+        }
+
+        function toggleMaternidadDeber(cid, id, isChecked) {
+            const storageKey = `ah_mat_deberes_${cid}`;
+            let state = {};
+            try { state = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (e) {}
+            state[id] = isChecked;
+            localStorage.setItem(storageKey, JSON.stringify(state));
+            renderMaternidadDeberesList(activeClientData?.maternidad?.deberes_chinito || [], cid);
+        }
+
+        function resetMaternidadDeberes() {
+            const cid = currentClientId || "melissa";
+            localStorage.removeItem(`ah_mat_deberes_${cid}`);
+            renderMaternidadDeberesList(activeClientData?.maternidad?.deberes_chinito || [], cid);
+            showToast("🌅 Checklist diario reiniciado para un nuevo día.");
+        }
+
+        function renderImprimiblesTab(data, cid, impUrl) {
+            const btnTab = document.getElementById("tab-btn-imprimibles");
+            const cardsBox = document.getElementById("imprimibles-hub-cards");
+            const fullBtn = document.getElementById("btn-imp-open-full-hub");
+            if (!btnTab || !cardsBox) return;
+
+            if (fullBtn) fullBtn.href = impUrl;
+
+            if (cid !== "melissa") {
+                // Para otros clientes mostrar acceso directo al Hub completo
+                btnTab.style.display = "flex";
+                cardsBox.innerHTML = `
+                    <div style="background:#111; border:1px solid #262626; border-radius:12px; padding:1.2rem;">
+                        <h4 style="margin:0 0 6px 0; color:#fff;">📂 Cuadernillo Maestro de Imprimibles</h4>
+                        <p style="font-size:0.8rem; color:#94a3b8; margin:0 0 12px 0;">Accede a todas tus fichas físicas en formato Carta/A4 listas para imprimir.</p>
+                        <a href="${impUrl}" target="_blank" style="background:#10b981; color:#000; font-weight:800; font-size:0.8rem; padding:8px 14px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-print"></i> Abrir Hub de Imprimibles
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            btnTab.style.display = "flex";
+            const sheets = [
+                { id: "sheet-7", tag: "NUEVO • BAÑO", color: "#38bdf8", title: "🦷 Apoyo Visual Baño: Cepillado de Dientes", desc: "6 pasos ilustrados + check mañana y noche para pegar junto al espejo." },
+                { id: "sheet-8", tag: "NUEVO • 1 HOJA", color: "#ec4899", title: "🌟 Tabla Maestra de Deberes de Chinito", desc: "En 1 sola hoja: hacer la cama, cero ropa en el suelo, pieza limpia, alimentar al perro y dientes." },
+                { id: "sheet-6", tag: "CRIANZA", color: "#f472b6", title: "🎯 Carta Espacio & Misión Foco 30M", desc: "Entrenamiento 15–30 min de Chinito + ventana propia sin culpa + lavado diurno." },
+                { id: "sheet-1", tag: "P1-02", color: "#10b981", title: "📅 Planificador Semanal Time Blocking 24H", desc: "Bloques horarios semanales en hoja física para rayar en agenda." },
+                { id: "sheet-2", tag: "P1-12", color: "#34d399", title: "🌙 Inventario Diario de Resultados", desc: "Ritual de 3 minutos nocturnos para apagar la mente sin culpa." },
+                { id: "sheet-3", tag: "P1-06", color: "#a855f7", title: "🎯 Matriz de Priorización Eisenhower", desc: "Filtro rápido de 4 cuadrantes para separar urgencias de proyectos clave." },
+                { id: "sheet-4", tag: "TRAFMEN", color: "#f59e0b", title: "🧸 Ficha Clínica & Talleres Träfmen", desc: "Estructura de oferta de talleres y línea de juguetes." },
+                { id: "sheet-5", tag: "P1-08", color: "#fbbf24", title: "💰 GPS Financiero 50/30/20", desc: "Separación de flujo del hogar vs reinversión productiva Träfmen." }
+            ];
+
+            cardsBox.innerHTML = sheets.map(s => `
+                <div style="background:#111; border:1px solid #262626; border-top:3px solid ${s.color}; border-radius:12px; padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                    <div>
+                        <span style="font-size:0.68rem; font-weight:800; padding:2px 8px; border-radius:50px; background:${s.color}22; color:${s.color}; border:1px solid ${s.color}44;">${s.tag}</span>
+                        <h4 style="margin:8px 0 4px 0; font-size:0.98rem; color:#fff; font-weight:800;">${s.title}</h4>
+                        <p style="margin:0; font-size:0.78rem; color:#94a3b8; line-height:1.45;">${s.desc}</p>
+                    </div>
+                    <a href="${impUrl}#${s.id}" target="_blank" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); color:#fff; font-weight:700; font-size:0.78rem; padding:8px 12px; border-radius:7px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+                        <i class="fa-solid fa-print"></i> Abrir e Imprimir Hoja
+                    </a>
+                </div>
+            `).join("");
         }
 
         // =========================================================================
