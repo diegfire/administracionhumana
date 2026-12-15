@@ -1408,51 +1408,54 @@
              PANE: MAPEADOR 24H & TIME BLOCKING (CENTRALIZADO EN CAJA DE MICROAPPS)
              ========================================================================= -->
         <div id="tab-horario" class="sgp-microapp-pane">
-            <!-- TUTORIAL BOX HORARIO -->
+            <!-- TUTORIAL BOX HORARIO (COLAPSABLE) -->
             <div class="tutorial-box" style="border-color: rgba(56, 189, 248, 0.35); background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(10, 18, 30, 0.85) 100%);">
                 <div class="tutorial-header">
                     <div>
                         <span class="tutorial-tag" style="color: #38bdf8; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.3);">
-                            <i class="fa-solid fa-graduation-cap"></i> Guía Rápida • Paso a Paso
+                            <i class="fa-solid fa-graduation-cap"></i> Tutorial & Instrucciones de Uso
                         </span>
                         <h3 class="tutorial-title">
-                            <i class="fa-solid fa-calendar-week" style="color: #38bdf8;"></i> Mapeador 24H & Time Blocking: ¿Para qué te sirve y cómo aplicarlo?
+                            <i class="fa-solid fa-calendar-week" style="color: #38bdf8;"></i> Dashboard Interactivo de Horarios (Semanal 24H & Mensual)
                         </h3>
                     </div>
-                    <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 600;">⏱️ Tiempo estimado: 1 min</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span style="font-size: 0.76rem; color: #94a3b8; font-weight: 600;">⏱️ 1 min</span>
+                        <button type="button" class="btn-schedule-action" onclick="const g=document.getElementById('horario-tutorial-body'); const hide=g.style.display!=='none'; g.style.display=hide?'none':'grid'; this.innerHTML=hide?'📖 Ver Tutorial':'👁️ Ocultar';">👁️ Ocultar</button>
+                    </div>
                 </div>
-                <div class="tutorial-grid">
+                <div class="tutorial-grid" id="horario-tutorial-body">
                     <div class="tutorial-pillar" style="border-left: 3px solid #38bdf8;">
-                        <h5 style="color: #38bdf8;"><i class="fa-solid fa-user-clock"></i> 1. En tu contexto de frentes múltiples</h5>
-                        <p id="tut-horario-p1">Sostienes múltiples roles en tu semana. El mayor riesgo es la fuga de horas dando vueltas entre tareas sin un mapa visual que blinde tus descansos.</p>
+                        <h5 style="color: #38bdf8;"><i class="fa-solid fa-user-clock"></i> 1. Para qué sirve este Dashboard</h5>
+                        <p id="tut-horario-p1">Organiza tus dos horizontes en vivo: en <strong>Vista Semanal (24H)</strong> diseñas tus semanas tipo (Enero Träfmen + Talleres, Febrero Descanso, Año Escolar) y en <strong>Vista Mensual</strong> planificas fechas reales del verano.</p>
                     </div>
                     <div class="tutorial-pillar" style="border-left: 3px solid #10b981;">
-                        <h5 style="color: #10b981;"><i class="fa-solid fa-shield-halved"></i> 2. ¿Para qué te sirve en tu día a día?</h5>
-                        <p id="tut-horario-p2">Para blindar tus Ventanas de Oro y momentos sagrados personales/familiares. Al verlos en color en el tablero, tu mente elimina la culpa de estar desconectada del trabajo.</p>
+                        <h5 style="color: #10b981;"><i class="fa-solid fa-shield-halved"></i> 2. Cómo editar en el lugar (1 clic)</h5>
+                        <p id="tut-horario-p2"><strong>En Semanal:</strong> elige un pincel de color y haz clic o arrastra sobre las horas.<br><strong>En Mensual:</strong> en modo <em>Pintar Color</em> tocas un día para asignarle categoría al instante, o pulsas <strong>✏️</strong> en cualquier día para anotar eventos (ej. Biasly 11:00, Deporte 3x, Cocina juntos).</p>
                     </div>
                     <div class="tutorial-pillar" style="border-left: 3px solid #f59e0b;">
-                        <h5 style="color: #fbbf24;"><i class="fa-solid fa-paintbrush"></i> 3. Tutorial de uso en 3 clics</h5>
+                        <h5 style="color: #fbbf24;"><i class="fa-solid fa-paintbrush"></i> 3. Personalizar, Guardar y Compartir</h5>
                         <ol class="tutorial-steps-list">
-                            <li><strong>Elige tu pincel:</strong> Selecciona una categoría abajo (ej. Trabajo, Estudio, Hogar).</li>
-                            <li><strong>Pinta las cajitas:</strong> Haz clic o arrastra el cursor sobre las horas de la semana.</li>
-                            <li><strong>Guarda o Exporta:</strong> Pulsa <em>"Guardar Horario"</em> o <em>"📸 Exportar PNG"</em> para tenerlo en imagen.</li>
+                            <li><strong>Edita tus categorías:</strong> Con <em>"⚙️ + Categoría / Editar"</em> creas, renombras o cambias colores libremente.</li>
+                            <li><strong>Múltiples semanas:</strong> Cambia de versión en <em>"Mis Calendarios"</em> o guarda una nueva semana.</li>
+                            <li><strong>Auto-guardado y envío:</strong> Todo queda guardado aquí, y puedes copiar tu resumen a <strong>WhatsApp</strong> o exportar en <strong>PNG</strong>.</li>
                         </ol>
                     </div>
                 </div>
             </div>
 
-            <!-- CONTENEDOR DEL MAPEADOR INTERACTIVO 24H -->
+            <!-- CONTENEDOR DEL DASHBOARD INTERACTIVO 24H & MENSUAL -->
             <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 0.8rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 0.9rem;">
                     <span style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; color:#fff;" id="schedule-title">
-                        ⏰ Mapeador Semanal 24H & Vista Mensual
+                        ⏰ Dashboard Mapeador Semanal 24H & Mensual
                     </span>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                         <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:#10B981; font-weight:600; margin-right: 4px;">
                             <i class="fa-solid fa-circle" style="font-size:7px;"></i> Auto-guardado
                         </span>
                         <button class="btn-schedule-action" id="btn-manual-save-schedule" onclick="manualSaveSchedule()" style="background: #ffffff; color: #000000; font-weight: 800;">
-                            <i class="fa-solid fa-floppy-disk"></i> Guardar Horario
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar
                         </button>
                         <button class="btn-schedule-action" onclick="openRangeFillModal()">⚡ Rellenar por Rango</button>
                         <button class="btn-schedule-action btn-manage-cat" onclick="openCategoryManagerModal()">⚙️ + Categoría / Editar</button>
@@ -1460,6 +1463,9 @@
                         <button class="btn-schedule-action" onclick="resetScheduleToDefault()" style="color:#f87171;">🔄 Restablecer</button>
                     </div>
                 </div>
+
+                <!-- KPIs DEL DASHBOARD EN TIEMPO REAL -->
+                <div id="schedule-dashboard-kpis" class="no-print" style="margin-bottom:1rem;"></div>
 
                 <div id="schedule-view-mode-bar" class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem; padding:8px 12px; background:rgba(255,255,255,0.03); border:1px solid #262626; border-radius:10px;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -1474,7 +1480,7 @@
                 </div>
 
                 <div class="schedule-controls" style="margin-bottom:1rem;">
-                    <div style="font-size:0.75rem; font-weight:700; color:#888; text-transform:uppercase; margin-bottom:4px;">Pincel Activo:</div>
+                    <div class="schedule-brush-label-hint" style="font-size:0.75rem; font-weight:700; color:#888; text-transform:uppercase; margin-bottom:4px;">Pincel Activo (clic o arrastra sobre las horas):</div>
                     <div class="brush-selector" id="brush-selector-container"></div>
                 </div>
 
@@ -2853,10 +2859,10 @@
     </div>
 
     <!-- SCRIPTS MODULARES & REGISTRO DE DATOS -->
-    <script src="js/clients-data-registry.js?v=4.2"></script>
-    <script src="js/portal-gateway.js?v=4.2"></script>
-    <script src="js/schedule-engine.js?v=4.2"></script>
-    <script src="js/kanban-engine.js?v=4.2"></script>
+    <script src="js/clients-data-registry.js?v=4.3"></script>
+    <script src="js/portal-gateway.js?v=4.3"></script>
+    <script src="js/schedule-engine.js?v=4.3"></script>
+    <script src="js/kanban-engine.js?v=4.3"></script>
 
     <!-- MOTOR DINÁMICO CLIENTE (CORE APPLICATION) -->
     <script>

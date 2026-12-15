@@ -23,6 +23,7 @@
 
     // Weekly / Monthly View State
     let scheduleViewMode = "weekly"; // 'weekly' | 'monthly'
+    let monthlyClickMode = "paint"; // 'paint' (1-clic pintar) | 'edit' (abrir editor)
     let monthlyCursorYear = new Date().getFullYear();
     let monthlyCursorMonth = new Date().getMonth();
     let monthlyData = {}; // { "YYYY-MM-DD": { catId, note } }
@@ -78,6 +79,7 @@
         renderMonthlyGrid();
         applyScheduleViewVisibility();
         renderScheduleStatistics();
+        renderScheduleDashboardKPIs();
         populateScheduleRangeModal();
 
         window.addEventListener("mouseup", () => { isScheduleMouseDown = false; });
@@ -655,6 +657,33 @@
         } catch (e) {}
         renderMonthlyGrid();
         renderScheduleStatistics();
+        renderScheduleDashboardKPIs();
+    }
+
+    function setMonthlyClickMode(mode) {
+        monthlyClickMode = mode === "edit" ? "edit" : "paint";
+        renderViewModeSwitcher();
+        renderMonthlyGrid();
+    }
+
+    function handleMonthlyDayClick(dateKey) {
+        if (monthlyClickMode === "edit") {
+            openMonthlyDayModal(dateKey);
+            return;
+        }
+        // Modo pintar en el lugar con el pincel activo (conserva nota si existe)
+        const brushId = activeScheduleBrushId || "libre";
+        const existing = monthlyData[dateKey] || {};
+        if (brushId === "libre") {
+            if (existing.note) {
+                monthlyData[dateKey] = { catId: "libre", note: existing.note };
+            } else {
+                delete monthlyData[dateKey];
+            }
+        } else {
+            monthlyData[dateKey] = { catId: brushId, note: existing.note || "" };
+        }
+        saveMonthlyData();
     }
 
     function renderViewModeSwitcher() {
@@ -673,6 +702,22 @@
         }
         if (!bar) return;
 
+        const monthlyControls = scheduleViewMode === "monthly" ? `
+            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <span style="font-size:0.72rem; color:#94a3b8; font-weight:700;">Al hacer clic en un día:</span>
+                <button type="button" onclick="setMonthlyClickMode('paint')" style="padding:4px 9px; border-radius:6px; font-size:0.72rem; font-weight:800; cursor:pointer; border:1px solid ${monthlyClickMode === 'paint' ? '#f59e0b' : '#333'}; background:${monthlyClickMode === 'paint' ? 'rgba(245,158,11,0.18)' : '#141414'}; color:${monthlyClickMode === 'paint' ? '#fbbf24' : '#cbd5e1'};">
+                    🖌️ Pintar Color (1 clic)
+                </button>
+                <button type="button" onclick="setMonthlyClickMode('edit')" style="padding:4px 9px; border-radius:6px; font-size:0.72rem; font-weight:800; cursor:pointer; border:1px solid ${monthlyClickMode === 'edit' ? '#ec4899' : '#333'}; background:${monthlyClickMode === 'edit' ? 'rgba(236,72,153,0.18)' : '#141414'}; color:${monthlyClickMode === 'edit' ? '#f472b6' : '#cbd5e1'};">
+                    ✏️ Abrir Editor / Nota
+                </button>
+            </div>
+        ` : `
+            <span style="font-size:0.74rem; color:#64748b;">
+                Elige un pincel abajo y haz clic o arrastra sobre cualquier hora de la semana
+            </span>
+        `;
+
         bar.innerHTML = `
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span style="font-size:0.75rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-right:4px;">Modo de Vista:</span>
@@ -683,9 +728,7 @@
                     <i class="fa-solid fa-calendar-days"></i> Vista Mensual (Calendario)
                 </button>
             </div>
-            <span style="font-size:0.74rem; color:#64748b;">
-                ${scheduleViewMode === 'monthly' ? 'Haz clic en cualquier día para editar foco, deporte, cocina o notas' : 'Pinta bloques de 24 horas o cambia entre tus semanas guardadas'}
-            </span>
+            ${monthlyControls}
         `;
     }
 
@@ -699,6 +742,7 @@
             renderScheduleGrid();
         }
         renderScheduleStatistics();
+        renderScheduleDashboardKPIs();
     }
 
     function applyScheduleViewVisibility() {
@@ -707,8 +751,17 @@
             const el = document.getElementById(id);
             if (el) el.style.display = scheduleViewMode === "weekly" ? "" : "none";
         });
+        // Mantener la barra de pinceles visible en AMBAS vistas para pintar en el lugar
         const controls = document.querySelector(".schedule-controls");
-        if (controls) controls.style.display = scheduleViewMode === "weekly" ? "" : "none";
+        if (controls) {
+            controls.style.display = "";
+            const hint = controls.querySelector(".schedule-brush-label-hint");
+            if (hint) {
+                hint.textContent = scheduleViewMode === "monthly"
+                    ? "Pincel Activo (clic en cualquier día para pintar en el lugar, o ✏️ para editar nota):"
+                    : "Pincel Activo (clic o arrastra sobre las horas):";
+            }
+        }
 
         const monthlyBox = document.getElementById("schedule-monthly-container");
         if (monthlyBox) monthlyBox.style.display = scheduleViewMode === "monthly" ? "block" : "none";
@@ -725,6 +778,7 @@
         }
         renderMonthlyGrid();
         renderScheduleStatistics();
+        renderScheduleDashboardKPIs();
     }
 
     function jumpToScheduleMonth(year, monthIdx) {
@@ -732,6 +786,7 @@
         monthlyCursorMonth = monthIdx;
         renderMonthlyGrid();
         renderScheduleStatistics();
+        renderScheduleDashboardKPIs();
     }
 
     function renderMonthlyGrid() {
@@ -770,7 +825,7 @@
             const isToday = dateKey === todayKey;
 
             cellsHtml += `
-                <div onclick="openMonthlyDayModal('${dateKey}')" style="
+                <div onclick="handleMonthlyDayClick('${dateKey}')" style="
                     background:${cat ? `${color}16` : '#0f0f12'};
                     border:1px solid ${isToday ? '#38bdf8' : (cat ? `${color}66` : '#262626')};
                     border-top:3px solid ${cat ? color : '#262626'};
@@ -784,9 +839,12 @@
                     gap:4px;
                     transition:transform 0.12s ease, border-color 0.15s ease;
                 " onmouseover="this.style.borderColor='#fff'" onmouseout="this.style.borderColor='${isToday ? '#38bdf8' : (cat ? `${color}66` : '#262626')}'">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
                         <span style="font-weight:800; font-size:0.82rem; color:${isToday ? '#38bdf8' : '#fff'};">${day}</span>
-                        ${cat ? `<span style="font-size:0.62rem; font-weight:800; padding:1px 5px; border-radius:4px; background:${color}33; color:#fff; border:1px solid ${color}88;">${cat.tag || 'OK'}</span>` : `<span style="font-size:0.65rem; color:#475569;">+</span>`}
+                        <div style="display:flex; align-items:center; gap:4px;">
+                            ${cat ? `<span style="font-size:0.6rem; font-weight:800; padding:1px 5px; border-radius:4px; background:${color}33; color:#fff; border:1px solid ${color}88;">${cat.tag || 'OK'}</span>` : ''}
+                            <button type="button" onclick="event.stopPropagation(); openMonthlyDayModal('${dateKey}')" title="Editar nota del día" style="background:rgba(255,255,255,0.08); border:none; color:#cbd5e1; border-radius:4px; width:20px; height:20px; font-size:0.65rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">✏️</button>
+                        </div>
                     </div>
                     <div style="font-size:0.72rem; line-height:1.3; color:${entry && entry.note ? '#e2e8f0' : '#64748b'}; word-break:break-word;">
                         ${entry && entry.note ? entry.note.replace(/</g, '&lt;') : (cat ? cat.name : '')}
@@ -1192,6 +1250,109 @@
         }).join("");
 
         container.innerHTML = cardsHtml;
+        renderScheduleDashboardKPIs();
+    }
+
+    function renderScheduleDashboardKPIs() {
+        let host = document.getElementById("schedule-dashboard-kpis");
+        if (!host) {
+            const viewBar = document.getElementById("schedule-view-mode-bar");
+            if (viewBar && viewBar.parentElement) {
+                host = document.createElement("div");
+                host.id = "schedule-dashboard-kpis";
+                host.className = "no-print";
+                host.style.marginBottom = "1rem";
+                viewBar.parentElement.insertBefore(host, viewBar);
+            }
+        }
+        if (!host) return;
+
+        const activeCal = savedCalendars.find(c => c.id === activeCalendarId);
+        let pct = 0;
+        let metricMain = "0 / 168h";
+        let metricLabel = "Soberanía Semanal (24H)";
+        let topCats = [];
+
+        if (scheduleViewMode === "monthly") {
+            const monthPrefix = `${monthlyCursorYear}-${String(monthlyCursorMonth + 1).padStart(2, '0')}-`;
+            const daysInMonth = new Date(monthlyCursorYear, monthlyCursorMonth + 1, 0).getDate();
+            const counts = {};
+            let planned = 0;
+            Object.keys(monthlyData).forEach(dk => {
+                if (!dk.startsWith(monthPrefix)) return;
+                const e = monthlyData[dk];
+                if (e && e.catId && e.catId !== "libre") {
+                    counts[e.catId] = (counts[e.catId] || 0) + 1;
+                    planned++;
+                } else if (e && e.note) {
+                    planned++;
+                }
+            });
+            pct = daysInMonth > 0 ? Math.round((planned / daysInMonth) * 100) : 0;
+            metricMain = `${planned} / ${daysInMonth} días`;
+            metricLabel = `Cobertura ${MONTH_NAMES[monthlyCursorMonth]} ${monthlyCursorYear}`;
+            topCats = scheduleCategories
+                .filter(c => c.id !== "libre" && (counts[c.id] || 0) > 0)
+                .map(c => ({ name: c.name, val: `${counts[c.id]}d`, color: c.color }))
+                .sort((a, b) => parseInt(b.val) - parseInt(a.val))
+                .slice(0, 3);
+        } else {
+            const counts = {};
+            let assigned = 0;
+            for (let d = 0; d < 7; d++) {
+                for (let h = 0; h < 24; h++) {
+                    const cid = scheduleData[`${d}-${h}`];
+                    if (cid && cid !== "libre" && cid !== "blanco" && cid !== "vacio") {
+                        counts[cid] = (counts[cid] || 0) + 1;
+                        assigned++;
+                    }
+                }
+            }
+            pct = Math.round((assigned / 168) * 100);
+            metricMain = `${assigned}h / 168h`;
+            metricLabel = activeCal ? activeCal.name : "Semana Activa";
+            topCats = scheduleCategories
+                .filter(c => c.id !== "libre" && (counts[c.id] || 0) > 0)
+                .map(c => ({ name: c.name, val: `${counts[c.id]}h`, color: c.color }))
+                .sort((a, b) => parseInt(b.val) - parseInt(a.val))
+                .slice(0, 3);
+        }
+
+        host.innerHTML = `
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.75rem;">
+                <div style="background:#111; border:1px solid #262626; border-left:3px solid #38bdf8; border-radius:10px; padding:0.85rem 1rem;">
+                    <div style="font-size:0.7rem; font-weight:800; color:#38bdf8; text-transform:uppercase;">Dashboard Activo</div>
+                    <div style="font-size:0.92rem; font-weight:800; color:#fff; margin:3px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${metricLabel}</div>
+                    <div style="font-size:0.72rem; color:#94a3b8;">Edición directa en vivo • Auto-guardado</div>
+                </div>
+                <div style="background:#111; border:1px solid #262626; border-left:3px solid #10b981; border-radius:10px; padding:0.85rem 1rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.7rem; font-weight:800; color:#10b981; text-transform:uppercase;">Bloques Asignados</span>
+                        <span style="font-size:0.75rem; font-weight:800; color:#fff;">${pct}%</span>
+                    </div>
+                    <div style="font-size:1.1rem; font-weight:800; color:#fff; margin:3px 0;">${metricMain}</div>
+                    <div style="width:100%; height:5px; background:#222; border-radius:4px; overflow:hidden;">
+                        <div style="width:${pct}%; height:100%; background:linear-gradient(90deg, #38bdf8, #10b981);"></div>
+                    </div>
+                </div>
+                <div style="background:#111; border:1px solid #262626; border-left:3px solid #f59e0b; border-radius:10px; padding:0.85rem 1rem;">
+                    <div style="font-size:0.7rem; font-weight:800; color:#fbbf24; text-transform:uppercase; margin-bottom:4px;">Top Focos en Tiempo Real</div>
+                    ${topCats.length ? topCats.map(tc => `
+                        <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:#e2e8f0; margin-bottom:2px;">
+                            <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:155px;"><span style="color:${tc.color};">●</span> ${tc.name}</span>
+                            <strong>${tc.val}</strong>
+                        </div>
+                    `).join("") : `<div style="font-size:0.74rem; color:#64748b;">Pinta tus primeros bloques abajo</div>`}
+                </div>
+                <div style="background:#111; border:1px solid #262626; border-left:3px solid #8b5cf6; border-radius:10px; padding:0.85rem 1rem; display:flex; flex-direction:column; justify-content:space-between; gap:6px;">
+                    <div style="font-size:0.7rem; font-weight:800; color:#c4b5fd; text-transform:uppercase;">Acciones Rápidas 1 Clic</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                        <button type="button" onclick="applySchedulePreset('sueno_rutinario')" class="btn-schedule-action" style="font-size:0.7rem; padding:4px 8px;">😴 Sueño 23–07</button>
+                        <button type="button" onclick="copyScheduleWhatsApp()" class="btn-schedule-action" style="font-size:0.7rem; padding:4px 8px; border-color:rgba(16,185,129,0.4); color:#6ee7b7;">📋 Copiar Wapp</button>
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     // Category Manager Modal
@@ -1642,6 +1803,9 @@
     window.applySchedulePreset = applySchedulePreset;
     window.copyScheduleWhatsApp = copyScheduleWhatsApp;
     window.setScheduleViewMode = setScheduleViewMode;
+    window.setMonthlyClickMode = setMonthlyClickMode;
+    window.handleMonthlyDayClick = handleMonthlyDayClick;
+    window.renderScheduleDashboardKPIs = renderScheduleDashboardKPIs;
     window.changeScheduleMonth = changeScheduleMonth;
     window.jumpToScheduleMonth = jumpToScheduleMonth;
     window.openMonthlyDayModal = openMonthlyDayModal;
