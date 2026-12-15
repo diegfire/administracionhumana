@@ -1445,7 +1445,7 @@
             <div class="card-custom" style="background:#0a0a0a; border:1px solid #262626; border-radius:var(--radius-lg); padding:1.5rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 0.8rem;">
                     <span style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; color:#fff;" id="schedule-title">
-                        ⏰ Mapeador Semanal 24 Horas
+                        ⏰ Mapeador Semanal 24H & Vista Mensual
                     </span>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                         <span style="display:inline-flex; align-items:center; gap:5px; font-size:0.75rem; color:#10B981; font-weight:600; margin-right: 4px;">
@@ -1458,6 +1458,18 @@
                         <button class="btn-schedule-action btn-manage-cat" onclick="openCategoryManagerModal()">⚙️ + Categoría / Editar</button>
                         <button class="btn-schedule-action" onclick="exportSchedulePNG(activeClientData ? activeClientData.cliente.nombre : 'Plan de Vuelo')">📸 Exportar PNG</button>
                         <button class="btn-schedule-action" onclick="resetScheduleToDefault()" style="color:#f87171;">🔄 Restablecer</button>
+                    </div>
+                </div>
+
+                <div id="schedule-view-mode-bar" class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem; padding:8px 12px; background:rgba(255,255,255,0.03); border:1px solid #262626; border-radius:10px;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span style="font-size:0.75rem; font-weight:800; color:#94a3b8; text-transform:uppercase; margin-right:4px;">Modo de Vista:</span>
+                        <button type="button" onclick="setScheduleViewMode('weekly')" style="padding:6px 12px; border-radius:7px; font-size:0.78rem; font-weight:800; cursor:pointer; border:1px solid #38bdf8; background:rgba(56,189,248,0.18); color:#38bdf8; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-calendar-week"></i> Vista Semanal (24H)
+                        </button>
+                        <button type="button" onclick="setScheduleViewMode('monthly')" style="padding:6px 12px; border-radius:7px; font-size:0.78rem; font-weight:800; cursor:pointer; border:1px solid #333; background:#141414; color:#cbd5e1; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fa-solid fa-calendar-days"></i> Vista Mensual (Calendario)
+                        </button>
                     </div>
                 </div>
 
@@ -2841,10 +2853,10 @@
     </div>
 
     <!-- SCRIPTS MODULARES & REGISTRO DE DATOS -->
-    <script src="js/clients-data-registry.js?v=3.5"></script>
-    <script src="js/portal-gateway.js?v=3.5"></script>
-    <script src="js/schedule-engine.js?v=3.5"></script>
-    <script src="js/kanban-engine.js?v=3.5"></script>
+    <script src="js/clients-data-registry.js?v=4.2"></script>
+    <script src="js/portal-gateway.js?v=4.2"></script>
+    <script src="js/schedule-engine.js?v=4.2"></script>
+    <script src="js/kanban-engine.js?v=4.2"></script>
 
     <!-- MOTOR DINÁMICO CLIENTE (CORE APPLICATION) -->
     <script>
