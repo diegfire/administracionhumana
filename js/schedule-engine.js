@@ -789,6 +789,53 @@
         renderScheduleDashboardKPIs();
     }
 
+    function getWeeklyDayProjection(weekdayIdx) {
+        const counts = {};
+        let totalHours = 0;
+        for (let h = 0; h < 24; h++) {
+            const cid = scheduleData[`${weekdayIdx}-${h}`];
+            if (!cid || cid === "libre" || cid === "blanco" || cid === "vacio") continue;
+            counts[cid] = (counts[cid] || 0) + 1;
+            totalHours++;
+        }
+
+        const daytimeEntries = Object.entries(counts)
+            .filter(([cid]) => cid !== "sueno")
+            .sort((a, b) => b[1] - a[1]);
+
+        const fallbackEntries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const chosenEntries = daytimeEntries.length > 0 ? daytimeEntries : fallbackEntries;
+
+        const blocks = chosenEntries.slice(0, 3).map(([cid, hrs]) => {
+            const catObj = scheduleCategories.find(c => c.id === cid);
+            return catObj ? { cat: catObj, hours: hrs } : null;
+        }).filter(Boolean);
+
+        const dominantCat = blocks.length > 0 ? blocks[0].cat : null;
+        return { dominantCat, blocks, totalHours, counts };
+    }
+
+    function resolveMonthlyDayState(dateKey, year, month, day) {
+        const weekdayIdx = (new Date(year, month, day).getDay() + 6) % 7;
+        const proj = getWeeklyDayProjection(weekdayIdx);
+        const override = monthlyData[dateKey] || null;
+        const overrideCat = override && override.catId ? scheduleCategories.find(c => c.id === override.catId) : null;
+        const overrideNote = override && override.note ? String(override.note).trim() : "";
+        const hasOverride = !!(overrideCat || overrideNote);
+
+        const effectiveCat = overrideCat || proj.dominantCat || null;
+        return {
+            dateKey,
+            weekdayIdx,
+            proj,
+            override,
+            overrideCat,
+            overrideNote,
+            hasOverride,
+            cat: effectiveCat
+        };
+    }
+
     function renderMonthlyGrid() {
         let container = document.getElementById("schedule-monthly-container");
         if (!container) {
@@ -811,6 +858,8 @@
 
         const today = new Date();
         const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        const activeCal = savedCalendars.find(c => c.id === activeCalendarId);
+        const activeCalName = activeCal ? activeCal.name : "Semana Activa";
 
         let cellsHtml = "";
         for (let i = 0; i < startOffset; i++) {
@@ -819,18 +868,45 @@
 
         for (let day = 1; day <= daysInMonth; day++) {
             const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-            const entry = monthlyData[dateKey];
-            const cat = entry && entry.catId ? scheduleCategories.find(c => c.id === entry.catId) : null;
+            const state = resolveMonthlyDayState(dateKey, year, month, day);
+            const cat = state.cat;
             const color = cat ? cat.color : "#334155";
             const isToday = dateKey === todayKey;
 
+            const weeklyChipsHtml = state.proj.blocks.length > 0
+                ? `<div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:2px;">
+                    ${state.proj.blocks.map(b => `
+                        <span style="font-size:0.61rem; font-weight:700; padding:1px 4px; border-radius:4px; background:${b.cat.color}22; color:#e2e8f0; border:1px solid ${b.cat.color}55; white-space:nowrap;">
+                            ${b.cat.tag || b.cat.id.slice(0,4).toUpperCase()} ${b.hours}h
+                        </span>
+                    `).join("")}
+                   </div>`
+                : "";
+
+            let bodyHtml = "";
+            if (state.hasOverride) {
+                bodyHtml = `
+                    <div style="font-size:0.71rem; line-height:1.28; color:#f8fafc; font-weight:600; word-break:break-word;">
+                        ${state.overrideNote ? state.overrideNote.replace(/</g, '&lt;') : (cat ? cat.name : '')}
+                    </div>
+                    ${weeklyChipsHtml}
+                `;
+            } else if (state.proj.blocks.length > 0) {
+                bodyHtml = `
+                    <div style="font-size:0.62rem; color:#94a3b8; font-weight:600;">📅 Del semanal</div>
+                    ${weeklyChipsHtml}
+                `;
+            } else {
+                bodyHtml = `<div style="font-size:0.68rem; color:#475569;">+</div>`;
+            }
+
             cellsHtml += `
                 <div onclick="handleMonthlyDayClick('${dateKey}')" style="
-                    background:${cat ? `${color}16` : '#0f0f12'};
+                    background:${cat ? `${color}${state.hasOverride ? '22' : '12'}` : '#0f0f12'};
                     border:1px solid ${isToday ? '#38bdf8' : (cat ? `${color}66` : '#262626')};
                     border-top:3px solid ${cat ? color : '#262626'};
                     border-radius:8px;
-                    min-height:94px;
+                    min-height:98px;
                     padding:7px 8px;
                     cursor:pointer;
                     display:flex;
@@ -842,12 +918,12 @@
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
                         <span style="font-weight:800; font-size:0.82rem; color:${isToday ? '#38bdf8' : '#fff'};">${day}</span>
                         <div style="display:flex; align-items:center; gap:4px;">
-                            ${cat ? `<span style="font-size:0.6rem; font-weight:800; padding:1px 5px; border-radius:4px; background:${color}33; color:#fff; border:1px solid ${color}88;">${cat.tag || 'OK'}</span>` : ''}
+                            ${cat ? `<span style="font-size:0.58rem; font-weight:800; padding:1px 5px; border-radius:4px; background:${color}33; color:#fff; border:1px solid ${color}88;">${cat.tag || 'OK'}</span>` : ''}
                             <button type="button" onclick="event.stopPropagation(); openMonthlyDayModal('${dateKey}')" title="Editar nota del día" style="background:rgba(255,255,255,0.08); border:none; color:#cbd5e1; border-radius:4px; width:20px; height:20px; font-size:0.65rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">✏️</button>
                         </div>
                     </div>
-                    <div style="font-size:0.72rem; line-height:1.3; color:${entry && entry.note ? '#e2e8f0' : '#64748b'}; word-break:break-word;">
-                        ${entry && entry.note ? entry.note.replace(/</g, '&lt;') : (cat ? cat.name : '')}
+                    <div style="display:flex; flex-direction:column; gap:2px;">
+                        ${bodyHtml}
                     </div>
                 </div>
             `;
@@ -855,7 +931,7 @@
 
         container.innerHTML = `
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:0.9rem;">
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <button type="button" class="btn-schedule-action" onclick="changeScheduleMonth(-1)" title="Mes anterior">
                         <i class="fa-solid fa-chevron-left"></i>
                     </button>
@@ -865,6 +941,9 @@
                     <button type="button" class="btn-schedule-action" onclick="changeScheduleMonth(1)" title="Mes siguiente">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
+                    <span style="font-size:0.72rem; color:#94a3b8; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); padding:3px 9px; border-radius:999px;">
+                        🔄 Reflejando semanal: <strong style="color:#7dd3fc;">${activeCalName.replace(/</g, '&lt;')}</strong>
+                    </span>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button type="button" class="btn-schedule-action" onclick="jumpToScheduleMonth(2026, 11)" style="font-size:0.74rem; ${year === 2026 && month === 11 ? 'border-color:#38bdf8; color:#38bdf8;' : ''}">Dic 2026</button>
@@ -1174,23 +1253,21 @@
         if (!container) return;
 
         if (scheduleViewMode === "monthly") {
-            const monthPrefix = `${monthlyCursorYear}-${String(monthlyCursorMonth + 1).padStart(2, '0')}-`;
             const daysInMonth = new Date(monthlyCursorYear, monthlyCursorMonth + 1, 0).getDate();
             const counts = {};
             scheduleCategories.forEach(c => counts[c.id] = 0);
             let plannedDays = 0;
 
-            Object.keys(monthlyData).forEach(dk => {
-                if (!dk.startsWith(monthPrefix)) return;
-                const entry = monthlyData[dk];
-                const catId = entry && entry.catId;
-                if (catId && catId !== "libre" && counts[catId] !== undefined) {
-                    counts[catId]++;
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dk = `${monthlyCursorYear}-${String(monthlyCursorMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const st = resolveMonthlyDayState(dk, monthlyCursorYear, monthlyCursorMonth, day);
+                if (st.cat && st.cat.id !== "libre" && counts[st.cat.id] !== undefined) {
+                    counts[st.cat.id]++;
                     plannedDays++;
-                } else if (entry && entry.note) {
+                } else if (st.hasOverride) {
                     plannedDays++;
                 }
-            });
+            }
 
             const unscheduled = Math.max(0, daysInMonth - plannedDays);
             let cardsHtml = `
@@ -1274,20 +1351,19 @@
         let topCats = [];
 
         if (scheduleViewMode === "monthly") {
-            const monthPrefix = `${monthlyCursorYear}-${String(monthlyCursorMonth + 1).padStart(2, '0')}-`;
             const daysInMonth = new Date(monthlyCursorYear, monthlyCursorMonth + 1, 0).getDate();
             const counts = {};
             let planned = 0;
-            Object.keys(monthlyData).forEach(dk => {
-                if (!dk.startsWith(monthPrefix)) return;
-                const e = monthlyData[dk];
-                if (e && e.catId && e.catId !== "libre") {
-                    counts[e.catId] = (counts[e.catId] || 0) + 1;
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dk = `${monthlyCursorYear}-${String(monthlyCursorMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const st = resolveMonthlyDayState(dk, monthlyCursorYear, monthlyCursorMonth, day);
+                if (st.cat && st.cat.id !== "libre") {
+                    counts[st.cat.id] = (counts[st.cat.id] || 0) + 1;
                     planned++;
-                } else if (e && e.note) {
+                } else if (st.hasOverride) {
                     planned++;
                 }
-            });
+            }
             pct = daysInMonth > 0 ? Math.round((planned / daysInMonth) * 100) : 0;
             metricMain = `${planned} / ${daysInMonth} días`;
             metricLabel = `Cobertura ${MONTH_NAMES[monthlyCursorMonth]} ${monthlyCursorYear}`;
