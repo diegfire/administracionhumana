@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <base href="../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Vuelo 2.0 (SGP) • Paulina | Biotecnología Vegetal UdeC • Administración Humana</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS Core & Mapeador Compartido -->
+    <link rel="stylesheet" href="css/portal-core.css?v=3.5">
+    <link rel="stylesheet" href="css/schedule-mapper.css?v=3.5">
+
+    <!-- Librerías CDN: Chart.js y html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- Configuración de Paulina & Presets 24H antes de cargar schedule-engine.js -->
+    <script>
+        window.CLIENT_CONFIG = {
+            clientId: "paulina",
+            clientName: "Paulina",
+            clientUser: "paulina.tesis",
+            clientPIN: "AH-Paulina2026",
+            validPins: [
+                "ah-paulina2026",
+                "ah-paulina-2026",
+                "paulina2026",
+                "tesis2026",
+                "udec2026",
+                "paulina.tesis",
+                "paulina",
+                "2026"
+            ]
+        };
+
+        window.CLIENT_SCHEDULE_CATEGORIES = [
+            { id: "sueno", name: "😴 Sueño & Descanso", color: "#6366F1", tag: "SUEÑO" },
+            { id: "tesis_redaccion", name: "📝 Tesis: Lógica, Intro & Discusión", color: "#10B981", tag: "TESIS" },
+            { id: "tesis_formato", name: "📊 Tesis: Resultados, Tablas & Formato", color: "#38BDF8", tag: "DATOS" },
+            { id: "perro", name: "🐕 Paseo de mi Perro", color: "#F59E0B", tag: "PERRO" },
+            { id: "ejercicio", name: "🏃‍♀️ Ejercicio / Entrenamiento", color: "#EF4444", tag: "EJERC" },
+            { id: "yoga", name: "🧘‍♀️ Yoga (Práctica Propia)", color: "#A855F7", tag: "YOGA" },
+            { id: "alimentacion", name: "🥗 Cocina, Fibra & Almuerzo Pausado", color: "#14B8A6", tag: "COMIDA" },
+            { id: "hogar", name: "🏡 Tareas del Hogar & Orden", color: "#EC4899", tag: "HOGAR" },
+            { id: "ocio", name: "🌿 Descanso Consciente & Vida", color: "#64748B", tag: "VIDA" }
+        ];
+
+        function buildPaulinaBaseSchedule(mode) {
+            const data = {};
+            for (let d = 0; d < 7; d++) {
+                for (let h = 0; h < 24; h++) {
+                    let cat = "ocio";
+                    if (h < 7 || h >= 23) {
+                        cat = "sueno";
+                    } else if (h === 7) {
+                        cat = "perro"; // Paseo matinal con su perro
+                    } else if (h === 8) {
+                        // Desayuno + inicio suave o yoga en algunos días
+                        cat = (d === 1 || d === 3 || d === 5) ? "yoga" : "alimentacion";
+                    } else if (h === 12) {
+                        cat = "alimentacion"; // Cocina / preparación comida alta en fibra
+                    } else if (h === 13 || h === 14) {
+                        // Almuerzo pausado (masticación lenta, comer sin apuro)
+                        cat = (h === 13) ? "alimentacion" : ((d < 5) ? "alimentacion" : "ocio");
+                    } else if (h === 19 && (d === 0 || d === 2 || d === 4 || d === 6)) {
+                        cat = "perro"; // Paseo tarde con su perro
+                    } else if (mode === "protegida") {
+                        // Semana Protegida: Bloques de Oro de Tesis (AM + PM corto) + Ejercicio y Yoga separados + Hogar
+                        if (d < 5 && h >= 9 && h <= 11) {
+                            cat = "tesis_redaccion"; // Bloque de Oro AM: Lógica, Intro, Discusión
+                        } else if (d < 5 && h >= 15 && h <= 16) {
+                            cat = "tesis_formato"; // Bloque PM: Resultados, Tablas, Figuras, Formato
+                        } else if ((d === 0 || d === 2 || d === 4) && h === 17) {
+                            cat = "ejercicio"; // Ejercicio físico independiente
+                        } else if ((d === 1 || d === 3 || d === 5) && h === 17) {
+                            cat = "hogar"; // Tareas del hogar concentradas
+                        } else if (d === 6 && h >= 10 && h <= 11) {
+                            cat = "yoga"; // Yoga fin de semana
+                        } else if (d === 5 && h >= 9 && h <= 11) {
+                            cat = "hogar"; // Orden y cocina batch fin de semana
+                        } else if (h === 20) {
+                            cat = "alimentacion"; // Cena tranquila con fibra
+                        } else if (d < 5 && h === 18) {
+                            cat = (d === 1 || d === 3) ? "perro" : "ocio";
+                        }
+                    } else {
+                        // Semana Base Actual (Diagnóstico editable para calibrar tesis vs vida)
+                        if (d < 5 && h >= 9 && h <= 11) {
+                            cat = (d === 1 || d === 3) ? "tesis_formato" : "tesis_redaccion";
+                        } else if (d < 5 && h === 15) {
+                            cat = "tesis_redaccion";
+                        } else if ((d === 0 || d === 2 || d === 4) && h === 16) {
+                            cat = "hogar";
+                        } else if ((d === 1 || d === 3) && h === 16) {
+                            cat = "tesis_formato";
+                        } else if ((d === 0 || d === 2 || d === 4) && h === 17) {
+                            cat = "ejercicio";
+                        } else if ((d === 1 || d === 3) && h === 17) {
+                            cat = "hogar";
+                        } else if (d === 5 && h >= 10 && h <= 11) {
+                            cat = "hogar";
+                        } else if (d === 6 && h === 10) {
+                            cat = "yoga";
+                        } else if (h === 20) {
+                            cat = "alimentacion";
+                        } else if ((d === 1 || d === 3 || d === 5) && h === 18) {
+                            cat = "perro";
+                        }
+                    }
+                    data[`${d}-${h}`] = cat;
+                }
+            }
+            return data;
+        }
+
+        window.CLIENT_SCHEDULE_PRESETS = [
+            {
+                id: "semana_base_paulina",
+                name: "🔍 Semana Base Actual (Tesis vs. Vida)",
+                categories: window.CLIENT_SCHEDULE_CATEGORIES,
+                generator: () => buildPaulinaBaseSchedule("base")
+            },
+            {
+                id: "semana_protegida_paulina",
+                name: "✨ Semana Protegida (Bloques de Oro 25h Tesis)",
+                categories: window.CLIENT_SCHEDULE_CATEGORIES,
+                generator: () => buildPaulinaBaseSchedule("protegida")
+            }
+        ];
+    </script>
+
+    <!-- Motores Compartidos AICC -->
+    <script src="js/portal-gateway.js?v=3.5"></script>
+    <script src="js/schedule-engine.js?v=4.2"></script>
+
+    <style>
+        :root {
+            --bg-dark: #05080b;
+            --bg-card: #0c1219;
+            --bg-surface: #131c26;
+            --emerald: #10b981;
+            --emerald-bright: #34d399;
+            --teal: #14b8a6;
+            --teal-bright: #2dd4bf;
+            --sky: #38bdf8;
+            --sky-bright: #7dd3fc;
+            --purple: #a855f7;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --pink: #ec4899;
+            --border: rgba(255, 255, 255, 0.09);
+            --border-accent: rgba(16, 185, 129, 0.36);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.07) 0%, transparent 46%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            margin: 0;
+            padding: 0;
+        }
+
+        .sgp-wrap {
+            max-width: 1420px;
+            margin: 0 auto;
+            padding: 1.4rem 1.5rem 4.5rem;
+        }
+
+        /* HEADER */
+        .sgp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.35rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .sgp-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .sgp-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+            border: 1px solid var(--border-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            flex-shrink: 0;
+        }
+        .sgp-kicker {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--emerald-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge-status {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #7dd3fc;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            letter-spacing: 0.4px;
+        }
+        .sgp-h1 {
+            font-family: var(--font-display);
+            font-size: 1.52rem;
+            font-weight: 800;
+            margin: 3px 0;
+            color: #fff;
+        }
+        .sgp-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .sgp-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .pill-btn:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.09);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .pill-btn-primary {
+            background: linear-gradient(135deg, var(--emerald), var(--teal));
+            border-color: transparent;
+            color: #031510;
+            font-weight: 800;
+        }
+        .pill-btn-primary:hover {
+            filter: brightness(1.08);
+            color: #031510;
+        }
+        .pill-btn-wa {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+
+        /* TABS NAV */
+        .tabs {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)) !important;
+            gap: 0.6rem !important;
+            padding: 0.7rem !important;
+            background: rgba(12, 18, 25, 0.88) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: var(--radius-md) !important;
+            margin-bottom: 1.5rem !important;
+            backdrop-filter: blur(12px) !important;
+        }
+        .tab-btn {
+            width: 100% !important;
+            padding: 0.82rem 0.9rem !important;
+            font-size: 0.83rem !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            border-radius: 10px !important;
+            border: 1px solid transparent !important;
+            background: rgba(255, 255, 255, 0.03) !important;
+            color: var(--text-muted) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            transition: all 0.2s ease !important;
+            font-family: inherit !important;
+        }
+        .tab-btn:hover {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(20, 184, 166, 0.16)) !important;
+            border-color: var(--border-accent) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.16) !important;
+        }
+        .tab-content { display: none; animation: fadeIn 0.22s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS & LAYOUT */
+        .panel-card {
+            background: rgba(12, 18, 25, 0.9);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.3rem 1.4rem;
+            margin-bottom: 1.2rem;
+            backdrop-filter: blur(12px);
+        }
+        .panel-accent {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06), rgba(168, 85, 247, 0.05));
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin: 0;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.9rem;
+        }
+        .kpi-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .kpi-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+        }
+        .kpi-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .kpi-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* FRENTES / PIEZAS TESIS */
+        .frente-card {
+            background: rgba(19, 28, 38, 0.76);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.05rem;
+            border-top: 3px solid var(--emerald);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .frente-card h3 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+        .frente-card p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* CHECKLIST & PROGRESS */
+        .progress-track {
+            width: 100%;
+            height: 11px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.28s ease;
+        }
+        .filter-row {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .filter-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.18s;
+        }
+        .filter-chip.active {
+            background: #fff;
+            color: #05080b;
+            border-color: #fff;
+        }
+        .chk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            margin-bottom: 0.65rem;
+            transition: all 0.2s;
+        }
+        .chk-item.done {
+            opacity: 0.72;
+            background: rgba(16, 185, 129, 0.07);
+            border-color: rgba(16, 185, 129, 0.28);
+        }
+        .chk-item.done .chk-text {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .chk-box {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--emerald);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .tag-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: inline-block;
+        }
+
+        /* FORMS & INPUTS */
+        .f-input, .f-select, .f-textarea {
+            width: 100%;
+            background: rgba(5, 8, 11, 0.78);
+            border: 1px solid var(--border);
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 0.65rem 0.85rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .f-input:focus, .f-select:focus, .f-textarea:focus {
+            border-color: var(--emerald);
+        }
+        .form-inline {
+            display: grid;
+            grid-template-columns: 1fr 190px auto;
+            gap: 8px;
+            align-items: center;
+        }
+        @media (max-width: 720px) {
+            .form-inline { grid-template-columns: 1fr; }
+        }
+
+        /* STEP LIST */
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .step-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.84rem;
+            line-height: 1.48;
+            color: #e2e8f0;
+        }
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: rgba(16, 185, 129, 0.18);
+            color: var(--emerald-bright);
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 0.76rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* MICROAPPS SUBNAV */
+        .subnav-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .subnav-btn {
+            padding: 9px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .subnav-btn.active {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: var(--emerald);
+            color: #fff;
+        }
+        .microapp-pane { display: none; }
+        .microapp-pane.active { display: block; animation: fadeIn 0.2s ease; }
+
+        /* KANBAN */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        @media (max-width: 900px) {
+            .kanban-board { grid-template-columns: 1fr; }
+        }
+        .kanban-col {
+            background: rgba(15, 23, 34, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem;
+            min-height: 220px;
+        }
+        .kanban-col-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 800;
+            font-size: 0.88rem;
+        }
+        .k-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 0.8rem;
+            margin-bottom: 0.65rem;
+        }
+        .k-card-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .mini-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: #e2e8f0;
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .mini-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+        .mini-btn-danger:hover { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+
+        /* EISENHOWER */
+        .eisen-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        @media (max-width: 820px) {
+            .eisen-grid { grid-template-columns: 1fr; }
+        }
+        .eisen-q {
+            background: rgba(15, 23, 34, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem;
+        }
+
+        /* CHARTS */
+        .charts-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .chart-card {
+            background: rgba(12, 18, 25, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.1rem;
+        }
+        .chart-card h4 {
+            margin: 0 0 0.8rem;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+        .chart-box { height: 270px; position: relative; }
+
+        /* TUTORIAL EN CRISTIANO */
+        .app-guide-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06));
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            border-radius: 14px;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 1.05rem;
+        }
+        .app-guide-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .app-guide-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--emerald-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-guide-body {
+            margin-top: 0.85rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1rem;
+        }
+        .app-guide-box.collapsed .app-guide-body { display: none; }
+        @media (max-width: 820px) {
+            .app-guide-body { grid-template-columns: 1fr; }
+        }
+        .app-guide-plain p {
+            margin: 0 0 8px;
+            font-size: 0.83rem;
+            color: #e2e8f0;
+            line-height: 1.52;
+        }
+        .app-guide-steps {
+            margin: 0;
+            padding-left: 1.15rem;
+            font-size: 0.81rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+        }
+        .app-guide-steps li { margin-bottom: 4px; }
+
+        /* BALANCE BAR TESIS VS VIDA */
+        .balance-bar {
+            display: flex;
+            height: 16px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+            margin: 0.7rem 0;
+        }
+        .balance-seg {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        /* TOAST */
+        #paulina-toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0f172a;
+            border: 1px solid var(--emerald);
+            color: #f8fafc;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+        }
+        #paulina-toast.show { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <!-- OVERLAY DE SEGURIDAD PORTAL GATEWAY -->
+    <div id="client-auth-overlay" class="client-auth-overlay">
+        <div class="client-auth-card">
+            <div class="gateway-avatar">🌱🔬</div>
+            <div class="gateway-badge">
+                <i class="fa-solid fa-shield-halved"></i> SGP Privado • UdeC Biotecnología Vegetal
+            </div>
+            <h2 class="gateway-title">Plan de Vuelo 2.0 • Paulina</h2>
+            <p class="gateway-subtitle">5° Año Modo Tesis • <strong>Propagación Vegetal & Compuestos Fenólicos</strong></p>
+
+            <form onsubmit="handleClientAuth(event)">
+                <div class="gateway-input-wrapper">
+                    <input type="password" id="auth-client-pin" class="gateway-input" placeholder="Ingresa tu clave de acceso..." autocomplete="current-password" autofocus>
+                </div>
+                <button type="submit" class="btn-gateway-login" style="background:linear-gradient(135deg, var(--emerald), var(--teal)); color:#031510; font-weight:800;">
+                    <span>Ingresar a mi SGP</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+            <div id="auth-error-msg" class="gateway-error" style="display:none;"></div>
+            <div class="gateway-footer">
+                <span>Administración Humana © 2026 • Usuario: <strong>paulina.tesis</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="sgp-wrap">
+        <!-- HEADER -->
+        <header class="sgp-header">
+            <div class="sgp-brand">
+                <div class="sgp-avatar">🌱🔬</div>
+                <div>
+                    <div class="sgp-kicker">
+                        <span>ADMINISTRACIÓN HUMANA • SISTEMA DE GESTIÓN PERSONAL (SGP)</span>
+                        <span class="badge-status">UDEC • 5° AÑO MODO TESIS</span>
+                    </div>
+                    <h1 class="sgp-h1" id="header-client-name">Paulina <span style="font-weight:600; font-size:0.95rem; color:var(--emerald-bright);">· Ingeniería en Biotecnología Vegetal</span></h1>
+                    <p class="sgp-sub">Tesis: Propagación Vegetal & Cuantificación de Compuestos Fenólicos | Mapeador 24H (Tesis vs. Vida), Matriz de Eisenhower & Hoja de Ruta 40% → 100%</p>
+                </div>
+            </div>
+            <div class="sgp-header-actions">
+                <a class="pill-btn" href="04_Imprimibles_Fisicos/Hub_Imprimibles_Paulina.html" target="_blank">
+                    <i class="fa-solid fa-print"></i> Hub Imprimibles
+                </a>
+                <button type="button" class="pill-btn pill-btn-wa" onclick="sendPaulinaWhatsAppFeedback()">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Avance a Diego
+                </button>
+                <button type="button" class="pill-btn pill-btn-primary" onclick="openToolMicroapp('app-eisenhower')">
+                    <i class="fa-solid fa-border-all"></i> Abrir Eisenhower
+                </button>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+        <nav class="tabs" aria-label="Navegación del SGP de Paulina">
+            <button type="button" class="tab-btn active" data-tab="tab-brujula" onclick="switchTab('tab-brujula')">
+                <i class="fa-solid fa-compass"></i> Brújula & Radiografía (40%)
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-tesis" onclick="switchTab('tab-tesis')">
+                <i class="fa-solid fa-flask"></i> Hoja de Ruta Tesis
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-horario" onclick="switchTab('tab-horario')">
+                <i class="fa-solid fa-clock"></i> Mapeador 24H (Tesis vs Vida)
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-microapps" onclick="switchTab('tab-microapps')">
+                <i class="fa-solid fa-layer-group"></i> Microapps (4)
+            </button>
+            <button type="button" class="tab-btn" data-tab="tab-imprimibles" onclick="switchTab('tab-imprimibles')">
+                <i class="fa-solid fa-file-pdf"></i> Imprimibles
+            </button>
+        </nav>
+
+        <!-- ===============================================================
+             TAB 1: BRÚJULA & RADIOGRAFÍA (40% -> 100%)
+             =============================================================== -->
+        <section id="tab-brujula" class="tab-content active">
+            <div class="panel-card panel-accent">
+                <div class="section-head" style="margin-bottom:0.6rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-seedling" style="color:var(--emerald-bright);"></i> Bienvenida a tu SGP, Paulina</h2>
+                        <p style="margin:6px 0 0; font-size:0.88rem; color:#d1fae5; line-height:1.58; max-width:980px;">
+                            Sentir hoy tu tesis en un <strong>40% de avance</strong> no significa que estés atascada para siempre: significa que ya tienes la base experimental/temática y ahora toca <strong>ordenar las piezas faltantes en secuencia lógica</strong> (Lógica general, Introducción sobre propagación vegetal y compuestos fenólicos, Resultados, Discusión y Formato), <strong>sin abandonar lo que te mantiene sana</strong> (tu perro, tu ejercicio, tu yoga aparte, tus tareas del hogar y tu almuerzo pausado masticando bien).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid-4" style="margin-top:1rem;">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Avance Tesis (Checklist)</span>
+                        <span class="kpi-value" id="kpi-tesis-pct" style="color:var(--emerald-bright);">40%</span>
+                        <span class="kpi-sub" id="kpi-tesis-sub">Base 40% → Rumbo al 100%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Tiempo Semanal a Tesis</span>
+                        <span class="kpi-value" id="kpi-tesis-hours" style="color:var(--sky-bright);">0h / sem</span>
+                        <span class="kpi-sub" id="kpi-tesis-hours-sub">Calculado desde Mapeador 24H</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Tiempo a Vida, Salud & Hogar</span>
+                        <span class="kpi-value" id="kpi-vida-hours" style="color:#c4b5fd;">0h / sem</span>
+                        <span class="kpi-sub">Perro · Ejerc · Yoga · Comida · Hogar</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Foco Activo Kanban WIP=2</span>
+                        <span class="kpi-value" id="kpi-kanban" style="color:#fcd34d;">0 / 2</span>
+                        <span class="kpi-sub">Máximo 2 secciones a la vez</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIEZAS CLAVE QUE FALTAN EN LA TESIS -->
+            <div class="panel-card">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-puzzle-piece" style="color:var(--sky-bright);"></i> Radiografía de las 5 Piezas Clave de Tu Tesis</h2>
+                        <p style="margin:4px 0 0; font-size:0.83rem; color:var(--text-muted);">
+                            Universidad de Concepción • <strong>Propagación Vegetal & Cuantificación de Compuestos Fenólicos</strong>
+                        </p>
+                    </div>
+                    <button type="button" class="pill-btn pill-btn-primary" onclick="switchTab('tab-tesis')">
+                        <i class="fa-solid fa-list-check"></i> Ir al Checklist Completo
+                    </button>
+                </div>
+
+                <div class="grid-3">
+                    <div class="frente-card" style="border-top-color:var(--amber);">
+                        <h3><span>🧭</span> 1. Lógica & Hilo Conductor</h3>
+                        <p>Alinear pregunta, objetivos específicos, ensayos y conclusión para que cada capítulo responda al anterior sin saltos.</p>
+                        <button type="button" class="mini-btn" onclick="jumpToTesisArea('Lógica')">Ver tareas de Lógica →</button>
+                    </div>
+                    <div class="frente-card" style="border-top-color:var(--emerald);">
+                        <h3><span>🌱</span> 2. Introducción: Propagación & Fenólicos</h3>
+                        <p>Completar el marco que explica <strong>por qué propagación vegetal</strong> y <strong>por qué cuantificar compuestos fenólicos</strong> en este sistema.</p>
+                        <button type="button" class="mini-btn" onclick="jumpToTesisArea('Introducción')">Ver tareas de Introducción →</button>
+                    </div>
+                    <div class="frente-card" style="border-top-color:var(--sky);">
+                        <h3><span>📊</span> 3. Organización de Resultados</h3>
+                        <p>Ordenar los resultados por etapa/ensayo, limpiar datos y dejar listas las <strong>Tablas</strong> y <strong>Figuras</strong> con ejes y títulos claros.</p>
+                        <button type="button" class="mini-btn" onclick="jumpToTesisArea('Resultados')">Ver tareas de Resultados →</button>
+                    </div>
+                    <div class="frente-card" style="border-top-color:var(--purple);">
+                        <h3><span>🔬</span> 4. Discusión</h3>
+                        <p>Conectar tus niveles de compuestos fenólicos y respuesta de propagación vegetal con la literatura científica y explicar qué significan.</p>
+                        <button type="button" class="mini-btn" onclick="jumpToTesisArea('Discusión')">Ver tareas de Discusión →</button>
+                    </div>
+                    <div class="frente-card" style="border-top-color:var(--pink);">
+                        <h3><span>📄</span> 5. Formato: Índice, Tablas, Figuras & Abstract</h3>
+                        <p>El cierre técnico: <strong>Abstract</strong> (se escribe al final), <strong>Índice general</strong>, índice de figuras/tablas y formato UdeC uniforme.</p>
+                        <button type="button" class="mini-btn" onclick="jumpToTesisArea('Formato')">Ver tareas de Formato →</button>
+                    </div>
+                    <div class="frente-card" style="border-top-color:var(--teal);">
+                        <h3><span>🥗🐕🧘‍♀️</span> 6. Infraestructura de Vida (Sin Culpa)</h3>
+                        <p>Pasear a tu perro, entrenar ejercicio, hacer <strong>yoga (aparte)</strong>, cocinar/hogar y <strong>almorzar sin apuro masticando bien</strong> sostienen tu cerebro para escribir.</p>
+                        <button type="button" class="mini-btn" onclick="switchTab('tab-horario')">Ver en Mapeador 24H →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECUENCIA SIN COLAPSO + NOTAS -->
+            <div class="grid-2">
+                <div class="panel-card">
+                    <h3 class="section-title" style="font-size:1.05rem; margin-bottom:0.85rem;">
+                        <i class="fa-solid fa-route" style="color:var(--emerald-bright);"></i> Orden Estratégico Recomendado (Para No Quemarse)
+                    </h3>
+                    <ul class="step-list">
+                        <li><span class="step-num">1</span><div><strong>Primero la Lógica (esqueleto):</strong> Antes de pulir párrafos bonitos, dibuja en 1 página qué objetivo conecta con qué resultado.</div></li>
+                        <li><span class="step-num">2</span><div><strong>Organizar Resultados + Tablas y Figuras:</strong> Cuando ves tus gráficos y tablas limpios en orden, la Discusión y la Intro salen mucho más fácil.</div></li>
+                        <li><span class="step-num">3</span><div><strong>Completar Introducción (Propagación Vegetal + Fenólicos):</strong> Redactar el puente claro de por qué ambos temas van juntos.</div></li>
+                        <li><span class="step-num">4</span><div><strong>Escribir Discusión en bloques Paso Cero:</strong> Interpretar hallazgo por hallazgo con 2-3 citas clave cada uno.</div></li>
+                        <li><span class="step-num">5</span><div><strong>Al final el Abstract y el Formato:</strong> Índice automático, numeración de figuras/tablas y estética final cuando el texto ya no cambia.</div></li>
+                    </ul>
+                </div>
+
+                <div class="panel-card">
+                    <h3 class="section-title" style="font-size:1.05rem; margin-bottom:0.6rem;">
+                        <i class="fa-solid fa-pen-to-square" style="color:var(--sky-bright);"></i> Notas de Calibración de Paulina (Auto-guardado)
+                    </h3>
+                    <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 0.7rem;">
+                        Anota aquí tu fecha límite real, comentarios de tu profe guía, o qué ajustes quieres en tus horarios:
+                    </p>
+                    <textarea id="paulina-calibration-notes" class="f-textarea" rows="8" placeholder="Ej: Mi próxima revisión con profe guía es el... Lo que más me traba hoy de los resultados/discusión es... Mis horarios reales de ejercicio, yoga y paseo del perro son..." oninput="saveCalibrationNotes()"></textarea>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:0.74rem; color:var(--emerald-bright);"><i class="fa-solid fa-check-circle"></i> Guardado automático en este navegador</span>
+                        <button type="button" class="pill-btn pill-btn-wa" onclick="sendPaulinaWhatsAppFeedback()">
+                            <i class="fa-brands fa-whatsapp"></i> Mandar Resumen a Diego
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: HOJA DE RUTA & CHECKLIST TESIS (40% -> 100%)
+             =============================================================== -->
+        <section id="tab-tesis" class="tab-content">
+            <div class="panel-card panel-accent">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-flask" style="color:var(--emerald-bright);"></i> Hoja de Ruta & Checklist de Tesis (40% → 100%)</h2>
+                        <p style="margin:5px 0 0; font-size:0.84rem; color:#cbd5e1;">
+                            Marca cada hito que vayas cerrando, edita con el lápiz o agrega micro-pasos propios. Parte desde tus avances base (~40%) y muestra exactamente qué falta cerrar.
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="pill-btn pill-btn-wa" onclick="sendChecklistWhatsApp()">
+                            <i class="fa-brands fa-whatsapp"></i> Compartir Avance
+                        </button>
+                        <button type="button" class="pill-btn" onclick="resetPaulinaChecklist()" style="color:#fda4af;">
+                            <i class="fa-solid fa-rotate-left"></i> Restablecer Base
+                        </button>
+                    </div>
+                </div>
+
+                <div style="margin-top:0.8rem;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800; margin-bottom:6px;">
+                        <span style="color:var(--emerald-bright);">PROGRESO HACIA EL 100% DE TESIS</span>
+                        <span id="checklist-progress-label">0 / 0 completados (40%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="checklist-progress-fill" style="width:40%; background:linear-gradient(90deg, var(--amber), var(--emerald));"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <form onsubmit="addChecklistItem(event)" class="form-inline" style="margin-bottom:1rem;">
+                    <input type="text" id="chk-new-text" class="f-input" placeholder="Agregar nuevo pendiente de tesis (ej: Revisar gráfico de absorbancia de fenólicos)..." required>
+                    <select id="chk-new-area" class="f-select">
+                        <option value="Lógica">🧭 Lógica</option>
+                        <option value="Introducción">🌱 Introducción</option>
+                        <option value="Resultados">📊 Resultados</option>
+                        <option value="Discusión">🔬 Discusión</option>
+                        <option value="Formato">📄 Formato</option>
+                    </select>
+                    <button type="submit" class="pill-btn pill-btn-primary">
+                        <i class="fa-solid fa-plus"></i> Agregar
+                    </button>
+                </form>
+
+                <div class="filter-row" id="checklist-filters"></div>
+                <div id="checklist-items-container"></div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: MAPEADOR DE HORARIOS 24H (TESIS VS. VIDA • 168 HORAS)
+             =============================================================== -->
+        <section id="tab-horario" class="tab-content">
+            <div class="panel-card panel-accent">
+                <div class="section-head" style="margin-bottom:0.4rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-clock" style="color:var(--sky-bright);"></i> Mapeador 24H • ¿Cuánto Tiempo Va a Tesis vs. Tu Vida?</h2>
+                        <p style="margin:5px 0 0; font-size:0.84rem; color:#cbd5e1;">
+                            Pinta tus bloques de 1 hora (o cambia a <strong>Vista Mensual</strong>). Incluye categorías separadas para <strong>Ejercicio</strong>, <strong>Yoga</strong>, <strong>Paseo de tu Perro</strong>, <strong>Almuerzo Pausado / Fibra</strong>, <strong>Hogar</strong> y <strong>Tesis</strong>. Usa <strong>⚙️ + Categoría / Editar</strong> para crear o editar cualquier categoría.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="app-guide-box" id="guide-mapeador" style="margin-top:0.85rem; margin-bottom:0;">
+                    <div class="app-guide-head" onclick="toggleAppGuide('guide-mapeador')">
+                        <span class="app-guide-title"><i class="fa-solid fa-book-open-reader"></i> En cristiano: ¿Cómo usar el Mapeador 24H sin culpa?</span>
+                        <span class="mini-btn">Ocultar / Ver</span>
+                    </div>
+                    <div class="app-guide-body">
+                        <div class="app-guide-plain">
+                            <p><strong>En simple:</strong> Te muestra la verdad matemática de tus <strong>168 horas semanales</strong>. Así dejas de sentir que "no hiciste nada" cuando en realidad cocinaste comida saludable, almorzaste masticando bien, paseaste a tu perro, hiciste yoga o ejercicio y mantuviste tu casa.</p>
+                            <p style="margin-bottom:0; color:#a7f3d0;"><strong>Regla de oro:</strong> Bloquea primero tu <strong>Sueño</strong>, tu <strong>Almuerzo sin apuro</strong> y tus rutinas de salud. Con los bloques reales que quedan, define tus <strong>Ventanas de Oro de Tesis</strong>.</p>
+                        </div>
+                        <div>
+                            <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Tutorial rápido (3 pasos):</div>
+                            <ol class="app-guide-steps">
+                                <li>Elige un <strong>Pincel</strong> abajo (o crea/edita con <strong>⚙️ + Categoría / Editar</strong>).</li>
+                                <li>Haz clic o arrastra sobre la grilla para ajustar tus horas reales de sueño, perro, yoga, ejercicio, comida y tesis.</li>
+                                <li>Mira el panel <strong>Balance Tesis vs. Vida</strong> y los gráficos en vivo justo debajo.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BALANCE EN VIVO: TESIS VS VIDA -->
+            <div class="panel-card" id="paulina-balance-panel">
+                <div class="section-head" style="margin-bottom:0.5rem;">
+                    <h3 class="section-title" style="font-size:1.05rem;">
+                        <i class="fa-solid fa-scale-balanced" style="color:var(--emerald-bright);"></i> Balance Semanal en Vivo: Tesis vs. Vida, Salud & Hogar
+                    </h3>
+                    <span id="balance-awake-label" style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">Calculando 168h...</span>
+                </div>
+                <div class="balance-bar" id="balance-bar"></div>
+                <div class="grid-4" id="balance-breakdown" style="margin-top:0.8rem;"></div>
+            </div>
+
+            <div class="panel-card">
+                <div class="section-head">
+                    <span style="font-family:var(--font-display); font-size:1.12rem; font-weight:800; color:#fff;">
+                        ⏰ Tablero Semanal 168 Horas & Vista Mensual
+                    </span>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <span style="font-size:0.74rem; color:var(--emerald-bright); font-weight:700;">
+                            <i class="fa-solid fa-circle" style="font-size:7px;"></i> Auto-guardado
+                        </span>
+                        <button type="button" class="btn-schedule-action" id="btn-manual-save-schedule" onclick="manualSaveSchedule(); refreshScheduleAnalytics();" style="background:#ffffff; color:#000000; font-weight:800;">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Horario
+                        </button>
+                        <button type="button" class="btn-schedule-action" onclick="openRangeFillModal()">⚡ Rellenar por Rango</button>
+                        <button type="button" class="btn-schedule-action btn-manage-cat" onclick="openCategoryManagerModal()">⚙️ + Categoría / Editar</button>
+                        <button type="button" class="btn-schedule-action" onclick="exportSchedulePNG('Paulina')">📸 Exportar PNG</button>
+                        <button type="button" class="btn-schedule-action" onclick="resetScheduleToDefault(); setTimeout(refreshScheduleAnalytics, 150);" style="color:#f87171;">🔄 Restablecer</button>
+                    </div>
+                </div>
+
+                <div id="schedule-dashboard-kpis" class="no-print" style="margin-bottom:1rem;"></div>
+                <div id="schedule-view-mode-bar" class="no-print"></div>
+                <div id="schedule-calendar-bar-container" class="no-print"></div>
+
+                <!-- Controles del Mapeador 24H (schedule-engine.js) -->
+                <div class="schedule-controls">
+                    <div class="schedule-brush-label-hint" style="font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; margin-bottom:4px;">Pincel Activo (clic o arrastra sobre la grilla):</div>
+                    <div class="brush-selector" id="brush-selector-container"></div>
+                </div>
+
+                <div id="schedule-day-tabs-container" class="no-print"></div>
+
+                <div class="schedule-scroll-wrapper" id="schedule-export-container" style="overflow-x:auto;">
+                    <table class="schedule-grid-table" id="schedule-table">
+                        <thead>
+                            <tr>
+                                <th style="width:70px;">Hora</th>
+                                <th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th><th>Domingo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-body"></tbody>
+                    </table>
+                </div>
+
+                <div id="schedule-monthly-container" style="display:none;"></div>
+                <div class="schedule-stats-bar" id="schedule-stats-container" style="margin-top:1rem;"></div>
+            </div>
+
+            <div class="charts-grid-2">
+                <div class="chart-card">
+                    <h4><i class="fa-solid fa-chart-pie" style="color:var(--emerald-bright);"></i> Distribución Semanal (168 Horas)</h4>
+                    <div class="chart-box"><canvas id="chartScheduleDonut"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <h4><i class="fa-solid fa-chart-bar" style="color:var(--sky-bright);"></i> Horas por Actividad (Tesis vs. Vida)</h4>
+                    <div class="chart-box"><canvas id="chartScheduleBars"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: CENTRO DE MICROAPLICACIONES (EISENHOWER + KANBAN + PASO CERO + CERO CULPA)
+             =============================================================== -->
+        <section id="tab-microapps" class="tab-content">
+            <div class="panel-card panel-accent" style="padding-bottom:1rem;">
+                <div class="section-head" style="margin-bottom:0.75rem;">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-layer-group" style="color:var(--emerald-bright);"></i> Centro de Microaplicaciones • Foco & Priorización</h2>
+                        <p style="margin:4px 0 0; font-size:0.84rem; color:#cbd5e1;">
+                            Herramientas prácticas precargadas con tu realidad de <strong>Tesis + Bienestar</strong> y auto-guardado en tu navegador.
+                        </p>
+                    </div>
+                    <button type="button" class="pill-btn" onclick="switchTab('tab-horario')">
+                        <i class="fa-solid fa-clock"></i> Ir al Mapeador 24H
+                    </button>
+                </div>
+                <div class="subnav-pills">
+                    <button type="button" class="subnav-btn active" data-app="app-eisenhower" onclick="switchMicroapp('app-eisenhower')">
+                        <i class="fa-solid fa-border-all"></i> Matriz de Eisenhower
+                    </button>
+                    <button type="button" class="subnav-btn" data-app="app-kanban" onclick="switchMicroapp('app-kanban')">
+                        <i class="fa-solid fa-table-columns"></i> Kanban Tesis (WIP = 2)
+                    </button>
+                    <button type="button" class="subnav-btn" data-app="app-pasocero" onclick="switchMicroapp('app-pasocero')">
+                        <i class="fa-solid fa-stopwatch"></i> Paso Cero (5 Min)
+                    </button>
+                    <button type="button" class="subnav-btn" data-app="app-ceroculpa" onclick="switchMicroapp('app-ceroculpa')">
+                        <i class="fa-solid fa-moon"></i> Inventario Cero Culpa
+                    </button>
+                </div>
+            </div>
+
+            <!-- MICROAPP 1: MATRIZ DE EISENHOWER (ACTIVA POR DEFECTO) -->
+            <div id="app-eisenhower" class="microapp-pane active">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🔥 Matriz de Eisenhower • Urgente vs. Importante</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                La cura contra la parálisis y la urgentitis: protege <strong>Q2 (Bloque de Oro)</strong> para avanzar resultados, discusión y salud antes de que explote en Q1.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-eisen')" style="border-color:rgba(16,185,129,0.4); color:var(--emerald-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetEisenPaulina()">🔄 Cargar Ejemplos Base</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-eisen">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-eisen')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Cómo usar la Matriz de Eisenhower en tu tesis?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Cuando sientes la tesis al 40%, todo parece gigante y urgente al mismo tiempo (el índice, la discusión, el abstract, las tablas, los platos). Esta matriz separa lo que <strong>de verdad mueve la tesis</strong> (Q2: lógica, resultados, discusión) de las trampas de perfección prematura (Q3/Q4).</p>
+                                <p style="margin-bottom:0; color:#a7f3d0;"><strong>Regla de oro:</strong> Dedica tus mejores horas de la mañana a <strong>1 tarea de Q2</strong> antes de tocar formatos cosméticos.</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Agrega cualquier pendiente de tesis o de casa arriba y elige su cuadrante.</li>
+                                    <li>Usa las flechas en cada tarjeta para mover tareas entre <strong>Q1, Q2, Q3 y Q4</strong> según cambie tu semana.</li>
+                                    <li>Revisa el diagnóstico automático: busca que <strong>Q2</strong> supere a <strong>Q1</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addEisenPaulina(event)" class="form-inline" style="margin-bottom:1rem;">
+                        <input type="text" id="ei-text" class="f-input" placeholder="Escribe un pendiente (ej: Ordenar resultados de fenólicos, revisar formato tablas, paseo perro)..." required>
+                        <select id="ei-q" class="f-select">
+                            <option value="q1">🔥 Q1: Crisis / Entrega YA</option>
+                            <option value="q2" selected>🌟 Q2: Bloque de Oro (Programar)</option>
+                            <option value="q3">⏳ Q3: Mecánico / Agrupar</option>
+                            <option value="q4">🗑️ Q4: Fuga / Soltar Culpa</option>
+                        </select>
+                        <button type="submit" class="pill-btn pill-btn-primary"><i class="fa-solid fa-plus"></i> Clasificar</button>
+                    </form>
+
+                    <div id="eisen-diagnostic" style="padding:10px 14px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); font-size:0.82rem; color:#d1fae5; margin-bottom:1rem;"></div>
+                    <div class="eisen-grid" id="eisen-grid"></div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 2: KANBAN TESIS WIP=2 -->
+            <div id="app-kanban" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">📋 Kanban Tesis • Límite Estricto WIP = 2</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Para no abrir 7 capítulos al mismo tiempo: máximo <strong>2 tarjetas activas en "En Foco Hoy"</strong>. Termina una antes de pasar otra.
+                            </p>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-btn" onclick="toggleAppGuide('guide-kanban')" style="border-color:rgba(16,185,129,0.4); color:var(--emerald-bright);">❓ Tutorial</button>
+                            <button type="button" class="mini-btn" onclick="resetKanbanPaulina()">🔄 Cargar Ejemplos Base</button>
+                        </div>
+                    </div>
+
+                    <div class="app-guide-box" id="guide-kanban">
+                        <div class="app-guide-head" onclick="toggleAppGuide('guide-kanban')">
+                            <span class="app-guide-title"><i class="fa-solid fa-lightbulb"></i> En cristiano: ¿Por qué limitar a 2 cosas a la vez?</span>
+                            <span class="mini-btn">Ocultar / Ver</span>
+                        </div>
+                        <div class="app-guide-body">
+                            <div class="app-guide-plain">
+                                <p><strong>En simple:</strong> Intentar arreglar la Introducción, las Tablas, la Discusión, el Índice y el Abstract en la misma tarde paraliza a cualquiera. Con <strong>WIP = 2</strong> eliges solo <strong>2 micro-entregables concretos</strong> hoy.</p>
+                                <p style="margin-bottom:0; color:#a7f3d0;"><strong>Ejemplo real:</strong> Hoy solo "1) Ordenar secuencia de figuras de propagación" y "2) Completar 1 párrafo de compuestos fenólicos".</p>
+                            </div>
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:var(--teal-bright); text-transform:uppercase; margin-bottom:5px;">Cómo usar esta microapp (3 pasos):</div>
+                                <ol class="app-guide-steps">
+                                    <li>Anota arriba micro-tareas específicas de tu tesis o vida.</li>
+                                    <li>Mueve máximo <strong>2 tarjetas</strong> a <strong>🔥 En Foco Hoy</strong>.</li>
+                                    <li>Al cerrar una, pásala a <strong>✅ Terminado</strong> antes de abrir la siguiente.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addKanbanPaulina(event)" class="form-inline" style="margin-bottom:0.9rem;">
+                        <input type="text" id="kb-text" class="f-input" placeholder="Nueva micro-tarea (ej: Redactar 2 párrafos de compuestos fenólicos en Intro)..." required>
+                        <select id="kb-tag" class="f-select">
+                            <option value="Lógica/Intro">🌱 Lógica / Intro</option>
+                            <option value="Resultados">📊 Resultados / Tablas</option>
+                            <option value="Discusión">🔬 Discusión</option>
+                            <option value="Formato">📄 Formato / Abstract</option>
+                            <option value="Vida/Salud">🧘‍♀️ Vida / Salud</option>
+                        </select>
+                        <button type="submit" class="pill-btn pill-btn-primary"><i class="fa-solid fa-plus"></i> Añadir</button>
+                    </form>
+
+                    <div class="filter-row" id="kb-filters"></div>
+                    <div id="kb-wip-alert" style="display:none; padding:10px 14px; border-radius:10px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.4); color:#fcd34d; font-size:0.82rem; font-weight:700; margin-bottom:0.9rem;">
+                        ⚠️ Límite WIP=2 alcanzado en "En Foco Hoy". Cierra o devuelve una tarjeta antes de meter otra.
+                    </div>
+
+                    <div class="kanban-board">
+                        <div class="kanban-col">
+                            <div class="kanban-col-head">
+                                <span>📥 Por Hacer</span>
+                                <span id="kb-count-todo" class="tag-badge" style="background:rgba(148,163,184,0.16); color:#cbd5e1;">0</span>
+                            </div>
+                            <div id="kb-col-todo"></div>
+                        </div>
+                        <div class="kanban-col" style="border-color:rgba(16,185,129,0.4);">
+                            <div class="kanban-col-head">
+                                <span style="color:var(--emerald-bright);">🔥 En Foco Hoy (Máx 2)</span>
+                                <span id="kb-count-doing" class="tag-badge" style="background:rgba(16,185,129,0.2); color:var(--emerald-bright);">0 / 2</span>
+                            </div>
+                            <div id="kb-col-doing"></div>
+                        </div>
+                        <div class="kanban-col" style="border-color:rgba(56,189,248,0.32);">
+                            <div class="kanban-col-head">
+                                <span style="color:var(--sky-bright);">✅ Terminado</span>
+                                <span id="kb-count-done" class="tag-badge" style="background:rgba(56,189,248,0.18); color:var(--sky-bright);">0</span>
+                            </div>
+                            <div id="kb-col-done"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 3: PROTOCOLO PASO CERO (5 MINUTOS) -->
+            <div id="app-pasocero" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🚀 Protocolo Paso Cero • Destrabe de 5 Minutos</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Cuando mirar el archivo de tesis da rechazo o ansiedad, pacta trabajar <strong>solo 5 minutos en una micro-acción fea</strong>. Si quieres parar al sonar el reloj, puedes parar sin culpa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="panel-card" style="background:rgba(15,23,34,0.75); text-align:center; margin-bottom:0;">
+                            <div style="font-size:0.75rem; font-weight:800; color:var(--emerald-bright); text-transform:uppercase; margin-bottom:8px;">Micro-Acción de Arranque (5:00)</div>
+                            <input type="text" id="p0-task-input" class="f-input" style="text-align:center; margin-bottom:12px;" placeholder="Ej: Escribir 3 viñetas feas sobre qué dicen los compuestos fenólicos...">
+                            <div id="p0-timer-display" style="font-family:var(--font-mono); font-size:3rem; font-weight:800; color:#fff; margin:6px 0 14px;">05:00</div>
+                            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                                <button type="button" id="p0-start-btn" class="pill-btn pill-btn-primary" onclick="togglePasoCeroTimer()">▶ Iniciar 5:00</button>
+                                <button type="button" class="pill-btn" onclick="resetPasoCeroTimer()">Reiniciar</button>
+                                <button type="button" class="pill-btn pill-btn-wa" onclick="completePasoCero()">✅ Inercia Rota</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card" style="background:rgba(15,23,34,0.75); margin-bottom:0;">
+                            <h4 style="margin:0 0 10px; color:var(--sky-bright); font-size:0.92rem;">🏆 Registro de Inercias Rotas</h4>
+                            <div id="p0-log-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MICROAPP 4: INVENTARIO CERO CULPA -->
+            <div id="app-ceroculpa" class="microapp-pane">
+                <div class="panel-card">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title" style="font-size:1.08rem;">🌙 Inventario Cero Culpa • Evidencia Real del Día</h3>
+                            <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">
+                                Cierra el día reconociendo tanto tus avances en tesis como tu cuidado real (pasear a tu perro, ejercicio, yoga, cocinar fibra y almorzar sin apuro).
+                            </p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="addCeroCulpaPaulina(event)" class="form-inline" style="margin-bottom:1rem;">
+                        <input type="text" id="cc-text" class="f-input" placeholder="¿Qué SÍ lograste o sostuviste hoy? (tesis, perro, yoga, comida tranquila...)" required>
+                        <select id="cc-cat" class="f-select">
+                            <option value="Tesis">🔬 Tesis</option>
+                            <option value="Salud/Cuerpo">🧘‍♀️ Salud / Yoga / Ejerc</option>
+                            <option value="Perro/Hogar">🐕 Perro / Hogar</option>
+                            <option value="Alimentación">🥗 Alimentación Pausada</option>
+                        </select>
+                        <button type="submit" class="pill-btn pill-btn-primary"><i class="fa-solid fa-plus"></i> Guardar Victoria</button>
+                    </form>
+
+                    <div id="cc-list-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: HUB DE IMPRIMIBLES FÍSICOS
+             =============================================================== -->
+        <section id="tab-imprimibles" class="tab-content">
+            <div class="panel-card panel-accent">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-print" style="color:var(--emerald-bright);"></i> Hub Maestro de Imprimibles Físicos • Paulina</h2>
+                        <p style="margin:5px 0 0; font-size:0.85rem; color:#cbd5e1; max-width:850px;">
+                            Todas tus fichas en formato único Carta/A4 listas para imprimir en 1 clic (hoja individual o cuadernillo completo) y trabajar sin pantallas cuando necesites descansar los ojos.
+                        </p>
+                    </div>
+                    <a class="pill-btn pill-btn-primary" href="04_Imprimibles_Fisicos/Hub_Imprimibles_Paulina.html" target="_blank">
+                        <i class="fa-solid fa-up-right-from-square"></i> Abrir Hub de Imprimibles
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="frente-card" style="border-top-color:var(--sky);">
+                    <h3><span>⏰</span> P1-02 · Mapeador Semanal 24H</h3>
+                    <p>Hoja de 168 horas para trazar en papel tus bloques de tesis, perro, ejercicio, yoga y comida tranquila.</p>
+                </div>
+                <div class="frente-card" style="border-top-color:var(--rose);">
+                    <h3><span>🔥</span> P1-06 · Matriz de Eisenhower</h3>
+                    <p>Cuadrícula de 4 cuadrantes para filtrar incendios académicos vs. bloques reales de avance Q2.</p>
+                </div>
+                <div class="frente-card" style="border-top-color:var(--emerald);">
+                    <h3><span>⏱️</span> P1-03 · Time Blocking</h3>
+                    <p>Plantilla para blindar tus Ventanas de Oro matinales de redacción y análisis de compuestos fenólicos.</p>
+                </div>
+                <div class="frente-card" style="border-top-color:var(--purple);">
+                    <h3><span>📋</span> P1-05 · Kanban WIP=2</h3>
+                    <p>Tablero físico de 3 columnas para atacar solo 2 secciones de tesis a la vez.</p>
+                </div>
+                <div class="frente-card" style="border-top-color:var(--amber);">
+                    <h3><span>🚀</span> P1-11 · Protocolo Paso Cero</h3>
+                    <p>Bitácora de arranque de 5 minutos para destrabar Discusión e Introducción.</p>
+                </div>
+                <div class="frente-card" style="border-top-color:var(--teal);">
+                    <h3><span>🌙</span> P1-12 · Inventario Cero Culpa</h3>
+                    <p>Registro nocturno de avances reales de tesis + autocuidado y alimentación consciente.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="paulina-toast"></div>
+
+    <script>
+        // =========================================================================
+        // UTILIDADES Y NAVEGACIÓN
+        // =========================================================================
+        function showToast(msg) {
+            const el = document.getElementById("paulina-toast");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function switchTab(tabId, skipScroll) {
+            document.querySelectorAll(".tab-content").forEach(s => s.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+            });
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add("active");
+            if (tabId === "tab-horario") {
+                setTimeout(refreshScheduleAnalytics, 100);
+            }
+            if (!skipScroll) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        function switchMicroapp(appId) {
+            document.querySelectorAll(".microapp-pane").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".subnav-btn").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-app") === appId);
+            });
+            const pane = document.getElementById(appId);
+            if (pane) pane.classList.add("active");
+        }
+
+        function openToolMicroapp(target) {
+            if (target === "tab-horario" || target === "tab-tesis" || target === "tab-brujula") {
+                switchTab(target);
+            } else {
+                switchTab("tab-microapps");
+                switchMicroapp(target);
+            }
+        }
+
+        function jumpToTesisArea(area) {
+            switchTab("tab-tesis");
+            setChecklistFilter(area);
+        }
+
+        function toggleAppGuide(id) {
+            const box = document.getElementById(id);
+            if (box) box.classList.toggle("collapsed");
+        }
+
+        // Tour guiado personalizado consumido por js/sgp-experience.js
+        window.getClientCustomTourSteps = function () {
+            return [
+                {
+                    tab: "tab-brujula",
+                    selector: null,
+                    icon: "🌱",
+                    title: "¡Bienvenida a tu SGP, Paulina!",
+                    body: "Este espacio está diseñado específicamente para tu cierre de tesis en <strong>Ingeniería en Biotecnología Vegetal (UdeC)</strong>: <em>Propagación Vegetal & Cuantificación de Compuestos Fenólicos</em>, cuidando tu salud y tus rutinas diarias.",
+                    tip: "💡 Puedes minimizar esta tarjeta con <strong>Ver detrás</strong> cuando quieras probar cualquier herramienta."
+                },
+                {
+                    tab: "tab-tesis",
+                    selector: "#tab-tesis .panel-card:first-child",
+                    icon: "🔬",
+                    title: "Hoja de Ruta de Tesis (40% → 100%)",
+                    body: "Aquí convertimos esa sensación de 'voy al 40%' en piezas claras y manejables: <strong>Lógica</strong>, <strong>Introducción (Propagación Vegetal + Fenólicos)</strong>, <strong>Resultados</strong>, <strong>Discusión</strong> y <strong>Formato (Tablas, Figuras, Índice, Abstract)</strong>.",
+                    tip: "🧭 Sigue el orden sugerido: Lógica → Resultados/Tablas/Figuras → Intro → Discusión → Abstract e Índice."
+                },
+                {
+                    tab: "tab-horario",
+                    selector: ".btn-manage-cat",
+                    icon: "⏰",
+                    title: "Mapeador 24H: Tesis vs. Vida (168 Horas)",
+                    body: "Aquí ves cuánto tiempo real va a tesis y cuánto a tu vida: <strong>paseo del perro, ejercicio, yoga por separado, cocina/hogar y almuerzo pausado</strong>. Con <strong>⚙️ + Categoría / Editar</strong> puedes crear o modificar categorías y colores.",
+                    tip: "🥗 Tu tiempo de almuerzo tranquilo masticando bien y tus prácticas de yoga/ejercicio quedan protegidos en tu semana."
+                },
+                {
+                    tab: "tab-microapps",
+                    selector: "#app-eisenhower",
+                    icon: "🔥",
+                    title: "Matriz de Eisenhower & Microapps",
+                    body: "Usa la <strong>Matriz de Eisenhower</strong> para proteger tus bloques Q2 (resultados y discusión) sin ahogarte en urgencias ni formato prematuro. También tienes <strong>Kanban WIP=2</strong>, <strong>Paso Cero 5 Min</strong> e <strong>Inventario Cero Culpa</strong>.",
+                    tip: "🚀 Si te cuesta partir a redactar, activa 5 minutos en Paso Cero."
+                },
+                {
+                    tab: "tab-brujula",
+                    selector: "#sgp-color-picker-btn",
+                    icon: "🎨",
+                    title: "Personaliza y Comparte Avances",
+                    body: "Arriba puedes cambiar el color de tu SGP con <strong>Color</strong>, imprimir tus fichas en <strong>Hub Imprimibles</strong> o mandarle tu avance a Diego por WhatsApp.",
+                    tip: "✨ Todo se guarda automáticamente en tu navegador."
+                }
+            ];
+        };
+
+        // =========================================================================
+        // NOTAS DE CALIBRACIÓN Y WHATSAPP A DIEGO
+        // =========================================================================
+        const NOTES_KEY = "ah_paulina_calibration_notes_v1";
+
+        function loadCalibrationNotes() {
+            const el = document.getElementById("paulina-calibration-notes");
+            if (el) el.value = localStorage.getItem(NOTES_KEY) || "";
+        }
+
+        function saveCalibrationNotes() {
+            const el = document.getElementById("paulina-calibration-notes");
+            if (el) localStorage.setItem(NOTES_KEY, el.value);
+        }
+
+        function sendPaulinaWhatsAppFeedback() {
+            const notes = (localStorage.getItem(NOTES_KEY) || "").trim();
+            const doneCount = checklistItems.filter(i => i.done).length;
+            const totalCount = checklistItems.length || 1;
+            const pct = Math.round((doneCount / totalCount) * 100);
+            const summary = computeScheduleTotals();
+            let msg = `Hola Diego! Te comparto mi avance desde mi SGP (Paulina - Tesis Biotecnología Vegetal UdeC):`;
+            msg += `\n• Checklist Tesis: ${doneCount}/${totalCount} (${pct}%)`;
+            msg += `\n• Mapeador 24H: ${summary.tesisTotal}h/sem a Tesis vs ${summary.vidaTotal}h/sem a Vida/Salud/Hogar (${summary.sueno}h sueño).`;
+            if (notes) {
+                msg += `\n\n📝 Mis notas:\n${notes}`;
+            }
+            window.open(`https://wa.me/56975590132?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        function sendChecklistWhatsApp() {
+            const done = checklistItems.filter(i => i.done).map(i => `✅ [${i.area}] ${i.text}`);
+            const pending = checklistItems.filter(i => !i.done).map(i => `⬜ [${i.area}] ${i.text}`);
+            const msg = `Hola Diego! Mi Checklist de Tesis (Paulina):\n\nCOMPLETADOS (${done.length}):\n${done.join("\n") || "Ninguno aún"}\n\nPENDIENTES (${pending.length}):\n${pending.join("\n") || "Todo listo"}`;
+            window.open(`https://wa.me/56975590132?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // =========================================================================
+        // CHECKLIST DE TESIS (40% BASE -> 100%)
+        // =========================================================================
+        const CHK_KEY = "ah_paulina_tesis_checklist_v1";
+        const DEFAULT_CHECKLIST = [
+            // Base 40% (6 de 15 = 40% real de avances ya sostenidos)
+            { id: "p_base1", area: "Lógica", text: "Definición del tema central: propagación vegetal y cuantificación de compuestos fenólicos", done: true },
+            { id: "p_base2", area: "Resultados", text: "Ejecución experimental / ensayos de laboratorio completados", done: true },
+            { id: "p_base3", area: "Resultados", text: "Datos brutos de propagación vegetal y compuestos fenólicos recopilados", done: true },
+            { id: "p_base4", area: "Introducción", text: "Borrador inicial de antecedentes generales del documento", done: true },
+            { id: "p_base5", area: "Introducción", text: "Revisión bibliográfica base reunida para citar", done: true },
+            { id: "p_base6", area: "Formato", text: "Estructura base de capítulos creada en el documento de tesis", done: true },
+            // Piezas clave faltantes (60% restante)
+            { id: "p_miss1", area: "Lógica", text: "Alinear el hilo conductor completo: Objetivo General → Específicos → Resultados → Discusión → Conclusión", done: false },
+            { id: "p_miss2", area: "Resultados", text: "Organizar los Resultados en secuencia lógica (por etapa/tratamiento de propagación y cuantificación)", done: false },
+            { id: "p_miss3", area: "Resultados", text: "Limpiar, numerar y titular todas las Tablas de resultados con unidades claras", done: false },
+            { id: "p_miss4", area: "Resultados", text: "Ordenar, unificar estilo y redactar pies explicativos de todas las Figuras", done: false },
+            { id: "p_miss5", area: "Introducción", text: "Completar sección de Propagación Vegetal en la Introducción (fundamento y por qué se utiliza)", done: false },
+            { id: "p_miss6", area: "Introducción", text: "Conectar en la Introducción la Propagación Vegetal con la Cuantificación de Compuestos Fenólicos", done: false },
+            { id: "p_miss7", area: "Discusión", text: "Redactar Discusión: interpretar niveles de compuestos fenólicos frente a la literatura científica", done: false },
+            { id: "p_miss8", area: "Discusión", text: "Cerrar Discusión integrando implicancias biotecnológicas para la propagación vegetal", done: false },
+            { id: "p_miss9", area: "Formato", text: "Redactar Abstract / Resumen al final y actualizar Índice General, Índice de Figuras e Índice de Tablas", done: false }
+        ];
+
+        const AREA_COLORS = {
+            "Lógica": { bg: "rgba(245,158,11,0.18)", fg: "#fcd34d" },
+            "Introducción": { bg: "rgba(16,185,129,0.18)", fg: "#6ee7b7" },
+            "Resultados": { bg: "rgba(56,189,248,0.18)", fg: "#7dd3fc" },
+            "Discusión": { bg: "rgba(168,85,247,0.18)", fg: "#d8b4fe" },
+            "Formato": { bg: "rgba(236,72,153,0.18)", fg: "#f9a8d4" }
+        };
+
+        let checklistItems = [];
+        let checklistFilter = "TODOS";
+
+        function loadChecklist() {
+            try {
+                const raw = localStorage.getItem(CHK_KEY);
+                checklistItems = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+                if (!Array.isArray(checklistItems)) checklistItems = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+            } catch (e) {
+                checklistItems = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+            }
+            renderChecklist();
+        }
+
+        function saveChecklist() {
+            localStorage.setItem(CHK_KEY, JSON.stringify(checklistItems));
+            renderChecklist();
+            updateOverviewKPIs();
+        }
+
+        function renderChecklist() {
+            const filtersEl = document.getElementById("checklist-filters");
+            const listEl = document.getElementById("checklist-items-container");
+            if (!filtersEl || !listEl) return;
+
+            const areas = ["TODOS", "Lógica", "Introducción", "Resultados", "Discusión", "Formato"];
+            filtersEl.innerHTML = areas.map(a => {
+                const count = a === "TODOS" ? checklistItems.length : checklistItems.filter(i => i.area === a).length;
+                return `<button type="button" class="filter-chip ${checklistFilter === a ? 'active' : ''}" onclick="setChecklistFilter('${a}')">${a} (${count})</button>`;
+            }).join("");
+
+            const done = checklistItems.filter(i => i.done).length;
+            const total = checklistItems.length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            const progLabel = document.getElementById("checklist-progress-label");
+            const progFill = document.getElementById("checklist-progress-fill");
+            if (progLabel) progLabel.textContent = `${done} / ${total} hitos cerrados (${pct}%)`;
+            if (progFill) progFill.style.width = pct + "%";
+
+            const filtered = checklistFilter === "TODOS" ? checklistItems : checklistItems.filter(i => i.area === checklistFilter);
+            if (!filtered.length) {
+                listEl.innerHTML = `<div style="text-align:center; padding:1.5rem; color:var(--text-muted); font-size:0.85rem;">No hay ítems en esta sección todavía.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => {
+                const c = AREA_COLORS[item.area] || AREA_COLORS["Lógica"];
+                return `
+                    <div class="chk-item ${item.done ? 'done' : ''}">
+                        <input type="checkbox" class="chk-box" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+                        <div style="flex:1;">
+                            <div style="margin-bottom:4px;">
+                                <span class="tag-badge" style="background:${c.bg}; color:${c.fg};">${escapeHtml(item.area)}</span>
+                            </div>
+                            <div class="chk-text" style="font-size:0.88rem; line-height:1.45; color:#f1f5f9;">${escapeHtml(item.text)}</div>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-shrink:0;">
+                            <button type="button" class="mini-btn" title="Editar" onclick="editChecklistItem('${item.id}')"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" class="mini-btn mini-btn-danger" title="Eliminar" onclick="deleteChecklistItem('${item.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function setChecklistFilter(a) { checklistFilter = a; renderChecklist(); }
+
+        function addChecklistItem(ev) {
+            ev.preventDefault();
+            const inp = document.getElementById("chk-new-text");
+            const area = document.getElementById("chk-new-area").value;
+            const txt = (inp.value || "").trim();
+            if (!txt) return;
+            checklistItems.push({ id: "p_" + Date.now(), area, text: txt, done: false });
+            inp.value = "";
+            saveChecklist();
+            showToast("Pendiente agregado a tu Hoja de Ruta");
+        }
+
+        function toggleChecklistItem(id) {
+            const it = checklistItems.find(x => x.id === id);
+            if (it) { it.done = !it.done; saveChecklist(); }
+        }
+
+        function editChecklistItem(id) {
+            const it = checklistItems.find(x => x.id === id);
+            if (!it) return;
+            const next = prompt("Editar ítem:", it.text);
+            if (next && next.trim()) {
+                it.text = next.trim();
+                saveChecklist();
+            }
+        }
+
+        function deleteChecklistItem(id) {
+            checklistItems = checklistItems.filter(x => x.id !== id);
+            saveChecklist();
+        }
+
+        function resetPaulinaChecklist() {
+            if (!confirm("¿Restablecer el checklist base de tesis de Paulina?")) return;
+            checklistItems = JSON.parse(JSON.stringify(DEFAULT_CHECKLIST));
+            saveChecklist();
+            showToast("Checklist base restablecido");
+        }
+
+        // =========================================================================
+        // MICROAPP 1: MATRIZ DE EISENHOWER (SOLICITADA POR DIEGO)
+        // =========================================================================
+        const EI_KEY = "ah_paulina_eisenhower_v1";
+        const DEFAULT_EISEN = [
+            { id: "pe1", q: "q1", text: "Revisar observaciones o próxima fecha comprometida con profe guía" },
+            { id: "pe2", q: "q2", text: "Organizar Resultados en secuencia lógica antes de escribir la Discusión" },
+            { id: "pe3", q: "q2", text: "Redactar puente en Introducción: por qué Propagación Vegetal + Compuestos Fenólicos" },
+            { id: "pe4", q: "q2", text: "Proteger bloque de almuerzo pausado (masticar bien, alta fibra) + paseo perro + yoga" },
+            { id: "pe5", q: "q3", text: "Ajustar formato final (índice automático, márgenes, estética de tablas) antes de cerrar el texto" },
+            { id: "pe6", q: "q4", text: "Sentir culpa por no avanzar 8 horas seguidas o comparar mi ritmo con otros tesistas" }
+        ];
+        const EI_META = [
+            { id: "q1", title: "🔥 Q1: Crisis / Entrega YA", color: "#f43f5e", desc: "Urgente e Importante. Resolver primero sin entrar en pánico." },
+            { id: "q2", title: "🌟 Q2: Bloque de Oro (Programar)", color: "#10b981", desc: "Importante, NO Urgente. Aquí subes del 40% al 100% y cuidas tu salud." },
+            { id: "q3", title: "⏳ Q3: Mecánico / Aplazar", color: "#f59e0b", desc: "Parece urgente pero no mueve el fondo. Agrupar para el final." },
+            { id: "q4", title: "🗑️ Q4: Fugas & Culpa (Soltar)", color: "#94a3b8", desc: "Ni urgente ni importante. Soltar sin culpa." }
+        ];
+        let eisenItems = [];
+
+        function loadEisenPaulina() {
+            try {
+                const raw = localStorage.getItem(EI_KEY);
+                eisenItems = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_EISEN));
+            } catch (e) {
+                eisenItems = JSON.parse(JSON.stringify(DEFAULT_EISEN));
+            }
+            renderEisenPaulina();
+        }
+
+        function saveEisenPaulina() {
+            localStorage.setItem(EI_KEY, JSON.stringify(eisenItems));
+            renderEisenPaulina();
+        }
+
+        function renderEisenPaulina() {
+            const grid = document.getElementById("eisen-grid");
+            const diag = document.getElementById("eisen-diagnostic");
+            if (!grid) return;
+
+            const q1 = eisenItems.filter(i => i.q === "q1").length;
+            const q2 = eisenItems.filter(i => i.q === "q2").length;
+            const total = eisenItems.length || 1;
+            const q2Pct = Math.round((q2 / total) * 100);
+            if (diag) {
+                diag.innerHTML = `📊 <strong>Diagnóstico de Prioridad:</strong> Tienes <strong>${q2Pct}%</strong> en Cuadrante 2 (Bloques de Oro) y <strong>${q1}</strong> tarea(s) en Q1 Crisis. ${q2 >= q1 ? "✅ Excelente enfoque preventivo: protege tus bloques de lógica, resultados y bienestar." : "⚠️ Mucho peso en Q1: mueve hoy 1 pieza de Q2 a tu mañana lúcida."}`;
+            }
+
+            grid.innerHTML = EI_META.map(m => {
+                const items = eisenItems.filter(i => i.q === m.id);
+                return `
+                    <div class="eisen-q" style="border-top:3px solid ${m.color};">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <strong style="color:${m.color}; font-size:0.92rem;">${m.title}</strong>
+                            <span class="tag-badge" style="background:${m.color}22; color:${m.color};">${items.length}</span>
+                        </div>
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">${m.desc}</div>
+                        ${items.map(it => `
+                            <div class="k-card" style="padding:0.7rem 0.8rem;">
+                                <div style="font-size:0.84rem; color:#f1f5f9; line-height:1.4;">${escapeHtml(it.text)}</div>
+                                <div class="k-card-actions">
+                                    ${["q1", "q2", "q3", "q4"].filter(qId => qId !== m.id).map(qId => `<button type="button" class="mini-btn" onclick="moveEisen('${it.id}','${qId}')">→ ${qId.toUpperCase()}</button>`).join("")}
+                                    <button type="button" class="mini-btn mini-btn-danger" onclick="delEisen('${it.id}')"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        `).join("") || `<div style="font-size:0.76rem; color:var(--text-muted);">Sin pendientes aquí</div>`}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addEisenPaulina(ev) {
+            ev.preventDefault();
+            const txt = document.getElementById("ei-text").value.trim();
+            const q = document.getElementById("ei-q").value;
+            if (!txt) return;
+            eisenItems.unshift({ id: "pe_" + Date.now(), q, text: txt });
+            document.getElementById("ei-text").value = "";
+            saveEisenPaulina();
+            showToast("Pendiente clasificado en Eisenhower");
+        }
+
+        function moveEisen(id, q) {
+            const it = eisenItems.find(x => x.id === id);
+            if (it) { it.q = q; saveEisenPaulina(); }
+        }
+
+        function delEisen(id) { eisenItems = eisenItems.filter(x => x.id !== id); saveEisenPaulina(); }
+
+        function resetEisenPaulina() {
+            eisenItems = JSON.parse(JSON.stringify(DEFAULT_EISEN));
+            saveEisenPaulina();
+            showToast("Ejemplos Eisenhower cargados");
+        }
+
+        // =========================================================================
+        // MICROAPP 2: KANBAN TESIS WIP = 2
+        // =========================================================================
+        const KB_KEY = "ah_paulina_kanban_v1";
+        const DEFAULT_KANBAN = [
+            { id: "pk1", col: "doing", tag: "Lógica/Intro", text: "Mapear en 1 hoja el hilo lógico (Objetivo -> Resultado -> Discusión)" },
+            { id: "pk2", col: "doing", tag: "Resultados", text: "Ordenar secuencia y títulos de Tablas/Figuras de compuestos fenólicos" },
+            { id: "pk3", col: "todo", tag: "Lógica/Intro", text: "Completar explicación de propagación vegetal en la Introducción" },
+            { id: "pk4", col: "todo", tag: "Discusión", text: "Redactar primeros 3 párrafos de Discusión comparando fenólicos con literatura" },
+            { id: "pk5", col: "todo", tag: "Formato", text: "Redactar Abstract y generar Índice General + Figuras + Tablas (al final)" },
+            { id: "pk6", col: "done", tag: "Vida/Salud", text: "Proteger paseo del perro, yoga aparte, ejercicio y almuerzo pausado en Mapeador 24H" }
+        ];
+        const KB_TAG_COLORS = {
+            "Lógica/Intro": { bg: "rgba(16,185,129,0.18)", fg: "#6ee7b7" },
+            "Resultados": { bg: "rgba(56,189,248,0.18)", fg: "#7dd3fc" },
+            "Discusión": { bg: "rgba(168,85,247,0.18)", fg: "#d8b4fe" },
+            "Formato": { bg: "rgba(236,72,153,0.18)", fg: "#f9a8d4" },
+            "Vida/Salud": { bg: "rgba(245,158,11,0.18)", fg: "#fcd34d" }
+        };
+        let kbTasks = [];
+        let kbFilter = "TODOS";
+
+        function loadKanbanPaulina() {
+            try {
+                const raw = localStorage.getItem(KB_KEY);
+                kbTasks = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_KANBAN));
+                if (!Array.isArray(kbTasks)) kbTasks = JSON.parse(JSON.stringify(DEFAULT_KANBAN));
+            } catch (e) {
+                kbTasks = JSON.parse(JSON.stringify(DEFAULT_KANBAN));
+            }
+            renderKanbanPaulina();
+        }
+
+        function saveKanbanPaulina() {
+            localStorage.setItem(KB_KEY, JSON.stringify(kbTasks));
+            renderKanbanPaulina();
+            updateOverviewKPIs();
+        }
+
+        function renderKanbanPaulina() {
+            const filtersEl = document.getElementById("kb-filters");
+            const cols = {
+                todo: document.getElementById("kb-col-todo"),
+                doing: document.getElementById("kb-col-doing"),
+                done: document.getElementById("kb-col-done")
+            };
+            if (!cols.todo) return;
+
+            const tags = ["TODOS", "Lógica/Intro", "Resultados", "Discusión", "Formato", "Vida/Salud"];
+            filtersEl.innerHTML = tags.map(t => `<button type="button" class="filter-chip ${kbFilter === t ? 'active' : ''}" onclick="setKbFilter('${t}')">${t}</button>`).join("");
+
+            const filtered = kbFilter === "TODOS" ? kbTasks : kbTasks.filter(t => t.tag === kbFilter);
+            const doingTotal = kbTasks.filter(t => t.col === "doing").length;
+            const alertEl = document.getElementById("kb-wip-alert");
+            if (alertEl) alertEl.style.display = doingTotal >= 2 ? "block" : "none";
+
+            document.getElementById("kb-count-todo").textContent = filtered.filter(t => t.col === "todo").length;
+            document.getElementById("kb-count-doing").textContent = `${doingTotal} / 2`;
+            document.getElementById("kb-count-done").textContent = filtered.filter(t => t.col === "done").length;
+
+            ["todo", "doing", "done"].forEach(colName => {
+                const items = filtered.filter(t => t.col === colName);
+                if (!items.length) {
+                    cols[colName].innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:0.8rem; text-align:center;">Sin tarjetas</div>`;
+                    return;
+                }
+                cols[colName].innerHTML = items.map(t => {
+                    const tc = KB_TAG_COLORS[t.tag] || KB_TAG_COLORS["Lógica/Intro"];
+                    return `
+                        <div class="k-card">
+                            <span class="tag-badge" style="background:${tc.bg}; color:${tc.fg}; margin-bottom:5px;">${escapeHtml(t.tag)}</span>
+                            <div style="font-size:0.85rem; color:#f1f5f9; line-height:1.42;">${escapeHtml(t.text)}</div>
+                            <div class="k-card-actions">
+                                ${colName !== "todo" ? `<button type="button" class="mini-btn" onclick="moveKb('${t.id}','todo')">← Por Hacer</button>` : ""}
+                                ${colName !== "doing" ? `<button type="button" class="mini-btn" onclick="moveKb('${t.id}','doing')">🔥 A Foco</button>` : ""}
+                                ${colName !== "done" ? `<button type="button" class="mini-btn" onclick="moveKb('${t.id}','done')">✅ Listo</button>` : ""}
+                                <button type="button" class="mini-btn mini-btn-danger" onclick="delKb('${t.id}')"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            });
+        }
+
+        function setKbFilter(t) { kbFilter = t; renderKanbanPaulina(); }
+
+        function addKanbanPaulina(ev) {
+            ev.preventDefault();
+            const txt = document.getElementById("kb-text").value.trim();
+            const tag = document.getElementById("kb-tag").value;
+            if (!txt) return;
+            kbTasks.unshift({ id: "pk_" + Date.now(), col: "todo", tag, text: txt });
+            document.getElementById("kb-text").value = "";
+            saveKanbanPaulina();
+            showToast("Tarjeta añadida al Kanban");
+        }
+
+        function moveKb(id, col) {
+            if (col === "doing") {
+                const doingCount = kbTasks.filter(t => t.col === "doing").length;
+                if (doingCount >= 2) {
+                    showToast("⚠️ Límite WIP=2: cierra o devuelve 1 tarjeta primero");
+                    return;
+                }
+            }
+            const t = kbTasks.find(x => x.id === id);
+            if (t) { t.col = col; saveKanbanPaulina(); }
+        }
+
+        function delKb(id) { kbTasks = kbTasks.filter(x => x.id !== id); saveKanbanPaulina(); }
+
+        function resetKanbanPaulina() {
+            kbTasks = JSON.parse(JSON.stringify(DEFAULT_KANBAN));
+            saveKanbanPaulina();
+            showToast("Ejemplos Kanban cargados");
+        }
+
+        // =========================================================================
+        // MICROAPP 3: PROTOCOLO PASO CERO (5 MINUTOS)
+        // =========================================================================
+        const P0_KEY = "ah_paulina_pasocero_v1";
+        let p0Sec = 300;
+        let p0Timer = null;
+        let p0Logs = [];
+
+        function loadPasoCero() {
+            try {
+                const raw = localStorage.getItem(P0_KEY);
+                p0Logs = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                p0Logs = [];
+            }
+            renderPasoCeroLogs();
+        }
+
+        function updatePasoCeroDisplay() {
+            const el = document.getElementById("p0-timer-display");
+            if (el) {
+                const m = String(Math.floor(p0Sec / 60)).padStart(2, "0");
+                const s = String(p0Sec % 60).padStart(2, "0");
+                el.textContent = `${m}:${s}`;
+            }
+        }
+
+        function togglePasoCeroTimer() {
+            const btn = document.getElementById("p0-start-btn");
+            if (p0Timer) {
+                clearInterval(p0Timer);
+                p0Timer = null;
+                if (btn) btn.textContent = "▶ Continuar";
+                return;
+            }
+            if (btn) btn.textContent = "⏸ Pausar";
+            p0Timer = setInterval(() => {
+                if (p0Sec > 0) {
+                    p0Sec--;
+                    updatePasoCeroDisplay();
+                } else {
+                    clearInterval(p0Timer);
+                    p0Timer = null;
+                    if (btn) btn.textContent = "▶ Iniciar 5:00";
+                    showToast("🎉 ¡5 minutos completados! Si quieres parar, puedes hacerlo sin culpa.");
+                }
+            }, 1000);
+        }
+
+        function resetPasoCeroTimer() {
+            if (p0Timer) { clearInterval(p0Timer); p0Timer = null; }
+            p0Sec = 300;
+            updatePasoCeroDisplay();
+            const btn = document.getElementById("p0-start-btn");
+            if (btn) btn.textContent = "▶ Iniciar 5:00";
+        }
+
+        function completePasoCero() {
+            const inp = document.getElementById("p0-task-input");
+            const txt = (inp?.value || "").trim() || "Micro-bloque de 5 minutos en tesis completado";
+            p0Logs.unshift({ id: "p0_" + Date.now(), text: txt, date: new Date().toLocaleDateString("es-CL") });
+            p0Logs = p0Logs.slice(0, 20);
+            localStorage.setItem(P0_KEY, JSON.stringify(p0Logs));
+            if (inp) inp.value = "";
+            resetPasoCeroTimer();
+            renderPasoCeroLogs();
+            showToast("Inercia rota registrada ✅");
+        }
+
+        function renderPasoCeroLogs() {
+            const box = document.getElementById("p0-log-list");
+            if (!box) return;
+            if (!p0Logs.length) {
+                box.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">Aún no registras arranques de 5 min. Prueba con una viñeta de Resultados o Discusión.</div>`;
+                return;
+            }
+            box.innerHTML = p0Logs.map(l => `
+                <div class="k-card" style="padding:0.65rem 0.8rem; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span style="font-size:0.83rem; color:#e2e8f0;">🚀 ${escapeHtml(l.text)}</span>
+                    <span style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(l.date)}</span>
+                </div>
+            `).join("");
+        }
+
+        // =========================================================================
+        // MICROAPP 4: INVENTARIO CERO CULPA
+        // =========================================================================
+        const CC_KEY = "ah_paulina_ceroculpa_v1";
+        const DEFAULT_CC = [
+            { id: "cc1", cat: "Tesis", text: "Levanté datos base y definí el sistema de propagación vegetal + compuestos fenólicos", date: "Base" },
+            { id: "cc2", cat: "Alimentación", text: "Me di el tiempo de cocinar comida con buena fibra y almorzar masticando tranquila", date: "Hoy" },
+            { id: "cc3", cat: "Salud/Cuerpo", text: "Sostuve mis momentos de paseo con mi perro, ejercicio y yoga sin mezclarlos", date: "Hoy" }
+        ];
+        let ccLogs = [];
+
+        function loadCeroCulpa() {
+            try {
+                const raw = localStorage.getItem(CC_KEY);
+                ccLogs = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_CC));
+            } catch (e) {
+                ccLogs = JSON.parse(JSON.stringify(DEFAULT_CC));
+            }
+            renderCeroCulpa();
+        }
+
+        function addCeroCulpaPaulina(ev) {
+            ev.preventDefault();
+            const inp = document.getElementById("cc-text");
+            const cat = document.getElementById("cc-cat").value;
+            const txt = (inp.value || "").trim();
+            if (!txt) return;
+            ccLogs.unshift({ id: "cc_" + Date.now(), cat, text: txt, date: new Date().toLocaleDateString("es-CL") });
+            inp.value = "";
+            localStorage.setItem(CC_KEY, JSON.stringify(ccLogs));
+            renderCeroCulpa();
+            showToast("Victoria diaria guardada 🌙");
+        }
+
+        function delCeroCulpa(id) {
+            ccLogs = ccLogs.filter(x => x.id !== id);
+            localStorage.setItem(CC_KEY, JSON.stringify(ccLogs));
+            renderCeroCulpa();
+        }
+
+        function renderCeroCulpa() {
+            const box = document.getElementById("cc-list-container");
+            if (!box) return;
+            if (!ccLogs.length) {
+                box.innerHTML = `<div style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:1rem;">Registra 1 cosa que SÍ sostuviste hoy.</div>`;
+                return;
+            }
+            box.innerHTML = ccLogs.map(c => `
+                <div class="k-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                        <span class="tag-badge" style="background:rgba(16,185,129,0.16); color:var(--emerald-bright); margin-right:6px;">${escapeHtml(c.cat)}</span>
+                        <span style="font-size:0.86rem; color:#f1f5f9;">${escapeHtml(c.text)}</span>
+                        <span style="font-size:0.72rem; color:var(--text-muted); margin-left:6px;">(${escapeHtml(c.date)})</span>
+                    </div>
+                    <button type="button" class="mini-btn mini-btn-danger" onclick="delCeroCulpa('${c.id}')"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join("");
+        }
+
+        // =========================================================================
+        // ANALÍTICA EN VIVO: BALANCE TESIS VS. VIDA + GRÁFICOS 24H
+        // =========================================================================
+        let chartDonut = null;
+        let chartBars = null;
+
+        function getActiveScheduleState() {
+            let cats = window.CLIENT_SCHEDULE_CATEGORIES || [];
+            let grid = {};
+            try {
+                const calsRaw = localStorage.getItem("paulina_schedule_saved_calendars_v3");
+                const activeId = localStorage.getItem("paulina_schedule_active_calendar_id_v3");
+                if (calsRaw) {
+                    const cals = JSON.parse(calsRaw);
+                    const active = cals.find(c => c.id === activeId) || cals[0];
+                    if (active) {
+                        if (active.categories && active.categories.length) cats = active.categories;
+                        if (active.data) grid = active.data;
+                    }
+                }
+            } catch (e) {}
+
+            if (!Object.keys(grid).length) {
+                grid = buildPaulinaBaseSchedule("base");
+            }
+            return { cats, grid };
+        }
+
+        function computeScheduleTotals() {
+            const { cats, grid } = getActiveScheduleState();
+            const counts = {};
+            cats.forEach(c => counts[c.id] = 0);
+            Object.values(grid).forEach(catId => {
+                counts[catId] = (counts[catId] || 0) + 1;
+            });
+
+            const sueno = counts.sueno || 0;
+            const tesisRed = counts.tesis_redaccion || 0;
+            const tesisForm = counts.tesis_formato || 0;
+            const tesisTotal = tesisRed + tesisForm;
+            const perro = counts.perro || 0;
+            const ejercicio = counts.ejercicio || 0;
+            const yoga = counts.yoga || 0;
+            const alimentacion = counts.alimentacion || 0;
+            const hogar = counts.hogar || 0;
+            const vidaTotal = Math.max(0, 168 - sueno - tesisTotal);
+
+            return { cats, counts, sueno, tesisRed, tesisForm, tesisTotal, perro, ejercicio, yoga, alimentacion, hogar, vidaTotal };
+        }
+
+        function refreshScheduleAnalytics() {
+            const s = computeScheduleTotals();
+            const awake = Math.max(1, 168 - s.sueno);
+            const tesisPctTotal = Math.round((s.tesisTotal / 168) * 100);
+            const tesisPctAwake = Math.round((s.tesisTotal / awake) * 100);
+            const vidaPctTotal = Math.round((s.vidaTotal / 168) * 100);
+            const suenoPctTotal = Math.max(0, 100 - tesisPctTotal - vidaPctTotal);
+
+            const awakeEl = document.getElementById("balance-awake-label");
+            if (awakeEl) {
+                awakeEl.textContent = `${awake}h despierta/sem → ${s.tesisTotal}h Tesis (${tesisPctAwake}% de tu vigilia) vs. ${s.vidaTotal}h Vida/Salud/Hogar`;
+            }
+
+            const barEl = document.getElementById("balance-bar");
+            if (barEl) {
+                barEl.innerHTML = `
+                    <div class="balance-seg" title="Tesis: ${s.tesisTotal}h" style="width:${tesisPctTotal}%; background:#10b981;"></div>
+                    <div class="balance-seg" title="Vida, Salud & Hogar: ${s.vidaTotal}h" style="width:${vidaPctTotal}%; background:#f59e0b;"></div>
+                    <div class="balance-seg" title="Sueño: ${s.sueno}h" style="width:${suenoPctTotal}%; background:#6366f1;"></div>
+                `;
+            }
+
+            const brEl = document.getElementById("balance-breakdown");
+            if (brEl) {
+                brEl.innerHTML = `
+                    <div class="kpi-card" style="border-left:3px solid #10b981;">
+                        <span class="kpi-label">📝 Total Tesis</span>
+                        <span class="kpi-value" style="color:#34d399; font-size:1.35rem;">${s.tesisTotal}h <span style="font-size:0.8rem; color:var(--text-muted);">(${tesisPctTotal}% sem)</span></span>
+                        <span class="kpi-sub">${s.tesisRed}h redacción/lógica · ${s.tesisForm}h datos/formato</span>
+                    </div>
+                    <div class="kpi-card" style="border-left:3px solid #f59e0b;">
+                        <span class="kpi-label">🐕🏃‍♀️🧘‍♀️ Cuerpo & Perro</span>
+                        <span class="kpi-value" style="color:#fbbf24; font-size:1.35rem;">${s.perro + s.ejercicio + s.yoga}h</span>
+                        <span class="kpi-sub">Perro ${s.perro}h · Ejerc ${s.ejercicio}h · Yoga ${s.yoga}h</span>
+                    </div>
+                    <div class="kpi-card" style="border-left:3px solid #14b8a6;">
+                        <span class="kpi-label">🥗🏡 Comida & Hogar</span>
+                        <span class="kpi-value" style="color:#2dd4bf; font-size:1.35rem;">${s.alimentacion + s.hogar}h</span>
+                        <span class="kpi-sub">Comida/Almuerzo ${s.alimentacion}h · Hogar ${s.hogar}h</span>
+                    </div>
+                    <div class="kpi-card" style="border-left:3px solid #6366f1;">
+                        <span class="kpi-label">😴 Sueño & Ocio</span>
+                        <span class="kpi-value" style="color:#a5b4fc; font-size:1.35rem;">${s.sueno}h <span style="font-size:0.8rem; color:var(--text-muted);">sueño</span></span>
+                        <span class="kpi-sub">+ ${s.counts.ocio || 0}h descanso consciente</span>
+                    </div>
+                `;
+            }
+
+            // Actualizar KPIs de Brújula
+            updateOverviewKPIs();
+
+            // Gráficos Chart.js
+            const donutCanvas = document.getElementById("chartScheduleDonut");
+            const barsCanvas = document.getElementById("chartScheduleBars");
+            if (!donutCanvas || !barsCanvas || typeof Chart === "undefined") return;
+
+            const labels = s.cats.map(c => c.name || c.label || c.id);
+            const values = s.cats.map(c => s.counts[c.id] || 0);
+            const colors = s.cats.map(c => c.color || "#10b981");
+
+            if (chartDonut) chartDonut.destroy();
+            chartDonut = new Chart(donutCanvas, {
+                type: "doughnut",
+                data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: "#0c1219", borderWidth: 2 }] },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } } }
+                }
+            });
+
+            if (chartBars) chartBars.destroy();
+            chartBars = new Chart(barsCanvas, {
+                type: "bar",
+                data: { labels: s.cats.map(c => c.tag || c.name), datasets: [{ label: "Horas / semana", data: values, backgroundColor: colors, borderRadius: 6 }] },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.05)" } },
+                        y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.06)" } }
+                    }
+                }
+            });
+        }
+
+        function updateOverviewKPIs() {
+            const done = checklistItems.filter(i => i.done).length;
+            const total = checklistItems.length || 1;
+            const pct = Math.round((done / total) * 100);
+            const elPct = document.getElementById("kpi-tesis-pct");
+            const elSub = document.getElementById("kpi-tesis-sub");
+            if (elPct) elPct.textContent = pct + "%";
+            if (elSub) elSub.textContent = `${done} de ${checklistItems.length} hitos cerrados`;
+
+            const s = computeScheduleTotals();
+            const elTH = document.getElementById("kpi-tesis-hours");
+            const elTHSub = document.getElementById("kpi-tesis-hours-sub");
+            const elVH = document.getElementById("kpi-vida-hours");
+            if (elTH) elTH.textContent = `${s.tesisTotal}h / sem`;
+            if (elTHSub) elTHSub.textContent = `${s.tesisRed}h redacción · ${s.tesisForm}h datos/formato`;
+            if (elVH) elVH.textContent = `${s.vidaTotal}h / sem`;
+
+            const doing = kbTasks.filter(t => t.col === "doing").length;
+            const elKb = document.getElementById("kpi-kanban");
+            if (elKb) elKb.textContent = `${doing} / 2`;
+        }
+
+        // =========================================================================
+        // BOOTSTRAP INICIAL
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            loadCalibrationNotes();
+            loadChecklist();
+            loadEisenPaulina();
+            loadKanbanPaulina();
+            loadPasoCero();
+            loadCeroCulpa();
+
+            if (typeof initScheduleEngine === "function") {
+                initScheduleEngine({
+                    storageKey: "paulina_schedule",
+                    defaultCategories: window.CLIENT_SCHEDULE_CATEGORIES,
+                    presets: window.CLIENT_SCHEDULE_PRESETS
+                });
+            }
+
+            const schedTable = document.getElementById("schedule-table");
+            if (schedTable) {
+                schedTable.addEventListener("mouseup", () => setTimeout(refreshScheduleAnalytics, 80));
+                schedTable.addEventListener("touchend", () => setTimeout(refreshScheduleAnalytics, 80));
+            }
+            const statsContainer = document.getElementById("schedule-stats-container");
+            if (statsContainer && typeof MutationObserver !== "undefined") {
+                let analyticsTimer = null;
+                const schedObs = new MutationObserver(() => {
+                    if (analyticsTimer) clearTimeout(analyticsTimer);
+                    analyticsTimer = setTimeout(refreshScheduleAnalytics, 60);
+                });
+                schedObs.observe(statsContainer, { childList: true, subtree: true });
+            }
+            setTimeout(refreshScheduleAnalytics, 200);
+        });
+    </script>
+</body>
+</html>

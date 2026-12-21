@@ -82,6 +82,15 @@ const CLIENT_ACCOUNTS = [
         storageKey: "ah_auth_agustin"
     },
     {
+        id: "paulina",
+        name: "Paulina",
+        subtitle: "Ingeniería en Biotecnología Vegetal (UdeC) • Modo Tesis",
+        usernames: ["paulina.tesis", "paulina", "paulina.biotec", "paulina.udec", "@paulina.tesis", "paulina@administracionhumana.com"],
+        passwords: ["ah-paulina2026", "ah-paulina-2026", "paulina2026", "tesis2026", "udec2026", "paulina", "2026"],
+        url: "planes-paulina.html",
+        storageKey: "ah_auth_paulina"
+    },
+    {
         id: "diego",
         name: "Diego González (Consultor)",
         subtitle: "Administrador & Director AICC",
@@ -265,6 +274,8 @@ function handleClientAuth(e) {
         allowed.push('fernanda.turquesa', 'fernanda', 'turquesa', 'turquesa.tattoos', '@turquesa.tattoos', 'fernandabaeza', 'fernanda.baeza', 'ah-turquesa2026', 'ah-turquesa-2026', 'turquesa2026', 'fernanda2026');
     } else if (storageId === 'melissa') {
         allowed.push('melissa.trafmen', 'melissa', 'trafmen', 'melissatrafmen', 'ah-trafmen8416', 'ah-trafmen-8416', 'trafmen8416', 'melissa2026');
+    } else if (storageId === 'paulina') {
+        allowed.push('paulina.tesis', 'paulina', 'paulina.biotec', 'paulina.udec', 'ah-paulina2026', 'ah-paulina-2026', 'paulina2026', 'tesis2026', 'udec2026');
     } else if (storageId === 'diego') {
         allowed.push('diego.gonzalez', 'diegop', 'diego', 'admin', 'diego.consultor', 'ah-diego9132', 'diego9132', 'diegop1990', 'diego1990', '1990');
     }

@@ -239,6 +239,23 @@ const AHAuth = {
         notes: 'Kinesiología Escolar, Taller Träfmen, Crianza Chinito.',
         createdAt: new Date().toISOString()
       },
+      'paulina@email.com': {
+        uid: 'user_paulina_udec',
+        email: 'paulina@email.com',
+        username: 'paulina.tesis',
+        birthDate: '2002',
+        aliases: ['paulina', 'paulina.tesis', 'paulina.biotec', 'paulina.udec', 'paulina@email.com'],
+        password: 'ah-paulina2026',
+        validPins: ['ah-paulina2026', 'ah-paulina-2026', 'paulina2026', 'tesis2026', 'udec2026', '2026', 'diego_ah_master', 'diegop1990'],
+        fullName: 'Paulina',
+        role: 'client',
+        status: 'En Acompañamiento (Modo Tesis)',
+        driveUrl: '',
+        flightPlanUrl: 'planes-paulina.html',
+        storageKey: 'ah_auth_paulina',
+        notes: 'Ingeniería en Biotecnología Vegetal (UdeC, 5° año modo tesis: propagación vegetal y compuestos fenólicos).',
+        createdAt: new Date().toISOString()
+      },
 'rodcastillo@ejemplo.com': {
         uid: 'user_rodrigo_2',
         email: 'rodcastillo@ejemplo.com',

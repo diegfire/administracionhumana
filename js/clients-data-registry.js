@@ -3303,6 +3303,196 @@ window.CLIENTS_MASTER_DATA = {
             "rendimiento": "~6 m² con 2 manos (rinde decenas de juguetes pequeños)"
           }
         }
+      },
+      "competencia_chillan_chile": {
+        "talleres_chillan": [
+          {
+            "actor": "Casa de la Luna / Centros Multidisciplinarios Ñuble",
+            "oferta": "Terapia ocupacional, fonoaudiología, estimulación y talleres infantiles clínicos",
+            "rango_precios": "Evaluación inicial ~$35.000–$55.000 • Programas mensuales privados ~$50.000–$120.000",
+            "oportunidad_melissa": "Ofrecer taller preventivo lúdico-kinésico a precio accesible ($55k–$70k/mes) con cupo íntimo de 4 niños"
+          },
+          {
+            "actor": "Siembra Montessori & Ludotecas Privadas (Chillán)",
+            "oferta": "Espacios de juego libre, talleres estacionales y ludoteca Montessori",
+            "rango_precios": "$40.000–$75.000/mes o sesiones sueltas ~$15.000–$22.000",
+            "oportunidad_melissa": "Respaldo profesional como Kinesióloga enfocada en transición Kínder → 1° Básico y autorregulación"
+          },
+          {
+            "actor": "Municipalidad de Chillán (Casa del Deporte)",
+            "oferta": "Taller Municipal de Alfabetización Psicomotriz (grupos grandes, estacional)",
+            "rango_precios": "Gratuito (cupos masivos)",
+            "oportunidad_melissa": "Diferencial boutique: máximo 4 niños, seguimiento individual, horario continuo de enero y ambiente contenido en Espacio Crecer"
+          }
+        ],
+        "juguetes_chile": [
+          {
+            "actor": "Panguitoys / Montessori Kids Chile / 7 Colores Kids / ColorinKids / Dacplay",
+            "oferta": "Juguetes Montessori de madera certificada, mordedores, sets sensoriales y libros alto contraste",
+            "rango_precios": "Sonajeros madera/tela: $3.500–$8.900 • Libros/telas alto contraste: $6.500–$15.000 • Kits 3–5 piezas: $8.000–$18.000 • Madera Montessori: $7.000–$22.000",
+            "oportunidad_melissa": "Diseño artesanal propio en Ñuble con terminación fina Dremel + Osmo TopOil EN 71.3 + alianza amigurumi con su mamá y respaldo de kinesióloga infantil"
+          }
+        ],
+        "precios_sugeridos_trafmen": [
+          {
+            "producto": "Cuadrado sensorial tela alto contraste (2° juguete)",
+            "mercado": "$6.500 – $12.000 CLP",
+            "sugerido": "$6.990 – $9.990 CLP"
+          },
+          {
+            "producto": "Sonajero madera natural + detalle crochet/amigurumi",
+            "mercado": "$4.990 – $9.990 CLP",
+            "sugerido": "$7.990 – $11.990 CLP"
+          },
+          {
+            "producto": "Pack Evolutivo Träfmen ('Manos + Alto Contraste + Madera')",
+            "mercado": "$14.000 – $25.000 CLP",
+            "sugerido": "$18.990 – $24.990 CLP (con guía kinésica escrita)"
+          }
+        ]
+      },
+      "buyer_personas": {
+        "trafmen_juguetes": [
+          {
+            "id": "bp_t1",
+            "nombre": "1. Camila — Mamá Primeriza Consciente (29–35 años)",
+            "perfil": "Primer bebé (3 a 12 meses), vive en Chillán/Ñuble o compra por Instagram; sigue cuentas de maternidad respetuosa.",
+            "dolor": "Miedo a plásticos con químicos o pinturas tóxicas ahora que su guagua se lleva todo a la boca; no sabe qué juguete comprar para cada mes.",
+            "compra": "Cuadrado tela alto contraste ($7.990–$9.990) + Pack Inicial Seguro con guía kinésica ($19.990).",
+            "gancho": "El primer juguete son sus manos; el segundo, telas de alto contraste y madera tratada con aceite seguro EN 71.3.",
+            "canal": "Instagram Reels + Grupos de mamás Chillán + Alumnas del Taller B"
+          },
+          {
+            "id": "bp_t2",
+            "nombre": "2. Francisca — Madrina / Tía / Amiga que busca Regalo con Sentido (30–45 años)",
+            "perfil": "Busca un regalo especial para Baby Shower, nacimiento o primer cumpleaños; profesional con poder adquisitivo medio-alto.",
+            "dolor": "Está aburrida de regalar ropa que queda chica en 2 meses o plástico ruidoso; quiere algo lindo, artesanal y útil.",
+            "compra": "Caja Regalo Träfmen (Sonajero madera+amigurumi + muñeca apego + tarjeta desarrollo, $18.990–$26.990).",
+            "gancho": "Regala diseño artesanal hecho en Ñuble que acompaña hitos reales del primer año (y viene con guía de uso).",
+            "canal": "Instagram Träfmen + Recomendación boca a boca + Ferias de diseño"
+          },
+          {
+            "id": "bp_t3",
+            "nombre": "3. Valentina — Mamá Estilo Montessori / Pikler en Casa (28–36 años)",
+            "perfil": "Teletrabaja o pasa tiempo en casa; cuida la estética cálida del rincón de juego (madera natural, algodón, cero luces/baterías).",
+            "dolor": "Los juguetes comerciales sobreestimulan a su bebé con luces y sonidos estridentes; lo importado certificado es carísimo.",
+            "compra": "Set argollas/cuentas de agarre, primeras muñecas de tela y sonajeros mixtos crochet+madera ($12.990–$22.000).",
+            "gancho": "Juguetes nobles hechos a mano en madera pulida y tela, pensados por kinesióloga para explorar sin sobreestimular.",
+            "canal": "Instagram visual + Talleres Espacio Crecer + Tiendas locales Ñuble"
+          },
+          {
+            "id": "bp_t4",
+            "nombre": "4. Daniela — Colega Profesional Infantil (Kinesióloga / Educadora / TO)",
+            "perfil": "Trabaja en box particular, jardín infantil o estimulación temprana; busca materiales nobles, lavables y seguros.",
+            "dolor": "Cuesta encontrar material sensorial artesanal en Chile con terminación prolija y sellado certificado seguro para bebés.",
+            "compra": "Kit de exploración visual + táctil + sonajeros para consulta o sala ($35.000–$60.000).",
+            "gancho": "Material sensorial hecho a medida con terminación Dremel y Osmo TopOil EN 71.3 apto para bebés y box clínico.",
+            "canal": "Red de colegas de Kinesiología / Jardines Chillán + WhatsApp"
+          },
+          {
+            "id": "bp_t5",
+            "nombre": "5. Paula y Matías — Padres Prácticos 'Menos Juguetes, Mejor Estímulo' (32–38 años)",
+            "perfil": "Viven en departamento o casa pequeña; prefieren comprar pocas piezas durables y bien pensadas en vez de acumular plástico.",
+            "dolor": "La pieza se llena de juguetes baratos que se rompen en semanas y no aportan al desarrollo.",
+            "compra": "Combo por etapa (0–6m Visual / 6–12m Agarre / 12m+ Juego Simbólico, $20.000–$25.000).",
+            "gancho": "3 juguetes evolutivos bien diseñados reemplazan 15 objetos plásticos sin propósito.",
+            "canal": "Instagram Carrousel educativo + Clientes de Espacio Crecer"
+          }
+        ],
+        "taller_a_psicomotricidad": [
+          {
+            "id": "bp_a1",
+            "nombre": "1. Carolina — Mamá Trabajadora de Verano que necesita 1 Hora de Respiro (33–40 años)",
+            "perfil": "Trabaja o hace trámites en enero en Chillán; su hijo de 4–6 años está sin clases y pide atención o pantallas.",
+            "dolor": "Necesita un lugar confiable donde dejar a su hijo solo sin padres, sabiendo que lo pasa bien, se cansa rico y está seguro.",
+            "compra": "Mensualidad Taller A en Espacio Crecer ($55.000–$70.000 / 4 sesiones sin padres).",
+            "gancho": "Tu hijo juega, descarga energía y aprende con una kinesióloga (máx. 4 niños); tú ganas 1 hora de paz real.",
+            "canal": "Comunidad Espacio Crecer + WhatsApp colegios + Instagram local"
+          },
+          {
+            "id": "bp_a2",
+            "nombre": "2. Javiera — Mamá con Hijo en Transición Kínder ➔ 1° Básico (31–38 años)",
+            "perfil": "Su hijo entra a 1° Básico en marzo y nota que aún le cuesta coordinar, mantenerse sentado o manejar frustraciones.",
+            "dolor": "Teme que lo pase mal al pasar a educación básica ('es súper inquieto o medio torpe al correr/dibujar').",
+            "compra": "Programa enero 4 sesiones 'Preparación Corporal Kínder ➔ 1° Básico' ($60.000–$70.000).",
+            "gancho": "Antes del lápiz y el cuaderno, el cuerpo necesita equilibrio, tono y control: preparamos su paso a 1° Básico jugando.",
+            "canal": "Grupos apoderados Kínder Chillán + Referidos"
+          },
+          {
+            "id": "bp_a3",
+            "nombre": "3. Andrea — Mamá de Niño Intenso / Alta Energía en Autorregulación (34–42 años)",
+            "perfil": "Ha recibido comentarios del jardín sobre impulsividad, choque corporal o dificultad para parar y esperar turnos.",
+            "dolor": "No quiere encerrarlo en terapias frías ni depender de retos en casa; busca herramientas desde el movimiento.",
+            "compra": "Ciclo psicomotriz grupal acotado (máx. 4 niños, $65.000/mes) + retroalimentación breve al retiro.",
+            "gancho": "Autorregulación a través del movimiento guiado: aprender a frenar, coordinar y respirar jugando en grupo chico.",
+            "canal": "Centros educativos / Psicopedagogos / Boca a boca mamás"
+          },
+          {
+            "id": "bp_a4",
+            "nombre": "4. Rodrigo — Papá Anti-Pantallas en Vacaciones de Enero (35–44 años)",
+            "perfil": "Comparte vacaciones o tardes con su hijo(a) de 4–6 años en Chillán; lucha contra el celular y YouTube.",
+            "dolor": "En enero los niños pasan pegados a la pantalla por el calor o aburrimiento y después andan irritables.",
+            "compra": "Pase mensual o quincenal Espacio Crecer (Camino a Cato) como panorama motor semanal.",
+            "gancho": "Cambia 1 hora de celular por aventura psicomotriz real en grupo boutique de 4 niños.",
+            "canal": "Instagram Chillán + Alianzas Espacio Crecer"
+          },
+          {
+            "id": "bp_a5",
+            "nombre": "5. Sofía — Mamá de Niño Tímido o Abrumado en Grupos Grandes (30–37 años)",
+            "perfil": "Probó talleres masivos (fútbol/danza con 20 niños) y su hijo se cohibió o no quiso volver.",
+            "dolor": "En grupos grandes queda invisible o abrumado por el ruido; necesita un espacio pequeño y contenido.",
+            "compra": "Mensualidad grupo boutique máx. 4 niños ($60.000–$70.000).",
+            "gancho": "Solo 4 niños por sesión: cuidado personalizado de kinesióloga para ganar seguridad corporal a su ritmo.",
+            "canal": "Recomendación directa + Instagram + Colegios particulares Chillán"
+          }
+        ],
+        "taller_b_bebes": [
+          {
+            "id": "bp_b1",
+            "nombre": "1. Fernanda — Mamá Primeriza Abrumada por Sobreinformación (27–34 años)",
+            "perfil": "Bebé de 10 a 15 meses; consume mucho contenido de crianza en redes y duda si está estimulando bien.",
+            "dolor": "Siente culpa o inseguridad ('¿debería caminar ya?', '¿cómo juego con él sin comprar mil cosas?').",
+            "compra": "Taller B Grupos de Juego (4 sesiones con asesoría familiar $55.000–$65.000 o suelta $18.000).",
+            "gancho": "Asesoría real con kinesióloga en vivo: entiende qué necesita tu bebé de 1 año sin mitos ni presión.",
+            "canal": "Instagram Ñuble + Pediatras/Matronas amigas + Espacio Crecer"
+          },
+          {
+            "id": "bp_b2",
+            "nombre": "2. Constanza — Mamá en Busca de Tribu y Salida Segura de Verano (30–37 años)",
+            "perfil": "Pasa el verano en Chillán/alrededores con su guagua de 1 año y siente falta de espacios lindos para compartir.",
+            "dolor": "Estar encerrada sola con un bebé todo enero agota; los malls o plazas con mucho sol no sirven para bebés que gatean/caminan.",
+            "compra": "Mensualidad Taller B (4 encuentros semanales en Espacio Crecer, ambiente cómodo y seguro).",
+            "gancho": "Un panorama seguro para tu bebé y un espacio de tribu real para ti con otras mamás en Chillán.",
+            "canal": "Comunidad Espacio Crecer + Reels cálidos"
+          },
+          {
+            "id": "bp_b3",
+            "nombre": "3. María Jesús y Nicolás — Padres que Buscan Actividades Prácticas de Vínculo (32–39 años)",
+            "perfil": "Ambos padres o mamá+acompañante quieren asistir juntos a aprender juegos de estimulación aplicables en casa.",
+            "dolor": "Tienen juguetes, pero no saben cómo usarlos para fomentar lenguaje, equilibrio y vínculo en sesiones cortas.",
+            "compra": "Taller B + Pack juguete Träfmen ('manos + tela alto contraste + madera').",
+            "gancho": "Aprende juegos concretos en el taller y llévate ideas simples (sin pantallas) para disfrutar toda la semana.",
+            "canal": "Instagram + Recomendación familias Espacio Crecer"
+          },
+          {
+            "id": "bp_b4",
+            "nombre": "4. Lorena — Mamá Segundo Hijo o Abuela Cuidadora en Verano (36–58 años)",
+            "perfil": "Cuida al bebé mientras los hermanos mayores andan en actividades; nota exposición involuntaria a pantallas en casa.",
+            "dolor": "Le cuesta armar rutinas cortas de estimulación acordes a 1 año entre medio del movimiento familiar.",
+            "compra": "Clase suelta exploratoria ($18.000) con transición a plan mensual ($55.000).",
+            "gancho": "Estimulación sencilla con lo que ya tienes en casa y materiales nobles seguros para 1 año.",
+            "canal": "WhatsApp familiar / Comunidad colegios / San Ignacio & Chillán"
+          },
+          {
+            "id": "bp_b5",
+            "nombre": "5. Belén — Mamá con Indicación de 'Estimular en Casa' (28–35 años)",
+            "perfil": "Su pediatra o control sano le sugirió estimular marcha, equilibrio o pinza fina sin requerir kine intensiva.",
+            "dolor": "Le asusta que su bebé vaya atrasado, pero no quiere convertir el juego en algo clínico rígido.",
+            "compra": "Mensualidad Taller B (asesoría kinésica familiar en grupo máximo 4 bebés).",
+            "gancho": "Acompañamiento cercano de kinesióloga en un grupo íntimo de juego: estimulas jugando y despejas tus dudas en el acto.",
+            "canal": "Consultas pediátricas / Espacio Crecer / Redes locales"
+          }
+        ]
       }
     },
     "maternidad": {
@@ -3508,6 +3698,203 @@ window.CLIENTS_MASTER_DATA = {
     "valvula_descompresion": "Entrenamiento Karate y juego compartido con Chinito",
     "numero_paz_financiera": "Presupuesto 50/30/20 con holgura para prototipos Trafmen",
     "hub_filename": "Hub_Imprimibles_Melissa.html"
+  },
+  "paulina": {
+    "cliente": {
+      "id": "paulina",
+      "nombre": "Paulina",
+      "avatar": "🌱🔬",
+      "usuario": "paulina.tesis",
+      "pin": "AH-Paulina2026",
+      "subtitulo": "Ingeniería en Biotecnología Vegetal (UdeC • 5° Año) • Modo Tesis",
+      "tagline": "Propagación Vegetal & Cuantificación de Compuestos Fenólicos | Mapeador 24H, Eisenhower & Cierre 40% → 100%",
+      "ciudad": "Concepción, Chile",
+      "universidad": "Universidad de Concepción (UdeC)",
+      "carrera": "Ingeniería en Biotecnología Vegetal (5° Año - Modo Tesis)",
+      "tema_tesis": "Propagación vegetal y cuantificación de compuestos fenólicos",
+      "avance_percibido": 40,
+      "rol_principal": "Estudiante 5° Año Ingeniería en Biotecnología Vegetal (UdeC) • Tesista",
+      "ultima_actualizacion": "2026-12-20"
+    },
+    "modulos_activos": [
+      "diagnostico_estructura",
+      "inventario_cero_culpa",
+      "kanban_gtd_wip2",
+      "mapeador_24h",
+      "matriz_eisenhower",
+      "protocolo_paso_cero",
+      "time_blocking_flexible"
+    ],
+    "categorias_gestion": [
+      "01_Perfil_y_Diagnostico",
+      "02_Gestion_Operativa_y_Metas",
+      "04_Imprimibles_Fisicos"
+    ],
+    "diagnostico": {
+      "resumen_humano": "Paulina cursa 5° año de Ingeniería en Biotecnología Vegetal en la Universidad de Concepción en modo tesis (propagación vegetal y cuantificación de compuestos fenólicos). Siente que su tesis va en un 40% de éxito y que necesita ordenar piezas clave faltantes: organización de resultados, discusión, lógica general del documento, profundización de la introducción (por qué propagación vegetal y compuestos fenólicos) y formato (índice, figuras, tablas y abstract). Al mismo tiempo sostiene hábitos valiosos de salud y vida cotidiana: pasea a su perro, hace ejercicio y practica yoga (como actividades distintas), cocina y realiza las tareas del hogar, y cuida su alimentación (alta fibra, masticando lento y almorzando sin apuro). El SGP ordena su semana en el Mapeador 24H para visibilizar cuánto tiempo real va a tesis vs. vida y usa la Matriz de Eisenhower junto al Checklist por etapas para llevar la tesis del 40% al 100% sin sacrificar su bienestar.",
+      "stats": [
+        {
+          "valor": "40% → 100%",
+          "etiqueta": "Avance Percibido Tesis",
+          "color": "#10b981",
+          "sub": "Propagación vegetal & compuestos fenólicos"
+        },
+        {
+          "valor": "5 Frentes",
+          "etiqueta": "Piezas Clave por Cerrar",
+          "color": "#38bdf8",
+          "sub": "Lógica · Intro · Resultados · Discusión · Formato"
+        },
+        {
+          "valor": "168 Horas",
+          "etiqueta": "Mapeador 24H Tesis vs Vida",
+          "color": "#a855f7",
+          "sub": "Perro, ejercicio, yoga, cocina y almuerzo real"
+        },
+        {
+          "valor": "Eisenhower",
+          "etiqueta": "Prioridad Q2 Sin Incendios",
+          "color": "#f59e0b",
+          "sub": "Foco en bloques de alto impacto"
+        }
+      ],
+      "mapeador_24h_actual": {
+        "nombre": "Semana Base Paulina (Tesis UdeC + Bienestar & Hogar • 168H)",
+        "total_horas": 168,
+        "distribucion": {
+          "sueno": 56.0,
+          "tesis_redaccion": 18.0,
+          "tesis_formato": 10.0,
+          "perro": 7.0,
+          "ejercicio": 4.0,
+          "yoga": 4.0,
+          "alimentacion": 21.0,
+          "hogar": 14.0,
+          "ocio": 34.0
+        }
+      }
+    },
+    "horario_24h": {
+      "categorias": [
+        {
+          "id": "sueno",
+          "name": "😴 Sueño & Descanso",
+          "color": "#6366F1",
+          "tag": "SUEÑO"
+        },
+        {
+          "id": "tesis_redaccion",
+          "name": "📝 Tesis: Lógica, Intro & Discusión",
+          "color": "#10B981",
+          "tag": "TESIS"
+        },
+        {
+          "id": "tesis_formato",
+          "name": "📊 Tesis: Resultados, Tablas, Figuras & Formato",
+          "color": "#38BDF8",
+          "tag": "DATOS"
+        },
+        {
+          "id": "perro",
+          "name": "🐕 Paseo de mi Perro",
+          "color": "#F59E0B",
+          "tag": "PERRO"
+        },
+        {
+          "id": "ejercicio",
+          "name": "🏃‍♀️ Ejercicio / Entrenamiento",
+          "color": "#EF4444",
+          "tag": "EJERC"
+        },
+        {
+          "id": "yoga",
+          "name": "🧘‍♀️ Yoga (Práctica Propia)",
+          "color": "#A855F7",
+          "tag": "YOGA"
+        },
+        {
+          "id": "alimentacion",
+          "name": "🥗 Cocina, Alta Fibra & Almuerzo Pausado",
+          "color": "#14B8A6",
+          "tag": "COMIDA"
+        },
+        {
+          "id": "hogar",
+          "name": "🏡 Tareas del Hogar & Orden",
+          "color": "#EC4899",
+          "tag": "HOGAR"
+        },
+        {
+          "id": "ocio",
+          "name": "🌿 Descanso Consciente & Vida",
+          "color": "#64748B",
+          "tag": "VIDA"
+        }
+      ]
+    },
+    "acuerdos_clinicos_operativos": [
+      {
+        "id": "tesis_orden_cierre",
+        "acuerdo": "Seguir la secuencia lógica de cierre: Lógica general -> Organizar Resultados (Tablas y Figuras) -> Introducción (Propagación Vegetal + Fenólicos) -> Discusión -> Abstract + Índice/Formato."
+      },
+      {
+        "id": "mapa_168h_paulina",
+        "acuerdo": "Pintar en el Mapeador 24H los bloques reales de almuerzo pausado (masticación lenta/alta fibra), paseo del perro, ejercicio, yoga por separado y tareas del hogar antes de fijar metas de tesis."
+      },
+      {
+        "id": "eisenhower_q2_tesis",
+        "acuerdo": "Usar la Matriz de Eisenhower para proteger al menos 1 Bloque de Oro (Q2) diario en resultados o discusión antes de perder tiempo en formato cosmético prematuro."
+      }
+    ],
+    "herramientas_activas": [
+      "diagnostico_estructura",
+      "mapeador_24h",
+      "matriz_eisenhower",
+      "time_blocking_flexible",
+      "kanban_gtd_wip2",
+      "protocolo_paso_cero",
+      "inventario_cero_culpa"
+    ],
+    "contrato": {
+      "schema_version": "4.0.0",
+      "client_slug": "paulina",
+      "updated_at": "2026-12-20",
+      "nombre": "Paulina",
+      "hub_filename": "Hub_Imprimibles_Paulina.html",
+      "rol_contexto": "Estudiante 5° Año Ingeniería en Biotecnología Vegetal • Universidad de Concepción (Modo Tesis)",
+      "area_critica": "Cierre de Tesis (40% actual: Lógica, Resultados, Discusión, Intro Propagación Vegetal/Fenólicos y Formato) + Equilibrio Vida/Salud",
+      "saturacion_operativa": 72,
+      "frase_raiz_culpa": "Siento que mi tesis va apenas al 40% y que las tareas de vida y autocuidado me quitan tiempo, cuando en realidad necesito ordenar el cierre sin quemarme.",
+      "hora_de_oro": "Mañanas 09:00 a 12:00 (Bloque protegido de escritura, lógica y análisis)",
+      "valvula_descompresion": "Paseo con su perro, yoga (separado del ejercicio), entrenamiento físico y almuerzo pausado con buena alimentación",
+      "numero_paz_financiera": "Modo Tesis 5° Año (Foco Tiempo, Claridad y Orden Académico)",
+      "herramientas_prescritas": [
+        "diagnostico_estructura",
+        "mapeador_24h",
+        "matriz_eisenhower",
+        "time_blocking_flexible",
+        "kanban_gtd_wip2",
+        "protocolo_paso_cero",
+        "inventario_cero_culpa"
+      ]
+    },
+    "herramientas_prescritas": [
+      "diagnostico_estructura",
+      "mapeador_24h",
+      "matriz_eisenhower",
+      "time_blocking_flexible",
+      "kanban_gtd_wip2",
+      "protocolo_paso_cero",
+      "inventario_cero_culpa"
+    ],
+    "rol_contexto": "Estudiante 5° Año Ingeniería en Biotecnología Vegetal • Universidad de Concepción (Modo Tesis)",
+    "area_critica": "Cierre de Tesis (40% actual: Lógica, Resultados, Discusión, Intro Propagación Vegetal/Fenólicos y Formato) + Equilibrio Vida/Salud",
+    "saturacion_operativa": 72,
+    "frase_raiz_culpa": "Siento que mi tesis va apenas al 40% y que las tareas de vida y autocuidado me quitan tiempo, cuando en realidad necesito ordenar el cierre sin quemarme.",
+    "hora_de_oro": "Mañanas 09:00 a 12:00 (Bloque protegido de escritura, lógica y análisis)",
+    "valvula_descompresion": "Paseo con su perro, yoga (separado del ejercicio), entrenamiento físico y almuerzo pausado con buena alimentación",
+    "numero_paz_financiera": "Modo Tesis 5° Año (Foco Tiempo, Claridad y Orden Académico)",
+    "hub_filename": "Hub_Imprimibles_Paulina.html"
   },
   "rocio": {
     "cliente": {
