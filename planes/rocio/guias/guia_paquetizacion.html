@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P3-09 Paquetización de Servicios en Programas Mensuales • Guía Canónica • Administración Humana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #090b10;
+            --card: #11141d;
+            --border: #232838;
+            --accent: #10b981;
+            --accent-bg: rgba(16, 185, 129, 0.1);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.65;
+            padding: 1.5rem 1rem 4rem 1rem;
+        }
+        .container { max-width: 820px; margin: 0 auto; }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-back:hover { background: var(--accent); color: #000; }
+        .badge-code {
+            background: var(--accent-bg);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+        .header { margin-bottom: 2.2rem; }
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            line-height: 1.25;
+        }
+        .header .subtitle {
+            color: var(--accent);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .header .meta {
+            color: var(--muted);
+            font-size: 0.82rem;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .guide-body {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.2rem;
+        }
+        .guide-body h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 1.8rem 0 0.8rem 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .guide-body h2:first-of-type { margin-top: 0; }
+        .guide-body h3 { color: var(--accent); font-size: 1rem; margin: 1.2rem 0 0.5rem 0; }
+        .guide-body p { margin-bottom: 1rem; color: #cbd5e1; font-size: 0.94rem; }
+        .guide-body ul, .guide-body ol { margin-bottom: 1.2rem; padding-left: 1.4rem; color: #cbd5e1; font-size: 0.92rem; }
+        .guide-body li { margin-bottom: 0.45rem; }
+        .guide-body blockquote {
+            background: var(--accent-bg);
+            border-left: 3px solid var(--accent);
+            padding: 0.9rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #f1f5f9;
+        }
+        .guide-body hr { border: none; border-top: 1px dashed var(--border); margin: 1.8rem 0; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem 0; font-size: 0.86rem; }
+        th { background: rgba(16,185,129,0.14); color: #6ee7b7; text-align: left; padding: 9px 10px; border: 1px solid var(--border); }
+        td { padding: 9px 10px; border: 1px solid var(--border); color: #cbd5e1; }
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.9rem;
+            margin: 1rem 0 1.4rem 0;
+        }
+        .tier-card {
+            background: #0b0e15;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .tier-card h4 { color: #fff; font-size: 0.92rem; margin-bottom: 4px; }
+        .tier-price { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+        .tier-card p { font-size: 0.8rem; margin-bottom: 0; color: #94a3b8; }
+        .footer-note { text-align: center; margin-top: 2.5rem; color: var(--muted); font-size: 0.82rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="../../../plan.html?cliente=rocio" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Plan de Vuelo de Rocío
+            </a>
+            <span class="badge-code">P3-09</span>
+        </div>
+
+        <div class="header">
+            <div style="font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px;">Pilar 3: Modelo de Negocio &amp; Escala</div>
+            <h1>Paquetización de Servicios en Programas Mensuales</h1>
+            <div class="subtitle">Dejar de Vender Horas Sueltas: Ingresos Predecibles &amp; Protección Sensorial TEA</div>
+            <div class="meta">
+                <span><i class="fa-solid fa-user-tie"></i> Consultor: Diego González</span>
+                <span><i class="fa-solid fa-compass"></i> Metodología: AICC v4.0</span>
+                <span><i class="fa-solid fa-leaf"></i> Adaptado para: Rocío</span>
+            </div>
+        </div>
+
+        <div class="guide-body">
+            <h2>🎭 1. Metáfora Cercana &amp; Nombre Humano</h2>
+            <blockquote><strong>"Vender la hora suelta es como depender del clima para saber si cenas hoy; paquetizar es tener tu despensa llena el día 5 de cada mes."</strong></blockquote>
+            <p>Cuando cobras cada masaje o cada clase de canto por separado, cualquier resfrío, lluvia o cancelación de última hora te deja un hueco en la agenda con <strong>$0 de ingreso</strong> y energía ya invertida en trasladarte a Collao o preparar el equipo.</p>
+            <hr>
+
+            <h2>🚩 2. Triggers Diagnósticos &amp; Red Flags</h2>
+            <ul>
+                <li><strong>Ingresos montaña rusa:</strong> Un mes entran 12 sesiones y al siguiente apenas 4.</li>
+                <li><strong>Persecución de pagos:</strong> Desgaste emocional cobrando transferencias después de cada clase o masaje.</li>
+                <li><strong>Subvaloración del tiempo real:</strong> No considerar preparación, limpieza del gabinete Collao, traslado en Lets Go ni recuperación sensorial TEA.</li>
+                <li><strong>Baja adherencia:</strong> El paciente/alumna se alivia en la sesión 1, desaparece y nunca completa su proceso.</li>
+            </ul>
+            <hr>
+
+            <h2>📦 3. Tríada Comercial — Puya Masajes (Gabinete Collao)</h2>
+            <div class="tier-grid">
+                <div class="tier-card">
+                    <h4>Opción Esencial</h4>
+                    <div class="tier-price">$75.000 / mes</div>
+                    <p>2 sesiones quincenales de mantenimiento o alivio focalizado. Ideal como puerta de entrada de bajo compromiso.</p>
+                </div>
+                <div class="tier-card" style="border-top-color:#2dd4bf;">
+                    <h4>Plan 1 Mes Alivio Geotermal ⭐</h4>
+                    <div class="tier-price">$130.000 – $140.000</div>
+                    <p>4 sesiones semanales de 60 min + Ficha de Anamnesis + piedras calientes basálticas + seguimiento evolutivo y horario preferente.</p>
+                </div>
+                <div class="tier-card" style="border-top-color:#f59e0b;">
+                    <h4>Plan Bienestar 2 Meses</h4>
+                    <div class="tier-price">$210.000</div>
+                    <p>8 sesiones (2 meses de continuidad) + bono de valor añadido (15–20 min extra o aromaterapia), sin devaluar el precio base.</p>
+                </div>
+            </div>
+            <p><strong>Alianzas con Charli (duetos y grupales):</strong> Dueto Tándem Puya 2x1 (<strong>$55.000–$65.000</strong> total) y Experiencia Colectiva Reset 3x2 (<strong>$65.000–$85.000</strong> grupal).</p>
+            <hr>
+
+            <h2>🎤 4. Paquetización — Voz Caleidoscopio</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Programa / Ciclo (4 sesiones × 70 min)</th>
+                        <th>Valor Mensual</th>
+                        <th>Para quién es</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ciclo Base (Transición)</strong></td>
+                        <td>$32.000 CLP ($8.000/clase)</td>
+                        <td>Rescate tarifario inicial desde el cobro histórico de $8.000/ciclo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ciclo Integral Voz Caleidoscopio</strong></td>
+                        <td>$48.000 – $80.000 CLP</td>
+                        <td>Técnica vocal + apertura corporal Feldenkrais / Roy Hart + micro-pausas conscientes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Módulo VIP Indoor + Estudio Charlyn</strong></td>
+                        <td>$120.000 CLP</td>
+                        <td>Co-creación con <em>El Mapa de la Canción Propia</em> + sesión de grabación de maqueta en estudio.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Taller Grupal en la Playa (Outdoor)</strong></td>
+                        <td>$25.000 / persona</td>
+                        <td>Experiencia puntual frente al mar con parlante Blick + filtro cortaviento (deadcat).</td>
+                    </tr>
+                </tbody>
+            </table>
+            <hr>
+
+            <h2>🧮 5. La Matemática de la Soberanía Financiera</h2>
+            <ul>
+                <li><strong>4 pacientes fijos Puya (Plan 1 Mes $130.000):</strong> $520.000 CLP / mes cobrados entre el 1 y el 5.</li>
+                <li><strong>4 alumnas fijas Voz Caleidoscopio (Ciclo $80.000):</strong> $320.000 CLP / mes cobrados entre el 1 y el 5.</li>
+                <li><strong>Total base predecible:</strong> <strong>$840.000 CLP / mes</strong> con menos de 9 horas semanales de atención directa, protegiendo tu batería sensorial TEA y tu tiempo de estudio en UST.</li>
+            </ul>
+            <hr>
+
+            <h2>🎁 6. Sistema de Bonos (Valor Añadido, Cero Descuento Destructivo)</h2>
+            <ul>
+                <li><strong>Bono Continuidad ("Renueva antes de la sesión 4"):</strong> +15 min focalizados, evaluación de seguimiento sin costo o cupo preferente en agenda.</li>
+                <li><strong>Bono "Trae a Alguien":</strong> Cliente actual + referido reciben un beneficio acotado en su siguiente ciclo o primera sesión.</li>
+                <li><strong>Regla de Oro:</strong> Premia la constancia agregando <em>tiempo o experiencia</em> antes que regalar porcentaje permanente.</li>
+            </ul>
+            <hr>
+
+            <h2>⚡ 7. Plan de Acción 24 Horas &amp; Antipatrones</h2>
+            <h3>✅ Paso Cero (15 minutos):</h3>
+            <p>Carga el <strong>Plan 1 Mes Alivio Geotermal</strong> y el <strong>Ciclo Mensual de Canto</strong> como ítems en tu catálogo de WhatsApp Business y envíaselo 1 a 1 a 2 clientes conocidos (sin esperar a publicar en estados).</p>
+            <h3>🚫 Antipatrones Críticos:</h3>
+            <ul>
+                <li>Cobrar después de la clase o aceptar "te transfiero el viernes" sin reserva previa.</li>
+                <li>Volver a cobrar $2.000 por una clase de 70 minutos o regalar descuentos fijos por miedo a que digan que no.</li>
+                <li>Agendar sesiones sueltas fuera de tus días de lote en Gabinete Collao.</li>
+            </ul>
+            <blockquote><strong>"El que agenda un proceso paga por su transformación, no por un minuto suelto en tu reloj."</strong></blockquote>
+        </div>
+
+        <div class="footer-note">
+            Administración Humana • Concepción / Talcahuano • 2026
+        </div>
+    </div>
+</body>
+</html>

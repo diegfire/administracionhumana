@@ -103,7 +103,7 @@ const AHAuth = {
         role: 'client',
         status: 'En Acompañamiento',
         driveUrl: '',
-        flightPlanUrl: 'planes-rocio.html',
+        flightPlanUrl: 'plan.html?cliente=rocio',
         storageKey: 'ah_auth_token_rocio',
         notes: 'Psicopedagogía UST (1er año), Puya Masajes (Planes 1 mes), Voz Caleidoscopio, Protocolos TEA.',
         createdAt: new Date().toISOString()

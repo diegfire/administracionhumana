@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P1-09 Batching (Procesamiento por Lotes) &amp; Zonificación • Guía Canónica • Administración Humana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #090b10;
+            --card: #11141d;
+            --border: #232838;
+            --accent: #f59e0b;
+            --accent-bg: rgba(245, 158, 11, 0.1);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.65;
+            padding: 1.5rem 1rem 4rem 1rem;
+        }
+        .container { max-width: 820px; margin: 0 auto; }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-back:hover { background: var(--accent); color: #000; }
+        .badge-code {
+            background: var(--accent-bg);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+        .header { margin-bottom: 2.2rem; }
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            line-height: 1.25;
+        }
+        .header .subtitle {
+            color: var(--accent);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .header .meta {
+            color: var(--muted);
+            font-size: 0.82rem;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .guide-body {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.2rem;
+        }
+        .guide-body h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 1.8rem 0 0.8rem 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .guide-body h2:first-of-type { margin-top: 0; }
+        .guide-body h3 { color: var(--accent); font-size: 1rem; margin: 1.2rem 0 0.5rem 0; }
+        .guide-body p { margin-bottom: 1rem; color: #cbd5e1; font-size: 0.94rem; }
+        .guide-body ul, .guide-body ol { margin-bottom: 1.2rem; padding-left: 1.4rem; color: #cbd5e1; font-size: 0.92rem; }
+        .guide-body li { margin-bottom: 0.45rem; }
+        .guide-body blockquote {
+            background: var(--accent-bg);
+            border-left: 3px solid var(--accent);
+            padding: 0.9rem 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #f1f5f9;
+        }
+        .guide-body hr { border: none; border-top: 1px dashed var(--border); margin: 1.8rem 0; }
+        .lote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.9rem;
+            margin: 1rem 0 1.4rem 0;
+        }
+        .lote-card {
+            background: #0b0e15;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .lote-card h4 { color: #fff; font-size: 0.93rem; margin-bottom: 6px; }
+        .lote-card p { font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0; }
+        .footer-note { text-align: center; margin-top: 2.5rem; color: var(--muted); font-size: 0.82rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <a href="../../../plan.html?cliente=rocio" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Plan de Vuelo de Rocío
+            </a>
+            <span class="badge-code">P1-09</span>
+        </div>
+
+        <div class="header">
+            <div style="font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px;">Pilar 2: Productividad &amp; Logística TEA</div>
+            <h1>Batching (Procesamiento por Lotes) &amp; Zonificación</h1>
+            <div class="subtitle">La Lavadora de Ropa: Fin al Agotamiento por Traslados y Cambios de Contexto</div>
+            <div class="meta">
+                <span><i class="fa-solid fa-user-tie"></i> Consultor: Diego González</span>
+                <span><i class="fa-solid fa-compass"></i> Metodología: AICC v4.0</span>
+                <span><i class="fa-solid fa-leaf"></i> Adaptado para: Rocío</span>
+            </div>
+        </div>
+
+        <div class="guide-body">
+            <h2>🧺 1. Metáfora Cercana: La Lavadora de Ropa</h2>
+            <blockquote><strong>"Nadie enciende la lavadora para lavar un solo calcetín; juntas una carga completa y lavas todo de una sola vez."</strong></blockquote>
+            <p>Tu cerebro (especialmente siendo neurodivergente TEA) paga un <strong>"impuesto invisible de cambio de contexto"</strong> cada vez que saltas de Talcahuano a Collao, de masoterapia a clases de canto, o de estudio UST a responder WhatsApp. El Batching agrupa tareas y traslados similares en bloques cerrados para cuidar tu batería sensorial.</p>
+            <hr>
+
+            <h2>🚩 2. Triggers Diagnósticos &amp; Red Flags</h2>
+            <ul>
+                <li>Viajar desde Talcahuano hasta Sector Collao para atender a <strong>1 solo paciente</strong> y volver.</li>
+                <li>Sentir que trabajaste todo el día, gastaste mucho en transporte y avanzaste poco.</li>
+                <li>Llegar agotada o con sobrecarga sensorial a tus pausas por cambiar de rol 5 veces al día.</li>
+                <li>Responder consultas de clientes dispersas durante toda la jornada mientras estudias.</li>
+            </ul>
+            <hr>
+
+            <h2>🗓️ 3. Tus 3 Lotes Operativos (Estructura Sugerida)</h2>
+            <div class="lote-grid">
+                <div class="lote-card" style="border-top-color:#0d9488;">
+                    <h4>Lote A — Gabinete Collao</h4>
+                    <p><strong>2 días fijos/semana</strong> (ej. Martes y Jueves). Viaje ida y vuelta en <strong>Lets Go</strong> con Kit Sensorial (canceladores Woo). Máx. <strong>3 atenciones en bloque</strong> + 15 min de stimming entre cada sesión.</p>
+                </div>
+                <div class="lote-card" style="border-top-color:#a855f7;">
+                    <h4>Lote B — Voz Caleidoscopio</h4>
+                    <p><strong>1 a 2 tardes fijas</strong> (ej. Miércoles o Sábado). Clases outdoor en la playa (mochila estandarizada + parlante Blick con deadcat) o sesiones indoor en el <strong>Estudio de Charlyn</strong>.</p>
+                </div>
+                <div class="lote-card" style="border-top-color:#3b82f6;">
+                    <h4>Lote C — UST &amp; Hogar Talcahuano</h4>
+                    <p><strong>Lunes, Viernes y mañanas protegidas.</strong> Lecturas en papel de Psicopedagogía, certámenes, cuidado de Nieve y administración (mensajes WhatsApp en 1 solo bloque diario de 20 min).</p>
+                </div>
+            </div>
+            <hr>
+
+            <h2>🚐 4. Protocolo Sensorial de Traslados (Talcahuano ↔ Collao)</h2>
+            <ol>
+                <li><strong>Transporte predecible:</strong> Usar <strong>Lets Go</strong> (servicio interurbano seguro exclusivo para mujeres) para eliminar incertidumbre y fricción vehicular.</li>
+                <li><strong>Blindaje sensorial activo:</strong> Canceladores de ruido Woo + respiración diafragmática + hidratación antes de bajar al gabinete.</li>
+                <li><strong>Cierre del lote antes de volver:</strong> Ordenar camilla/piedras, completar Ficha de Anamnesis (Hoja 05) y tomar 10 min de descarga antes del regreso.</li>
+            </ol>
+            <hr>
+
+            <h2>💬 5. Batching Digital (WhatsApp Business)</h2>
+            <p>En lugar de revisar mensajes 25 veces al día, define <strong>1 o 2 ventanas cortas</strong> (ej. 13:00 y 19:30) para responder con tus plantillas rápidas (Hoja 11 del Hub de Imprimibles). Fuera de esas ventanas, el mensaje automático cuida tus límites sin culpa.</p>
+            <hr>
+
+            <h2>⚡ 6. Plan de Acción 24 Horas &amp; Antipatrones</h2>
+            <h3>✅ Paso Cero (10 minutos):</h3>
+            <p>Pinta en tu <strong>Mapeador 24H</strong> tus 2 días exclusivos de Gabinete Collao y tus 1–2 tardes de Voz Caleidoscopio. Todo cliente nuevo elige horario <em>dentro de esos lotes</em>.</p>
+            <h3>🚫 Antipatrones Críticos:</h3>
+            <ul>
+                <li>Abrir el gabinete de Collao por una sola sesión suelta que rompe tu día de estudio.</li>
+                <li>Olvidar las pausas de 15 min de stimming entre masajes consecutivos.</li>
+                <li>Mezclar tareas administrativas en celular dentro de tus horarios de descanso o cama.</li>
+            </ul>
+            <blockquote><strong>"Agrupar tus días no te quita libertad: te devuelve tardes enteras en calma en tu casa."</strong></blockquote>
+        </div>
+
+        <div class="footer-note">
+            Administración Humana • Concepción / Talcahuano • 2026
+        </div>
+    </div>
+</body>
+</html>
